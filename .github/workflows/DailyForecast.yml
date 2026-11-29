@@ -1,5 +1,4 @@
 name: Daily Pregame Forecast Archive
-
 on:
   push:
     branches: [main]
@@ -9,10 +8,15 @@ on:
       - "scripts/backfill_espn.py"
       - "scripts/grade_forecast_archive.py"
       - "scripts/validate_forecast_distributions.py"
+      - "scripts/generate_game_outcomes.py"
+      - "scripts/grade_game_outcomes.py"
       - "betting_model/forecast_validation.py"
       - "betting_model/forecast_archive.py"
       - "betting_model/features.py"
       - "betting_model/projection_engine.py"
+      - "betting_model/game_features.py"
+      - "betting_model/game_outcomes.py"
+      - "betting_model/game_outcomes_archive.py"
   schedule:
     - cron: "0 10 * * *"
   workflow_dispatch:
@@ -22,45 +26,37 @@ on:
         required: true
         default: "1"
         type: string
-
 permissions:
   contents: write
-
 concurrency:
   group: historical-data-backfill
   cancel-in-progress: false
-
 jobs:
   daily-forecast:
     runs-on: ubuntu-latest
     steps:
       - name: Check out model code
         uses: actions/checkout@v4
-
       - name: Check out durable historical data
         uses: actions/checkout@v4
         with:
           ref: historical-data
           path: historical-data
           fetch-depth: 0
-
       - name: Restore compressed forecast archive
         run: |
           if [ -f historical-data/forecasts/forecast_archive.sqlite.gz ]; then
             gzip -dc historical-data/forecasts/forecast_archive.sqlite.gz > historical-data/forecasts/forecast_archive.sqlite
           fi
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install numpy requests
           pip install -e . --no-deps
-
       - name: Refresh completed NBA and NFL box scores
         env:
           EDGE_DATA_DIR: ${{ github.workspace }}/historical-data/data
@@ -69,43 +65,58 @@ jobs:
           END_DATE="$(date -u +%F)"
           python scripts/backfill_espn.py nba --start "$START_DATE" --end "$END_DATE"
           python scripts/backfill_espn.py nfl --start "$START_DATE" --end "$END_DATE"
-
       - name: Grade forecasts from completed ESPN boxes
         env:
           RUN_ID: ${{ github.run_id }}
         run: |
           mkdir -p historical-data/forecasts historical-data/reports
-          python scripts/grade_forecast_archive.py \
-            --archive historical-data/forecasts/forecast_archive.sqlite \
-            --data-root historical-data/data \
-            --out "historical-data/reports/forecast_grading_${RUN_ID}.json"
-
+          python scripts/grade_forecast_archive.py --archive historical-data/forecasts/forecast_archive.sqlite --data-root historical-data/data --out "historical-data/reports/forecast_grading_${RUN_ID}.json"
       - name: Validate forecast residual distributions
         env:
           RUN_ID: ${{ github.run_id }}
         run: |
-          python scripts/validate_forecast_distributions.py \
-            --archive historical-data/forecasts/forecast_archive.sqlite \
-            --out "historical-data/reports/forecast_distribution_validation_${RUN_ID}.json"
-
+          python scripts/validate_forecast_distributions.py --archive historical-data/forecasts/forecast_archive.sqlite --out "historical-data/reports/forecast_distribution_validation_${RUN_ID}.json"
       - name: Generate upcoming pregame forecasts
         env:
           RUN_ID: ${{ github.run_id }}
           DAYS_AHEAD: ${{ inputs.days || '1' }}
         run: |
-          python scripts/generate_pregame_forecasts.py \
-            --sport both \
-            --days "$DAYS_AHEAD" \
-            --data-root historical-data/data \
-            --archive historical-data/forecasts/forecast_archive.sqlite \
-            --out "historical-data/reports/pregame_forecasts_${RUN_ID}.json"
-
+          python scripts/generate_pregame_forecasts.py --sport both --days "$DAYS_AHEAD" --data-root historical-data/data --archive historical-data/forecasts/forecast_archive.sqlite --out "historical-data/reports/pregame_forecasts_${RUN_ID}.json"
+      - name: Run isolated game-outcomes shadow (non-blocking)
+        continue-on-error: true
+        env:
+          RUN_ID: ${{ github.run_id }}
+          DAYS_AHEAD: ${{ inputs.days || '7' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p historical-data/forecasts historical-data/reports
+          DB="$RUNNER_TEMP/game_outcomes.sqlite"
+          GRADE="$RUNNER_TEMP/game_grading_${RUN_ID}.json"
+          FORECAST="$RUNNER_TEMP/game_forecasts_${RUN_ID}.json"
+          if [ -s historical-data/forecasts/game_outcomes.sqlite.gz ]; then
+            gzip -dc historical-data/forecasts/game_outcomes.sqlite.gz > "$DB"
+          elif [ -s historical-data/forecasts/game_outcomes.sqlite ]; then
+            cp historical-data/forecasts/game_outcomes.sqlite "$DB"
+          fi
+          if ! python scripts/grade_game_outcomes.py --data-root historical-data/data --archive "$DB" --run-id "$RUN_ID" --out "$GRADE"; then
+            echo "::warning::Game-outcomes grading failed; shadow outputs were not published. Player-prop pipeline continues."
+            exit 0
+          fi
+          if ! python scripts/generate_game_outcomes.py --data-root historical-data/data --archive "$DB" --run-id "$RUN_ID" --days-ahead "$DAYS_AHEAD" --out "$FORECAST"; then
+            echo "::warning::Game-outcomes generation failed; shadow outputs were not published. Player-prop pipeline continues."
+            exit 0
+          fi
+          gzip -9 -c "$DB" > "$RUNNER_TEMP/game_outcomes.sqlite.gz"
+          test -s "$RUNNER_TEMP/game_outcomes.sqlite.gz"
+          cp "$GRADE" "historical-data/reports/game_grading_${RUN_ID}.json"
+          cp "$FORECAST" "historical-data/reports/game_forecasts_${RUN_ID}.json"
+          mv "$RUNNER_TEMP/game_outcomes.sqlite.gz" historical-data/forecasts/game_outcomes.sqlite.gz
       - name: Compress forecast archive for durable storage
         run: |
           test -s historical-data/forecasts/forecast_archive.sqlite
           gzip -9 -c historical-data/forecasts/forecast_archive.sqlite > historical-data/forecasts/forecast_archive.sqlite.gz
           rm historical-data/forecasts/forecast_archive.sqlite
-
       - name: Save data, forecast archive, and reports
         env:
           RUN_ID: ${{ github.run_id }}
@@ -114,19 +125,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if [ -s forecasts/forecast_archive.sqlite.gz ]; then
-            git add -f forecasts/forecast_archive.sqlite.gz
-          else
-            echo "::error::Compressed forecast archive was not created."
-            exit 1
-          fi
+          test -s forecasts/forecast_archive.sqlite.gz || { echo "::error::Compressed player-prop archive missing."; exit 1; }
+          git add -f forecasts/forecast_archive.sqlite.gz
           if git diff --cached --quiet; then
             echo "No historical data, forecast archive, or report changes."
           else
             git commit -m "Refresh daily pregame forecasts (${RUN_ID})"
             git push origin HEAD:historical-data
           fi
-
       - name: Upload daily forecast reports
         if: always()
         uses: actions/upload-artifact@v4
