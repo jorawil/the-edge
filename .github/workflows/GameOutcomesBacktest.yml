@@ -52,10 +52,12 @@ jobs:
           pip install -e . --no-deps
 
       - name: Run NBA and NFL walk-forward backtests
+        env:
+          WARMUP_GAMES: ${{ inputs.warmup_games || '30' }}
         run: |
           python scripts/backtest_game_outcomes.py \
             --data-root historical-data/data \
-            --warmup-games "${{ inputs.warmup_games }}" \
+            --warmup-games "$WARMUP_GAMES" \
             --out "$RUNNER_TEMP/game_outcomes_backtest.md"
 
       - name: Publish mobile-friendly results
