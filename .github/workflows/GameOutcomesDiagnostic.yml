@@ -1,0 +1,57 @@
+name: Game Outcomes Diagnostic
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: game-outcomes-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out model code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out durable historical data (read-only)
+        uses: actions/checkout@v4
+        with:
+          ref: historical-data
+          path: historical-data
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Restore separate game-outcomes archive to runner temp
+        id: archive
+        shell: bash
+        run: |
+          if [ -s historical-data/forecasts/game_outcomes.sqlite ]; then
+            echo "path=historical-data/forecasts/game_outcomes.sqlite" >> "$GITHUB_OUTPUT"
+          elif [ -s historical-data/forecasts/game_outcomes.sqlite.gz ]; then
+            gzip -dc historical-data/forecasts/game_outcomes.sqlite.gz > "$RUNNER_TEMP/game_outcomes.sqlite"
+            test -s "$RUNNER_TEMP/game_outcomes.sqlite"
+            echo "path=$RUNNER_TEMP/game_outcomes.sqlite" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::No game_outcomes.sqlite or game_outcomes.sqlite.gz found on historical-data."
+            exit 1
+          fi
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run read-only game-outcomes diagnostic
+        env:
+          ARCHIVE_PATH: ${{ steps.archive.outputs.path }}
+        run: |
+          python scripts/diagnose_game_outcomes.py --archive "$ARCHIVE_PATH" --out "$RUNNER_TEMP/game_outcomes_diagnostic.md"
+      - name: Write mobile-friendly job summary
+        if: always() && steps.archive.outcome == 'success'
+        env:
+          REPORT_PATH: ${{ runner.temp }}/game_outcomes_diagnostic.md
+        run: |
+          if [ -s "$REPORT_PATH" ]; then
+            cat "$REPORT_PATH" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## Game Outcomes v1 — Read-only Diagnostic" >> "$GITHUB_STEP_SUMMARY"
+            echo "> Diagnostic did not produce a report. Review preceding step logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
