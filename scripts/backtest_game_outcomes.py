@@ -63,23 +63,23 @@ def backtest(sport: str, data_path: Path, *, warmup_games: int = 30) -> dict[str
     history: list[dict[str, Any]] = []
     evaluated = []
     for feature in features:
-        if len(history) >= warmup_games:
-            calibrator = fit_win_calibrator(history, sport)
-            forecast = project_game(feature, calibrator=calibrator)
+        # Calibration is fitted only from forecasts generated before this game.
+        calibrator = fit_win_calibrator(history, sport)
+        forecast = project_game(feature, calibrator=calibrator)
+        if len(history) >= warmup_games and feature["actual_margin"] != 0:
             # Historical base-rate comparator is trained on prior games only.
             home_wins = sum(1 for row in history if row["home_win"])
             naive_p = (home_wins + 1.0) / (len(history) + 2.0)
-            if feature["actual_margin"] != 0:
-                evaluated.append({
-                    **forecast,
-                    "actual_margin": feature["actual_margin"],
-                    "actual_total": feature["actual_total"],
-                    "home_win_prob": forecast["home_win_prob"],
-                    "naive_home_prob": naive_p,
-                })
+            evaluated.append({
+                **forecast,
+                "actual_margin": feature["actual_margin"],
+                "actual_total": feature["actual_total"],
+                "home_win_prob": forecast["home_win_prob"],
+                "naive_home_prob": naive_p,
+            })
+        # Store this game's pre-result model projection for future calibration.
         history.append({
-            "projected_margin": (feature["home"]["net"] - feature["away"]["net"]
-                                 + feature["home_advantage"]),
+            "projected_margin": forecast["projected_margin"],
             "home_win": feature["actual_margin"] > 0,
         })
     return {"sport": sport, **_metrics(evaluated),
