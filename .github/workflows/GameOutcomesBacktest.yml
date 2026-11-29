@@ -1,0 +1,79 @@
+name: Game Outcomes Walk-Forward Backtest
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      warmup_games:
+        description: "Number of prior games required before evaluation starts"
+        required: true
+        default: "30"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-outcomes-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out model code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check out historical data (read-only)
+        uses: actions/checkout@v4
+        with:
+          ref: historical-data
+          path: historical-data
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify historical game logs
+        run: |
+          test -s historical-data/data/nba/games.json
+          test -s historical-data/data/nfl/games.json
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy requests
+          pip install -e . --no-deps
+
+      - name: Run NBA and NFL walk-forward backtests
+        env:
+          WARMUP_GAMES: ${{ inputs.warmup_games || '30' }}
+        run: |
+          python scripts/backtest_game_outcomes.py \
+            --data-root historical-data/data \
+            --warmup-games "$WARMUP_GAMES" \
+            --out "$RUNNER_TEMP/game_outcomes_backtest.md"
+
+      - name: Publish mobile-friendly results
+        if: always()
+        run: |
+          if [ -s "$RUNNER_TEMP/game_outcomes_backtest.md" ]; then
+            cat "$RUNNER_TEMP/game_outcomes_backtest.md"
+          fi
+          {
+            echo "## Game Outcomes v1 — Walk-Forward Backtest"
+            echo
+            if [ -s "$RUNNER_TEMP/game_outcomes_backtest.md" ]; then
+              cat "$RUNNER_TEMP/game_outcomes_backtest.md"
+            else
+              echo "> Backtest report was not produced. Review the preceding logs."
+            fi
+            echo
+            echo "_Historical-data was checked out for reading only. No archive or data files were written._"
+          } >> "$GITHUB_STEP_SUMMARY"
