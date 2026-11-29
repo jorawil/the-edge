@@ -2,7 +2,7 @@
 import argparse,json,os,sqlite3
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
-from scripts.backfill_espn import BASE,SPORTS,get
+from backfill_espn import BASE,SPORTS,get
 from betting_model.game_features import normalize_games,build_game_features,build_matchup_features
 from betting_model.game_outcomes import MODEL_VERSION,fit_win_calibrator,project_game
 from betting_model.game_outcomes_archive import archive_forecast
