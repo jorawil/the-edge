@@ -5,6 +5,7 @@ import math
 from typing import Any, Iterable
 
 MODEL_VERSION = "game-outcomes-v1"
+CALIBRATION_WINDOW = 500
 DEFAULT_MARGIN_SCALE = {"nba": 0.18, "nfl": 0.16}
 
 
@@ -30,12 +31,14 @@ def fit_win_calibrator(prior_games: Iterable[dict[str, Any]], sport: str) -> dic
     """Fit regularized logistic mapping on previously completed game margins only."""
     rows = [r for r in prior_games if r.get("projected_margin") is not None
             and r.get("home_win") is not None]
+    # A rolling prior-only window keeps walk-forward fitting bounded on multi-season logs.
+    rows = rows[-CALIBRATION_WINDOW:]
     default_scale = DEFAULT_MARGIN_SCALE[sport]
     if len(rows) < 50:
         return {"intercept": 0.0, "slope": default_scale, "n": float(len(rows))}
     intercept, slope = 0.0, default_scale
     # Newton updates for the two-parameter logistic likelihood.
-    for _ in range(40):
+    for _ in range(20):
         g0 = g1 = h00 = h01 = h11 = 0.0
         for row in rows:
             x = max(-60.0, min(60.0, float(row["projected_margin"])))
