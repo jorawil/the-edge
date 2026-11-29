@@ -32,10 +32,13 @@ def _metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     outcomes = [1 if r["actual_margin"] > 0 else 0 for r in rows]
     naive = [r["naive_home_prob"] for r in rows]
     calibration = []
+    # Bucket the predicted winner (home or away), so away favorites are included.
+    favorite_probs = [max(p, 1-p) for p in probs]
+    favorite_wins = [int((p >= 0.5) == bool(y)) for p,y in zip(probs,outcomes)]
     buckets = [(0.50,0.60,"50-60%"),(0.60,0.70,"60-70%"),
                (0.70,0.80,"70-80%"),(0.80,1.01,"80%+")]
     for low, high, label in buckets:
-        selected = [(p,y) for p,y in zip(probs,outcomes) if low <= p < high]
+        selected = [(p,y) for p,y in zip(favorite_probs,favorite_wins) if low <= p < high]
         calibration.append({
             "bucket": label, "games": len(selected),
             "predicted": (sum(p for p,_ in selected)/len(selected)) if selected else None,
@@ -106,7 +109,7 @@ def render_report(reports: list[dict[str, Any]]) -> str:
                   f"| Winner accuracy | {_fmt(report.get('winner_accuracy_pct'))}% | — |",
                   f"| Brier score | {_fmt(report.get('brier_score'),4)} | {_fmt(report.get('naive_brier_score'),4)} |",
                   f"| Log loss | {_fmt(report.get('log_loss'),4)} | {_fmt(report.get('naive_log_loss'),4)} |", "",
-                  "| Calibration bucket | Games | Avg predicted | Actual win % |",
+                  "| Favorite win-probability bucket | Games | Avg predicted | Actual favorite win % |",
                   "|:--|--:|--:|--:|"]
         for bucket in report.get("calibration", []):
             predicted = "—" if bucket["predicted"] is None else f"{100*bucket['predicted']:.1f}%"
