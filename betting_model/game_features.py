@@ -150,15 +150,12 @@ def build_game_features(games: Iterable[dict[str, Any]], sport: str) -> list[dic
                 "source": raw.get("source") or "historical-data games.json",
             }
             output.append(row)
-            staged.append((home, away, hs, aws, home_rating["net"], away_rating["net"]))
+            staged.append((season, home, away, hs, aws, home_rating["net"], away_rating["net"]))
         # Update only after every event on this date has received its features.
-        for home, away, hs, aws, home_net, away_net in staged:
+        for season, home, away, hs, aws, home_net, away_net in staged:
             # Opponent strength faced is the opponent's rating available pregame.
-            # The staged tuple captures each side's pregame net rating.
-            home_rows = history[(next(_season_key(g, day, sport) for d, _, g, *_ in ordered
-                                      if d == day and _scores(g)[0] == home), home)]
-            away_rows = history[(next(_season_key(g, day, sport) for d, _, g, *_ in ordered
-                                      if d == day and _scores(g)[0] == home), away)]
+            home_rows = history[(season, home)]
+            away_rows = history[(season, away)]
             home_rows.append({"for": hs, "against": aws, "opponent_net_before": away_net})
             away_rows.append({"for": aws, "against": hs, "opponent_net_before": home_net})
             last_played[home] = day
