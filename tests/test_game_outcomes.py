@@ -153,3 +153,18 @@ def test_season_to_date_ratings_reset_but_rest_carries_forward():
     assert rows[1]["away"]["season_games"] == 0
     assert rows[1]["away_rest_days"] == 193
     assert rows[2]["home"]["season_games"] == 1
+
+
+def test_upcoming_matchup_features_use_prior_games_only():
+    history = [
+        _game("old", "2025-01-01", "A", "B", 120, 100),
+        _game("later", "2025-01-10", "A", "C", 160, 80),
+    ]
+    feature = game_features.build_matchup_features(
+        history[:1], "nba", home_team="A", away_team="B",
+        scheduled_start_utc="2025-01-03T19:00:00Z", event_id="future",
+    )
+    assert feature["event_id"] == "future"
+    assert feature["scheduled_start_utc"] == "2025-01-03T19:00:00Z"
+    assert feature["home"]["season_games"] == 1
+    assert feature["actual_home_score"] == 0
