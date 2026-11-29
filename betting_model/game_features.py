@@ -139,6 +139,7 @@ def build_game_features(games: Iterable[dict[str, Any]], sport: str) -> list[dic
                         if league_home_margins else HOME_ADVANTAGE_DEFAULTS[sport])
             row = {
                 "sport": sport, "event_id": event_id, "date": day.isoformat(),
+                "scheduled_start_utc": raw.get("date_utc") or raw.get("date") or raw.get("start"),
                 "season_year": season, "home_team": home, "away_team": away,
                 "home": home_rating, "away": away_rating,
                 "home_rest_days": home_rest, "away_rest_days": away_rest,
@@ -162,3 +163,30 @@ def build_game_features(games: Iterable[dict[str, Any]], sport: str) -> list[dic
             last_played[away] = day
             league_home_margins.append(hs - aws)
     return output
+
+
+
+def build_matchup_features(
+    games: Iterable[dict[str, Any]], sport: str, *, home_team: str,
+    away_team: str, scheduled_start_utc: str, event_id: str = "upcoming",
+    season_year: int | str | None = None,
+) -> dict[str, Any]:
+    """Build a pregame feature row for a not-yet-played matchup.
+
+    The synthetic score is used only to make the target event recognizable by
+    the shared chronological feature builder; it is not part of the returned
+    ratings and no archive or input file is modified.
+    """
+    target = {
+        "id": str(event_id), "date_utc": scheduled_start_utc,
+        "home": str(home_team),
+        "scores": {str(home_team): 0, str(away_team): 0},
+        "source": "upcoming matchup",
+    }
+    if season_year is not None:
+        target["season_year"] = season_year
+    rows = build_game_features([*games, target], sport)
+    matches = [row for row in rows if row["event_id"] == str(event_id)]
+    if not matches:
+        raise ValueError("unable to build matchup features; check schedule timestamp and teams")
+    return matches[-1]
