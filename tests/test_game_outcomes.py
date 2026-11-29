@@ -127,3 +127,29 @@ def test_game_results_are_append_only_and_corrections_supersede(tmp_path):
     with archive.connect(path) as conn:
         with pytest.raises(Exception, match="game results are immutable"):
             conn.execute("UPDATE game_results SET actual_total=1")
+
+
+def test_same_day_results_do_not_leak_between_games():
+    games = [
+        _game("a", "2025-01-01", "A", "B", 150, 90),
+        _game("b", "2025-01-01", "C", "A", 80, 70),
+        _game("c", "2025-01-02", "A", "B", 100, 100),
+    ]
+    rows = game_features.build_game_features(games, "nba")
+    first_day_rows = rows[:2]
+    assert first_day_rows[0]["home"]["season_games"] == 0
+    assert first_day_rows[1]["away"]["season_games"] == 0
+    assert rows[2]["home"]["season_games"] == 2
+
+
+def test_season_to_date_ratings_reset_but_rest_carries_forward():
+    first = _game("a", "2025-04-10", "A", "B", 140, 100)
+    first["season_year"] = 2025
+    second = _game("b", "2025-10-20", "C", "A", 110, 100)
+    second["season_year"] = 2026
+    third = _game("c", "2025-10-22", "A", "B", 110, 105)
+    third["season_year"] = 2026
+    rows = game_features.build_game_features([first, second, third], "nba")
+    assert rows[1]["away"]["season_games"] == 0
+    assert rows[1]["away_rest_days"] == 193
+    assert rows[2]["home"]["season_games"] == 1
