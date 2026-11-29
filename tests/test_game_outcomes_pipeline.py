@@ -1,6 +1,10 @@
-import json,sqlite3
+import json,sqlite3,sys
 from datetime import datetime,timezone
-from scripts import generate_game_outcomes as gen,grade_game_outcomes as grade,diagnose_game_outcomes as diag
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+import generate_game_outcomes as gen
+import grade_game_outcomes as grade
+import diagnose_game_outcomes as diag
 from betting_model.game_outcomes_archive import archive_forecast
 def game(i,d,h,a,hs,aws):
  return {"id":i,"date_utc":d+"T00:00:00Z","home":h,"scores":{h:hs,a:aws},"status":"Final","source":"fixture","retrieved_at":"2026-11-01T00:00:00Z","season_year":2026}
