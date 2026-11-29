@@ -1,6 +1,8 @@
 name: Game Outcomes Walk-Forward Backtest
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       warmup_games:
@@ -59,6 +61,9 @@ jobs:
       - name: Publish mobile-friendly results
         if: always()
         run: |
+          if [ -s "$RUNNER_TEMP/game_outcomes_backtest.md" ]; then
+            cat "$RUNNER_TEMP/game_outcomes_backtest.md"
+          fi
           {
             echo "## Game Outcomes v1 — Walk-Forward Backtest"
             echo
