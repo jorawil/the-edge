@@ -84,7 +84,7 @@ def test_3pm_uses_exact_existing_rolling_mean_path():
     assert v3["projected_value"] == v2["projected_value"]
     assert v3["projected_opportunity"] == v2["projected_opportunity"]
     assert v3["projected_efficiency"] == v2["projected_efficiency"]
-    assert v3["role_metadata"]["prior_source"] == "pooled_v2_unchanged"
+    assert v3["role_metadata"]["prior_source"] == "pooled_3pm"
 
 
 def test_v3_rejects_unapproved_markets():
