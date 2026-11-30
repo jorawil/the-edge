@@ -75,9 +75,10 @@ class _WalkForwardIndex:
     def _players(game, *, role_semantics=False):
         grouped = defaultdict(list)
         for row in game.get("players") or []:
+            if not isinstance(row, dict):
+                continue
             eligible = (row.get("dnp") is not True) if role_semantics else (not row.get("dnp"))
-            if (isinstance(row, dict) and eligible
-                    and row.get("athlete_id") is not None):
+            if eligible and row.get("athlete_id") is not None:
                 grouped[str(row["athlete_id"])].append(row)
         return grouped
 
