@@ -1,7 +1,7 @@
 """Read-only walk-forward audit for the isolated opportunity-rate-v3 role engine."""
 from __future__ import annotations
 import argparse, gzip, json, math, sqlite3, tempfile
-from collections import defaultdict
+from collections import defaultdict, Counter
 from pathlib import Path
 from urllib.parse import quote
 
@@ -35,7 +35,9 @@ def run(archive, games_path):
     forecasts=_rows(archive)
     by_key={(r["event_id"],r["player_id"],r["market"]):{} for r in forecasts}
     for row in forecasts: by_key[(row["event_id"],row["player_id"],row["market"])][row["model_version"]]=row
-    grouped=defaultdict(lambda: {"v2":[],"v3":[],"actual":[],"events":set()})
+    grouped=defaultdict(lambda: {"v2":[],"v3":[],"actual":[],"events":set(),"abs_diffs":[]})
+    activation=Counter()
+    activation_by_market_role=defaultdict(Counter)
     skipped=0
     for (event_id,pid,market), versions in by_key.items():
         v2=next((v for k,v in versions.items()
@@ -55,6 +57,7 @@ def run(archive, games_path):
         if not start: skipped+=1; continue
         if market=="3PM":
             v3=float(v2["projected_value"])
+            v3result={"role_metadata":{"prior_source":"pooled_3pm","fallback_reason":"pooled_3pm"}}
         else:
             opp_window,eff_window,k=SELECTIONS[market]
             hist=build_player_history(games,sport="nba",player_id=str(pid),market=market,before_event_time=start)["history"]
@@ -65,7 +68,11 @@ def run(archive, games_path):
                 pooled_prior_efficiency=league,shrinkage_strength=k)
             if not v3result.get("ok"): skipped+=1; continue
             v3=float(v3result["projected_value"])
+        source=v3result["role_metadata"].get("prior_source","unknown")
+        reason=v3result["role_metadata"].get("fallback_reason")
+        activation_by_market_role[(market,role)][source] += 1
         key=(market,role)
+        grouped[key]["abs_diffs"].append(abs(v3-float(v2["projected_value"])))
         grouped[key]["v2"].append(float(actual)-float(v2["projected_value"]))
         grouped[key]["v3"].append(float(actual)-v3)
         grouped[key]["actual"].append(float(actual)); grouped[key]["events"].add(str(event_id))
@@ -77,8 +84,33 @@ def run(archive, games_path):
             return (sum(errors)/len(errors),mae,rmse,(mae/mean*100 if mean else None))
         a,b=metrics(g["v2"]),metrics(g["v3"])
         output.append({"market":market,"role":role,"events":len(g["events"]),"forecasts":len(g["actual"]),
-                       "v2":a,"v3":b})
-    return {"rows":output,"skipped":skipped,"read_only":True}
+                       "v2":a,"v3":b,
+                       "mean_abs_projection_diff":sum(g["abs_diffs"])/len(g["abs_diffs"])})
+    source_counts=Counter()
+    reason_counts=Counter()
+    for counts in activation_by_market_role.values():
+        for name,n in counts.items():
+            if name in {"starter_prior","bench_prior"}:
+                source_counts[name] += n
+            else:
+                reason_counts[name] += n
+    date_values=[str(g.get("date_utc",""))[:10] for g in games.values()
+                 if isinstance(g,dict) and g.get("date_utc")]
+    tagged_games=sum(1 for g in games.values() if isinstance(g,dict) and any(
+        isinstance(p,dict) and p.get("dnp") is not True and type(p.get("starter")) is bool
+        for p in g.get("players",[])))
+    tagged_player_rows=sum(1 for g in games.values() if isinstance(g,dict) for p in g.get("players",[])
+        if isinstance(p,dict) and p.get("dnp") is not True and type(p.get("starter")) is bool)
+    coverage={"total_games":len(games),"tagged_games":tagged_games,
+        "tagged_player_rows":tagged_player_rows,
+        "date_min":min(date_values) if date_values else "N/A",
+        "date_max":max(date_values) if date_values else "N/A"}
+    evaluated=sum(source_counts.values())+sum(reason_counts.values())
+    return {"rows":output,"skipped":skipped,"read_only":True,"coverage":coverage,
+        "source_counts":dict(source_counts),"reason_counts":dict(reason_counts),
+        "evaluated_v3_rows":evaluated,
+        "activation_by_market_role":[{"market":m,"role":r,"counts":dict(c)}
+            for (m,r),c in sorted(activation_by_market_role.items())]}
 
 
 def main():
@@ -87,12 +119,27 @@ def main():
     p.add_argument("--markdown",type=Path)
     a=p.parse_args()
     report=run(a.archive,a.games)
-    lines=["## opportunity-rate-v2 vs v3 — NBA point-in-time backtest","","| Market | Role | Events | Forecasts | v2 Bias | v3 Bias | v2 MAE | v3 MAE | v2 RMSE | v3 RMSE | v2 Rel % | v3 Rel % |","|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    lines=["## opportunity-rate-v2 vs v3 — NBA point-in-time backtest","","| Market | Role | Events | Forecasts | v2 Bias | v3 Bias | v2 MAE | v3 MAE | v2 RMSE | v3 RMSE | v2 Rel % | v3 Rel % | mean |v3-v2| |","|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in report["rows"]:
         v2,v3=r["v2"],r["v3"]
         fmt=lambda x:"N/A" if x is None else f"{x:.2f}"
-        lines.append(f'| {r["market"]} | {r["role"]} | {r["events"]} | {r["forecasts"]} | {fmt(v2[0])} | {fmt(v3[0])} | {fmt(v2[1])} | {fmt(v3[1])} | {fmt(v2[2])} | {fmt(v3[2])} | {fmt(v2[3])} | {fmt(v3[3])} |')
-    lines += ["",f'Skipped / ineligible forecast rows: {report["skipped"]}',"", "_Read-only archive access; only games strictly before each target date inform v3._"]
+        lines.append(f'| {r["market"]} | {r["role"]} | {r["events"]} | {r["forecasts"]} | {fmt(v2[0])} | {fmt(v3[0])} | {fmt(v2[1])} | {fmt(v3[1])} | {fmt(v2[2])} | {fmt(v3[2])} | {fmt(v2[3])} | {fmt(v3[3])} | {fmt(r["mean_abs_projection_diff"])} |')
+    c=report["coverage"]
+    lines += ["","## Starter-tag coverage","","| NBA games | Games with ≥1 boolean starter tag | Boolean-tagged player rows | Date range |",
+        "|---:|---:|---:|---|",
+        f'| {c["total_games"]} | {c["tagged_games"]} | {c["tagged_player_rows"]} | {c["date_min"]} to {c["date_max"]} |',
+        "","## v3 activation / fallback telemetry","",
+        f'Evaluated v3 rows: **{report["evaluated_v3_rows"]}**',
+        "","| Activation / fallback reason | Rows | % evaluated |","|---|---:|---:|"]
+    for name,n in sorted({**report["source_counts"],**report["reason_counts"]}.items()):
+        pct=100*n/report["evaluated_v3_rows"] if report["evaluated_v3_rows"] else 0
+        lines.append(f"| {name} | {n} | {pct:.1f}% |")
+    lines += ["","## Activation by market / actual role","","| Market | Role | starter_prior | bench_prior | Fallback / pooled |","|---|---|---:|---:|---|"]
+    for row in report["activation_by_market_role"]:
+        c=row["counts"]
+        other=", ".join(f"{k}: {v}" for k,v in sorted(c.items()) if k not in {"starter_prior","bench_prior"}) or "—"
+        lines.append(f'| {row["market"]} | {row["role"]} | {c.get("starter_prior",0)} | {c.get("bench_prior",0)} | {other} |')
+    lines += ["",f'Skipped / ineligible forecast rows: {report["skipped"]}',"", "_Read-only archive access; v3 role classification and priors exclude same-date and future games._"]
     rendered="\n".join(lines)+"\n"
     print(rendered)
     if a.markdown: a.markdown.write_text(rendered)
