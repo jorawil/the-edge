@@ -1,0 +1,144 @@
+"""Isolated, point-in-time NBA starter/bench efficiency priors for v3.
+
+This module is deliberately not imported by the v2 generator. Every lookup
+uses completed regular-season games strictly earlier than the target date.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from typing import Any
+
+from .features import _event_time, _market_values
+from .projection_engine import project_nba
+
+ROLE_MARKETS = {"PTS", "REB", "AST", "PRA"}
+ROLE_MIN_PLAYER_GAMES = 5
+ROLE_LOOKBACK = 10
+STARTER_RATE = 0.70
+BENCH_RATE = 0.30
+ROLE_PRIOR_MIN_PLAYER_GAMES = 100
+
+
+def classify_pregame_role(
+    games: dict[str, Any], *, player_id: str, before_event_time: str,
+) -> dict[str, Any]:
+    """Infer role from up to ten prior played games; same-date games are excluded."""
+    cutoff = _event_time(before_event_time)
+    if cutoff is None:
+        raise ValueError("before_event_time must be timezone-aware")
+    rows = []
+    for event_id, game in games.items():
+        if not isinstance(game, dict) or game.get("season_type_id") != 2:
+            continue
+        when = _event_time(game.get("date_utc"))
+        if when is None or when >= cutoff:
+            continue
+        player_rows = [r for r in game.get("players") or []
+                       if isinstance(r, dict)
+                       and str(r.get("athlete_id") or "") == str(player_id)
+                       and r.get("dnp") is not True]
+        if not player_rows:
+            continue
+        tags = [r.get("starter") for r in player_rows]
+        if not tags or any(type(tag) is not bool for tag in tags) or len(set(tags)) != 1:
+            continue
+        rows.append((when, str(event_id), tags[0]))
+    rows.sort(key=lambda x: (x[0], x[1]))
+    recent = rows[-ROLE_LOOKBACK:]
+    if len(recent) < ROLE_MIN_PLAYER_GAMES:
+        role = "unknown"
+    else:
+        rate = sum(1 for _, _, starter in recent if starter) / len(recent)
+        role = "starter" if rate >= STARTER_RATE else "bench" if rate <= BENCH_RATE else "unknown"
+    return {
+        "role": role, "evidence_games": len(recent),
+        "start_rate": (sum(1 for _, _, starter in recent if starter) / len(recent)) if recent else None,
+        "classification": "inferred_from_prior_starter_tags",
+        "as_of": cutoff.isoformat(),
+    }
+
+
+def build_role_efficiency_prior(
+    games: dict[str, Any], *, market: str, role: str, before_event_time: str,
+) -> dict[str, Any]:
+    """Aggregate official prior role-tagged player-games strictly before cutoff."""
+    if market not in ROLE_MARKETS or role not in {"starter", "bench"}:
+        raise ValueError("unsupported market or role")
+    cutoff = _event_time(before_event_time)
+    if cutoff is None:
+        raise ValueError("before_event_time must be timezone-aware")
+    actual_total = opportunity_total = 0.0
+    player_games = 0
+    event_ids: set[str] = set()
+    for event_id, game in games.items():
+        if not isinstance(game, dict) or game.get("season_type_id") != 2:
+            continue
+        when = _event_time(game.get("date_utc"))
+        if when is None or when >= cutoff:
+            continue
+        grouped: dict[str, list[dict[str, Any]]] = {}
+        for row in game.get("players") or []:
+            if (isinstance(row, dict) and row.get("dnp") is not True
+                    and row.get("athlete_id") is not None):
+                grouped.setdefault(str(row["athlete_id"]), []).append(row)
+        for rows in grouped.values():
+            tags = [row.get("starter") for row in rows]
+            if not tags or any(type(tag) is not bool for tag in tags) or len(set(tags)) != 1:
+                continue
+            if (tags[0] is True) != (role == "starter"):
+                continue
+            actual, opportunity = _market_values("nba", market, rows)
+            if actual is None or opportunity is None or opportunity <= 0:
+                continue
+            actual_total += actual
+            opportunity_total += opportunity
+            player_games += 1
+            event_ids.add(str(event_id))
+    return {
+        "prior_efficiency": actual_total / opportunity_total if opportunity_total else None,
+        "n_player_games": player_games, "n_events": len(event_ids),
+        "as_of": cutoff.isoformat(), "role": role, "market": market,
+    }
+
+
+def project_opportunity_rate_v3(
+    market: str, history: list[dict[str, Any]], opportunity_history: list[dict[str, Any]],
+    *, games: dict[str, Any], player_id: str, before_event_time: str,
+    pooled_prior_efficiency: float | None, shrinkage_strength: float,
+) -> dict[str, Any]:
+    """Apply role prior when both player-role evidence and role-pool size qualify."""
+    if market not in ROLE_MARKETS:
+        raise ValueError("v3 role priors support PTS, REB, AST and PRA only")
+    role = classify_pregame_role(
+        games, player_id=player_id, before_event_time=before_event_time,
+    )
+    role_prior = build_role_efficiency_prior(
+        games, market=market, role=role["role"], before_event_time=before_event_time,
+    ) if role["role"] in {"starter", "bench"} else None
+    use_role = bool(
+        role_prior and role["evidence_games"] >= ROLE_MIN_PLAYER_GAMES
+        and role_prior["n_player_games"] >= ROLE_PRIOR_MIN_PLAYER_GAMES
+        and role_prior["prior_efficiency"] is not None
+    )
+    prior = role_prior["prior_efficiency"] if use_role else pooled_prior_efficiency
+    result = project_nba(
+        market, history,
+        {"prior_efficiency": prior, "projection_input_at": before_event_time},
+        shrinkage_strength=max(0.0, min(float(shrinkage_strength), 100.0)),
+        opportunity_history=opportunity_history,
+    )
+    if result.get("ok"):
+        result["projected_value"] = max(0.0, result["projected_value"])
+    result.update({
+        "model_version": "opportunity-rate-v3",
+        "role_metadata": {
+            **role, "prior_source": "role_split" if use_role else "pooled_v2_fallback",
+            "role_prior_player_games": role_prior["n_player_games"] if role_prior else 0,
+            "role_prior_as_of": role_prior["as_of"] if role_prior else None,
+        },
+    })
+    if not use_role:
+        result.setdefault("warnings", []).append(
+            "role-specific prior unavailable or below evidence threshold; pooled v2 prior used"
+        )
+    return result

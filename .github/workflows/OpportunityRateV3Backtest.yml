@@ -1,0 +1,96 @@
+name: Opportunity Rate v3 Read-Only Backtest
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: opportunity-rate-v3-backtest
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - name: Check out model code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run full pytest
+        run: python -m pytest -q
+
+  historical-backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out model code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out historical data read-only
+        uses: actions/checkout@v4
+        with:
+          ref: historical-data
+          path: historical-data
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . --no-deps
+      - name: Restore archive to runner temp
+        run: |
+          test -s historical-data/forecasts/forecast_archive.sqlite.gz
+          gzip -dc historical-data/forecasts/forecast_archive.sqlite.gz > "$RUNNER_TEMP/forecast_archive.sqlite"
+          test -s historical-data/data/nba/games.json
+      - name: Run read-only walk-forward backtest
+        run: |
+          python scripts/backtest_opportunity_rate_v3.py \
+            --archive "$RUNNER_TEMP/forecast_archive.sqlite" \
+            --games historical-data/data/nba/games.json \
+            --markdown "$RUNNER_TEMP/opportunity_rate_v3.md"
+      - name: Publish comparison
+        if: always()
+        run: |
+          {
+            echo "## Opportunity Rate v3 — Offline Comparison"
+            echo
+            if [ -s "$RUNNER_TEMP/opportunity_rate_v3.md" ]; then
+              cat "$RUNNER_TEMP/opportunity_rate_v3.md"
+            else
+              echo "> Backtest report not produced; inspect preceding logs."
+            fi
+            echo
+            echo "_Historical data checked out with persist-credentials=false. Archive opened read-only; no historical-data writes._"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  workflow-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install actionlint
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash | bash
+      - name: Lint workflow
+        run: ./actionlint .github/workflows/OpportunityRateV3Backtest.yml
