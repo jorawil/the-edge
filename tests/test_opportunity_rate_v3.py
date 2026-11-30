@@ -47,8 +47,10 @@ def test_role_specific_prior_requires_minimum_pool_and_player_evidence():
         before_event_time="2026-03-01T00:00:00Z",
         pooled_prior_efficiency=0.5, shrinkage_strength=5,
     )
-    assert result["role_metadata"]["prior_source"] == "role_split"
+    assert result["role_metadata"]["prior_source"] == "starter_prior"
     assert result["projected_value"] >= 0
+    v2 = project_nba("PTS", history, {"prior_efficiency": 0.5}, shrinkage_strength=5, opportunity_history=history)
+    assert result["projected_value"] != pytest.approx(v2["projected_value"])
 
 
 def test_unknown_role_falls_back_to_pooled_prior():
