@@ -36,7 +36,6 @@ def run(archive, games_path):
     by_key={(r["event_id"],r["player_id"],r["market"]):{} for r in forecasts}
     for row in forecasts: by_key[(row["event_id"],row["player_id"],row["market"])][row["model_version"]]=row
     grouped=defaultdict(lambda: {"v2":[],"v3":[],"actual":[],"events":set(),"abs_diffs":[]})
-    activation=Counter()
     activation_by_market_role=defaultdict(Counter)
     skipped=0
     for (event_id,pid,market), versions in by_key.items():
@@ -70,7 +69,7 @@ def run(archive, games_path):
             v3=float(v3result["projected_value"])
         source=v3result["role_metadata"].get("prior_source","unknown")
         reason=v3result["role_metadata"].get("fallback_reason")
-        activation_by_market_role[(market,role)][source] += 1
+        activation_by_market_role[(market,role)][reason or source] += 1
         key=(market,role)
         grouped[key]["abs_diffs"].append(abs(v3-float(v2["projected_value"])))
         grouped[key]["v2"].append(float(actual)-float(v2["projected_value"]))
