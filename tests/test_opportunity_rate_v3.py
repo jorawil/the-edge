@@ -94,3 +94,14 @@ def test_v3_rejects_unapproved_markets():
             before_event_time="2026-11-30T12:00:00Z",
             pooled_prior_efficiency=None, shrinkage_strength=0,
         )
+
+
+def test_role_prior_excludes_all_same_date_games_even_before_tipoff():
+    games = {str(i): _game(f"2026-11-{i:02d}", True) for i in range(1, 6)}
+    games["same_date_early"] = _game("2026-11-10", True, "100")
+    prior = build_role_efficiency_prior(
+        games, market="PTS", role="starter",
+        before_event_time="2026-11-10T20:00:00Z",
+    )
+    assert prior["n_player_games"] == 5
+    assert prior["prior_efficiency"] == pytest.approx(20 / 30)
