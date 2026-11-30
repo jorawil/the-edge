@@ -1,20 +1,34 @@
-"""Read-only walk-forward audit for the isolated opportunity-rate-v3 role engine."""
+"""Read-only, incremental walk-forward audit for opportunity-rate-v3."""
 from __future__ import annotations
-import argparse, gzip, json, math, sqlite3, tempfile
-from collections import defaultdict, Counter
+
+import argparse
+import json
+import math
+import sqlite3
+from collections import Counter, defaultdict, deque
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-from betting_model.features import build_player_history, build_league_efficiency_prior, _market_values
-from betting_model.opportunity_rate_v3 import project_opportunity_rate_v3
-from betting_model.projection_engine import project_nba
+from betting_model.features import _event_time, _market_values
+from betting_model.opportunity_rate_v3 import (
+    ROLE_LOOKBACK, ROLE_MIN_PLAYER_GAMES, STARTER_RATE, BENCH_RATE,
+    project_opportunity_rate_v3,
+)
+from betting_model.projection_engine import project_rolling_mean
 
-SELECTIONS = {"PTS": (5,20,5.0), "REB": (5,20,20.0), "AST": (5,20,0.0), "PRA": (5,20,5.0), "3PM": (20,20,0.0)}
+SELECTIONS = {
+    "PTS": (5, 20, 5.0), "REB": (5, 20, 20.0),
+    "AST": (5, 20, 0.0), "PRA": (5, 20, 5.0),
+    "3PM": (20, 20, 0.0),
+}
+ROLE_MARKETS = ("PTS", "REB", "AST", "PRA")
 
 
 def _rows(path):
-    uri=f"file:{quote(str(Path(path).resolve()))}?mode=ro"
-    conn=sqlite3.connect(uri, uri=True); conn.row_factory=sqlite3.Row
+    uri = f"file:{quote(str(Path(path).resolve()))}?mode=ro"
+    conn = sqlite3.connect(uri, uri=True)
+    conn.row_factory = sqlite3.Row
     try:
         return [dict(r) for r in conn.execute("""
           WITH active AS (SELECT r.* FROM forecast_results r WHERE r.game_status='final'
@@ -27,119 +41,315 @@ def _rows(path):
             WHERE lower(s.sport)='nba')
           SELECT * FROM ranked WHERE rn=1
         """)]
-    finally: conn.close()
+    finally:
+        conn.close()
+
+
+def _game_records(games):
+    """One chronological materialization; later cursors never rescan games."""
+    records = []
+    for event_id, game in games.items():
+        if not isinstance(game, dict) or game.get("season_type_id") != 2:
+            continue
+        when = _event_time(game.get("date_utc"))
+        if when is not None:
+            records.append((when, str(event_id), game))
+    records.sort(key=lambda item: (item[0], item[1]))
+    return records
+
+
+class _WalkForwardIndex:
+    """Two monotonic cursors: timestamp history and strict prior-date role data."""
+
+    def __init__(self, games):
+        self.records = _game_records(games)
+        self.history_cursor = 0
+        self.role_cursor = 0
+        self.histories = defaultdict(list)
+        self.league_totals = defaultdict(lambda: [0.0, 0.0])
+        self.role_tags = defaultdict(lambda: deque(maxlen=ROLE_LOOKBACK))
+        self.role_totals = defaultdict(lambda: [0.0, 0.0, 0])
+        self.role_events = 0
+
+    @staticmethod
+    def _players(game):
+        grouped = defaultdict(list)
+        for row in game.get("players") or []:
+            if (isinstance(row, dict) and not row.get("dnp")
+                    and row.get("athlete_id") is not None):
+                grouped[str(row["athlete_id"])].append(row)
+        return grouped
+
+    def advance(self, target_time):
+        cutoff = _event_time(target_time)
+        if cutoff is None:
+            raise ValueError(f"Invalid target event time: {target_time!r}")
+
+        # Preserve the established player-history semantics: timestamp < kickoff.
+        while (self.history_cursor < len(self.records)
+               and self.records[self.history_cursor][0] < cutoff):
+            when, event_id, game = self.records[self.history_cursor]
+            for pid, player_rows in self._players(game).items():
+                for market in (*ROLE_MARKETS, "3PM"):
+                    actual, opportunity = _market_values("nba", market, player_rows)
+                    if actual is None or opportunity is None or (opportunity == 0 and actual > 0):
+                        continue
+                    self.histories[(pid, market)].append({
+                        "event_id": event_id, "event_time": when.isoformat(),
+                        "actual": actual, "opportunity": opportunity,
+                        "team": next((row.get("team") for row in player_rows if row.get("team")), None),
+                    })
+                    self.league_totals[market][0] += actual
+                    self.league_totals[market][1] += opportunity
+            self.history_cursor += 1
+
+        # Role evidence and role-pool priors use DATE < target DATE, never
+        # earlier tip-offs on the same calendar date.
+        while (self.role_cursor < len(self.records)
+               and self.records[self.role_cursor][0].date() < cutoff.date()):
+            _, event_id, game = self.records[self.role_cursor]
+            grouped = self._players(game)
+            valid_roles = {}
+            for pid, player_rows in grouped.items():
+                tags = [row.get("starter") for row in player_rows]
+                if tags and all(type(tag) is bool for tag in tags) and len(set(tags)) == 1:
+                    role = "starter" if tags[0] else "bench"
+                    self.role_tags[pid].append(tags[0])
+                    valid_roles[pid] = role
+            for pid, role in valid_roles.items():
+                for market in ROLE_MARKETS:
+                    actual, opportunity = _market_values("nba", market, grouped[pid])
+                    if actual is None or opportunity is None or opportunity <= 0:
+                        continue
+                    total = self.role_totals[(role, market)]
+                    total[0] += actual
+                    total[1] += opportunity
+                    total[2] += 1
+            self.role_cursor += 1
+
+    def player_history(self, pid, market):
+        return self.histories.get((str(pid), market), [])
+
+    def league_prior(self, market):
+        actual, opportunity = self.league_totals[market]
+        return actual / opportunity if opportunity > 0 else None
+
+    def role_context(self, pid, market, target_time):
+        tags = list(self.role_tags.get(str(pid), ()))
+        if len(tags) < ROLE_MIN_PLAYER_GAMES:
+            role = "unknown"
+        else:
+            rate = sum(tags) / len(tags)
+            role = ("starter" if rate >= STARTER_RATE else
+                    "bench" if rate <= BENCH_RATE else "unknown")
+        role_info = {
+            "role": role, "evidence_games": len(tags),
+            "start_rate": (sum(tags) / len(tags)) if tags else None,
+            "classification": "inferred_from_prior_starter_tags",
+            "as_of": _event_time(target_time).isoformat(),
+        }
+        prior = None
+        if role in {"starter", "bench"}:
+            actual, opportunity, n = self.role_totals[(role, market)]
+            prior = {
+                "prior_efficiency": actual / opportunity if opportunity > 0 else None,
+                "n_player_games": n, "n_events": None,
+                "as_of": _event_time(target_time).isoformat(),
+                "role": role, "market": market,
+            }
+        return {"role": role_info, "role_prior": prior}
 
 
 def run(archive, games_path):
-    games=json.loads(Path(games_path).read_text())["games"]
-    forecasts=_rows(archive)
-    by_key={(r["event_id"],r["player_id"],r["market"]):{} for r in forecasts}
-    for row in forecasts: by_key[(row["event_id"],row["player_id"],row["market"])][row["model_version"]]=row
-    grouped=defaultdict(lambda: {"v2":[],"v3":[],"actual":[],"events":set(),"abs_diffs":[]})
-    activation_by_market_role=defaultdict(Counter)
-    skipped=0
-    for (event_id,pid,market), versions in by_key.items():
-        v2=next((v for k,v in versions.items()
-                 if str(k).startswith("opportunity-rate-v2:")
-                 or (market == "3PM" and str(k).startswith("rolling-mean-v1:"))),None)
-        if not v2: continue
-        game=games.get(str(event_id))
-        if not isinstance(game,dict): skipped+=1; continue
-        players=[p for p in game.get("players",[]) if isinstance(p,dict) and str(p.get("athlete_id"))==str(pid) and p.get("dnp") is not True]
-        if not players: skipped+=1; continue
-        tags=[p.get("starter") for p in players]
-        if not tags or any(type(t) is not bool for t in tags) or len(set(tags))!=1: skipped+=1; continue
-        actual,_=_market_values("nba",market,players)
-        if actual is None or not math.isclose(float(actual),float(v2["actual_stat"]),abs_tol=1e-9): skipped+=1; continue
-        role="Starter" if tags[0] else "Bench"
-        start=game.get("date_utc") or v2.get("event_start")
-        if not start: skipped+=1; continue
-        if market=="3PM":
-            v3=float(v2["projected_value"])
-            v3result={"role_metadata":{"prior_source":"pooled_3pm","fallback_reason":"pooled_3pm"}}
+    games = json.loads(Path(games_path).read_text())["games"]
+    forecasts = _rows(archive)
+    by_key = defaultdict(dict)
+    for row in forecasts:
+        by_key[(row["event_id"], row["player_id"], row["market"])][row["model_version"]] = row
+
+    targets = []
+    skipped = 0
+    for (event_id, pid, market), versions in by_key.items():
+        v2 = next((v for k, v in versions.items()
+                   if str(k).startswith("opportunity-rate-v2:")
+                   or (market == "3PM" and str(k).startswith("rolling-mean-v1:"))), None)
+        if v2 is None:
+            continue
+        game = games.get(str(event_id))
+        if not isinstance(game, dict):
+            skipped += 1
+            continue
+        players = [p for p in game.get("players", [])
+                   if isinstance(p, dict) and str(p.get("athlete_id")) == str(pid)
+                   and p.get("dnp") is not True]
+        if not players:
+            skipped += 1
+            continue
+        tags = [p.get("starter") for p in players]
+        if not tags or any(type(tag) is not bool for tag in tags) or len(set(tags)) != 1:
+            skipped += 1
+            continue
+        actual, _ = _market_values("nba", market, players)
+        if actual is None or not math.isclose(float(actual), float(v2["actual_stat"]), abs_tol=1e-9):
+            skipped += 1
+            continue
+        target_time = game.get("date_utc") or v2.get("event_start")
+        if not target_time or _event_time(target_time) is None:
+            skipped += 1
+            continue
+        targets.append(( _event_time(target_time), str(event_id), str(pid), market,
+                         "Starter" if tags[0] else "Bench", v2, actual))
+
+    targets.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
+    index = _WalkForwardIndex(games)
+    grouped = defaultdict(lambda: {
+        "v2": [], "v3": [], "actual": [], "events": set(), "abs_diffs": []
+    })
+    activation = defaultdict(Counter)
+
+    for target_time, event_id, pid, market, role_label, v2, actual in targets:
+        start = target_time.isoformat()
+        index.advance(start)
+        history = index.player_history(pid, market)
+        if market == "3PM":
+            if len(history) < 3:
+                skipped += 1
+                continue
+            v3 = float(v2["projected_value"])
+            metadata = {"prior_source": "pooled_3pm", "fallback_reason": "pooled_3pm"}
         else:
-            opp_window,eff_window,k=SELECTIONS[market]
-            hist=build_player_history(games,sport="nba",player_id=str(pid),market=market,before_event_time=start)["history"]
-            if len(hist)<3: skipped+=1; continue
-            league=build_league_efficiency_prior(games,sport="nba",market=market,before_event_time=start)["prior_efficiency"]
-            v3result=project_opportunity_rate_v3(market,hist[-eff_window:],hist[-opp_window:],
-                games=games,player_id=str(pid),before_event_time=start,
-                pooled_prior_efficiency=league,shrinkage_strength=k)
-            if not v3result.get("ok"): skipped+=1; continue
-            v3=float(v3result["projected_value"])
-        source=v3result["role_metadata"].get("prior_source","unknown")
-        reason=v3result["role_metadata"].get("fallback_reason")
-        activation_by_market_role[(market,role)][reason or source] += 1
-        key=(market,role)
-        grouped[key]["abs_diffs"].append(abs(v3-float(v2["projected_value"])))
-        grouped[key]["v2"].append(float(actual)-float(v2["projected_value"]))
-        grouped[key]["v3"].append(float(actual)-v3)
-        grouped[key]["actual"].append(float(actual)); grouped[key]["events"].add(str(event_id))
-    output=[]
-    for (market,role),g in sorted(grouped.items()):
+            opp_window, eff_window, shrinkage = SELECTIONS[market]
+            if len(history) < 3:
+                skipped += 1
+                continue
+            role_context = index.role_context(pid, market, start)
+            result = project_opportunity_rate_v3(
+                market, history[-eff_window:], history[-opp_window:],
+                games={}, player_id=pid, before_event_time=start,
+                pooled_prior_efficiency=index.league_prior(market),
+                shrinkage_strength=shrinkage, role_context=role_context,
+            )
+            if not result.get("ok"):
+                skipped += 1
+                continue
+            v3 = float(result["projected_value"])
+            metadata = result["role_metadata"]
+
+        source = metadata.get("prior_source", "unknown")
+        reason = metadata.get("fallback_reason")
+        activation[(market, role_label)][reason or source] += 1
+        bucket = grouped[(market, role_label)]
+        bucket["abs_diffs"].append(abs(v3 - float(v2["projected_value"])))
+        bucket["v2"].append(float(actual) - float(v2["projected_value"]))
+        bucket["v3"].append(float(actual) - v3)
+        bucket["actual"].append(float(actual))
+        bucket["events"].add(event_id)
+
+    output = []
+    for (market, role), values in sorted(grouped.items()):
         def metrics(errors):
-            mae=sum(abs(e) for e in errors)/len(errors); rmse=math.sqrt(sum(e*e for e in errors)/len(errors))
-            mean=sum(g["actual"])/len(g["actual"])
-            return (sum(errors)/len(errors),mae,rmse,(mae/mean*100 if mean else None))
-        a,b=metrics(g["v2"]),metrics(g["v3"])
-        output.append({"market":market,"role":role,"events":len(g["events"]),"forecasts":len(g["actual"]),
-                       "v2":a,"v3":b,
-                       "mean_abs_projection_diff":sum(g["abs_diffs"])/len(g["abs_diffs"])})
-    source_counts=Counter()
-    reason_counts=Counter()
-    for counts in activation_by_market_role.values():
-        for name,n in counts.items():
-            if name in {"starter_prior","bench_prior"}:
-                source_counts[name] += n
+            mae = sum(abs(error) for error in errors) / len(errors)
+            rmse = math.sqrt(sum(error * error for error in errors) / len(errors))
+            mean_actual = sum(values["actual"]) / len(values["actual"])
+            return (sum(errors) / len(errors), mae, rmse,
+                    mae / mean_actual * 100 if mean_actual else None)
+        v2_metrics, v3_metrics = metrics(values["v2"]), metrics(values["v3"])
+        output.append({
+            "market": market, "role": role, "events": len(values["events"]),
+            "forecasts": len(values["actual"]), "v2": v2_metrics, "v3": v3_metrics,
+            "mean_abs_projection_diff": sum(values["abs_diffs"]) / len(values["abs_diffs"]),
+        })
+
+    source_counts, reason_counts = Counter(), Counter()
+    for counts in activation.values():
+        for name, count in counts.items():
+            if name in {"starter_prior", "bench_prior"}:
+                source_counts[name] += count
             else:
-                reason_counts[name] += n
-    date_values=[str(g.get("date_utc",""))[:10] for g in games.values()
-                 if isinstance(g,dict) and g.get("date_utc")]
-    tagged_games=sum(1 for g in games.values() if isinstance(g,dict) and any(
-        isinstance(p,dict) and p.get("dnp") is not True and type(p.get("starter")) is bool
-        for p in g.get("players",[])))
-    tagged_player_rows=sum(1 for g in games.values() if isinstance(g,dict) for p in g.get("players",[])
-        if isinstance(p,dict) and p.get("dnp") is not True and type(p.get("starter")) is bool)
-    coverage={"total_games":len(games),"tagged_games":tagged_games,
-        "tagged_player_rows":tagged_player_rows,
-        "date_min":min(date_values) if date_values else "N/A",
-        "date_max":max(date_values) if date_values else "N/A"}
-    evaluated=sum(source_counts.values())+sum(reason_counts.values())
-    return {"rows":output,"skipped":skipped,"read_only":True,"coverage":coverage,
-        "source_counts":dict(source_counts),"reason_counts":dict(reason_counts),
-        "evaluated_v3_rows":evaluated,
-        "activation_by_market_role":[{"market":m,"role":r,"counts":dict(c)}
-            for (m,r),c in sorted(activation_by_market_role.items())]}
+                reason_counts[name] += count
+    date_values = [str(game.get("date_utc", ""))[:10] for game in games.values()
+                   if isinstance(game, dict) and game.get("date_utc")]
+    tagged_games = sum(1 for game in games.values() if isinstance(game, dict) and any(
+        isinstance(player, dict) and player.get("dnp") is not True
+        and type(player.get("starter")) is bool for player in game.get("players", [])))
+    tagged_player_rows = sum(1 for game in games.values() if isinstance(game, dict)
+        for player in game.get("players", []) if isinstance(player, dict)
+        and player.get("dnp") is not True and type(player.get("starter")) is bool)
+    coverage = {
+        "total_games": len(games), "tagged_games": tagged_games,
+        "tagged_player_rows": tagged_player_rows,
+        "date_min": min(date_values) if date_values else "N/A",
+        "date_max": max(date_values) if date_values else "N/A",
+    }
+    evaluated = sum(source_counts.values()) + sum(reason_counts.values())
+    return {
+        "rows": output, "skipped": skipped, "read_only": True, "coverage": coverage,
+        "source_counts": dict(source_counts), "reason_counts": dict(reason_counts),
+        "evaluated_v3_rows": evaluated,
+        "activation_by_market_role": [
+            {"market": market, "role": role, "counts": dict(counts)}
+            for (market, role), counts in sorted(activation.items())
+        ],
+    }
 
 
 def main():
-    p=argparse.ArgumentParser()
-    p.add_argument("--archive",type=Path,required=True); p.add_argument("--games",type=Path,required=True)
-    p.add_argument("--markdown",type=Path)
-    a=p.parse_args()
-    report=run(a.archive,a.games)
-    lines=["## opportunity-rate-v2 vs v3 — NBA point-in-time backtest","","| Market | Role | Events | Forecasts | v2 Bias | v3 Bias | v2 MAE | v3 MAE | v2 RMSE | v3 RMSE | v2 Rel % | v3 Rel % | mean |v3-v2| |","|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
-    for r in report["rows"]:
-        v2,v3=r["v2"],r["v3"]
-        fmt=lambda x:"N/A" if x is None else f"{x:.2f}"
-        lines.append(f'| {r["market"]} | {r["role"]} | {r["events"]} | {r["forecasts"]} | {fmt(v2[0])} | {fmt(v3[0])} | {fmt(v2[1])} | {fmt(v3[1])} | {fmt(v2[2])} | {fmt(v3[2])} | {fmt(v2[3])} | {fmt(v3[3])} | {fmt(r["mean_abs_projection_diff"])} |')
-    c=report["coverage"]
-    lines += ["","## Starter-tag coverage","","| NBA games | Games with ≥1 boolean starter tag | Boolean-tagged player rows | Date range |",
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--archive", type=Path, required=True)
+    parser.add_argument("--games", type=Path, required=True)
+    parser.add_argument("--markdown", type=Path)
+    args = parser.parse_args()
+    report = run(args.archive, args.games)
+    lines = [
+        "## opportunity-rate-v2 vs v3 — NBA point-in-time backtest", "",
+        "| Market | Role | Events | Forecasts | v2 Bias | v3 Bias | v2 MAE | v3 MAE | v2 RMSE | v3 RMSE | v2 Rel % | v3 Rel % | mean |v3-v2| |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    fmt = lambda value: "N/A" if value is None else f"{value:.2f}"
+    for row in report["rows"]:
+        v2, v3 = row["v2"], row["v3"]
+        lines.append(
+            f'| {row["market"]} | {row["role"]} | {row["events"]} | {row["forecasts"]} | '
+            f'{fmt(v2[0])} | {fmt(v3[0])} | {fmt(v2[1])} | {fmt(v3[1])} | '
+            f'{fmt(v2[2])} | {fmt(v3[2])} | {fmt(v2[3])} | {fmt(v3[3])} | '
+            f'{fmt(row["mean_abs_projection_diff"])} |'
+        )
+    coverage = report["coverage"]
+    lines += [
+        "", "## Starter-tag coverage", "",
+        "| NBA games | Games with ≥1 boolean starter tag | Boolean-tagged player rows | Date range |",
         "|---:|---:|---:|---|",
-        f'| {c["total_games"]} | {c["tagged_games"]} | {c["tagged_player_rows"]} | {c["date_min"]} to {c["date_max"]} |',
-        "","## v3 activation / fallback telemetry","",
-        f'Evaluated v3 rows: **{report["evaluated_v3_rows"]}**',
-        "","| Activation / fallback reason | Rows | % evaluated |","|---|---:|---:|"]
-    for name,n in sorted({**report["source_counts"],**report["reason_counts"]}.items()):
-        pct=100*n/report["evaluated_v3_rows"] if report["evaluated_v3_rows"] else 0
-        lines.append(f"| {name} | {n} | {pct:.1f}% |")
-    lines += ["","## Activation by market / actual role","","| Market | Role | starter_prior | bench_prior | Fallback / pooled |","|---|---|---:|---:|---|"]
+        f'| {coverage["total_games"]} | {coverage["tagged_games"]} | {coverage["tagged_player_rows"]} | {coverage["date_min"]} to {coverage["date_max"]} |',
+        "", "## v3 activation / fallback telemetry", "",
+        f'Evaluated v3 rows: **{report["evaluated_v3_rows"]}**', "",
+        "| Activation / fallback reason | Rows | % evaluated |", "|---|---:|---:|",
+    ]
+    all_counts = {**report["source_counts"], **report["reason_counts"]}
+    for name, count in sorted(all_counts.items()):
+        pct = 100 * count / report["evaluated_v3_rows"] if report["evaluated_v3_rows"] else 0
+        lines.append(f"| {name} | {count} | {pct:.1f}% |")
+    lines += [
+        "", "## Activation by market / actual role", "",
+        "| Market | Role | starter_prior | bench_prior | Fallback / pooled |",
+        "|---|---|---:|---:|---|",
+    ]
     for row in report["activation_by_market_role"]:
-        c=row["counts"]
-        other=", ".join(f"{k}: {v}" for k,v in sorted(c.items()) if k not in {"starter_prior","bench_prior"}) or "—"
-        lines.append(f'| {row["market"]} | {row["role"]} | {c.get("starter_prior",0)} | {c.get("bench_prior",0)} | {other} |')
-    lines += ["",f'Skipped / ineligible forecast rows: {report["skipped"]}',"", "_Read-only archive access; v3 role classification and priors exclude same-date and future games._"]
-    rendered="\n".join(lines)+"\n"
+        counts = row["counts"]
+        other = ", ".join(f"{key}: {value}" for key, value in sorted(counts.items())
+                          if key not in {"starter_prior", "bench_prior"}) or "—"
+        lines.append(
+            f'| {row["market"]} | {row["role"]} | {counts.get("starter_prior", 0)} | '
+            f'{counts.get("bench_prior", 0)} | {other} |'
+        )
+    lines += [
+        "", f'Skipped / ineligible forecast rows: {report["skipped"]}', "",
+        "_Read-only archive access; role evidence and role priors use only games dated before the target date._",
+    ]
+    rendered = "\n".join(lines) + "\n"
     print(rendered)
-    if a.markdown: a.markdown.write_text(rendered)
-if __name__=="__main__": main()
+    if args.markdown:
+        args.markdown.write_text(rendered)
+
+
+if __name__ == "__main__":
+    main()
