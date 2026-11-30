@@ -38,7 +38,9 @@ def run(archive, games_path):
     grouped=defaultdict(lambda: {"v2":[],"v3":[],"actual":[],"events":set()})
     skipped=0
     for (event_id,pid,market), versions in by_key.items():
-        v2=next((v for k,v in versions.items() if str(k).startswith("opportunity-rate-v2:")),None)
+        v2=next((v for k,v in versions.items()
+                 if str(k).startswith("opportunity-rate-v2:")
+                 or (market == "3PM" and str(k).startswith("rolling-mean-v1:"))),None)
         if not v2: continue
         game=games.get(str(event_id))
         if not isinstance(game,dict): skipped+=1; continue

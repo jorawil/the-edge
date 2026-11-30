@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from .features import _event_time, _market_values
-from .projection_engine import project_nba
+from .projection_engine import project_nba, project_rolling_mean
 
 ROLE_MARKETS = {"PTS", "REB", "AST", "PRA"}
 ROLE_MIN_PLAYER_GAMES = 5
@@ -107,6 +107,12 @@ def project_opportunity_rate_v3(
     pooled_prior_efficiency: float | None, shrinkage_strength: float,
 ) -> dict[str, Any]:
     """Apply role prior when both player-role evidence and role-pool size qualify."""
+    if market == "3PM":
+        result = project_rolling_mean(market, history, {"projection_input_at": before_event_time})
+        result["model_version"] = "opportunity-rate-v3"
+        result["role_metadata"] = {"role": "not_applied",
+            "classification": "pooled_v2_rolling_mean", "prior_source": "pooled_v2_unchanged"}
+        return result
     if market not in ROLE_MARKETS:
         raise ValueError("v3 role priors support PTS, REB, AST and PRA only")
     role = classify_pregame_role(
