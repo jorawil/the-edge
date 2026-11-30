@@ -72,10 +72,11 @@ class _WalkForwardIndex:
         self.role_events = 0
 
     @staticmethod
-    def _players(game):
+    def _players(game, *, role_semantics=False):
         grouped = defaultdict(list)
         for row in game.get("players") or []:
-            if (isinstance(row, dict) and not row.get("dnp")
+            eligible = (row.get("dnp") is not True) if role_semantics else (not row.get("dnp"))
+            if (isinstance(row, dict) and eligible
                     and row.get("athlete_id") is not None):
                 grouped[str(row["athlete_id"])].append(row)
         return grouped
@@ -108,7 +109,7 @@ class _WalkForwardIndex:
         while (self.role_cursor < len(self.records)
                and self.records[self.role_cursor][0].date() < cutoff.date()):
             _, event_id, game = self.records[self.role_cursor]
-            grouped = self._players(game)
+            grouped = self._players(game, role_semantics=True)
             valid_roles = {}
             for pid, player_rows in grouped.items():
                 tags = [row.get("starter") for row in player_rows]
