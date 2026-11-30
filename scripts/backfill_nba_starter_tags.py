@@ -235,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.report_json:
         args.report_json.parent.mkdir(parents=True, exist_ok=True)
         args.report_json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    return 0 if report["failed_skipped"] == 0 else 1
+    # Individual source misses are reported in the summary but do not discard\n    # successful additive patches from the same run.\n    return 0
 
 
 if __name__ == "__main__":
