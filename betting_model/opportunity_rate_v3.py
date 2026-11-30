@@ -74,7 +74,7 @@ def build_role_efficiency_prior(
         if not isinstance(game, dict) or game.get("season_type_id") != 2:
             continue
         when = _event_time(game.get("date_utc"))
-        if when is None or when >= cutoff:
+        if when is None or when.date() >= cutoff.date():
             continue
         grouped: dict[str, list[dict[str, Any]]] = {}
         for row in game.get("players") or []:
@@ -111,7 +111,7 @@ def project_opportunity_rate_v3(
         result = project_rolling_mean(market, history, {"projection_input_at": before_event_time})
         result["model_version"] = "opportunity-rate-v3"
         result["role_metadata"] = {"role": "not_applied",
-            "classification": "pooled_v2_rolling_mean", "prior_source": "pooled_v2_unchanged"}
+            "classification": "pooled_v2_rolling_mean", "prior_source": "pooled_3pm", "fallback_reason": "pooled_3pm"}
         return result
     if market not in ROLE_MARKETS:
         raise ValueError("v3 role priors support PTS, REB, AST and PRA only")
@@ -121,11 +121,15 @@ def project_opportunity_rate_v3(
     role_prior = build_role_efficiency_prior(
         games, market=market, role=role["role"], before_event_time=before_event_time,
     ) if role["role"] in {"starter", "bench"} else None
-    use_role = bool(
-        role_prior and role["evidence_games"] >= ROLE_MIN_PLAYER_GAMES
-        and role_prior["n_player_games"] >= ROLE_PRIOR_MIN_PLAYER_GAMES
-        and role_prior["prior_efficiency"] is not None
-    )
+    if role["evidence_games"] < ROLE_MIN_PLAYER_GAMES:
+        fallback_reason = "fallback_insufficient_player_role_history"
+    elif role["role"] == "unknown":
+        fallback_reason = "fallback_ambiguous_role"
+    elif role_prior is None or role_prior["n_player_games"] < ROLE_PRIOR_MIN_PLAYER_GAMES or role_prior["prior_efficiency"] is None:
+        fallback_reason = "fallback_insufficient_role_pool"
+    else:
+        fallback_reason = None
+    use_role = fallback_reason is None
     prior = role_prior["prior_efficiency"] if use_role else pooled_prior_efficiency
     result = project_nba(
         market, history,
@@ -138,13 +142,14 @@ def project_opportunity_rate_v3(
     result.update({
         "model_version": "opportunity-rate-v3",
         "role_metadata": {
-            **role, "prior_source": "role_split" if use_role else "pooled_v2_fallback",
+            **role, "prior_source": ("starter_prior" if role["role"] == "starter" else "bench_prior") if use_role else "pooled_v2_fallback",
+            "fallback_reason": fallback_reason,
             "role_prior_player_games": role_prior["n_player_games"] if role_prior else 0,
             "role_prior_as_of": role_prior["as_of"] if role_prior else None,
         },
     })
     if not use_role:
         result.setdefault("warnings", []).append(
-            "role-specific prior unavailable or below evidence threshold; pooled v2 prior used"
+            f"{fallback_reason}; pooled v2 prior used"
         )
     return result
