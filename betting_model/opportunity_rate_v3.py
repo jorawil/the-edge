@@ -105,6 +105,7 @@ def project_opportunity_rate_v3(
     market: str, history: list[dict[str, Any]], opportunity_history: list[dict[str, Any]],
     *, games: dict[str, Any], player_id: str, before_event_time: str,
     pooled_prior_efficiency: float | None, shrinkage_strength: float,
+    role_context: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Apply role prior when both player-role evidence and role-pool size qualify."""
     if market == "3PM":
@@ -115,12 +116,19 @@ def project_opportunity_rate_v3(
         return result
     if market not in ROLE_MARKETS:
         raise ValueError("v3 role priors support PTS, REB, AST and PRA only")
-    role = classify_pregame_role(
-        games, player_id=player_id, before_event_time=before_event_time,
-    )
-    role_prior = build_role_efficiency_prior(
-        games, market=market, role=role["role"], before_event_time=before_event_time,
-    ) if role["role"] in {"starter", "bench"} else None
+    if role_context is None:
+        role = classify_pregame_role(
+            games, player_id=player_id, before_event_time=before_event_time,
+        )
+        role_prior = build_role_efficiency_prior(
+            games, market=market, role=role["role"], before_event_time=before_event_time,
+        ) if role["role"] in {"starter", "bench"} else None
+    else:
+        # The offline walk-forward runner supplies a date-ordered snapshot built
+        # strictly from games dated before the target date. Production callers
+        # retain the original self-contained lookup behavior.
+        role = dict(role_context["role"])
+        role_prior = role_context.get("role_prior")
     if role["evidence_games"] < ROLE_MIN_PLAYER_GAMES:
         fallback_reason = "fallback_insufficient_player_role_history"
     elif role["role"] == "unknown":
