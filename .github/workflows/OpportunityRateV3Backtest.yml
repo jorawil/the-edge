@@ -9,7 +9,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: opportunity-rate-v3-backtest-${{ github.event.pull_request.number || github.ref }}
+  # Unique per run: GitHub otherwise replaces an existing pending run in the
+  # same group when a newer PR synchronize event arrives, even with
+  # cancel-in-progress: false.
+  group: opportunity-rate-v3-backtest-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
