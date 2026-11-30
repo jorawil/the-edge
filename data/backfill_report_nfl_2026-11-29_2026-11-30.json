@@ -1,0 +1,21 @@
+[
+ {
+  "sport": "nfl",
+  "events_in_window": 11,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 10,
+  "already_covered": 0,
+  "added": 10,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401873094",
+    "name": "Carolina Panthers at Tampa Bay Buccaneers",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]

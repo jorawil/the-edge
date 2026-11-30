@@ -1,0 +1,108 @@
+{
+  "run_id": "46406814114",
+  "generated_at": "2026-11-30T11:20:13.361774+00:00",
+  "model_version": "game-outcomes-v1",
+  "source": "ESPN scoreboard + historical-data games.json",
+  "external_odds_calls": 0,
+  "sports": {
+    "nba": {
+      "scheduled": 44,
+      "archived": 4,
+      "skipped_existing": 40,
+      "skipped_invalid": 0
+    },
+    "nfl": {
+      "scheduled": 15,
+      "archived": 1,
+      "skipped_existing": 14,
+      "skipped_invalid": 0
+    }
+  },
+  "forecasts": [
+    {
+      "sport": "nba",
+      "event_id": "401937103",
+      "home_team": "IND",
+      "away_team": "MIA",
+      "scheduled_start_utc": "2026-12-08T00:00Z",
+      "projected_home_score": 114.256,
+      "projected_away_score": 115.782,
+      "projected_margin": -1.526,
+      "fair_home_spread": 1.526,
+      "projected_total": 230.038,
+      "home_win_prob": 0.35887131272141626,
+      "away_win_prob": 0.6411286872785837,
+      "fair_home_ml": 179,
+      "fair_away_ml": -179,
+      "model_version": "game-outcomes-v1"
+    },
+    {
+      "sport": "nba",
+      "event_id": "401937104",
+      "home_team": "TOR",
+      "away_team": "CHA",
+      "scheduled_start_utc": "2026-12-08T00:30Z",
+      "projected_home_score": 113.287,
+      "projected_away_score": 107.155,
+      "projected_margin": 6.132,
+      "fair_home_spread": -6.132,
+      "projected_total": 220.442,
+      "home_win_prob": 0.7685597324077693,
+      "away_win_prob": 0.2314402675922307,
+      "fair_home_ml": -332,
+      "fair_away_ml": 332,
+      "model_version": "game-outcomes-v1"
+    },
+    {
+      "sport": "nba",
+      "event_id": "401937105",
+      "home_team": "CHI",
+      "away_team": "BKN",
+      "scheduled_start_utc": "2026-12-08T01:00Z",
+      "projected_home_score": 117.949,
+      "projected_away_score": 113.422,
+      "projected_margin": 4.527,
+      "fair_home_spread": -4.527,
+      "projected_total": 231.37,
+      "home_win_prob": 0.6957258089694961,
+      "away_win_prob": 0.3042741910305039,
+      "fair_home_ml": -229,
+      "fair_away_ml": 229,
+      "model_version": "game-outcomes-v1"
+    },
+    {
+      "sport": "nba",
+      "event_id": "401937106",
+      "home_team": "NO",
+      "away_team": "GS",
+      "scheduled_start_utc": "2026-12-08T01:00Z",
+      "projected_home_score": 113.871,
+      "projected_away_score": 114.174,
+      "projected_margin": -0.303,
+      "fair_home_spread": 0.303,
+      "projected_total": 228.045,
+      "home_win_prob": 0.4265640194725127,
+      "away_win_prob": 0.5734359805274873,
+      "fair_home_ml": 134,
+      "fair_away_ml": -134,
+      "model_version": "game-outcomes-v1"
+    },
+    {
+      "sport": "nfl",
+      "event_id": "401873108",
+      "home_team": "SEA",
+      "away_team": "DAL",
+      "scheduled_start_utc": "2026-12-08T01:15Z",
+      "projected_home_score": 25.434,
+      "projected_away_score": 22.226,
+      "projected_margin": 3.208,
+      "fair_home_spread": -3.208,
+      "projected_total": 47.661,
+      "home_win_prob": 0.603284552806914,
+      "away_win_prob": 0.39671544719308605,
+      "fair_home_ml": -152,
+      "fair_away_ml": 152,
+      "model_version": "game-outcomes-v1"
+    }
+  ]
+}
