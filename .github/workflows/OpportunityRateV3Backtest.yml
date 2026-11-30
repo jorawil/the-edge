@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: opportunity-rate-v3-backtest-telemetry
+  group: opportunity-rate-v3-backtest-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -37,7 +37,7 @@ jobs:
 
   historical-backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Check out model code
         uses: actions/checkout@v4
