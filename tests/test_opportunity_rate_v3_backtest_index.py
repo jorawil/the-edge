@@ -1,4 +1,14 @@
-from scripts.backtest_opportunity_rate_v3 import _WalkForwardIndex
+import importlib.util
+from pathlib import Path
+
+
+_spec = importlib.util.spec_from_file_location(
+    "backtest_opportunity_rate_v3",
+    Path(__file__).parents[1] / "scripts" / "backtest_opportunity_rate_v3.py",
+)
+_backtest = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_backtest)
+_WalkForwardIndex = _backtest._WalkForwardIndex
 
 
 def _game(day, *, starter=True, points="20", dnp=False, time="00:00:00"):
