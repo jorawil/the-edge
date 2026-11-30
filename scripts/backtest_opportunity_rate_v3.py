@@ -214,9 +214,8 @@ def run(archive, games_path):
         index.advance(start)
         history = index.player_history(pid, market)
         if market == "3PM":
-            if len(history) < 3:
-                skipped += 1
-                continue
+            # Preserve the existing rolling-mean v2 path exactly; this market
+            # does not use the role index or require an additional history gate.
             v3 = float(v2["projected_value"])
             metadata = {"prior_source": "pooled_3pm", "fallback_reason": "pooled_3pm"}
         else:
