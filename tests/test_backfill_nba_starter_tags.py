@@ -124,6 +124,8 @@ def test_preserves_existing_boolean_starter_even_if_source_disagrees(tmp_path):
     path = _store(tmp_path, {"game-1": _game([
         {"team": "HOM", "player": "Bench", "athlete_id": "2",
          "starter": True, "dnp": None, "stats": {"points": "8"}},
+        {"team": "HOM", "player": "Starter", "athlete_id": "1",
+         "starter": None, "dnp": False, "stats": {"points": "24"}},
     ])})
     MODULE.run(tmp_path, MODULE.dt.date(2026, 10, 1),
                fetcher=lambda _url: _summary(), delay_seconds=0)
