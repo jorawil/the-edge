@@ -31,7 +31,7 @@ def classify_pregame_role(
         if not isinstance(game, dict) or game.get("season_type_id") != 2:
             continue
         when = _event_time(game.get("date_utc"))
-        if when is None or when >= cutoff:
+        if when is None or when.date() >= cutoff.date():
             continue
         player_rows = [r for r in game.get("players") or []
                        if isinstance(r, dict)
