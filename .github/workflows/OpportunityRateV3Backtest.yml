@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: opportunity-rate-v3-backtest
+  group: opportunity-rate-v3-backtest-telemetry
   cancel-in-progress: false
 
 jobs:
@@ -37,6 +37,7 @@ jobs:
 
   historical-backtest:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out model code
         uses: actions/checkout@v4
