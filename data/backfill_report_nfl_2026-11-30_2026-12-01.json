@@ -6,16 +6,10 @@
    2
   ],
   "skipped_season_type": [],
-  "final": 0,
+  "final": 1,
   "already_covered": 0,
-  "added": 0,
+  "added": 1,
   "repaired": 0,
-  "missing": [
-   {
-    "id": "401873094",
-    "name": "Carolina Panthers at Tampa Bay Buccaneers",
-    "reason": "not final (In Progress)"
-   }
-  ]
+  "missing": []
  }
 ]
