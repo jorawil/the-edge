@@ -1,4 +1,13 @@
+import sys
+from pathlib import Path
+
 import pytest
+
+# Bare `pytest` (tests.yml) does not put the repo root on sys.path the way
+# `python -m pytest` does, so `from scripts...` fails at collection with
+# ModuleNotFoundError. Same safe pattern as PR #67, pointed at the repo root
+# because this test imports the `scripts` package rather than a bare module.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.backtest_opportunity_rate_v3 import (
     _minutes_rate_decomposition,
