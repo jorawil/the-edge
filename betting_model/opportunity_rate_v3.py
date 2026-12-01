@@ -265,6 +265,7 @@ def project_opportunity_rate_v3(
           or role_prior.get("prior_efficiency") is None):
         fallback_reason = "fallback_insufficient_role_pool"
     use_role = fallback_reason is None
+    role_known = role["role"] in {"starter", "bench"} and role["evidence_games"] >= ROLE_MIN_PLAYER_GAMES
     # Recency-weight the player's own rate history; opportunity minutes are
     # the exposure weights, not an unweighted average of game-level ratios.
     cutoff = _event_time(before_event_time)
@@ -297,7 +298,7 @@ def project_opportunity_rate_v3(
         efficiency = player_rate
         prior_strength = 0.0
     minutes, minutes_metadata = _role_minutes_projection(
-        role["role"], minutes_context if use_role else None
+        role["role"], minutes_context if role_known else None
     )
     if minutes is None:
         clean_opportunities = [opp for _, opp in _clean_history(opportunity_history)]
