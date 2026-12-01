@@ -158,19 +158,20 @@ def build_role_minutes_context(
             if isinstance(row, dict) and row.get("dnp") is not True and row.get("athlete_id") is not None:
                 grouped.setdefault(str(row["athlete_id"]), []).append(row)
         for pid, rows in grouped.items():
-            tags = [row.get("starter") for row in rows]
-            if not tags or any(type(tag) is not bool for tag in tags) or len(set(tags)) != 1:
-                continue
             minutes = _market_values("nba", "PTS", rows)[1]
             if minutes is None or minutes <= 0:
                 continue
             row = {"actual": minutes, "opportunity": 1.0, "weight": weight,
                    "event_time": when.isoformat()}
+            # Overall recent minutes do not require a usable starter tag.
             if pid == str(player_id):
                 overall_rows.append(row)
-                if (tags[0] is True) == (role == "starter"):
-                    role_rows.append(row)
+            tags = [item.get("starter") for item in rows]
+            if not tags or any(type(tag) is not bool for tag in tags) or len(set(tags)) != 1:
+                continue
             if (tags[0] is True) == (role == "starter"):
+                if pid == str(player_id):
+                    role_rows.append(row)
                 baseline_total += minutes * weight
                 baseline_weight += weight
     role_rows.sort(key=lambda row: row["event_time"])
