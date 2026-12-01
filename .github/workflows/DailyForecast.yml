@@ -185,10 +185,28 @@ jobs:
         working-directory: historical-data
         shell: bash
         run: |
-          git add -f -- forecasts/opportunity_rate_v3_shadow.sqlite.gz
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Refresh NBA v3 shadow forecast archive ($RUN_ID)"
-            git push origin HEAD:historical-data
+          ARCHIVE=forecasts/opportunity_rate_v3_shadow.sqlite.gz
+          git add -f -- "$ARCHIVE"
+          if git diff --cached --quiet -- "$ARCHIVE"; then
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --only -m "Refresh NBA v3 shadow forecast archive ($RUN_ID)" -- "$ARCHIVE"
+
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin historical-data; then
+              if git push origin HEAD:historical-data; then
+                exit 0
+              fi
+            elif [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]; then
+              git rebase --abort
+              echo "::error::Could not rebase the v3 shadow archive onto historical-data."
+              exit 1
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              sleep "$((attempt * 2))"
+            fi
+          done
+          echo "::error::Could not publish the v3 shadow archive after four attempts."
+          exit 1
