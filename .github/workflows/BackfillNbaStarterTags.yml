@@ -51,6 +51,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         shell: bash
         run: |
+          set -euo pipefail
           args=(--data-root historical-data/data --start-date "$START_DATE" --report-json "$RUNNER_TEMP/nba-starter-backfill.json")
           if [ "$DRY_RUN" = "true" ]; then
             args+=(--dry-run)
