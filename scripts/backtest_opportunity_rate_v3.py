@@ -13,7 +13,7 @@ from urllib.parse import quote
 from betting_model.features import _event_time, _market_values
 from betting_model.opportunity_rate_v3 import (
     ROLE_LOOKBACK, ROLE_MIN_PLAYER_GAMES, STARTER_RATE, BENCH_RATE,
-    project_opportunity_rate_v3,
+    RECENCY_HALF_LIFE_DAYS, RECENCY_WINDOW_DAYS, project_opportunity_rate_v3,
 )
 from betting_model.projection_engine import project_rolling_mean
 
@@ -99,6 +99,9 @@ class _WalkForwardIndex:
         self.league_totals = defaultdict(lambda: [0.0, 0.0])
         self.role_tags = defaultdict(lambda: deque(maxlen=ROLE_LOOKBACK))
         self.role_totals = defaultdict(lambda: [0.0, 0.0, 0])
+        self.role_samples = defaultdict(list)
+        self.role_minutes_samples = defaultdict(list)
+        self.player_role_minutes = defaultdict(list)
         self.role_events = 0
 
     @staticmethod
@@ -157,6 +160,14 @@ class _WalkForwardIndex:
                     total[0] += actual
                     total[1] += opportunity
                     total[2] += 1
+                    self.role_samples[(role, market)].append(
+                        (self.records[self.role_cursor][0], pid, actual, opportunity, str(event_id))
+                    )
+                minutes = _market_values("nba", "PTS", grouped[pid])[1]
+                if minutes is not None and minutes > 0:
+                    sample = (self.records[self.role_cursor][0], pid, minutes)
+                    self.role_minutes_samples[role].append(sample)
+                    self.player_role_minutes[(pid, role)].append(sample)
             self.role_cursor += 1
 
     def player_history(self, pid, market):
@@ -181,15 +192,76 @@ class _WalkForwardIndex:
             "as_of": _event_time(target_time).isoformat(),
         }
         prior = None
+        minutes_context = None
         if role in {"starter", "bench"}:
-            actual, opportunity, n = self.role_totals[(role, market)]
+            cutoff = _event_time(target_time)
+            weighted_actual = weighted_opportunity = 0.0
+            by_player = defaultdict(lambda: [0.0, 0.0])
+            n_games = 0
+            event_ids = set()
+            for when, player_id, actual, opportunity, event_id in self.role_samples[(role, market)]:
+                age = (cutoff.date() - when.date()).days
+                if age < 0 or age > RECENCY_WINDOW_DAYS:
+                    continue
+                weight = 0.5 ** (age / RECENCY_HALF_LIFE_DAYS)
+                weighted_actual += actual * weight
+                weighted_opportunity += opportunity * weight
+                by_player[player_id][0] += actual * weight
+                by_player[player_id][1] += opportunity * weight
+                n_games += 1
+                event_ids.add(event_id)
+            player_rates = [v[0] / v[1] for v in by_player.values() if v[1] > 0]
+            variance = None
+            if len(player_rates) > 1:
+                mean_rate = sum(player_rates) / len(player_rates)
+                variance = sum((x - mean_rate) ** 2 for x in player_rates) / (len(player_rates) - 1)
+            exposures = sorted(v[1] for v in by_player.values() if v[1] > 0)
+            typical_exposure = exposures[len(exposures) // 2] if exposures else 0.0
+            prior_rate = weighted_actual / weighted_opportunity if weighted_opportunity else None
+            prior_strength = (min(prior_rate / variance, typical_exposure)
+                              if prior_rate is not None and variance is not None and variance > 0
+                              else None)
             prior = {
-                "prior_efficiency": actual / opportunity if opportunity > 0 else None,
-                "n_player_games": n, "n_events": None,
-                "as_of": _event_time(target_time).isoformat(),
-                "role": role, "market": market,
+                "prior_efficiency": prior_rate, "n_player_games": n_games,
+                "n_events": len(event_ids), "n_players": len(by_player),
+                "effective_opportunity": weighted_opportunity,
+                "between_player_variance": variance, "prior_strength": prior_strength,
+                "as_of": cutoff.isoformat(), "role": role, "market": market,
             }
-        return {"role": role_info, "role_prior": prior}
+
+            def recency_rows(samples):
+                selected = []
+                for when, sample_pid, value in samples:
+                    age = (cutoff.date() - when.date()).days
+                    if 0 <= age <= RECENCY_WINDOW_DAYS:
+                        selected.append({"actual": value, "opportunity": 1.0,
+                                         "weight": 0.5 ** (age / RECENCY_HALF_LIFE_DAYS),
+                                         "event_time": when.isoformat()})
+                return selected
+            role_player_samples = self.player_role_minutes[(str(pid), role)]
+            overall_samples = [
+                (_event_time(row["event_time"]), str(pid), row["opportunity"])
+                for row in self.player_history(pid, "PTS")
+                if _event_time(row.get("event_time")) is not None
+                and _event_time(row["event_time"]).date() < cutoff.date()
+            ][-ROLE_LOOKBACK:]
+            baseline_rows = recency_rows(self.role_minutes_samples[role])
+            baseline_weight = sum(row["weight"] for row in baseline_rows)
+            baseline = (sum(row["actual"] * row["weight"] for row in baseline_rows) / baseline_weight
+                        if baseline_weight else None)
+            minutes_context = {
+                "role_minutes_history": recency_rows(role_player_samples)[-ROLE_LOOKBACK:],
+                "overall_minutes_history": [
+                    {"actual": value, "opportunity": 1.0,
+                     "weight": 0.5 ** (max(0, (cutoff.date() - when.date()).days) / RECENCY_HALF_LIFE_DAYS)}
+                    for when, _, value in overall_samples
+                    if (cutoff.date() - when.date()).days <= RECENCY_WINDOW_DAYS
+                ],
+                "role_minutes_baseline": baseline,
+                "role_minutes_baseline_games": baseline_weight,
+                "as_of": cutoff.isoformat(),
+            }
+        return {"role": role_info, "role_prior": prior, "minutes_context": minutes_context}
 
 
 def run(archive, games_path):
