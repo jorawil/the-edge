@@ -271,7 +271,12 @@ def project_opportunity_rate_v3(
     weighted_history = []
     for row in history:
         when = _event_time(row.get("event_time"))
-        if when is None or when.date() >= cutoff.date():
+        # Public callers may supply an already-filtered history without
+        # timestamps; production/backtest histories always carry event_time.
+        if when is None:
+            weighted_history.append({**row, "weight": 1.0})
+            continue
+        if when.date() >= cutoff.date():
             continue
         weight = _decay_weight(when, cutoff)
         if weight > 0:
