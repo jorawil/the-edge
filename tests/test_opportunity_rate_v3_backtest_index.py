@@ -51,4 +51,4 @@ def test_incremental_index_keeps_player_timestamp_history_but_role_is_prior_date
     assert context["role"]["role"] == "starter"
     assert context["role"]["evidence_games"] == 5
     assert context["role_prior"]["n_player_games"] == 5
-    assert context["role_prior"]["prior_efficiency"] == 20 / 30
+    assert abs(context["role_prior"]["prior_efficiency"] - (20 / 30)) < 1e-12
