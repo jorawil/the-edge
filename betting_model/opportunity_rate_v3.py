@@ -173,8 +173,10 @@ def build_role_minutes_context(
             if (tags[0] is True) == (role == "starter"):
                 baseline_total += minutes * weight
                 baseline_weight += weight
+    role_rows.sort(key=lambda row: row["event_time"])
+    overall_rows.sort(key=lambda row: row["event_time"])
     return {
-        "role_minutes_history": role_rows,
+        "role_minutes_history": role_rows[-ROLE_LOOKBACK:],
         "overall_minutes_history": overall_rows[-ROLE_LOOKBACK:],
         "role_minutes_baseline": baseline_total / baseline_weight if baseline_weight else None,
         "role_minutes_baseline_games": baseline_weight,
