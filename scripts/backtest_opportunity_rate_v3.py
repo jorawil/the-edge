@@ -102,6 +102,8 @@ class _WalkForwardIndex:
         self.role_samples = defaultdict(list)
         self.role_minutes_samples = defaultdict(list)
         self.player_role_minutes = defaultdict(list)
+        self.role_prior_cache = {}
+        self.role_minutes_baseline_cache = {}
         self.role_events = 0
 
     @staticmethod
@@ -195,39 +197,42 @@ class _WalkForwardIndex:
         minutes_context = None
         if role in {"starter", "bench"}:
             cutoff = _event_time(target_time)
-            weighted_actual = weighted_opportunity = 0.0
-            by_player = defaultdict(lambda: [0.0, 0.0])
-            n_games = 0
-            event_ids = set()
-            for when, player_id, actual, opportunity, event_id in self.role_samples[(role, market)]:
-                age = (cutoff.date() - when.date()).days
-                if age < 0 or age > RECENCY_WINDOW_DAYS:
-                    continue
-                weight = 0.5 ** (age / RECENCY_HALF_LIFE_DAYS)
-                weighted_actual += actual * weight
-                weighted_opportunity += opportunity * weight
-                by_player[player_id][0] += actual * weight
-                by_player[player_id][1] += opportunity * weight
-                n_games += 1
-                event_ids.add(event_id)
-            player_rates = [v[0] / v[1] for v in by_player.values() if v[1] > 0]
-            variance = None
-            if len(player_rates) > 1:
-                mean_rate = sum(player_rates) / len(player_rates)
-                variance = sum((x - mean_rate) ** 2 for x in player_rates) / (len(player_rates) - 1)
-            exposures = sorted(v[1] for v in by_player.values() if v[1] > 0)
-            typical_exposure = exposures[len(exposures) // 2] if exposures else 0.0
-            prior_rate = weighted_actual / weighted_opportunity if weighted_opportunity else None
-            prior_strength = (min(prior_rate / variance, typical_exposure)
-                              if prior_rate is not None and variance is not None and variance > 0
-                              else None)
-            prior = {
-                "prior_efficiency": prior_rate, "n_player_games": n_games,
-                "n_events": len(event_ids), "n_players": len(by_player),
-                "effective_opportunity": weighted_opportunity,
-                "between_player_variance": variance, "prior_strength": prior_strength,
-                "as_of": cutoff.isoformat(), "role": role, "market": market,
-            }
+            cache_key = (cutoff.date(), role, market)
+            if cache_key not in self.role_prior_cache:
+                weighted_actual = weighted_opportunity = 0.0
+                by_player = defaultdict(lambda: [0.0, 0.0])
+                n_games = 0
+                event_ids = set()
+                for when, player_id, actual, opportunity, event_id in self.role_samples[(role, market)]:
+                    age = (cutoff.date() - when.date()).days
+                    if age < 0 or age > RECENCY_WINDOW_DAYS:
+                        continue
+                    weight = 0.5 ** (age / RECENCY_HALF_LIFE_DAYS)
+                    weighted_actual += actual * weight
+                    weighted_opportunity += opportunity * weight
+                    by_player[player_id][0] += actual * weight
+                    by_player[player_id][1] += opportunity * weight
+                    n_games += 1
+                    event_ids.add(event_id)
+                player_rates = [v[0] / v[1] for v in by_player.values() if v[1] > 0]
+                variance = None
+                if len(player_rates) > 1:
+                    mean_rate = sum(player_rates) / len(player_rates)
+                    variance = sum((x - mean_rate) ** 2 for x in player_rates) / (len(player_rates) - 1)
+                exposures = sorted(v[1] for v in by_player.values() if v[1] > 0)
+                typical_exposure = exposures[len(exposures) // 2] if exposures else 0.0
+                prior_rate = weighted_actual / weighted_opportunity if weighted_opportunity else None
+                prior_strength = (min(prior_rate / variance, typical_exposure)
+                                  if prior_rate is not None and variance is not None and variance > 0
+                                  else None)
+                self.role_prior_cache[cache_key] = {
+                    "prior_efficiency": prior_rate, "n_player_games": n_games,
+                    "n_events": len(event_ids), "n_players": len(by_player),
+                    "effective_opportunity": weighted_opportunity,
+                    "between_player_variance": variance, "prior_strength": prior_strength,
+                    "as_of": cutoff.isoformat(), "role": role, "market": market,
+                }
+            prior = self.role_prior_cache[cache_key]
 
             def recency_rows(samples):
                 selected = []
@@ -245,10 +250,14 @@ class _WalkForwardIndex:
                 if _event_time(row.get("event_time")) is not None
                 and _event_time(row["event_time"]).date() < cutoff.date()
             ][-ROLE_LOOKBACK:]
-            baseline_rows = recency_rows(self.role_minutes_samples[role])
-            baseline_weight = sum(row["weight"] for row in baseline_rows)
-            baseline = (sum(row["actual"] * row["weight"] for row in baseline_rows) / baseline_weight
-                        if baseline_weight else None)
+            baseline_key = (cutoff.date(), role)
+            if baseline_key not in self.role_minutes_baseline_cache:
+                baseline_rows = recency_rows(self.role_minutes_samples[role])
+                baseline_weight = sum(row["weight"] for row in baseline_rows)
+                baseline = (sum(row["actual"] * row["weight"] for row in baseline_rows) / baseline_weight
+                            if baseline_weight else None)
+                self.role_minutes_baseline_cache[baseline_key] = (baseline, baseline_weight)
+            baseline, baseline_weight = self.role_minutes_baseline_cache[baseline_key]
             minutes_context = {
                 "role_minutes_history": recency_rows(role_player_samples)[-ROLE_LOOKBACK:],
                 "overall_minutes_history": [
