@@ -221,7 +221,7 @@ def run(archive, games_path):
         if not tags or any(type(tag) is not bool for tag in tags) or len(set(tags)) != 1:
             skipped += 1
             continue
-        actual, _ = _market_values("nba", market, players)
+        actual, actual_minutes = _market_values("nba", market, players)
         if actual is None or not math.isclose(float(actual), float(v2["actual_stat"]), abs_tol=1e-9):
             skipped += 1
             continue
@@ -230,7 +230,7 @@ def run(archive, games_path):
             skipped += 1
             continue
         targets.append(( _event_time(target_time), str(event_id), str(pid), market,
-                         "Starter" if tags[0] else "Bench", v2, actual))
+                         "Starter" if tags[0] else "Bench", v2, actual, actual_minutes))
 
     targets.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
     index = _WalkForwardIndex(games)
@@ -241,7 +241,7 @@ def run(archive, games_path):
     decomposition = defaultdict(list)
     prior_audit = defaultdict(lambda: defaultdict(list))
 
-    for target_time, event_id, pid, market, role_label, v2, actual in targets:
+    for target_time, event_id, pid, market, role_label, v2, actual, actual_minutes in targets:
         start = target_time.isoformat()
         index.advance(start)
         history = index.player_history(pid, market)
@@ -268,7 +268,6 @@ def run(archive, games_path):
             v3 = float(result["projected_value"])
             metadata = result["role_metadata"]
 
-            actual_minutes = _market_values("nba", "PTS", players)[1]
             audit = _minutes_rate_decomposition(
                 v2.get("projected_value"), v2.get("projected_opportunity"),
                 actual, actual_minutes,
