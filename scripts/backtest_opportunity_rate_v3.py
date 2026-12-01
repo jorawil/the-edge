@@ -340,13 +340,19 @@ def run(archive, games_path):
             v3 = float(result["projected_value"])
             metadata = result["role_metadata"]
 
-            audit = _minutes_rate_decomposition(
+            audit_v2 = _minutes_rate_decomposition(
                 v2.get("projected_value"), v2.get("projected_opportunity"),
                 actual, actual_minutes,
             )
-            if audit is not None:
-                audit["event_id"] = event_id
-                decomposition[(market, role_label)].append(audit)
+            audit_v3 = _minutes_rate_decomposition(
+                v3, result.get("projected_opportunity"), actual, actual_minutes,
+            )
+            if audit_v2 is not None and audit_v3 is not None:
+                decomposition[(market, role_label)].append({
+                    "event_id": event_id,
+                    **{f"v2_{key}": value for key, value in audit_v2.items()},
+                    **{f"v3_{key}": value for key, value in audit_v3.items()},
+                })
 
             prior_values = {
                 "pooled_prior": index.league_prior(market),
@@ -402,15 +408,18 @@ def run(archive, games_path):
             "market": market, "role": role,
             "events": len({row["event_id"] for row in values}),
             "forecasts": len(values),
-            "mean_projected_minutes": avg("projected_minutes"),
-            "mean_actual_minutes": avg("actual_minutes"),
-            "minutes_bias": avg("minutes_bias"),
-            "minutes_mae": avg("minutes_abs_error"),
-            "mean_projected_rate": avg("projected_rate"),
-            "mean_actual_rate": avg("actual_rate"),
-            "rate_bias": avg("rate_bias"),
-            "minutes_effect": avg("minutes_effect"),
-            "rate_effect": avg("rate_effect"),
+            "v2_minutes_bias": avg("v2_minutes_bias"),
+            "v2_minutes_mae": avg("v2_minutes_abs_error"),
+            "v2_rate_bias": avg("v2_rate_bias"),
+            "v3_minutes_bias": avg("v3_minutes_bias"),
+            "v3_minutes_mae": avg("v3_minutes_abs_error"),
+            "v3_rate_bias": avg("v3_rate_bias"),
+            "v2_projected_minutes": avg("v2_projected_minutes"),
+            "v3_projected_minutes": avg("v3_projected_minutes"),
+            "mean_actual_minutes": avg("v2_actual_minutes"),
+            "v2_projected_rate": avg("v2_projected_rate"),
+            "v3_projected_rate": avg("v3_projected_rate"),
+            "mean_actual_rate": avg("v2_actual_rate"),
         })
 
     prior_audit_rows = []
@@ -480,16 +489,15 @@ def main():
         )
     lines += [
         "", "## Minutes vs. rate bias decomposition", "",
-        "| Market | Role | Events | Rows | Mean Projected Min | Mean Actual Min | Minutes Bias | Minutes MAE | Projected Rate/Min | Actual Rate/Min | Rate Bias | Minutes Effect | Rate Effect |",
+        "| Market | Role | Events | Rows | v2 Min Bias | v2 Min MAE | v2 Rate Bias | v3 Min Bias | v3 Min MAE | v3 Rate Bias | v2 Proj Min | v3 Proj Min | Actual Min |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in report["bias_decomposition"]:
         lines.append(
             f'| {row["market"]} | {row["role"]} | {row["events"]} | {row["forecasts"]} | '
-            f'{fmt(row["mean_projected_minutes"])} | {fmt(row["mean_actual_minutes"])} | '
-            f'{fmt(row["minutes_bias"])} | {fmt(row["minutes_mae"])} | '
-            f'{fmt(row["mean_projected_rate"])} | {fmt(row["mean_actual_rate"])} | '
-            f'{fmt(row["rate_bias"])} | {fmt(row["minutes_effect"])} | {fmt(row["rate_effect"])} |'
+            f'{fmt(row["v2_minutes_bias"])} | {fmt(row["v2_minutes_mae"])} | {fmt(row["v2_rate_bias"])} | '
+            f'{fmt(row["v3_minutes_bias"])} | {fmt(row["v3_minutes_mae"])} | {fmt(row["v3_rate_bias"])} | '
+            f'{fmt(row["v2_projected_minutes"])} | {fmt(row["v3_projected_minutes"])} | {fmt(row["mean_actual_minutes"])} |'
         )
     lines += [
         "", "Minutes Effect + Rate Effect equals the observed actual-minus-v2 projection bias (symmetric two-factor decomposition).", "",
