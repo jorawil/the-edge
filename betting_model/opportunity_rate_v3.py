@@ -1,12 +1,11 @@
 """Isolated, point-in-time NBA role-conditioned opportunity-rate projections.
 
-This module is deliberately not imported by the v2 generator. Role evidence,
-role minutes, and role efficiency use only completed regular-season games dated
-strictly before the target calendar date.
+This module is deliberately not imported by the v2 generator. Role evidence
+and role efficiency use only completed regular-season games dated strictly
+before the target calendar date.
 """
 from __future__ import annotations
 
-from datetime import timedelta
 from typing import Any
 
 from .features import _event_time, _market_values
@@ -134,57 +133,6 @@ def build_role_efficiency_prior(
     }
 
 
-def build_role_minutes_context(
-    games: dict[str, Any], *, player_id: str, role: str, before_event_time: str,
-) -> dict[str, Any]:
-    """Return same-role player minutes, overall recent minutes, and a role baseline."""
-    cutoff = _event_time(before_event_time)
-    if cutoff is None:
-        raise ValueError("before_event_time must be timezone-aware")
-    role_rows: list[dict[str, Any]] = []
-    overall_rows: list[dict[str, Any]] = []
-    baseline_total = baseline_weight = 0.0
-    for game in games.values():
-        if not isinstance(game, dict) or game.get("season_type_id") != 2:
-            continue
-        when = _event_time(game.get("date_utc"))
-        if when is None or when.date() >= cutoff.date():
-            continue
-        weight = _decay_weight(when, cutoff)
-        if weight <= 0:
-            continue
-        grouped: dict[str, list[dict[str, Any]]] = {}
-        for row in game.get("players") or []:
-            if isinstance(row, dict) and row.get("dnp") is not True and row.get("athlete_id") is not None:
-                grouped.setdefault(str(row["athlete_id"]), []).append(row)
-        for pid, rows in grouped.items():
-            minutes = _market_values("nba", "PTS", rows)[1]
-            if minutes is None or minutes <= 0:
-                continue
-            row = {"actual": minutes, "opportunity": 1.0, "weight": weight,
-                   "event_time": when.isoformat()}
-            # Overall recent minutes do not require a usable starter tag.
-            if pid == str(player_id):
-                overall_rows.append(row)
-            tags = [item.get("starter") for item in rows]
-            if not tags or any(type(tag) is not bool for tag in tags) or len(set(tags)) != 1:
-                continue
-            if (tags[0] is True) == (role == "starter"):
-                if pid == str(player_id):
-                    role_rows.append(row)
-                baseline_total += minutes * weight
-                baseline_weight += weight
-    role_rows.sort(key=lambda row: row["event_time"])
-    overall_rows.sort(key=lambda row: row["event_time"])
-    return {
-        "role_minutes_history": role_rows[-ROLE_LOOKBACK:],
-        "overall_minutes_history": overall_rows[-ROLE_LOOKBACK:],
-        "role_minutes_baseline": baseline_total / baseline_weight if baseline_weight else None,
-        "role_minutes_baseline_games": baseline_weight,
-        "as_of": cutoff.isoformat(),
-    }
-
-
 def _weighted_rate(rows: list[dict[str, Any]]) -> tuple[float | None, float]:
     weighted_actual = weighted_opportunity = 0.0
     for row in rows:
@@ -199,45 +147,13 @@ def _weighted_rate(rows: list[dict[str, Any]]) -> tuple[float | None, float]:
             weighted_opportunity)
 
 
-def _role_minutes_projection(role: str, context: dict[str, Any] | None) -> tuple[float | None, dict[str, Any]]:
-    if role not in {"starter", "bench"} or not context:
-        return None, {"minutes_source": "v2_fallback"}
-    role_rows = context.get("role_minutes_history") or []
-    overall_rows = context.get("overall_minutes_history") or []
-    baseline = _finite_nonnegative(context.get("role_minutes_baseline"))
-    role_values = [(float(row["actual"]), float(row.get("weight", 1.0)))
-                   for row in role_rows if _finite_nonnegative(row.get("actual")) is not None
-                   and float(row.get("weight", 1.0)) > 0]
-    overall_values = [(float(row["actual"]), float(row.get("weight", 1.0)))
-                      for row in overall_rows if _finite_nonnegative(row.get("actual")) is not None
-                      and float(row.get("weight", 1.0)) > 0]
-    if not role_values and baseline is None:
-        return None, {"minutes_source": "v2_fallback"}
-    role_weight = sum(weight for _, weight in role_values)
-    role_total = sum(value * weight for value, weight in role_values)
-    role_mean = ((role_total + baseline) / (role_weight + 1.0)
-                 if baseline is not None else role_total / role_weight)
-    overall_weight = sum(weight for _, weight in overall_values)
-    overall_mean = (sum(value * weight for value, weight in overall_values) / overall_weight
-                    if overall_weight else role_mean)
-    # One role-history observation is blended equally with the overall recent
-    # estimate; confidence increases continuously with same-role evidence.
-    role_confidence = role_weight / (role_weight + 1.0)
-    projected = role_confidence * role_mean + (1.0 - role_confidence) * overall_mean
-    return max(0.0, projected), {
-        "minutes_source": "same_role_blended", "same_role_games": len(role_values),
-        "same_role_weight": role_weight, "role_minutes_baseline": baseline,
-        "overall_recent_minutes": overall_mean,
-    }
-
-
 def project_opportunity_rate_v3(
     market: str, history: list[dict[str, Any]], opportunity_history: list[dict[str, Any]],
     *, games: dict[str, Any], player_id: str, before_event_time: str,
     pooled_prior_efficiency: float | None, shrinkage_strength: float,
     role_context: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Apply role-conditioned minutes and recency-weighted role efficiency."""
+    """Combine v2 opportunity minutes with recency-weighted role efficiency."""
     if market == "3PM":
         result = project_rolling_mean(market, history, {"projection_input_at": before_event_time})
         result["model_version"] = "opportunity-rate-v3"
@@ -252,13 +168,9 @@ def project_opportunity_rate_v3(
         role_prior = (build_role_efficiency_prior(games, market=market, role=role["role"],
                        before_event_time=before_event_time)
                       if role["role"] in {"starter", "bench"} else None)
-        minutes_context = (build_role_minutes_context(games, player_id=player_id, role=role["role"],
-                            before_event_time=before_event_time)
-                           if role["role"] in {"starter", "bench"} else None)
     else:
         role = dict(role_context["role"])
         role_prior = role_context.get("role_prior")
-        minutes_context = role_context.get("minutes_context")
     fallback_reason = None
     if role["evidence_games"] < ROLE_MIN_PLAYER_GAMES:
         fallback_reason = "fallback_insufficient_player_role_history"
@@ -268,7 +180,6 @@ def project_opportunity_rate_v3(
           or role_prior.get("prior_efficiency") is None):
         fallback_reason = "fallback_insufficient_role_pool"
     use_role = fallback_reason is None
-    role_known = role["role"] in {"starter", "bench"} and role["evidence_games"] >= ROLE_MIN_PLAYER_GAMES
     # Recency-weight the player's own rate history; opportunity minutes are
     # the exposure weights, not an unweighted average of game-level ratios.
     cutoff = _event_time(before_event_time)
@@ -300,16 +211,13 @@ def project_opportunity_rate_v3(
     else:
         efficiency = player_rate
         prior_strength = 0.0
-    minutes, minutes_metadata = _role_minutes_projection(
-        role["role"], minutes_context if role_known else None
-    )
-    if minutes is None:
-        clean_opportunities = [opp for _, opp in _clean_history(opportunity_history)]
-        if len(clean_opportunities) < 3:
-            return {"ok": False, "reason": "insufficient_opportunity_history",
-                    "market": market, "model_version": "opportunity-rate-v3", "calibrated": False}
-        minutes = sum(clean_opportunities) / len(clean_opportunities)
-        minutes_metadata = {"minutes_source": "v2_fallback"}
+    # Keep the v2 recent-opportunity mean. The role blend increased minutes
+    # MAE for both roles and increased starter underprojection in run 46556031747.
+    clean_opportunities = [opp for _, opp in _clean_history(opportunity_history)]
+    if len(clean_opportunities) < 3:
+        return {"ok": False, "reason": "insufficient_opportunity_history",
+                "market": market, "model_version": "opportunity-rate-v3", "calibrated": False}
+    minutes = sum(clean_opportunities) / len(clean_opportunities)
     result = {
         "ok": True, "sport": "nba", "market": market,
         "projected_value": max(0.0, minutes * efficiency),
@@ -326,7 +234,7 @@ def project_opportunity_rate_v3(
         "warnings": [],
     }
     result["role_metadata"] = {
-        **role, **minutes_metadata,
+        **role, "minutes_source": "v2_recent_opportunity",
         "prior_source": ("starter_prior" if role["role"] == "starter" else "bench_prior")
                         if use_role else "pooled_v2_fallback",
         "fallback_reason": fallback_reason,

@@ -1,5 +1,5 @@
 from betting_model.opportunity_rate_v3 import (
-    build_role_efficiency_prior, build_role_minutes_context,
+    build_role_efficiency_prior,
     classify_pregame_role, project_opportunity_rate_v3,
 )
 from betting_model.projection_engine import project_nba, project_rolling_mean
@@ -40,17 +40,6 @@ def test_role_prior_excludes_same_date_and_future_games():
     assert prior["prior_efficiency"] == pytest.approx(20 / 30)
 
 
-def test_role_minutes_context_excludes_same_date_and_future_games():
-    games = {str(i): _game(f"2026-11-{i:02d}", True, minutes="30") for i in range(1, 6)}
-    games["same"] = _game("2026-11-10", True, minutes="48")
-    games["future"] = _game("2026-12-01", True, minutes="48")
-    context = build_role_minutes_context(
-        games, player_id="p1", role="starter", before_event_time="2026-11-10T20:00:00Z"
-    )
-    assert len(context["role_minutes_history"]) == 5
-    assert all(row["actual"] == 30 for row in context["role_minutes_history"])
-
-
 def test_role_specific_prior_requires_minimum_pool_and_player_evidence():
     games = {}
     for i in range(1, 102):
@@ -71,30 +60,32 @@ def test_role_specific_prior_requires_minimum_pool_and_player_evidence():
     assert result["projected_value"] != pytest.approx(v2["projected_value"])
 
 
-def test_role_conditioned_minutes_blend_same_role_and_overall_recent_history():
+def test_known_role_uses_v2_opportunity_minutes_and_keeps_role_efficiency():
     role_context = {
         "role": {"role": "starter", "evidence_games": 5, "start_rate": 1.0},
         "role_prior": {"prior_efficiency": 0.7, "n_player_games": 150,
-                       "prior_strength": 0.0, "as_of": "2026-11-10T00:00:00+00:00"},
-        "minutes_context": {
-            "role_minutes_history": [
-                {"actual": 30, "weight": 1.0}, {"actual": 32, "weight": 1.0}
-            ],
-            "overall_minutes_history": [
-                {"actual": 15, "weight": 1.0}, {"actual": 16, "weight": 1.0}
-            ],
-            "role_minutes_baseline": 30.0,
-        },
+                       "prior_strength": 10.0, "as_of": "2026-11-10T00:00:00+00:00"},
     }
+    efficiency_history = [
+        {"actual": 10, "opportunity": 30, "event_time": "2026-08-12T00:00:00Z"},
+        {"actual": 20, "opportunity": 30, "event_time": "2026-11-09T00:00:00Z"},
+        {"actual": 25, "opportunity": 35, "event_time": "2026-11-09T01:00:00Z"},
+    ]
+    opportunity_history = [{"actual": 20, "opportunity": minutes} for minutes in (28, 36, 38)]
     result = project_opportunity_rate_v3(
-        "PTS", _history(), _history(), games={}, player_id="p1",
+        "PTS", efficiency_history, opportunity_history, games={}, player_id="p1",
         before_event_time="2026-11-10T00:00:00Z",
         pooled_prior_efficiency=0.5, shrinkage_strength=5,
         role_context=role_context,
     )
-    assert result["projected_opportunity"] > 16
-    assert result["projected_opportunity"] < 31
-    assert result["role_metadata"]["minutes_source"] == "same_role_blended"
+    v2 = project_nba("PTS", efficiency_history, opportunity_history=opportunity_history)
+    assert result["projected_opportunity"] == v2["projected_opportunity"] == 34
+    assert result["role_metadata"]["minutes_source"] == "v2_recent_opportunity"
+    assert result["role_metadata"]["prior_source"] == "starter_prior"
+    recent_weight = 0.5 ** (1 / 90)
+    expected_rate = (5 + 45 * recent_weight + 7) / (15 + 65 * recent_weight + 10)
+    assert result["projected_efficiency"] == pytest.approx(expected_rate)
+    assert result["projected_value"] == pytest.approx(34 * expected_rate)
 
 
 def test_unknown_role_falls_back_to_pooled_prior_and_v2_minutes():
@@ -106,21 +97,8 @@ def test_unknown_role_falls_back_to_pooled_prior_and_v2_minutes():
         pooled_prior_efficiency=0.5, shrinkage_strength=5,
     )
     assert result["role_metadata"]["prior_source"] == "pooled_v2_fallback"
-    assert result["role_metadata"]["minutes_source"] == "v2_fallback"
+    assert result["role_metadata"]["minutes_source"] == "v2_recent_opportunity"
     assert result["projected_opportunity"] == pytest.approx(20)
-
-
-def test_same_date_role_context_cannot_change_role_or_minutes():
-    games = {str(i): _game(f"2026-11-{i:02d}", True, minutes="30") for i in range(1, 6)}
-    baseline = build_role_minutes_context(
-        games, player_id="p1", role="starter", before_event_time="2026-11-10T00:00:00Z"
-    )
-    games["same-date"] = _game("2026-11-10", False, minutes="8")
-    changed = build_role_minutes_context(
-        games, player_id="p1", role="starter", before_event_time="2026-11-10T23:59:00Z"
-    )
-    assert len(changed["role_minutes_history"]) == len(baseline["role_minutes_history"])
-    assert changed["role_minutes_baseline"] == pytest.approx(baseline["role_minutes_baseline"])
 
 
 def test_v2_projection_fixture_is_unchanged():

@@ -23,6 +23,11 @@ SELECTIONS = {
     "3PM": (20, 20, 0.0),
 }
 ROLE_MARKETS = ("PTS", "REB", "AST", "PRA")
+STARTER_CLASS_LABELS = {
+    "starter": "Correctly Classified Starters",
+    "bench": "Misclassified Spot Starters",
+    "unknown": "Unclassified Starters",
+}
 
 
 def _minutes_rate_decomposition(projected_value, projected_minutes, actual_value, actual_minutes):
@@ -100,10 +105,7 @@ class _WalkForwardIndex:
         self.role_tags = defaultdict(lambda: deque(maxlen=ROLE_LOOKBACK))
         self.role_totals = defaultdict(lambda: [0.0, 0.0, 0])
         self.role_samples = defaultdict(list)
-        self.role_minutes_samples = defaultdict(list)
-        self.player_role_minutes = defaultdict(list)
         self.role_prior_cache = {}
-        self.role_minutes_baseline_cache = {}
         self.role_events = 0
 
     @staticmethod
@@ -165,11 +167,6 @@ class _WalkForwardIndex:
                     self.role_samples[(role, market)].append(
                         (self.records[self.role_cursor][0], pid, actual, opportunity, str(event_id))
                     )
-                minutes = _market_values("nba", "PTS", grouped[pid])[1]
-                if minutes is not None and minutes > 0:
-                    sample = (self.records[self.role_cursor][0], pid, minutes)
-                    self.role_minutes_samples[role].append(sample)
-                    self.player_role_minutes[(pid, role)].append(sample)
             self.role_cursor += 1
 
     def player_history(self, pid, market):
@@ -194,7 +191,6 @@ class _WalkForwardIndex:
             "as_of": _event_time(target_time).isoformat(),
         }
         prior = None
-        minutes_context = None
         if role in {"starter", "bench"}:
             cutoff = _event_time(target_time)
             cache_key = (cutoff.date(), role, market)
@@ -234,43 +230,7 @@ class _WalkForwardIndex:
                 }
             prior = self.role_prior_cache[cache_key]
 
-            def recency_rows(samples):
-                selected = []
-                for when, sample_pid, value in samples:
-                    age = (cutoff.date() - when.date()).days
-                    if 0 <= age <= RECENCY_WINDOW_DAYS:
-                        selected.append({"actual": value, "opportunity": 1.0,
-                                         "weight": 0.5 ** (age / RECENCY_HALF_LIFE_DAYS),
-                                         "event_time": when.isoformat()})
-                return selected
-            role_player_samples = self.player_role_minutes[(str(pid), role)]
-            overall_samples = [
-                (_event_time(row["event_time"]), str(pid), row["opportunity"])
-                for row in self.player_history(pid, "PTS")
-                if _event_time(row.get("event_time")) is not None
-                and _event_time(row["event_time"]).date() < cutoff.date()
-            ][-ROLE_LOOKBACK:]
-            baseline_key = (cutoff.date(), role)
-            if baseline_key not in self.role_minutes_baseline_cache:
-                baseline_rows = recency_rows(self.role_minutes_samples[role])
-                baseline_weight = sum(row["weight"] for row in baseline_rows)
-                baseline = (sum(row["actual"] * row["weight"] for row in baseline_rows) / baseline_weight
-                            if baseline_weight else None)
-                self.role_minutes_baseline_cache[baseline_key] = (baseline, baseline_weight)
-            baseline, baseline_weight = self.role_minutes_baseline_cache[baseline_key]
-            minutes_context = {
-                "role_minutes_history": recency_rows(role_player_samples)[-ROLE_LOOKBACK:],
-                "overall_minutes_history": [
-                    {"actual": value, "opportunity": 1.0,
-                     "weight": 0.5 ** (max(0, (cutoff.date() - when.date()).days) / RECENCY_HALF_LIFE_DAYS)}
-                    for when, _, value in overall_samples
-                    if (cutoff.date() - when.date()).days <= RECENCY_WINDOW_DAYS
-                ],
-                "role_minutes_baseline": baseline,
-                "role_minutes_baseline_games": baseline_weight,
-                "as_of": cutoff.isoformat(),
-            }
-        return {"role": role_info, "role_prior": prior, "minutes_context": minutes_context}
+        return {"role": role_info, "role_prior": prior}
 
 
 def run(archive, games_path):
@@ -320,6 +280,7 @@ def run(archive, games_path):
     })
     activation = defaultdict(Counter)
     decomposition = defaultdict(list)
+    starter_minutes = defaultdict(lambda: defaultdict(list))
     prior_audit = defaultdict(lambda: defaultdict(list))
 
     for target_time, event_id, pid, market, role_label, v2, actual, actual_minutes in targets:
@@ -357,11 +318,14 @@ def run(archive, games_path):
                 v3, result.get("projected_opportunity"), actual, actual_minutes,
             )
             if audit_v2 is not None and audit_v3 is not None:
-                decomposition[(market, role_label)].append({
+                minutes_row = {
                     "event_id": event_id,
                     **{f"v2_{key}": value for key, value in audit_v2.items()},
                     **{f"v3_{key}": value for key, value in audit_v3.items()},
-                })
+                }
+                decomposition[(market, role_label)].append(minutes_row)
+                if role_label == "Starter":
+                    starter_minutes[market][metadata["role"]].append(minutes_row)
 
             prior_values = {
                 "pooled_prior": index.league_prior(market),
@@ -471,8 +435,30 @@ def run(archive, games_path):
             for (market, role), counts in sorted(activation.items())
         ],
         "bias_decomposition": decomposition_rows,
+        "starter_minutes_audit": _starter_minutes_audit(starter_minutes),
         "prior_audit": prior_audit_rows,
     }
+
+
+def _starter_minutes_audit(starter_minutes):
+    rows = []
+    for market, groups in sorted(starter_minutes.items()):
+        market_count = sum(len(values) for values in groups.values())
+        for role, label in STARTER_CLASS_LABELS.items():
+            values = groups.get(role)
+            if not values:
+                continue
+            count = len(values)
+            row = {"market": market, "label": label, "forecasts": count}
+            for version in ("v2", "v3"):
+                bias_sum = sum(value[f"{version}_minutes_bias"] for value in values)
+                row[f"{version}_bias"] = bias_sum / count
+                row[f"{version}_mae"] = sum(
+                    value[f"{version}_minutes_abs_error"] for value in values
+                ) / count
+                row[f"{version}_bias_contribution"] = bias_sum / market_count
+            rows.append(row)
+    return rows
 
 
 def main():
@@ -510,7 +496,20 @@ def main():
         )
     lines += [
         "", "Minutes Effect + Rate Effect equals the observed actual-minus-v2 projection bias (symmetric two-factor decomposition).", "",
-        "## Prior / shrinkage audit", "",
+        "## Starter minutes by pregame classification", "",
+        "Bias is actual minus projected minutes. Each contribution equals its group's error sum divided by all audited starter rows for that market.", "",
+        "| Market | Pregame classification | Rows | v2 Bias | v3 Bias | v2 MAE | v3 MAE | v2 Bias Contribution | v3 Bias Contribution |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in report["starter_minutes_audit"]:
+        lines.append(
+            f'| {row["market"]} | {row["label"]} | {row["forecasts"]} | '
+            f'{fmt(row["v2_bias"])} | {fmt(row["v3_bias"])} | '
+            f'{fmt(row["v2_mae"])} | {fmt(row["v3_mae"])} | '
+            f'{fmt(row["v2_bias_contribution"])} | {fmt(row["v3_bias_contribution"])} |'
+        )
+    lines += [
+        "", "## Prior / shrinkage audit", "",
         "| Market | Actual Role | Rows | Mean Pooled Prior | Mean Starter Prior | Mean Bench Prior | Avg Prior Weight |",
         "|---|---|---:|---:|---:|---:|---:|",
     ]
