@@ -25,6 +25,36 @@ SELECTIONS = {
 ROLE_MARKETS = ("PTS", "REB", "AST", "PRA")
 
 
+def _minutes_rate_decomposition(projected_value, projected_minutes, actual_value, actual_minutes):
+    """Symmetric two-factor decomposition; minutes and rate effects sum to total bias."""
+    values = (projected_value, projected_minutes, actual_value, actual_minutes)
+    if any(value is None for value in values):
+        return None
+    projected_value, projected_minutes, actual_value, actual_minutes = map(float, values)
+    if projected_minutes <= 0 or actual_minutes <= 0:
+        return None
+    projected_rate = projected_value / projected_minutes
+    actual_rate = actual_value / actual_minutes
+    minutes_effect = (actual_minutes - projected_minutes) * (actual_rate + projected_rate) / 2
+    rate_effect = (actual_rate - projected_rate) * (actual_minutes + projected_minutes) / 2
+    return {
+        "projected_minutes": projected_minutes, "actual_minutes": actual_minutes,
+        "projected_rate": projected_rate, "actual_rate": actual_rate,
+        "minutes_bias": actual_minutes - projected_minutes,
+        "minutes_abs_error": abs(actual_minutes - projected_minutes),
+        "rate_bias": actual_rate - projected_rate,
+        "minutes_effect": minutes_effect, "rate_effect": rate_effect,
+    }
+
+
+def _prior_weight(shrinkage_strength, total_historical_opportunity, prior_efficiency):
+    """Fraction of the efficiency estimate's weight supplied by its prior."""
+    if prior_efficiency is None or total_historical_opportunity is None:
+        return None
+    denominator = float(total_historical_opportunity) + float(shrinkage_strength)
+    return float(shrinkage_strength) / denominator if denominator > 0 else None
+
+
 def _rows(path):
     uri = f"file:{quote(str(Path(path).resolve()))}?mode=ro"
     conn = sqlite3.connect(uri, uri=True)
@@ -208,6 +238,8 @@ def run(archive, games_path):
         "v2": [], "v3": [], "actual": [], "events": set(), "abs_diffs": []
     })
     activation = defaultdict(Counter)
+    decomposition = defaultdict(list)
+    prior_audit = defaultdict(lambda: defaultdict(list))
 
     for target_time, event_id, pid, market, role_label, v2, actual in targets:
         start = target_time.isoformat()
@@ -236,6 +268,36 @@ def run(archive, games_path):
             v3 = float(result["projected_value"])
             metadata = result["role_metadata"]
 
+            actual_minutes = _market_values("nba", "PTS", players)[1]
+            audit = _minutes_rate_decomposition(
+                v2.get("projected_value"), v2.get("projected_opportunity"),
+                actual, actual_minutes,
+            )
+            if audit is not None:
+                audit["event_id"] = event_id
+                decomposition[(market, role_label)].append(audit)
+
+            prior_values = {
+                "pooled_prior": index.league_prior(market),
+                "starter_prior": None,
+                "bench_prior": None,
+            }
+            for prior_role in ("starter", "bench"):
+                prior_actual, prior_opportunity, _ = index.role_totals[(prior_role, market)]
+                if prior_opportunity > 0:
+                    prior_values[f"{prior_role}_prior"] = prior_actual / prior_opportunity
+            for key, value in prior_values.items():
+                if value is not None:
+                    prior_audit[(market, role_label)][key].append(float(value))
+
+            weight = _prior_weight(
+                result.get("shrinkage_strength"),
+                result.get("total_historical_opportunity"),
+                result.get("prior_efficiency"),
+            )
+            if weight is not None:
+                prior_audit[(market, role_label)]["prior_weight"].append(weight)
+
         source = metadata.get("prior_source", "unknown")
         reason = metadata.get("fallback_reason")
         activation[(market, role_label)][reason or source] += 1
@@ -260,6 +322,34 @@ def run(archive, games_path):
             "forecasts": len(values["actual"]), "v2": v2_metrics, "v3": v3_metrics,
             "mean_abs_projection_diff": sum(values["abs_diffs"]) / len(values["abs_diffs"]),
         })
+
+    decomposition_rows = []
+    for (market, role), values in sorted(decomposition.items()):
+        def avg(key):
+            return sum(row[key] for row in values) / len(values)
+        decomposition_rows.append({
+            "market": market, "role": role,
+            "events": len({row["event_id"] for row in values}),
+            "forecasts": len(values),
+            "mean_projected_minutes": avg("projected_minutes"),
+            "mean_actual_minutes": avg("actual_minutes"),
+            "minutes_bias": avg("minutes_bias"),
+            "minutes_mae": avg("minutes_abs_error"),
+            "mean_projected_rate": avg("projected_rate"),
+            "mean_actual_rate": avg("actual_rate"),
+            "rate_bias": avg("rate_bias"),
+            "minutes_effect": avg("minutes_effect"),
+            "rate_effect": avg("rate_effect"),
+        })
+
+    prior_audit_rows = []
+    for (market, role), metrics in sorted(prior_audit.items()):
+        row = {"market": market, "role": role}
+        for key in ("pooled_prior", "starter_prior", "bench_prior", "prior_weight"):
+            values = metrics.get(key, [])
+            row[key] = sum(values) / len(values) if values else None
+            row[f"{key}_n"] = len(values)
+        prior_audit_rows.append(row)
 
     source_counts, reason_counts = Counter(), Counter()
     for counts in activation.values():
@@ -291,6 +381,8 @@ def run(archive, games_path):
             {"market": market, "role": role, "counts": dict(counts)}
             for (market, role), counts in sorted(activation.items())
         ],
+        "bias_decomposition": decomposition_rows,
+        "prior_audit": prior_audit_rows,
     }
 
 
@@ -303,7 +395,7 @@ def main():
     report = run(args.archive, args.games)
     lines = [
         "## opportunity-rate-v2 vs v3 — NBA point-in-time backtest", "",
-        "| Market | Role | Events | Forecasts | v2 Bias | v3 Bias | v2 MAE | v3 MAE | v2 RMSE | v3 RMSE | v2 Rel % | v3 Rel % | mean |v3-v2| |",
+        "| Market | Role | Events | Forecasts | v2 Bias | v3 Bias | v2 MAE | v3 MAE | v2 RMSE | v3 RMSE | v2 Rel % | v3 Rel % | Mean Abs Delta |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     fmt = lambda value: "N/A" if value is None else f"{value:.2f}"
@@ -314,6 +406,32 @@ def main():
             f'{fmt(v2[0])} | {fmt(v3[0])} | {fmt(v2[1])} | {fmt(v3[1])} | '
             f'{fmt(v2[2])} | {fmt(v3[2])} | {fmt(v2[3])} | {fmt(v3[3])} | '
             f'{fmt(row["mean_abs_projection_diff"])} |'
+        )
+    lines += [
+        "", "## Minutes vs. rate bias decomposition", "",
+        "| Market | Role | Events | Rows | Mean Projected Min | Mean Actual Min | Minutes Bias | Minutes MAE | Projected Rate/Min | Actual Rate/Min | Rate Bias | Minutes Effect | Rate Effect |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in report["bias_decomposition"]:
+        lines.append(
+            f'| {row["market"]} | {row["role"]} | {row["events"]} | {row["forecasts"]} | '
+            f'{fmt(row["mean_projected_minutes"])} | {fmt(row["mean_actual_minutes"])} | '
+            f'{fmt(row["minutes_bias"])} | {fmt(row["minutes_mae"])} | '
+            f'{fmt(row["mean_projected_rate"])} | {fmt(row["mean_actual_rate"])} | '
+            f'{fmt(row["rate_bias"])} | {fmt(row["minutes_effect"])} | {fmt(row["rate_effect"])} |'
+        )
+    lines += [
+        "", "Minutes Effect + Rate Effect equals the observed actual-minus-v2 projection bias (symmetric two-factor decomposition).", "",
+        "## Prior / shrinkage audit", "",
+        "| Market | Actual Role | Rows | Mean Pooled Prior | Mean Starter Prior | Mean Bench Prior | Avg Prior Weight |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for row in report["prior_audit"]:
+        weight = "N/A" if row["prior_weight"] is None else f'{row["prior_weight"] * 100:.1f}%'
+        lines.append(
+            f'| {row["market"]} | {row["role"]} | {row["prior_weight_n"]} | '
+            f'{fmt(row["pooled_prior"])} | {fmt(row["starter_prior"])} | '
+            f'{fmt(row["bench_prior"])} | {weight} |'
         )
     coverage = report["coverage"]
     lines += [
