@@ -1,0 +1,100 @@
+name: Backfill NBA Starter Tags
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: "Inclusive first game date (YYYY-MM-DD)"
+        required: true
+        default: "2026-10-01"
+        type: string
+      dry_run:
+        description: "Preview only; do not commit historical data"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backfill-nba-starter-tags-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out model code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check out historical-data branch
+        uses: actions/checkout@v4
+        with:
+          ref: historical-data
+          path: historical-data
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run additive NBA starter-tag backfill
+        id: backfill
+        env:
+          START_DATE: ${{ inputs.start_date }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--data-root historical-data/data --start-date "$START_DATE" --report-json "$RUNNER_TEMP/nba-starter-backfill.json")
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python scripts/backfill_nba_starter_tags.py "${args[@]}" | tee "$RUNNER_TEMP/nba-starter-backfill.md"
+          {
+            echo "summary<<EOF"
+            cat "$RUNNER_TEMP/nba-starter-backfill.md"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Write mobile-friendly job summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -s "$RUNNER_TEMP/nba-starter-backfill.md" ]; then
+            cat "$RUNNER_TEMP/nba-starter-backfill.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## NBA Starter-Tag Backfill" >> "$GITHUB_STEP_SUMMARY"
+            echo "Backfill did not produce a summary. Review the preceding logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit and push updated NBA games
+        if: inputs.dry_run == false && success()
+        working-directory: historical-data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("${{ runner.temp }}/nba-starter-backfill.json").read_text())
+          if report["patched"] < 1 or not report["data_written"]:
+              print("No game was patched; historical-data branch unchanged.")
+              raise SystemExit(0)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nba/games.json
+          if git diff --cached --quiet; then
+            echo "No staged historical-data changes; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Backfill missing NBA starter tags"
+          git push origin HEAD:historical-data
