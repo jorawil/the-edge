@@ -9,6 +9,8 @@ from collections import defaultdict
 from contextlib import closing
 from pathlib import Path
 
+from betting_model.features import _minutes
+from betting_model.opportunity_rate_v3 import PREGAME_MODEL_VERSION
 from scripts.run_opportunity_rate_v3_shadow import MARKETS, MODEL_VERSION
 
 
@@ -33,6 +35,8 @@ def _paired_rows(live_archive, shadow_archive):
                   )
             ), ranked AS (
                 SELECT s.event_id, s.player_id, s.market, r.actual_stat,
+                       date(s.event_start) AS event_date,
+                       s.projected_opportunity AS v3_minutes, v2.projected_opportunity AS v2_minutes,
                        v2.actual_stat AS live_actual, v2.projected_value AS v2, s.projected_value AS v3,
                        ROW_NUMBER() OVER (
                            PARTITION BY s.event_id, s.player_id, s.market
@@ -84,13 +88,109 @@ def _metrics(rows, version):
     )
 
 
+def _pregame_rows(shadow_archive):
+    with closing(sqlite3.connect(shadow_archive.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
+        conn.row_factory = sqlite3.Row
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'v3_pregame_revisions'").fetchone():
+            return {}, 0
+        latest = """
+            SELECT b.* FROM v3_pregame_revisions b
+            WHERE NOT EXISTS (
+                SELECT 1 FROM v3_pregame_revisions newer WHERE newer.event_id = b.event_id
+                  AND newer.lineup_captured_at > b.lineup_captured_at
+            )
+        """
+        excluded = conn.execute(f"SELECT COALESCE(SUM(out_count), 0) FROM ({latest})").fetchone()[0]
+        rows = conn.execute(f"""
+            WITH latest AS ({latest})
+            SELECT s.event_id, s.player_id, s.market, date(s.event_start) AS event_date,
+                   s.projected_value AS pregame, s.projected_opportunity AS pregame_minutes,
+                   r.actual_stat AS pregame_actual,
+                   json_extract(s.payload_json, '$.role_metadata.is_role_flip') AS is_role_flip,
+                   json_extract(s.payload_json, '$.role_metadata.pregame_expected_role') AS expected_role
+            FROM latest b JOIN forecast_snapshots s ON s.event_id = b.event_id
+              AND json_extract(s.payload_json, '$.lineup_captured_at') = b.lineup_captured_at
+            JOIN forecast_results r USING (snapshot_id)
+            WHERE s.sport = 'nba' AND s.model_version = ? AND r.game_status = 'final'
+              AND r.actual_stat IS NOT NULL AND julianday(s.projection_at) < julianday(s.event_start)
+              AND NOT EXISTS (
+                SELECT 1 FROM forecast_results n WHERE n.supersedes_result_id = r.result_id
+              )
+        """, (PREGAME_MODEL_VERSION,)).fetchall()
+    return {(row["event_id"], row["player_id"], row["market"], row["event_date"]): dict(row)
+            for row in rows}, excluded
+
+
+def _render_three_way(rows, shadow_archive, games, roles):
+    evening, excluded = _pregame_rows(shadow_archive)
+    lines = [
+        "## Three-way comparison", "",
+        "Each metric shows **morning v2 → morning v3 → latest pre-tip v3**.",
+        f"**OUT exclusions in latest lineup revisions:** {excluded}", "",
+    ]
+    minutes = defaultdict(set)
+    for event_id in {row["event_id"] for row in rows}:
+        for player in games.get(event_id, {}).get("players") or []:
+            if isinstance(player, dict) and player.get("dnp") is not True:
+                minutes[event_id, str(player.get("athlete_id"))].add(
+                    _minutes((player.get("stats") or {}).get("minutes"))
+                )
+    grouped = defaultdict(list)
+    for row in rows:
+        event_id, pid, market = row["event_id"], row["player_id"], row["market"]
+        pregame = evening.get((event_id, pid, market, row["event_date"]))
+        if pregame is None or any(
+            not math.isclose(row["actual_stat"], actual, rel_tol=0, abs_tol=1e-9)
+            for actual in (row["live_actual"], pregame["pregame_actual"])
+        ):
+            continue
+        actual_minutes = minutes[event_id, pid]
+        entry = {**dict(row), **pregame,
+                 "actual_minutes": next(iter(actual_minutes)) if len(actual_minutes) == 1 else None}
+        grouped["Overall", market].append(entry)
+        if role := roles.get((event_id, pid)):
+            grouped[role, market].append(entry)
+        if pregame["is_role_flip"]:
+            grouped["Role Flip", market].append(entry)
+            if pregame["expected_role"] == "starter":
+                grouped["Spot Starter", market].append(entry)
+
+    if not grouped:
+        return lines + ["No matching graded forecasts across all three versions yet.", ""]
+    for group in ("Overall", "Starter", "Bench", "Role Flip", "Spot Starter"):
+        lines += [
+            f"### {group}", "",
+            "| Market | N | Bias | MAE | RMSE | Minutes bias (N) |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for market in MARKETS:
+            matches = grouped[group, market]
+            if not matches:
+                lines.append(f"| {market} | 0 | — | — | — | — |")
+                continue
+            versions = ("v2", "v3", "pregame")
+            stats = list(zip(*(_metrics(matches, version)[:3] for version in versions)))
+            minutes_rows = [row for row in matches if row["actual_minutes"] is not None
+                            and all(row[f"{version}_minutes"] is not None for version in versions)]
+            minutes_bias = tuple(
+                sum(row["actual_minutes"] - row[f"{version}_minutes"] for row in minutes_rows)
+                / len(minutes_rows) if minutes_rows else None for version in versions
+            )
+            metrics = [" → ".join(map(_format, values)) for values in (*stats, minutes_bias)]
+            metrics[-1] += f" ({len(minutes_rows)})"
+            lines.append(f"| {market} | {len(matches)} | " + " | ".join(metrics) + " |")
+        lines.append("")
+    return lines
+
+
 def render(live_archive: Path, shadow_archive: Path, games_path: Path) -> str:
     lines = ["## NBA opportunity-rate-v3 shadow diagnostic", ""]
     if not live_archive.exists() or not shadow_archive.exists():
         return "\n".join(lines + ["Waiting for both the live and v3 shadow archives.", ""])
     rows = [row for row in _paired_rows(live_archive, shadow_archive) if row["market"] in MARKETS]
     if not rows:
-        return "\n".join(lines + ["No matching graded pregame forecasts yet.", ""])
+        return "\n".join(lines + ["No matching graded pregame forecasts yet.", ""]
+                         + _render_three_way([], shadow_archive, {}, {}))
 
     games = json.loads(games_path.read_text(encoding="utf-8"))["games"]
     roles = _actual_roles(games, {row["event_id"] for row in rows})
@@ -131,7 +231,7 @@ def render(live_archive: Path, shadow_archive: Path, games_path: Path) -> str:
                 ]
             lines.append(f"| {market} | {len(pairs)} | " + " | ".join(values) + " |")
         lines.append("")
-    return "\n".join(lines)
+    return "\n".join(lines + _render_three_way(rows, shadow_archive, games, roles))
 
 
 def _format(value):

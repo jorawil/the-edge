@@ -176,7 +176,7 @@ class _WalkForwardIndex:
         actual, opportunity = self.league_totals[market]
         return actual / opportunity if opportunity > 0 else None
 
-    def role_context(self, pid, market, target_time):
+    def role_context(self, pid, market, target_time, *, expected_role=None):
         tags = list(self.role_tags.get(str(pid), ()))
         if len(tags) < ROLE_MIN_PLAYER_GAMES:
             role = "unknown"
@@ -190,6 +190,7 @@ class _WalkForwardIndex:
             "classification": "inferred_from_prior_starter_tags",
             "as_of": _event_time(target_time).isoformat(),
         }
+        role = expected_role or role
         prior = None
         if role in {"starter", "bench"}:
             cutoff = _event_time(target_time)

@@ -108,3 +108,78 @@ jobs:
           done
           echo "::error::Could not publish the NBA pregame lineup archive after four attempts."
           exit 1
+
+  pregame-shadow:
+    needs: collect
+    if: github.ref == 'refs/heads/main' && inputs.dry_run != true
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: historical-data
+          path: historical-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests
+      - name: Update and publish only the v3 shadow archive
+        env:
+          SLATE_DATE: ${{ inputs.date }}
+          RUN_ID: ${{ github.run_id }}
+        shell: bash
+        working-directory: historical-data
+        run: |
+          STORED=forecasts/opportunity_rate_v3_shadow.sqlite.gz
+          ARCHIVE="$RUNNER_TEMP/opportunity_rate_v3_shadow.sqlite"
+          LINEUPS="$RUNNER_TEMP/nba_pregame_lineups.sqlite"
+          SUMMARY="$RUNNER_TEMP/nba_v3_pregame_summary.md"
+          args=(--archive "$ARCHIVE" --lineups "$LINEUPS" --data-root historical-data/data)
+          if [ -n "$SLATE_DATE" ]; then
+            args+=(--date "$SLATE_DATE")
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4; do
+            # Rebuild from the latest archive if the morning writer also
+            # changed the binary. This preserves its rows and result grades.
+            if git fetch origin historical-data; then
+              git reset --hard FETCH_HEAD
+              rm -f "$ARCHIVE" "$LINEUPS"
+              if [ -s "$STORED" ]; then
+                gzip -dc "$STORED" > "$ARCHIVE"
+              fi
+              if [ -s forecasts/nba_pregame_lineups.sqlite.gz ]; then
+                gzip -dc forecasts/nba_pregame_lineups.sqlite.gz > "$LINEUPS"
+              fi
+              (cd .. && python -m scripts.run_opportunity_rate_v3_pregame_shadow "${args[@]}") > "$SUMMARY"
+              if [ ! -s "$ARCHIVE" ] || { [ -s "$STORED" ] && gzip -dc "$STORED" | cmp -s - "$ARCHIVE"; }; then
+                cat "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+              mkdir -p forecasts
+              gzip -n -9 -c "$ARCHIVE" > "$STORED"
+              git add -f -- "$STORED"
+              git commit --only -m "Refresh NBA v3 pregame shadow forecasts ($RUN_ID)" -- "$STORED"
+              if git pull --rebase origin historical-data; then
+                if git push origin HEAD:historical-data; then
+                  cat "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"
+                  exit 0
+                fi
+              elif [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]; then
+                git rebase --abort
+              fi
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              sleep "$((attempt * 2))"
+            fi
+          done
+          echo "::error::Could not publish the NBA v3 pregame shadow archive after four attempts."
+          exit 1

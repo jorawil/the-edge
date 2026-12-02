@@ -11,7 +11,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from betting_model.forecast_archive import archive_forecast, connect
-from betting_model.opportunity_rate_v3 import project_opportunity_rate_v3
+from betting_model.opportunity_rate_v3 import PREGAME_MODEL_VERSION, project_opportunity_rate_v3
 
 from scripts.backtest_opportunity_rate_v3 import _WalkForwardIndex
 from scripts.generate_pregame_forecasts import (
@@ -39,22 +39,36 @@ def _observed_games(games, as_of):
     return observed
 
 
+def _migrate_shadow_unique_index(conn):
+    """Install the shared index inside the caller's write transaction."""
+    # Morning uses one key per date. Evening uses one per lineup capture.
+    conn.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS v3_shadow_revision_key
+        ON forecast_snapshots (
+            model_version, date(event_start), event_id, player_id, market,
+            COALESCE(CASE WHEN model_version = 'opportunity-rate-v3-pregame'
+                THEN json_extract(payload_json, '$.lineup_captured_at') END, '')
+        )
+    """)
+    conn.execute("DROP INDEX IF EXISTS v3_shadow_daily_key")
+    conn.execute("DROP INDEX IF EXISTS v3_shadow_morning_key")
+
+
 def _save_snapshots(archive, snapshots):
     if archive.exists():
         # Check ownership before the shared archive helper opens it for writing.
         with closing(sqlite3.connect(archive.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
             if conn.execute("""
                 SELECT 1 FROM forecast_snapshots
-                WHERE model_version != ? OR sport != 'nba' LIMIT 1
-            """, (MODEL_VERSION,)).fetchone():
+                WHERE model_version NOT IN (?, ?) OR sport != 'nba' LIMIT 1
+            """, (MODEL_VERSION, PREGAME_MODEL_VERSION)).fetchone():
                 raise ValueError("expected a dedicated NBA opportunity-rate-v3 archive")
 
     counts = Counter()
     with closing(connect(archive)) as conn:
-        conn.execute("""
-            CREATE UNIQUE INDEX IF NOT EXISTS v3_shadow_daily_key
-            ON forecast_snapshots (date(event_start), event_id, player_id, market)
-        """)
+        with conn:
+            conn.execute("BEGIN IMMEDIATE")
+            _migrate_shadow_unique_index(conn)
         for snapshot in snapshots:
             with conn:
                 # Serialize the existence check and append across local writers.
@@ -63,9 +77,9 @@ def _save_snapshots(archive, snapshots):
                 if conn.execute("""
                     SELECT 1 FROM forecast_snapshots
                     WHERE date(event_start) = date(?) AND event_id = ?
-                      AND player_id = ? AND market = ?
+                      AND player_id = ? AND market = ? AND model_version = ?
                 """, (event_start, snapshot["event_id"], snapshot["player_id"],
-                      snapshot["market"])).fetchone():
+                      snapshot["market"], MODEL_VERSION)).fetchone():
                     counts["duplicates"] += 1
                     continue
                 saved = archive_forecast(snapshot, archive, _connection=conn)
