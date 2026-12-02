@@ -6,9 +6,12 @@ before the target calendar date.
 """
 from __future__ import annotations
 
+from collections import defaultdict
+from datetime import timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
-from .features import _event_time, _market_values
+from .features import _event_time, _market_values, _minutes
 from .projection_engine import _clean_history, _finite_nonnegative, project_rolling_mean
 
 ROLE_MARKETS = {"PTS", "REB", "AST", "PRA"}
@@ -19,6 +22,49 @@ BENCH_RATE = 0.30
 ROLE_PRIOR_MIN_PLAYER_GAMES = 100
 RECENCY_HALF_LIFE_DAYS = 90
 RECENCY_WINDOW_DAYS = 365
+PREGAME_MODEL_VERSION = "opportunity-rate-v3-pregame"
+EASTERN = ZoneInfo("America/New_York")
+FLIP_WEIGHTS = {"confirmed_pregame": 0.75, "projected_depth_chart": 0.50}
+
+
+def is_prior_game_date(when, cutoff):
+    return (when.date() < cutoff.date()
+            and when.astimezone(EASTERN).date() < cutoff.astimezone(EASTERN).date())
+
+
+def build_role_minutes_baselines(games, before_event_time):
+    """Use the last 90 days of tagged, played regular-season minutes."""
+    cutoff = _event_time(before_event_time)
+    recent = cutoff - timedelta(days=90)
+    player = defaultdict(list)
+    league = defaultdict(list)
+    for event_id, game in games.items():
+        if not isinstance(game, dict) or game.get("season_type_id") != 2:
+            continue
+        when = _event_time(game.get("date_utc"))
+        if when is None or when < recent or not is_prior_game_date(when, cutoff):
+            continue
+        grouped = defaultdict(set)
+        for row in game.get("players") or []:
+            if isinstance(row, dict) and row.get("dnp") is not True and row.get("athlete_id") is not None:
+                minutes = _minutes((row.get("stats") or {}).get("minutes"))
+                tag = row.get("starter")
+                grouped[str(row["athlete_id"])].add((tag if type(tag) is bool else None, minutes))
+        for pid, observations in grouped.items():
+            if len(observations) != 1:
+                continue
+            tag, minutes = next(iter(observations))
+            if tag is None or minutes is None or minutes <= 0:
+                continue
+            role = "starter" if tag else "bench"
+            player[pid, role].append((when, str(event_id), minutes))
+            league[role].append(minutes)
+    return (
+        {key: sum(row[2] for row in sorted(values)[-5:]) / min(len(values), 5)
+         for key, values in player.items() if len(values) >= 3},
+        {role: sum(values) / len(values) for role, values in league.items()},
+    )
+
 
 
 def _decay_weight(when, cutoff):
@@ -152,27 +198,72 @@ def project_opportunity_rate_v3(
     *, games: dict[str, Any], player_id: str, before_event_time: str,
     pooled_prior_efficiency: float | None, shrinkage_strength: float,
     role_context: dict[str, Any] | None = None,
+    pregame_expected_role: str | None = None,
+    pregame_injury_status: str | None = None,
+    role_confidence: str | None = None,
+    role_minutes_baselines: tuple[dict, dict] | None = None,
 ) -> dict[str, Any]:
     """Combine v2 opportunity minutes with recency-weighted role efficiency."""
+    override = any(value is not None for value in (
+        pregame_expected_role, pregame_injury_status, role_confidence,
+    ))
+    excluded = pregame_injury_status == "OUT" or pregame_expected_role == "out"
+    metadata = {
+        "is_role_flip": False, "pregame_role_source": role_confidence,
+        "pregame_availability_status": "OUT" if excluded else pregame_injury_status,
+        "pregame_expected_role": "out" if excluded else pregame_expected_role,
+    }
+    if excluded:
+        return {"ok": False, "reason": "pregame_unavailable", "market": market,
+                "model_version": PREGAME_MODEL_VERSION, "availability_status": "OUT",
+                "role_metadata": metadata, "calibrated": False}
+
+    cutoff = _event_time(before_event_time)
+    if override:
+        def prior_row(row):
+            when = _event_time(row.get("event_time"))
+            return when is not None and is_prior_game_date(when, cutoff)
+
+        history = [row for row in history if prior_row(row)]
+        opportunity_history = [row for row in opportunity_history if prior_row(row)]
     if market == "3PM":
         result = project_rolling_mean(market, history, {"projection_input_at": before_event_time})
         result["model_version"] = "opportunity-rate-v3"
         result["role_metadata"] = {"role": "not_applied", "classification": "pooled_v2_rolling_mean",
             "prior_source": "pooled_3pm", "fallback_reason": "pooled_3pm",
             "minutes_source": "not_applicable"}
+        if override:
+            result["role_metadata"].update(metadata)
         return result
     if market not in ROLE_MARKETS:
         raise ValueError("v3 role priors support PTS, REB, AST and PRA only")
+    explicit_role = pregame_expected_role in {"starter", "bench"}
+    if override and role_context is None:
+        games = {
+            event_id: game for event_id, game in games.items()
+            if isinstance(game, dict) and (when := _event_time(game.get("date_utc"))) is not None
+            and is_prior_game_date(when, cutoff)
+        }
     if role_context is None:
         role = classify_pregame_role(games, player_id=player_id, before_event_time=before_event_time)
-        role_prior = (build_role_efficiency_prior(games, market=market, role=role["role"],
+        prior_role = pregame_expected_role if explicit_role else role["role"]
+        role_prior = (build_role_efficiency_prior(games, market=market, role=prior_role,
                        before_event_time=before_event_time)
-                      if role["role"] in {"starter", "bench"} else None)
+                      if prior_role in {"starter", "bench"} else None)
     else:
         role = dict(role_context["role"])
         role_prior = role_context.get("role_prior")
+        if explicit_role and (role_prior is None or role_prior.get("role") != pregame_expected_role):
+            role_prior = build_role_efficiency_prior(
+                games, market=market, role=pregame_expected_role, before_event_time=before_event_time,
+            )
+    historical_role = role["role"]
+    if explicit_role:
+        metadata["historical_role"] = historical_role
+        metadata["is_role_flip"] = historical_role in {"starter", "bench"} and historical_role != pregame_expected_role
+        role["role"] = pregame_expected_role
     fallback_reason = None
-    if role["evidence_games"] < ROLE_MIN_PLAYER_GAMES:
+    if not explicit_role and role["evidence_games"] < ROLE_MIN_PLAYER_GAMES:
         fallback_reason = "fallback_insufficient_player_role_history"
     elif role["role"] == "unknown":
         fallback_reason = "fallback_ambiguous_role"
@@ -182,7 +273,6 @@ def project_opportunity_rate_v3(
     use_role = fallback_reason is None
     # Recency-weight the player's own rate history; opportunity minutes are
     # the exposure weights, not an unweighted average of game-level ratios.
-    cutoff = _event_time(before_event_time)
     weighted_history = []
     for row in history:
         when = _event_time(row.get("event_time"))
@@ -218,6 +308,20 @@ def project_opportunity_rate_v3(
         return {"ok": False, "reason": "insufficient_opportunity_history",
                 "market": market, "model_version": "opportunity-rate-v3", "calibrated": False}
     minutes = sum(clean_opportunities) / len(clean_opportunities)
+    minutes_source = "v2_recent_opportunity"
+    if metadata["is_role_flip"]:
+        own, league = (role_minutes_baselines if role_minutes_baselines is not None
+                       else build_role_minutes_baselines(games, before_event_time))
+        target = own.get((str(player_id), pregame_expected_role))
+        source = "player_target_role"
+        if target is None:
+            target = league.get(pregame_expected_role)
+            source = "league_target_role"
+        if target is not None:
+            weight = FLIP_WEIGHTS.get(role_confidence, FLIP_WEIGHTS["projected_depth_chart"])
+            minutes = (1 - weight) * minutes + weight * target
+            minutes_source = source
+            metadata.update(minutes_blend_weight=weight, target_role_minutes=target)
     result = {
         "ok": True, "sport": "nba", "market": market,
         "projected_value": max(0.0, minutes * efficiency),
@@ -234,7 +338,7 @@ def project_opportunity_rate_v3(
         "warnings": [],
     }
     result["role_metadata"] = {
-        **role, "minutes_source": "v2_recent_opportunity",
+        **role, "minutes_source": minutes_source,
         "prior_source": ("starter_prior" if role["role"] == "starter" else "bench_prior")
                         if use_role else "pooled_v2_fallback",
         "fallback_reason": fallback_reason,
@@ -243,6 +347,9 @@ def project_opportunity_rate_v3(
         "efficiency_history_effective_minutes": player_effective_minutes,
         "prior_effective_minutes": prior_strength,
     }
+    if override:
+        result["role_metadata"].update(metadata)
+        result["availability_status"] = pregame_injury_status
     if not use_role:
         result["warnings"].append(f"{fallback_reason}; pooled v2 prior used")
     if market == "PRA":

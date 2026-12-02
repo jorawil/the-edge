@@ -11,7 +11,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from betting_model.forecast_archive import archive_forecast, connect
-from betting_model.opportunity_rate_v3 import project_opportunity_rate_v3
+from betting_model.opportunity_rate_v3 import PREGAME_MODEL_VERSION, project_opportunity_rate_v3
 
 from scripts.backtest_opportunity_rate_v3 import _WalkForwardIndex
 from scripts.generate_pregame_forecasts import (
@@ -45,15 +45,16 @@ def _save_snapshots(archive, snapshots):
         with closing(sqlite3.connect(archive.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
             if conn.execute("""
                 SELECT 1 FROM forecast_snapshots
-                WHERE model_version != ? OR sport != 'nba' LIMIT 1
-            """, (MODEL_VERSION,)).fetchone():
+                WHERE model_version NOT IN (?, ?) OR sport != 'nba' LIMIT 1
+            """, (MODEL_VERSION, PREGAME_MODEL_VERSION)).fetchone():
                 raise ValueError("expected a dedicated NBA opportunity-rate-v3 archive")
 
     counts = Counter()
     with closing(connect(archive)) as conn:
         conn.execute("""
-            CREATE UNIQUE INDEX IF NOT EXISTS v3_shadow_daily_key
+            CREATE UNIQUE INDEX IF NOT EXISTS v3_shadow_morning_key
             ON forecast_snapshots (date(event_start), event_id, player_id, market)
+            WHERE model_version = 'opportunity-rate-v3'
         """)
         for snapshot in snapshots:
             with conn:
@@ -63,9 +64,9 @@ def _save_snapshots(archive, snapshots):
                 if conn.execute("""
                     SELECT 1 FROM forecast_snapshots
                     WHERE date(event_start) = date(?) AND event_id = ?
-                      AND player_id = ? AND market = ?
+                      AND player_id = ? AND market = ? AND model_version = ?
                 """, (event_start, snapshot["event_id"], snapshot["player_id"],
-                      snapshot["market"])).fetchone():
+                      snapshot["market"], MODEL_VERSION)).fetchone():
                     counts["duplicates"] += 1
                     continue
                 saved = archive_forecast(snapshot, archive, _connection=conn)
