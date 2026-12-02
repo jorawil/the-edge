@@ -1,0 +1,110 @@
+name: Collect NBA Pregame Lineups
+
+on:
+  schedule:
+    - cron: '30 17,18,19 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Eastern slate date (YYYY-MM-DD, defaults to today)
+        type: string
+        required: false
+      dry_run:
+        description: Print the slate summary without writing the archive
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nba-pregame-lineups
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' || inputs.dry_run == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out collector
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out historical data
+        if: inputs.dry_run != true
+        uses: actions/checkout@v4
+        with:
+          ref: historical-data
+          path: historical-data
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Capture ESPN snapshots and write the job summary
+        env:
+          SLATE_DATE: ${{ inputs.date }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          ARCHIVE="$RUNNER_TEMP/nba_pregame_lineups.sqlite"
+          STORED=historical-data/forecasts/nba_pregame_lineups.sqlite.gz
+          args=(--archive "$ARCHIVE" --probe-nba-cdn)
+          if [ -n "$SLATE_DATE" ]; then
+            args+=(--date "$SLATE_DATE")
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          elif [ -s "$STORED" ]; then
+            gzip -dc "$STORED" > "$ARCHIVE"
+          fi
+
+          python scripts/collect_nba_pregame_lineups.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+          if [ "$DRY_RUN" = "true" ] || [ ! -s "$ARCHIVE" ]; then
+            exit 0
+          fi
+          if [ -s "$STORED" ] && gzip -dc "$STORED" | cmp -s - "$ARCHIVE"; then
+            exit 0
+          fi
+          gzip -n -9 -c "$ARCHIVE" > "$RUNNER_TEMP/nba_pregame_lineups.sqlite.gz"
+          mkdir -p historical-data/forecasts
+          mv "$RUNNER_TEMP/nba_pregame_lineups.sqlite.gz" "$STORED"
+      - name: Publish only the NBA pregame lineup archive
+        if: inputs.dry_run != true
+        env:
+          RUN_ID: ${{ github.run_id }}
+        working-directory: historical-data
+        shell: bash
+        run: |
+          ARCHIVE=forecasts/nba_pregame_lineups.sqlite.gz
+          if [ ! -s "$ARCHIVE" ]; then
+            exit 0
+          fi
+          git add -f -- "$ARCHIVE"
+          if git diff --cached --quiet -- "$ARCHIVE"; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --only -m "Refresh NBA pregame lineup archive ($RUN_ID)" -- "$ARCHIVE"
+
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin historical-data; then
+              if git push origin HEAD:historical-data; then
+                exit 0
+              fi
+            elif [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]; then
+              git rebase --abort
+              echo "::error::Could not rebase the NBA pregame lineup archive onto historical-data."
+              exit 1
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              sleep "$((attempt * 2))"
+            fi
+          done
+          echo "::error::Could not publish the NBA pregame lineup archive after four attempts."
+          exit 1
