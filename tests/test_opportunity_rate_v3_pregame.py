@@ -116,7 +116,10 @@ def test_established_starter_minutes_and_no_same_date_leakage():
                    role_confidence="projected_depth_chart") == clean
 
 
-def test_evening_revisions_grade_and_compare_without_overwriting_morning(tmp_path, modules, monkeypatch):
+@pytest.mark.parametrize("legacy_index", ["v3_shadow_daily_key", "v3_shadow_morning_key"])
+def test_evening_revisions_grade_and_compare_without_overwriting_morning(
+    tmp_path, modules, monkeypatch, legacy_index,
+):
     runner, morning, collector, diagnostic = modules
     now = NOW
     monkeypatch.setattr(runner, "_utc_now", lambda: now)
@@ -132,48 +135,83 @@ def test_evening_revisions_grade_and_compare_without_overwriting_morning(tmp_pat
         return forecast_archive.archive_forecast({
             "sport": "nba", "event_id": "event", "event_start": TIP.isoformat(),
             "player_id": pid, "market": "PTS", "n_history": 7, "n_opportunity": 5,
-            "projected_value": 8, "projected_opportunity": 16, "source": "test",
+            "projected_value": 9 if version == "opportunity-rate-v2" else 8,
+            "projected_opportunity": 16, "source": "test",
             "model_version": version, "projection_at": now.isoformat(),
         }, path)
 
-    # Exercise migration from the pre-Phase-2 unique index.
-    assert snapshot("1", archive, morning.MODEL_VERSION)["ok"]
-    assert snapshot("1", live, "opportunity-rate-v2")["ok"]
+    for pid in ("1", "2"):
+        assert snapshot(pid, archive, morning.MODEL_VERSION)["ok"]
+        assert snapshot(pid, live, "opportunity-rate-v2")["ok"]
+    predicate = "WHERE model_version = 'opportunity-rate-v3'" if legacy_index.endswith("morning_key") else ""
     with sqlite3.connect(archive) as conn:
-        conn.execute("CREATE UNIQUE INDEX v3_shadow_daily_key "
-                     "ON forecast_snapshots (date(event_start), event_id, player_id, market)")
+        conn.execute(f"CREATE UNIQUE INDEX {legacy_index} "
+                     f"ON forecast_snapshots (date(event_start), event_id, player_id, market) {predicate}")
 
-    def lineup(captured, injury):
+    def morning_rows():
+        with sqlite3.connect(archive) as conn:
+            return json.dumps(conn.execute("""
+                SELECT * FROM forecast_snapshots WHERE model_version = ? ORDER BY snapshot_id
+            """, (morning.MODEL_VERSION,)).fetchall()).encode()
+
+    original_morning = morning_rows()
+
+    def lineup(captured, injury, confidence):
         return [collector.SnapshotRow(
             captured.isoformat(), DAY.isoformat(), "event", TIP.isoformat(), team, pid, name,
-            status, "", role, "confirmed_pregame", "ESPN", True, captured.isoformat(),
+            status, "", role, confidence, "ESPN", True, captured.isoformat(),
         ) for team, pid, name, status, role in (
             ("IND", "1", "Spot Starter", "ACTIVE", "starter"),
             ("CHI", "2", "Veteran", injury, "starter"),
         )]
 
-    collector.append_snapshots(lineups, lineup(now, "ACTIVE"))
+    collector.append_snapshots(lineups, lineup(now, "ACTIVE", "projected_depth_chart"))
     assert runner.generate(tmp_path, archive, lineups, DAY)[0][1] == 10
+    assert morning_rows() == original_morning
+    now += timedelta(minutes=1)
     assert runner.generate(tmp_path, archive, lineups, DAY) == []
     now += timedelta(minutes=20)
-    collector.append_snapshots(lineups, lineup(now, "OUT"))
+    collector.append_snapshots(lineups, lineup(now, "OUT", "confirmed_pregame"))
     assert runner.generate(tmp_path, archive, lineups, DAY)[0][1:] == (
         5, ["Spot Starter (bench → starter)"], ["Veteran"],
     )
     assert morning._save_snapshots(archive, [{
         "event_id": "event", "event_start": TIP.isoformat(), "player_id": "1", "market": "PTS",
     }])["duplicates"] == 1
+    latest_capture = now.isoformat()
+    now += timedelta(minutes=1)
+    assert runner.generate(tmp_path, archive, lineups, DAY) == []
+    assert morning_rows() == original_morning
 
     packed = gzip.compress(archive.read_bytes())
     archive.write_bytes(gzip.decompress(packed))
     with sqlite3.connect(archive) as conn:
         assert dict(conn.execute("SELECT model_version, COUNT(*) FROM forecast_snapshots GROUP BY 1")) == {
-            morning.MODEL_VERSION: 1, PREGAME_MODEL_VERSION: 15,
+            morning.MODEL_VERSION: 2, PREGAME_MODEL_VERSION: 15,
         }
         assert conn.execute("""
             SELECT COUNT(*) FROM forecast_snapshots WHERE player_id = '2'
             AND json_extract(payload_json, '$.lineup_captured_at') = ?
-        """, (now.isoformat(),)).fetchone()[0] == 0
+        """, (latest_capture,)).fetchone()[0] == 0
+        indexes = {row[1] for row in conn.execute("PRAGMA index_list(forecast_snapshots)")}
+        assert "v3_shadow_revision_key" in indexes
+        assert legacy_index not in indexes
+        # Bypass the runner and the observation key, as a separate writer could.
+        columns = [row[1] for row in conn.execute("PRAGMA table_info(forecast_snapshots)")
+                   if row[1] not in {"snapshot_id", "observation_key"}]
+        for model in (morning.MODEL_VERSION, PREGAME_MODEL_VERSION):
+            with pytest.raises(sqlite3.IntegrityError, match="v3_shadow_revision_key"):
+                conn.execute(f"""
+                    INSERT INTO forecast_snapshots (snapshot_id, observation_key, {', '.join(columns)})
+                    SELECT 'duplicate', 'distinct-observation-key', {', '.join(columns)}
+                    FROM forecast_snapshots WHERE model_version = ? LIMIT 1
+                """, (model,))
+        old, latest = [row[0] for row in conn.execute("""
+            SELECT projected_value FROM forecast_snapshots
+            WHERE model_version = ? AND player_id = '1' AND market = 'PTS'
+            ORDER BY projection_at
+        """, (PREGAME_MODEL_VERSION,))]
+        assert old != latest
     now = TIP + timedelta(hours=3)
     assert runner.generate(tmp_path, archive, lineups, DAY) == []
     games["event"] = game(TIP, [player("1", True, 32, 24), player("2", True, 30, 20)])
@@ -187,10 +225,17 @@ def test_evening_revisions_grade_and_compare_without_overwriting_morning(tmp_pat
             return now
 
     monkeypatch.setattr(grade_module, "datetime", Clock)
-    assert runner.grade(archive, tmp_path)["graded"] == 16
-    assert runner.grade(live, tmp_path)["graded"] == 1
+    assert runner.grade(archive, tmp_path)["graded"] == 17
+    assert runner.grade(archive, tmp_path)["graded"] == 0
+    assert runner.grade(live, tmp_path)["graded"] == 2
+    assert morning_rows() == original_morning
     report = diagnostic.render(live, archive, games_path)
     assert "Three-way comparison" in report
     assert "OUT exclusions in latest lineup revisions:** 1" in report
     assert "### Role Flip" in report and "### Spot Starter" in report
-    assert "16.00 → 16.00 → 5.43 (1)" in report
+    paired, three_way = report.split("## Three-way comparison")
+    assert "| PTS | 2 |" in paired.split("### Starter")[0]
+    overall = three_way.split("### Starter")[0]
+    point_rows = [line for line in overall.splitlines() if line.startswith("| PTS |")]
+    expected = f"15.00 → 16.00 → {24 - latest:.2f}"
+    assert point_rows == [f"| PTS | 1 | {expected} | {expected} | {expected} | 16.00 → 16.00 → 5.43 (1) |"]

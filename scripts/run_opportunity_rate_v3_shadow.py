@@ -39,6 +39,21 @@ def _observed_games(games, as_of):
     return observed
 
 
+def _migrate_shadow_unique_index(conn):
+    """Install the shared index inside the caller's write transaction."""
+    # Morning uses one key per date. Evening uses one per lineup capture.
+    conn.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS v3_shadow_revision_key
+        ON forecast_snapshots (
+            model_version, date(event_start), event_id, player_id, market,
+            COALESCE(CASE WHEN model_version = 'opportunity-rate-v3-pregame'
+                THEN json_extract(payload_json, '$.lineup_captured_at') END, '')
+        )
+    """)
+    conn.execute("DROP INDEX IF EXISTS v3_shadow_daily_key")
+    conn.execute("DROP INDEX IF EXISTS v3_shadow_morning_key")
+
+
 def _save_snapshots(archive, snapshots):
     if archive.exists():
         # Check ownership before the shared archive helper opens it for writing.
@@ -51,11 +66,9 @@ def _save_snapshots(archive, snapshots):
 
     counts = Counter()
     with closing(connect(archive)) as conn:
-        conn.execute("""
-            CREATE UNIQUE INDEX IF NOT EXISTS v3_shadow_morning_key
-            ON forecast_snapshots (date(event_start), event_id, player_id, market)
-            WHERE model_version = 'opportunity-rate-v3'
-        """)
+        with conn:
+            conn.execute("BEGIN IMMEDIATE")
+            _migrate_shadow_unique_index(conn)
         for snapshot in snapshots:
             with conn:
                 # Serialize the existence check and append across local writers.

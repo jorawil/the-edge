@@ -17,7 +17,8 @@ from scripts.collect_nba_pregame_lineups import ESPN, fetch_json, is_pregame, sl
 from scripts.generate_pregame_forecasts import _season_type_id
 from scripts.grade_forecast_archive import grade
 from scripts.run_opportunity_rate_v3_shadow import (
-    EASTERN, MARKETS, MODEL_VERSION, _aware_time, _load_games, _observed_games, _utc_now,
+    EASTERN, MARKETS, MODEL_VERSION, _aware_time, _load_games, _migrate_shadow_unique_index,
+    _observed_games, _utc_now,
 )
 
 
@@ -78,14 +79,7 @@ def _save_event(path, event_id, start, captured_at, snapshots, out_count):
     with closing(connect(path)) as conn:
         with conn:
             conn.execute("BEGIN IMMEDIATE")
-            # The former index disallowed multiple model versions and revisions.
-            # Preserve its original uniqueness rule for the morning version.
-            conn.execute("DROP INDEX IF EXISTS v3_shadow_daily_key")
-            conn.execute("""
-                CREATE UNIQUE INDEX IF NOT EXISTS v3_shadow_morning_key
-                ON forecast_snapshots (date(event_start), event_id, player_id, market)
-                WHERE model_version = 'opportunity-rate-v3'
-            """)
+            _migrate_shadow_unique_index(conn)
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS v3_pregame_revisions (
                     event_id TEXT NOT NULL,
