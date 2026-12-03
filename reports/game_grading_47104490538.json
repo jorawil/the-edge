@@ -1,0 +1,33 @@
+{
+  "run_id": "47104490538",
+  "graded_at": "2026-12-03T12:38:36.531071+00:00",
+  "newly_graded_total": 11,
+  "sports": {
+    "nba": {
+      "newly_graded": 11,
+      "cumulative": {
+        "graded_games": 36,
+        "margin_mae": 10.285138888888888,
+        "margin_rmse": 11.941637053929322,
+        "total_mae": 13.998888888888889,
+        "total_rmse": 16.90931259362393,
+        "winner_accuracy_pct": 50.0,
+        "brier_score": 0.2932854149689709,
+        "log_loss": 0.794724147299057
+      }
+    },
+    "nfl": {
+      "newly_graded": 0,
+      "cumulative": {
+        "graded_games": 5,
+        "margin_mae": 11.968399999999999,
+        "margin_rmse": 14.90839419924225,
+        "total_mae": 7.828999999999999,
+        "total_rmse": 10.063376958059358,
+        "winner_accuracy_pct": 60.0,
+        "brier_score": 0.20508289008262376,
+        "log_loss": 0.5978755477109926
+      }
+    }
+  }
+}

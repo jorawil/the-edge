@@ -1,0 +1,31 @@
+[
+ {
+  "sport": "nba",
+  "events_in_window": 14,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 11,
+  "already_covered": 0,
+  "added": 11,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401910086",
+    "name": "Washington Wizards at Miami Heat",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910087",
+    "name": "Cleveland Cavaliers at Chicago Bulls",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910089",
+    "name": "Utah Jazz at Portland Trail Blazers",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
