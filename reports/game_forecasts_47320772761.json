@@ -1,0 +1,22 @@
+{
+  "run_id": "47320772761",
+  "generated_at": "2026-12-04T11:14:04.797906+00:00",
+  "model_version": "game-outcomes-v1",
+  "source": "ESPN scoreboard + historical-data games.json",
+  "external_odds_calls": 0,
+  "sports": {
+    "nba": {
+      "scheduled": 29,
+      "archived": 0,
+      "skipped_existing": 26,
+      "skipped_invalid": 3
+    },
+    "nfl": {
+      "scheduled": 14,
+      "archived": 0,
+      "skipped_existing": 14,
+      "skipped_invalid": 0
+    }
+  },
+  "forecasts": []
+}
