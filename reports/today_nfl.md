@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-05 ET
 
-Generated: 2026-12-05 01:27 PM ET
+Generated: 2026-12-05 05:00 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 
 ## Fair game lines (today + next 6 days)
