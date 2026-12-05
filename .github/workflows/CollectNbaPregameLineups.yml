@@ -2,8 +2,12 @@ name: Collect NBA Pregame Lineups
 
 on:
   schedule:
-    - cron: '30 17,18,19 * * *'
-      timezone: America/New_York
+    - cron: '17 16 * * *'
+      timezone: "America/New_York"
+    - cron: '17 17 * * *'
+      timezone: "America/New_York"
+    - cron: '17 18 * * *'
+      timezone: "America/New_York"
   workflow_dispatch:
     inputs:
       date:
