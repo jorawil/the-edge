@@ -31,11 +31,6 @@ def calibrator(games,sport,start):
   if t.tzinfo is None or t>=start:continue
   p=project_game(f,calibrator=fit_win_calibrator(prior,sport));prior.append({"projected_margin":p["projected_margin"],"home_win":f["actual_margin"]>0})
  return fit_win_calibrator(prior,sport)
-def exists(db,sport,eid):
- if not Path(db).exists():return False
- with sqlite3.connect(db) as c:
-  if not c.execute("SELECT 1 FROM sqlite_master WHERE name='game_forecasts'").fetchone():return False
-  return c.execute("SELECT 1 FROM game_forecasts WHERE sport=? AND event_id=? AND model_version=?",(sport,eid,MODEL_VERSION)).fetchone() is not None
 def generate(data_root,archive,run_id="local",days_ahead=7,now=None,fetcher=get):
  now=now or datetime.now(timezone.utc)
  if now.tzinfo is None:raise ValueError("now must be timezone-aware")
@@ -50,7 +45,8 @@ def generate(data_root,archive,run_id="local",days_ahead=7,now=None,fetcher=get)
     start=datetime.fromisoformat(m["scheduled_start_utc"].replace("Z","+00:00"))
     if start.tzinfo is None or start<=now:continue
     counts["scheduled"]+=1
-    if exists(archive,sport,m["event_id"]):counts["skipped_existing"]+=1;continue
+    # Forecasts are immutable snapshots: append one per daily run, even when
+    # this event already has earlier game-outcomes-v1 forecasts.
     # Strict date cutoff avoids using same-day box scores of uncertain kickoff order.
     prior=[]
     for g in games:
