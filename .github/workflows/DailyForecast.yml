@@ -9,6 +9,7 @@ on:
       - "scripts/grade_forecast_archive.py"
       - "scripts/validate_forecast_distributions.py"
       - "scripts/generate_game_outcomes.py"
+      - "scripts/export_daily_reports.py"
       - "scripts/grade_game_outcomes.py"
       - "betting_model/forecast_validation.py"
       - "betting_model/forecast_archive.py"
@@ -179,20 +180,21 @@ jobs:
           gzip -n -9 -c "$ARCHIVE" > "$RUNNER_TEMP/opportunity_rate_v3_shadow.sqlite.gz"
           mkdir -p historical-data/forecasts
           mv "$RUNNER_TEMP/opportunity_rate_v3_shadow.sqlite.gz" "$STORED"
-      - name: Publish only the v3 shadow archive
+      - name: Publish v3 shadow archive and daily mobile reports
         env:
           RUN_ID: ${{ github.run_id }}
         working-directory: historical-data
         shell: bash
         run: |
           ARCHIVE=forecasts/opportunity_rate_v3_shadow.sqlite.gz
-          git add -f -- "$ARCHIVE"
-          if git diff --cached --quiet -- "$ARCHIVE"; then
+          python ../scripts/export_daily_reports.py --root .
+          git add -f -- "$ARCHIVE" reports/today_nba.md reports/today_nfl.md
+          if git diff --cached --quiet -- "$ARCHIVE" reports/today_nba.md reports/today_nfl.md; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --only -m "Refresh NBA v3 shadow forecast archive ($RUN_ID)" -- "$ARCHIVE"
+          git commit --only -m "Refresh NBA v3 shadow archive and mobile reports ($RUN_ID)" -- "$ARCHIVE" reports/today_nba.md reports/today_nfl.md
 
           for attempt in 1 2 3 4; do
             if git pull --rebase origin historical-data; then
@@ -201,12 +203,12 @@ jobs:
               fi
             elif [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]; then
               git rebase --abort
-              echo "::error::Could not rebase the v3 shadow archive onto historical-data."
+              echo "::error::Could not rebase the v3 shadow archive and mobile reports onto historical-data."
               exit 1
             fi
             if [ "$attempt" -lt 4 ]; then
               sleep "$((attempt * 2))"
             fi
           done
-          echo "::error::Could not publish the v3 shadow archive after four attempts."
+          echo "::error::Could not publish the v3 shadow archive and mobile reports after four attempts."
           exit 1
