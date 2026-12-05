@@ -128,7 +128,7 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path):
     assert "Starter A (bench→starter)" in nba
     assert "HOM -4" in nba and "220" in nba
     assert "NFL cheat sheet — 2026-12-05 ET" in nfl
-    assert "HOM -3" in nfl and "44.5" in nfl
+    assert "HOM 3" in nfl and "44.5" in nfl
     assert "QB One" in nfl and "RB One" in nfl and "WR One" in nfl
 
 
