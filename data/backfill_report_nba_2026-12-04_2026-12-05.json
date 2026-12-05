@@ -1,0 +1,26 @@
+[
+ {
+  "sport": "nba",
+  "events_in_window": 4,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 2,
+  "already_covered": 0,
+  "added": 2,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401909452",
+    "name": "Boston Celtics at Detroit Pistons",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401909453",
+    "name": "Memphis Grizzlies at Portland Trail Blazers",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
