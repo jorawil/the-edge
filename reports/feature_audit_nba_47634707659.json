@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "sport": "nba",
+  "regular_season_games": 5259,
+  "played_player_rows": 112880,
+  "dnp_player_rows_excluded": 320,
+  "categories": {
+    "uncategorized": {
+      "played_player_rows": 112880,
+      "fields": [
+        {
+          "field": "assists",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "blocks",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "defensiveRebounds",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "fieldGoalsMade-fieldGoalsAttempted",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "fouls",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "freeThrowsMade-freeThrowsAttempted",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "minutes",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112662
+        },
+        {
+          "field": "offensiveRebounds",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "plusMinus",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 57748
+        },
+        {
+          "field": "points",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "rebounds",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "steals",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        },
+        {
+          "field": "turnovers",
+          "rows_present": 112880,
+          "coverage_pct": 100.0,
+          "numeric_rows": 112880
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Field availability is not forecast skill or feature importance.",
+    "Presence does not establish accuracy, pregame availability, or predictive value.",
+    "Only records with season_type_id=2 are counted.",
+    "Player names and athlete IDs are not included."
+  ]
+}
