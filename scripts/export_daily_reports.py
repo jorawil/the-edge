@@ -7,15 +7,17 @@ import json
 import sqlite3
 import tempfile
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from statistics import mean
+from urllib.error import URLError
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 EASTERN = ZoneInfo("America/New_York")
 NBA_MARKETS = ("PTS", "REB", "AST", "PRA")
-NFL_MARKETS = ("PASS_YDS", "RUSH_YDS", "REC", "REC_YDS")
 MODEL_V2 = "opportunity-rate-v2"
 MODEL_V3 = "opportunity-rate-v3"
 MODEL_V3_PREGAME = "opportunity-rate-v3-pregame"
@@ -352,20 +354,66 @@ def _fmt_timestamp(value):
     return parsed.astimezone(EASTERN).strftime("%I:%M %p").lstrip("0") if parsed else "—"
 
 
+NFL_DEPTH_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams"
+NFL_UNAVAILABLE = {"out", "inactive", "injured reserve", "ir", "suspended",
+                   "physically unable to perform", "pup", "non football injury", "nfi"}
+
+
+def _nfl_depth_chart(team):
+    """Return ESPN offensive roles by athlete ID; an empty map means unverified."""
+    if not team or not team.isascii() or not team.isalpha() or len(team) > 4:
+        return {}
+    request = Request(f"{NFL_DEPTH_URL}/{team.lower()}/depthcharts",
+                      headers={"User-Agent": "the-edge daily report"})
+    try:
+        with urlopen(request, timeout=4) as response:
+            payload = json.load(response)
+    except (URLError, OSError, ValueError):
+        return {}
+    charts = payload.get("depthchart") if isinstance(payload, dict) else None
+    if not isinstance(charts, list):
+        return {}
+
+    players = {}
+    for chart in charts:
+        positions = chart.get("positions") if isinstance(chart, dict) else None
+        if not isinstance(positions, dict) or "qb" not in positions:
+            continue
+        for slot, group in positions.items():
+            role = {"qb": "QB", "rb": "RB", "fb": "FB", "te": "TE"}.get(slot)
+            if slot.startswith("wr") or slot in {"lwr", "rwr", "swr"}:
+                role = "WR"
+            if not role or not isinstance(group, dict):
+                continue
+            athletes = group.get("athletes")
+            if not isinstance(athletes, list):
+                continue
+            for rank, athlete in enumerate(athletes):
+                if not isinstance(athlete, dict) or not athlete.get("id"):
+                    continue
+                injuries = athlete.get("injuries")
+                latest = max(
+                    (i for i in injuries if isinstance(i, dict)),
+                    key=lambda i: str(i.get("date") or ""), default={},
+                ) if isinstance(injuries, list) else {}
+                status = " ".join(str(latest.get("status") or "").lower().replace("-", " ").split())
+                players.setdefault(str(athlete["id"]), (role, rank, status))
+    return players
+
+
 def _nfl_report(root, day, generated_at):
     end_day = day + timedelta(days=7)
     games = _game_rows(root, "nfl", day, end_day)
     forecasts = _forecast_rows(root, "forecast_archive.sqlite.gz", "nfl", {MODEL_V2}, day, end_day)
     by_event = defaultdict(dict)
-    event_rows = {}
     for row in forecasts:
         by_event[row.get("event_id")][(str(row.get("player_id")), row.get("market"))] = row
-        event_rows[row.get("event_id")] = row
     lines = [
         f"# NFL cheat sheet — {day:%Y-%m-%d} ET",
         "",
         f"Generated: {generated_at.astimezone(EASTERN):%Y-%m-%d %I:%M %p ET}",
         "Projection source: active opportunity-rate-v2 snapshots",
+        "Player roles and reported availability: ESPN depth charts at generation time, not confirmed starters.",
         "",
         "## Fair game lines (today + next 6 days)",
         "",
@@ -381,43 +429,67 @@ def _nfl_report(root, day, generated_at):
     if not games:
         return "\n".join(lines).rstrip() + "\n"
 
+    # A historical date override cannot be verified with a current depth chart.
+    team_codes = sorted({
+        row["team"] for row in forecasts if row.get("team")
+    }) if day == generated_at.astimezone(EASTERN).date() else []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        depth = dict(zip(team_codes, pool.map(_nfl_depth_chart, team_codes)))
+
     for game in sorted(games, key=lambda row: row.get("scheduled_start_utc", "")):
-        event_id = game.get("event_id")
-        rows = by_event.get(event_id, {})
-        teams = {game.get("home_team"), game.get("away_team")}
-        qbs, rbs, catchers = [], [], []
+        rows = by_event.get(game.get("event_id"), {})
+        teams = sorted({team for team in (game.get("home_team"), game.get("away_team")) if team})
         players = defaultdict(dict)
         for (player_id, market), row in rows.items():
-            players[player_id]["name"] = row.get("player_name") or player_id
-            players[player_id]["team"] = row.get("team") or "—"
-            players[player_id][market] = row.get("projected_value")
-        for player in players.values():
-            if player["team"] not in teams:
-                continue
-            if player.get("PASS_YDS") is not None:
-                qbs.append(player)
-            if player.get("RUSH_YDS") is not None:
-                rbs.append(player)
-            if player.get("REC_YDS") is not None or player.get("REC") is not None:
-                catchers.append(player)
+            team = row.get("team")
+            player = players[(team, player_id)]
+            player["name"] = row.get("player_name") or player_id
+            player["team"] = team
+            player[market] = row.get("projected_value")
+
         chosen = []
-        for team in sorted(teams):
-            team_qbs = sorted((p for p in qbs if p["team"] == team),
-                              key=lambda p: p.get("PASS_YDS") or 0, reverse=True)[:1]
-            team_rbs = sorted((p for p in rbs if p["team"] == team),
-                              key=lambda p: p.get("RUSH_YDS") or 0, reverse=True)[:2]
-            team_catchers = sorted((p for p in catchers if p["team"] == team),
-                                   key=lambda p: (p.get("REC") or 0, p.get("REC_YDS") or 0),
-                                   reverse=True)[:3]
-            chosen.extend([("QB", p) for p in team_qbs])
-            chosen.extend([("RB", p) for p in team_rbs])
-            chosen.extend([("REC", p) for p in team_catchers])
+        for team in teams:
+            chart = depth.get(team, {})
+            eligible = {
+                player_id: (role, rank, status)
+                for player_id, (role, rank, status) in chart.items()
+                if status not in NFL_UNAVAILABLE
+            }
+            qb_id = min(
+                (pid for pid in eligible if eligible[pid][0] == "QB"),
+                key=lambda pid: eligible[pid][1], default=None,
+            )
+            qb = players.get((team, qb_id))
+            if qb and qb.get("PASS_YDS") is not None:
+                chosen.append(("QB", qb, eligible[qb_id][2]))
+            rbs, catchers = [], []
+            for player_id, (role, _, status) in eligible.items():
+                player = players.get((team, player_id))
+                if not player:
+                    continue
+                if role == "RB" and player.get("RUSH_YDS") is not None:
+                    rbs.append(("RB", player, status))
+                if role in {"WR", "TE", "RB", "FB"} and any(
+                    player.get(market) is not None for market in ("REC_YDS", "REC")
+                ):
+                    catchers.append(("REC", player, status))
+            chosen.extend(sorted(rbs, key=lambda row: row[1]["RUSH_YDS"], reverse=True)[:2])
+            chosen.extend(sorted(
+                catchers, key=lambda row: (row[1].get("REC") or 0, row[1].get("REC_YDS") or 0),
+                reverse=True,
+            )[:3])
         lines.extend(["", f"## {_game_label(game)}", ""])
+        missing = [team for team in teams if not depth.get(team)] if rows else []
+        if missing:
+            lines.extend(["No verified depth chart for " + ", ".join(missing) + ".", ""])
         if chosen:
             _table(lines, ["Player", "Team", "Tag", "PASS_YDS", "RUSH_YDS", "REC", "REC_YDS"], [
-                (p["name"], p["team"], tag, _fmt(p.get("PASS_YDS")), _fmt(p.get("RUSH_YDS")),
-                 _fmt(p.get("REC")), _fmt(p.get("REC_YDS"))) for tag, p in chosen
+                (p["name"], p["team"], f"{tag} ({status})" if status else tag,
+                 _fmt(p.get("PASS_YDS")), _fmt(p.get("RUSH_YDS")), _fmt(p.get("REC")),
+                 _fmt(p.get("REC_YDS"))) for tag, p, status in chosen
             ])
+        elif rows:
+            lines.append("No eligible v2 player projections with verified positions.")
         else:
             lines.append("No v2 player projections available.")
     return "\n".join(lines).rstrip() + "\n"

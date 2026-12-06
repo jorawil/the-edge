@@ -1,9 +1,12 @@
 import gzip
+import io
 import json
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import URLError
 
+from scripts import export_daily_reports as exporter
 from scripts.export_daily_reports import export_reports
 
 
@@ -41,7 +44,30 @@ def _game(sport, event_id, home, away, spread, total, stamp,
     )
 
 
-def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path):
+def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, monkeypatch):
+    charts = {
+        "hom": {
+            "qb": [
+                {"id": "ir", "injuries": [{"status": "Injured Reserve"}]},
+                {"id": "qb"},
+                {"id": "backup"},
+            ],
+            "rb": [{"id": "rb1"}, {"id": "rb2"}, {"id": "out-rb", "injuries": [{"status": "Out"}]}],
+            "wr1": [{"id": "wr", "injuries": [
+                {"date": "2026-12-03T18:00Z", "status": "Out"},
+                {"date": "2026-12-05T16:00Z", "status": "Questionable"},
+            ]}],
+        },
+        "awy": {"qb": [{"id": "qb-away"}], "rb": [{"id": "rb"}]},
+    }
+
+    def fetch(request, *, timeout):
+        team = request.full_url.split("/")[-2]
+        assert timeout == 4
+        positions = {slot: {"athletes": rows} for slot, rows in charts[team].items()}
+        return io.BytesIO(json.dumps({"depthchart": [{"positions": positions}]}).encode())
+
+    monkeypatch.setattr(exporter, "urlopen", fetch)
     forecast_schema = """
     CREATE TABLE forecast_snapshots (
         sport TEXT, event_id TEXT, event_start TEXT, player_id TEXT, player_name TEXT,
@@ -70,15 +96,22 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path):
         v2_rows.append(_forecast("nba1", "3", "Out C", "AWY", market, value,
                                  f"opportunity-rate-v2:nba:{market}:test", "2026-12-05T15:00:00Z"))
     nfl_rows = [
-        _forecast("nfl1", "qb", "QB One", "HOM", "PASS_YDS", 245,
-                  "opportunity-rate-v2:nfl:PASS_YDS:test", "2026-12-05T15:00:00Z",
-                  sport="nfl", start="2026-12-05T23:00:00Z"),
-        _forecast("nfl1", "rb", "RB One", "AWY", "RUSH_YDS", 72,
-                  "opportunity-rate-v2:nfl:RUSH_YDS:test", "2026-12-05T15:00:00Z",
-                  sport="nfl", start="2026-12-05T23:00:00Z"),
-        _forecast("nfl1", "wr", "WR One", "HOM", "REC_YDS", 88,
-                  "opportunity-rate-v2:nfl:REC_YDS:test", "2026-12-05T15:00:00Z",
-                  sport="nfl", start="2026-12-05T23:00:00Z"),
+        _forecast("nfl1", pid, name, team, market, value,
+                  f"opportunity-rate-v2:nfl:{market}:test", "2026-12-05T15:00:00Z",
+                  sport="nfl", start="2026-12-05T23:00:00Z")
+        for pid, name, team, market, value in [
+            ("qb", "QB One", "HOM", "PASS_YDS", 245),
+            ("qb", "QB One", "HOM", "RUSH_YDS", 110),
+            ("ir", "IR QB", "HOM", "PASS_YDS", 320),
+            ("backup", "Backup QB", "HOM", "PASS_YDS", 300),
+            ("rb1", "Home RB One", "HOM", "RUSH_YDS", 72),
+            ("rb2", "Home RB Two", "HOM", "RUSH_YDS", 25),
+            ("rb2", "Home RB Two", "HOM", "REC_YDS", 14),
+            ("out-rb", "Out RB", "HOM", "RUSH_YDS", 95),
+            ("rb", "RB One", "AWY", "RUSH_YDS", 72),
+            ("wr", "WR One", "HOM", "REC_YDS", 88),
+            ("unknown", "Unknown Player", "HOM", "RUSH_YDS", 150),
+        ]
     ]
     _write_archive(tmp_path, "forecasts/forecast_archive.sqlite.gz", forecast_schema,
                    {"forecast_snapshots": v2_rows + nfl_rows})
@@ -129,7 +162,26 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path):
     assert "HOM -4" in nba and "220" in nba
     assert "NFL cheat sheet — 2026-12-05 ET" in nfl
     assert "HOM 3" in nfl and "44.5" in nfl
-    assert "QB One" in nfl and "RB One" in nfl and "WR One" in nfl
+    assert nfl.count("| QB One |") == 1
+    assert "| QB One | HOM | QB | 245 | 110 |" in nfl
+    assert "| Home RB One | HOM | RB |" in nfl
+    assert "| Home RB Two | HOM | RB |" in nfl
+    assert "| Home RB Two | HOM | REC |" in nfl
+    assert "| RB One | AWY | RB |" in nfl
+    assert "| WR One | HOM | REC (questionable) |" in nfl
+    assert all(name not in nfl for name in ("IR QB", "Backup QB", "Out RB", "Unknown Player"))
+    assert "not confirmed starters" in nfl
+
+    def unavailable(request, *, timeout):
+        raise URLError("ESPN unavailable")
+
+    monkeypatch.setattr(exporter, "urlopen", unavailable)
+    fallback = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
+    assert fallback["nba"].read_text() == nba
+    fallback_nfl = fallback["nfl"].read_text()
+    assert "HOM 3" in fallback_nfl and "44.5" in fallback_nfl
+    assert "No verified depth chart for AWY, HOM." in fallback_nfl
+    assert "QB One" not in fallback_nfl and "Unknown Player" not in fallback_nfl
 
 
 def test_empty_archives_write_no_games_stubs(tmp_path):
