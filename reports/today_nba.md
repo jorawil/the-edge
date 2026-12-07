@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-06 ET
 
-Generated: 2026-12-06 10:04 PM ET
+Generated: 2026-12-06 10:27 PM ET
 Player projections: opportunity-rate-v3-pregame (morning v3 fallback) (v2 shown alongside)
 OUT exclusions: 39 · Role Flips: None
 
@@ -64,18 +64,6 @@ OUT exclusions: 39 · Role Flips: None
 | Trae Young | WSH | STARTER | 31 | 15.6/15.5 | 2.7/2.6 | 7.8/7.6 | 25.9/25.8 |
 | Josh Hart | NY | STARTER | 35.4 | 9.1/9.1 | 7/7.4 | 4.8/5.2 | 21/21.7 |
 
-## LAL @ OKC
-
-| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Luka Doncic | LAL | STARTER | 36.6 | 36.4/35.8 | 6.6/6.6 | 7.9/7.7 | 50.9/50.1 |
-| Shai Gilgeous-Alexander | OKC | STARTER | 36.4 | 34/33.8 | 4.4/4.4 | 5.4/5.5 | 43.8/43.7 |
-| Austin Reaves | LAL | STARTER | 35.2 | 22.9/22.9 | 4.1/3.9 | 4.5/4.3 | 31.5/31.1 |
-| Ajay Mitchell | OKC | STARTER | 33 | 19.6/19.4 | 4.2/4.2 | 4.4/4.4 | 28.2/28 |
-| Walker Kessler | LAL | STARTER | 34 | 13.7/13.6 | 11.9/11.9 | 1.9/2 | 27.6/27.5 |
-| Isaiah Hartenstein | OKC | STARTER | 30.4 | 9/9 | 12.9/12.8 | 4.4/4.4 | 26.5/26.3 |
-| Aday Mara | OKC | STARTER | 24.8 | 11.2/11.5 | 7.7/7.8 | 2.1/2.2 | 21.2/21.4 |
-
 ## LAC @ MIN
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
@@ -87,6 +75,18 @@ OUT exclusions: 39 · Role Flips: None
 | Jonathan Kuminga | MIN | STARTER | 34.6 | 15.2/15.3 | 6.2/6.2 | 2.9/2.9 | 24.3/24.5 |
 | Terrence Shannon Jr. | MIN | STARTER | 27.8 | 15.4/15.4 | 3.8/3.7 | 3.4/3.4 | 22.6/22.5 |
 | Brook Lopez | LAC | STARTER | 23.6 | 14.2/14.2 | 5/5 | 1.8/1.9 | 21.1/21.1 |
+
+## LAL @ OKC
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Luka Doncic | LAL | STARTER | 36.6 | 36.4/35.8 | 6.6/6.6 | 7.9/7.7 | 50.9/50.1 |
+| Shai Gilgeous-Alexander | OKC | STARTER | 36.4 | 34/33.8 | 4.4/4.4 | 5.4/5.5 | 43.8/43.7 |
+| Austin Reaves | LAL | STARTER | 35.2 | 22.9/22.9 | 4.1/3.9 | 4.5/4.3 | 31.5/31.1 |
+| Ajay Mitchell | OKC | STARTER | 33 | 19.6/19.4 | 4.2/4.2 | 4.4/4.4 | 28.2/28 |
+| Walker Kessler | LAL | STARTER | 34 | 13.7/13.6 | 11.9/11.9 | 1.9/2 | 27.6/27.5 |
+| Isaiah Hartenstein | OKC | STARTER | 30.4 | 9/9 | 12.9/12.8 | 4.4/4.4 | 26.5/26.3 |
+| Aday Mara | OKC | STARTER | 24.8 | 11.2/11.5 | 7.7/7.8 | 2.1/2.2 | 21.2/21.4 |
 
 ## SAC @ DEN
 
