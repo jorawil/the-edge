@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-07 ET
 
-Generated: 2026-12-07 05:07 PM ET
+Generated: 2026-12-07 05:21 PM ET
 Player projections: opportunity-rate-v3-pregame (morning v3 fallback) (v2 shown alongside)
 OUT exclusions: 18 · Role Flips: None
 
@@ -37,18 +37,6 @@ OUT exclusions: 18 · Role Flips: None
 | Moussa Diabate | CHA | STARTER | 32.8 | 9.8/10.6 | 10.6/11 | 2.7/2.7 | 23.3/24.2 |
 | Jakob Poeltl | TOR | STARTER | 29.6 | 11.3/11.4 | 8.4/8.4 | 2.4/2.5 | 22.2/22.3 |
 
-## GS @ NO
-
-| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Zion Williamson | NO | STARTER | 36.2 | 24.5/24.4 | 6.3/6.4 | 3.3/3.4 | 34/34.1 |
-| Yaxel Lendeborg | GS | STARTER | 33.4 | 20.5/20.3 | 7.9/7.9 | 3.8/3.8 | 32.3/31.9 |
-| Jeremiah Fears | NO | STARTER | 35.2 | 18.6/18.5 | 5.4/5.4 | 6.9/6.8 | 30.9/30.6 |
-| Brandin Podziemski | GS | STARTER | 35 | 17.5/17.6 | 4.8/4.7 | 3.9/3.9 | 26.3/26.2 |
-| Trey Murphy III | NO | STARTER | 33.6 | 17.2/17.7 | 5.2/5.1 | 2.8/2.9 | 25.1/25.8 |
-| Saddiq Bey | NO | 24+ min | 31.4 | 15.3/15.1 | 4.7/4.7 | 2.8/2.8 | 22.9/22.6 |
-| Charles Bassey | GS | STARTER | 23.2 | 13/12.6 | 8.2/8.3 | 1.3/1.4 | 22.7/22.3 |
-
 ## BKN @ CHI
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
@@ -61,10 +49,22 @@ OUT exclusions: 18 · Role Flips: None
 | Day'Ron Sharpe | BKN | STARTER | 27.2 | 10.8/10.9 | 8/8 | 4.6/4.5 | 23.4/23.5 |
 | Tre Jones | CHI | 24+ min | 24.4 | 13.9/13.8 | 2.9/2.8 | 5.5/5.3 | 22.1/22 |
 
+## GS @ NO
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Zion Williamson | NO | STARTER | 36.2 | 24.5/24.4 | 6.3/6.4 | 3.3/3.4 | 34/34.1 |
+| Yaxel Lendeborg | GS | STARTER | 33.4 | 20.5/20.3 | 7.9/7.9 | 3.8/3.8 | 32.3/31.9 |
+| Jeremiah Fears | NO | STARTER | 35.2 | 18.6/18.5 | 5.4/5.4 | 6.9/6.8 | 30.9/30.6 |
+| Brandin Podziemski | GS | STARTER | 35 | 17.5/17.6 | 4.8/4.7 | 3.9/3.9 | 26.3/26.2 |
+| Trey Murphy III | NO | STARTER | 33.6 | 17.2/17.7 | 5.2/5.1 | 2.8/2.9 | 25.1/25.8 |
+| Saddiq Bey | NO | 24+ min | 31.4 | 15.3/15.1 | 4.7/4.7 | 2.8/2.8 | 22.9/22.6 |
+| Charles Bassey | GS | STARTER | 23.2 | 13/12.6 | 8.2/8.3 | 1.3/1.4 | 22.7/22.3 |
+
 ## v2 vs v3 gaps
 
 Tyrese Haliburton AST: v2 9.7 vs v3 7.8 (Δ -1.9)
 
 ## v3 vs v4 gaps
 
-No REB, AST, or PRA gaps at threshold.
+No matching v4 pregame snapshots yet.
