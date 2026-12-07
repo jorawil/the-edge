@@ -205,3 +205,32 @@ jobs:
           done
           echo "::error::Could not publish the NBA v3 pregame archive and mobile reports after four attempts."
           exit 1
+
+  pregame-v4-shadow:
+    needs: pregame-shadow
+    if: github.ref == 'refs/heads/main' && inputs.dry_run != true
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency:
+      group: edge-v4-publication
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: historical-data
+          path: historical-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests
+      - name: Publish isolated v4 snapshots and NBA gap report
+        env:
+          SLATE_DATE: ${{ inputs.date }}
+        shell: bash
+        run: bash scripts/publish_nba_v4_shadow.sh pregame historical-data "$SLATE_DATE"

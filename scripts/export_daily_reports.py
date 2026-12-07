@@ -26,6 +26,7 @@ NBA_MARKETS = ("PTS", "REB", "AST", "PRA")
 MODEL_V2 = "opportunity-rate-v2"
 MODEL_V3 = "opportunity-rate-v3"
 MODEL_V3_PREGAME = "opportunity-rate-v3-pregame"
+MODEL_V4 = "opportunity-rate-v4"
 GAME_MODEL = "game-outcomes-v1"
 
 
@@ -205,6 +206,51 @@ def _read_nba_minutes(root, day):
     }
 
 
+def _nba_v4_gaps(root, day, player_rows, pregame_map, lineups):
+    try:
+        rows = _forecast_rows(
+            root, "opportunity_rate_v4_shadow.sqlite.gz", "nba", {MODEL_V4}, day,
+            day + timedelta(days=1),
+        )
+    except (OSError, EOFError, sqlite3.Error):
+        return ["v4 shadow archive unavailable."]
+    v4 = {(row.get("event_id"), str(row.get("player_id")), row.get("market")): row
+          for row in rows}
+    matches, gaps = 0, []
+    for event_id, starters in sorted(player_rows.items(), key=lambda entry: str(entry[0])):
+        for player in sorted(starters, key=lambda row: (-row["rank"], row["name"])):
+            if not player["is_starter"]:
+                continue
+            player_id = player["player_id"]
+            lineup = lineups.get((event_id, player_id), {})
+            changes = []
+            for market, limit in (("REB", 1.5), ("AST", 1.5), ("PRA", 2.5)):
+                key = event_id, player_id, market
+                source, shadow = pregame_map.get(key), v4.get(key)
+                if not source or not shadow:
+                    continue
+                parent_time = _parsed(source.get("projection_at"))
+                meta = _payload(shadow)
+                if parent_time is None or _parsed(meta.get("v3_projection_at")) != parent_time:
+                    continue
+                if source.get("snapshot_id") and meta.get("v3_snapshot_id") != source["snapshot_id"]:
+                    continue
+                current_capture = _parsed(lineup.get("captured_at_utc"))
+                if current_capture is not None and current_capture != _parsed(meta.get("lineup_captured_at")):
+                    continue
+                old, new = _number(source.get("projected_value")), _number(shadow.get("projected_value"))
+                if old is None or new is None:
+                    continue
+                matches += 1
+                if abs(new - old) + 1e-9 >= limit:
+                    changes.append(f"{market} {_fmt(old)}→{_fmt(new)} ({new-old:+.1f})")
+            if changes:
+                gaps.append(f"- {player['name']} ({player['team']}): " + " · ".join(changes))
+    if gaps:
+        return gaps
+    return ["No REB, AST, or PRA gaps at threshold."] if matches else ["No matching v4 pregame snapshots yet."]
+
+
 def _nba_report(root, day, generated_at):
     today_end = day + timedelta(days=1)
     v2 = _forecast_rows(root, "forecast_archive.sqlite.gz", "nba", {MODEL_V2}, day, today_end)
@@ -296,7 +342,7 @@ def _nba_report(root, day, generated_at):
             tags.append("ROLE FLIP")
         player_rows[event_id].append({
             "name": name, "team": team, "tags": ", ".join(tags) or "—", "minute": minute,
-            "v2": v2_values, "v3": v3_values,
+            "v2": v2_values, "v3": v3_values, "is_starter": is_starter, "player_id": player_id,
             "rank": v3_values.get("PRA") or v2_values.get("PRA") or v3_values.get("PTS") or v2_values.get("PTS") or 0,
         })
 
@@ -347,6 +393,8 @@ def _nba_report(root, day, generated_at):
                     gaps.append(f"{row['name']} {market}: v2 {_fmt(old)} vs v3 {_fmt(new)} (Δ {new-old:+.1f})")
     lines.extend(["", "## v2 vs v3 gaps", ""])
     lines.extend(gaps or ["No PTS, REB, or AST gaps above threshold."])
+    lines.extend(["", "## v3 vs v4 gaps", ""])
+    lines.extend(_nba_v4_gaps(root, day, player_rows, pregame_map, lineups))
     return "\n".join(lines).rstrip() + "\n"
 
 
