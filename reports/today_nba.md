@@ -1,109 +1,69 @@
-# NBA cheat sheet — 2026-12-06 ET
+# NBA cheat sheet — 2026-12-07 ET
 
-Generated: 2026-12-06 10:47 PM ET
-Player projections: opportunity-rate-v3-pregame (morning v3 fallback) (v2 shown alongside)
-OUT exclusions: 39 · Role Flips: None
+Generated: 2026-12-07 06:44 AM ET
+Player projections: morning opportunity-rate-v3 (v2 shown alongside)
+OUT exclusions: 0 · Role Flips: None
 
 ## Fair game lines
 
 | Game | Fair spread | Total | Forecast ET |
 | --- | --- | --- | --- |
-| PHX @ HOU | HOU -7.5 | 226.5 | 6:09 AM |
-| MIL @ UTAH | UTAH -2.3 | 226.2 | 6:09 AM |
-| ORL @ CLE | CLE -1.4 | 225.9 | 6:09 AM |
-| WSH @ NY | NY -6.9 | 222.3 | 6:09 AM |
-| LAC @ MIN | MIN -9.4 | 224.3 | 6:09 AM |
-| LAL @ OKC | OKC 0 | 226.1 | 6:09 AM |
-| SAC @ DEN | DEN -7.4 | 227 | 6:09 AM |
+| MIA @ IND | IND 0.4 | 230.2 | 6:33 AM |
+| CHA @ TOR | TOR -5.4 | 220.5 | 6:33 AM |
+| BKN @ CHI | CHI -4.2 | 230.9 | 6:33 AM |
+| GS @ NO | NO -0.6 | 228.1 | 6:33 AM |
 
-## PHX @ HOU
+## MIA @ IND
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Alperen Sengun | HOU | STARTER | 33.8 | 22.4/22.3 | 9/8.9 | 7.3/7.1 | 38.7/38.4 |
-| Devin Booker | PHX | STARTER | 36 | 25.2/25 | 3/3 | 5.5/5.4 | 33.6/33.4 |
-| Kevin Durant | HOU | STARTER | 32.4 | 20.3/20.2 | 5.2/5.2 | 3.7/3.7 | 29.2/29.2 |
-| Amen Thompson | HOU | STARTER | 33 | 17.1/17.3 | 6.5/6.5 | 3.2/3.2 | 26.8/27 |
-| Miles Bridges | PHX | STARTER | 29.2 | 14.3/14.2 | 7.1/7 | 3.3/3.3 | 24.7/24.6 |
-| Fred VanVleet | HOU | STARTER | 30.6 | 13.2/13.8 | 2.6/2.8 | 5.5/5.7 | 21.3/22.4 |
-| Dillon Brooks | PHX | STARTER | 29 | 15.6/15.6 | 3.7/3.7 | 2.6/2.6 | 21.8/21.9 |
+| Giannis Antetokounmpo | MIA | 24+ min | 33.2 | 29/28.7 | 12.9/13 | 5.2/5.1 | 47.3/46.8 |
+| Bam Adebayo | MIA | 24+ min | 36.2 | 20.7/20.6 | 9.3/9.3 | 4/4.1 | 34.1/34.1 |
+| Tyrese Haliburton | IND | 24+ min | 29.6 | 18.5/19.2 | 3.6/4.2 | 9.7/7.8 | 31.7/31.6 |
+| Pascal Siakam | IND | 24+ min | 31.2 | 21.8/21.7 | 5.6/5.6 | 3.6/3.6 | 31/30.9 |
+| Davion Mitchell | MIA | 24+ min | 37.4 | 17.6/17.5 | 2.7/2.7 | 9.1/9 | 29.3/29.3 |
+| Andrew Nembhard | IND | 24+ min | 32.8 | 14.6/14.5 | 2.4/2.4 | 7.7/7.4 | 24.6/24.3 |
+| Ivica Zubac | IND | 24+ min | 26.6 | 11.7/11.3 | 9.8/10 | 2/2.1 | 23.6/23.5 |
 
-## MIL @ UTAH
-
-| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Keyonte George | UTAH | STARTER | 38 | 23.1/22.9 | 4.6/4.5 | 6.8/6.6 | 34.4/34 |
-| Tyler Herro | MIL | STARTER | 35.2 | 24.1/23.9 | 4.9/4.9 | 5/5 | 33.9/33.8 |
-| Darryn Peterson | UTAH | STARTER | 34.6 | 19.3/19.3 | 5/5 | 4.5/4.5 | 28.8/28.7 |
-| Kel'el Ware | MIL | STARTER | 26.7 | 13.2/13.5 | 9.4/9.5 | 1.6/1.8 | 24.4/24.7 |
-| Ryan Rollins | MIL | STARTER | 30.8 | 14/14.1 | 5.3/5.2 | 5.2/5.2 | 24.5/24.5 |
-| Jusuf Nurkic | UTAH | STARTER | 21.4 | 10.2/8.9 | 8.3/7.6 | 5/6.6 | 23.5/23.4 |
-| Cormac Ryan | MIL | 24+ min | 32 | 18.5/17 | 3.5/4 | 2.3/2.5 | 24.2/23.3 |
-
-## WSH @ NY
+## CHA @ TOR
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Anthony Davis | WSH | STARTER | 35.8 | 25.6/25.6 | 10.6/10.6 | 2.5/2.6 | 38.8/38.8 |
-| Karl-Anthony Towns | NY | STARTER | 32.2 | 21.2/21.1 | 12.9/12.8 | 4.2/4.3 | 38.5/38.3 |
-| Jalen Brunson | NY | STARTER | 36 | 26.9/26.4 | 3.3/3.3 | 6.5/6.4 | 36.6/36.2 |
-| AJ Dybantsa | WSH | STARTER | 35.6 | 17.8/17.8 | 7.7/7.8 | 3.2/3.3 | 28.7/28.9 |
-| Kyshawn George | WSH | STARTER | 33.4 | 18/18 | 4.6/4.7 | 4.5/4.5 | 27.1/27.1 |
-| Trae Young | WSH | STARTER | 31 | 15.6/15.5 | 2.7/2.6 | 7.8/7.6 | 25.9/25.8 |
-| Josh Hart | NY | STARTER | 35.4 | 9.1/9.1 | 7/7.4 | 4.8/5.2 | 21/21.7 |
+| Scottie Barnes | TOR | 24+ min | 37.4 | 27.2/28.9 | 7.3/7 | 6.1/5.6 | 40.6/41.6 |
+| Kawhi Leonard | TOR | 24+ min | 29.8 | 26.2/24.6 | 6.2/6.6 | 3/2.7 | 35.5/34.2 |
+| RJ Barrett | TOR | 24+ min | 36 | 22.2/21.9 | 6.4/6.7 | 4.3/4.5 | 33/33.1 |
+| Naz Reid | CHA | 24+ min | 34.4 | 19/18.9 | 8.4/8.3 | 2.6/2.7 | 30.1/29.8 |
+| Immanuel Quickley | TOR | 24+ min | 33.8 | 18/18.3 | 3.9/3.9 | 7.4/7.3 | 29.2/29.6 |
+| Coby White | CHA | 24+ min | 29 | 22/21.4 | 3.4/3.4 | 4.5/4.5 | 29.8/29.3 |
+| Brandon Miller | CHA | 24+ min | 33.8 | 21.2/20.7 | 4.4/4.4 | 2.9/3.1 | 28.5/28.2 |
 
-## ORL @ CLE
-
-| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Franz Wagner | ORL | STARTER | 34.8 | 23.6/23.6 | 6.8/6.8 | 7.5/7.4 | 37.8/37.9 |
-| Donovan Mitchell | CLE | STARTER | 35.6 | 26.2/26.2 | 4.5/4.4 | 5.6/5.5 | 36.2/36.1 |
-| James Harden | CLE | STARTER | 35.8 | 20.2/20.5 | 5/5 | 6.8/6.7 | 31.9/32.2 |
-| Jarrett Allen | CLE | STARTER | 31.6 | 15.2/15.1 | 9.6/9.7 | 1.9/2.1 | 26.8/26.8 |
-| Desmond Bane | ORL | STARTER | 33.2 | 17.9/18 | 3.7/3.6 | 2.9/3 | 24.4/24.7 |
-| Anthony Black | ORL | STARTER | 30.2 | 14.3/13.7 | 4.8/4.8 | 4.8/4.9 | 23.8/23.4 |
-| Wendell Carter Jr. | ORL | STARTER | 32.8 | 12.5/12.5 | 8.8/8.7 | 1.6/1.8 | 23/22.9 |
-
-## LAC @ MIN
+## GS @ NO
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ayo Dosunmu | MIN | STARTER | 35.2 | 20.1/20 | 4.4/4.3 | 3.5/3.6 | 28/27.9 |
-| Brandon Ingram | LAC | STARTER | 29.8 | 18.2/16.3 | 4.9/5.5 | 3.3/4.1 | 26.5/26 |
-| Darius Garland | LAC | STARTER | 29.6 | 17.7/17.6 | 2.1/2.2 | 6.3/6.2 | 26/26 |
-| Rui Hachimura | LAC | STARTER | 33.8 | 16.7/16.6 | 6.8/6.8 | 2.1/2.3 | 25.7/25.7 |
-| Jonathan Kuminga | MIN | STARTER | 34.6 | 15.2/15.3 | 6.2/6.2 | 2.9/2.9 | 24.3/24.5 |
-| Terrence Shannon Jr. | MIN | STARTER | 27.8 | 15.4/15.4 | 3.8/3.7 | 3.4/3.4 | 22.6/22.5 |
-| Brook Lopez | LAC | STARTER | 23.6 | 14.2/14.2 | 5/5 | 1.8/1.9 | 21.1/21.1 |
+| Zion Williamson | NO | 24+ min | 36.2 | 24.5/24.4 | 6.3/6.4 | 3.3/3.4 | 34/34.1 |
+| Yaxel Lendeborg | GS | 24+ min | 33.4 | 20.5/20.3 | 7.9/7.9 | 3.8/3.8 | 32.3/31.9 |
+| Stephen Curry | GS | 24+ min | 24.8 | 23.2/24.4 | 3.1/3.5 | 3.6/3.6 | 29.9/31.5 |
+| Jeremiah Fears | NO | 24+ min | 35.2 | 18.6/18.5 | 5.4/5.4 | 6.9/6.8 | 30.9/30.6 |
+| Brandin Podziemski | GS | 24+ min | 35 | 17.5/17.6 | 4.8/4.7 | 3.9/3.9 | 26.3/26.2 |
+| Jimmy Butler III | GS | 24+ min | 27.2 | 17.5/17.4 | 4.8/4.8 | 4.3/4.1 | 26.6/26.2 |
+| Trey Murphy III | NO | 24+ min | 33.6 | 17.2/17.7 | 5.2/5.1 | 2.8/2.9 | 25.1/25.8 |
 
-## LAL @ OKC
-
-| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Luka Doncic | LAL | STARTER | 36.6 | 36.4/35.8 | 6.6/6.6 | 7.9/7.7 | 50.9/50.1 |
-| Shai Gilgeous-Alexander | OKC | STARTER | 36.4 | 34/33.8 | 4.4/4.4 | 5.4/5.5 | 43.8/43.7 |
-| Austin Reaves | LAL | STARTER | 35.2 | 22.9/22.9 | 4.1/3.9 | 4.5/4.3 | 31.5/31.1 |
-| Ajay Mitchell | OKC | STARTER | 33 | 19.6/19.4 | 4.2/4.2 | 4.4/4.4 | 28.2/28 |
-| Walker Kessler | LAL | STARTER | 34 | 13.7/13.6 | 11.9/11.9 | 1.9/2 | 27.6/27.5 |
-| Isaiah Hartenstein | OKC | STARTER | 30.4 | 9/9 | 12.9/12.8 | 4.4/4.4 | 26.5/26.3 |
-| Aday Mara | OKC | STARTER | 24.8 | 11.2/11.5 | 7.7/7.8 | 2.1/2.2 | 21.2/21.4 |
-
-## SAC @ DEN
+## BKN @ CHI
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Nikola Jokic | DEN | STARTER | 36.6 | 23.7/23.7 | 10.9/11 | 8.8/8.6 | 43.5/43.3 |
-| Jamal Murray | DEN | STARTER | 37.2 | 27/27 | 4.9/4.7 | 5.3/5.2 | 37.1/36.9 |
-| Darius Acuff Jr. | SAC | STARTER | 36.4 | 25.4/25.1 | 3.5/3.5 | 7.1/7 | 35.9/35.7 |
-| Domantas Sabonis | SAC | STARTER | 29.4 | 13.6/13.8 | 11.7/11.7 | 4.8/4.7 | 30.2/30.2 |
-| Maxime Raynaud | SAC | 24+ min | 29.2 | 16/15.3 | 7.6/7.2 | 1.7/2.2 | 25.3/24.6 |
-| De'Andre Hunter | SAC | STARTER | 35.6 | 14.3/14.5 | 4.5/4.5 | 2.1/2.4 | 20.9/21.3 |
-| Christian Braun | DEN | STARTER | 32.8 | 13.6/13.6 | 4.6/4.7 | 2.5/2.7 | 20.6/21 |
+| Julius Randle | BKN | 24+ min | 35.4 | 22.6/22.6 | 6.2/6.1 | 4.8/4.7 | 33.5/33.5 |
+| Michael Porter Jr. | BKN | 24+ min | 36.2 | 21.8/21.6 | 7.4/7.3 | 2.1/2.2 | 31.3/31.1 |
+| Josh Giddey | CHI | 24+ min | 30.8 | 11.1/11.3 | 6.8/6.8 | 9.9/9.6 | 27.7/27.9 |
+| Jalen Smith | CHI | 24+ min | 29.2 | 16/16.2 | 8.3/8.2 | 2.7/2.9 | 27.1/27.3 |
+| Norman Powell | CHI | 24+ min | 30.6 | 21/21.2 | 3/3.1 | 2.3/2.6 | 26.2/26.8 |
+| Matas Buzelis | CHI | 24+ min | 31.6 | 17.9/18 | 5.3/5.3 | 2.1/2.1 | 25.3/25.4 |
+| Day'Ron Sharpe | BKN | 24+ min | 27.2 | 10.8/10.9 | 8/8 | 4.6/4.5 | 23.4/23.5 |
 
 ## v2 vs v3 gaps
 
-Jusuf Nurkic AST: v2 5 vs v3 6.6 (Δ +1.6)
-Josh Okogie PTS: v2 3.5 vs v3 5.7 (Δ +2.1)
+Tyrese Haliburton AST: v2 9.7 vs v3 7.8 (Δ -1.9)
 
 ## v3 vs v4 gaps
 
