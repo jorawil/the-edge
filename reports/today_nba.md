@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-07 ET
 
-Generated: 2026-12-07 05:21 PM ET
+Generated: 2026-12-07 06:17 PM ET
 Player projections: opportunity-rate-v3-pregame (morning v3 fallback) (v2 shown alongside)
-OUT exclusions: 18 · Role Flips: None
+OUT exclusions: 19 · Role Flips: None
 
 ## Fair game lines
 
@@ -17,13 +17,13 @@ OUT exclusions: 18 · Role Flips: None
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Giannis Antetokounmpo | MIA | STARTER, DAY_TO_DAY | 33.2 | 29/28.7 | 12.9/13 | 5.2/5.1 | 47.3/46.8 |
 | Bam Adebayo | MIA | STARTER | 36.2 | 20.7/20.6 | 9.3/9.3 | 4/4.1 | 34.1/34.1 |
 | Tyrese Haliburton | IND | STARTER | 29.6 | 18.5/19.2 | 3.6/4.2 | 9.7/7.8 | 31.7/31.6 |
 | Pascal Siakam | IND | STARTER | 31.2 | 21.8/21.7 | 5.6/5.6 | 3.6/3.6 | 31/30.9 |
 | Davion Mitchell | MIA | STARTER | 37.4 | 17.6/17.5 | 2.7/2.7 | 9.1/9 | 29.3/29.3 |
 | Andrew Nembhard | IND | STARTER | 32.8 | 14.6/14.5 | 2.4/2.4 | 7.7/7.4 | 24.6/24.3 |
 | Ivica Zubac | IND | STARTER | 26.6 | 11.7/11.3 | 9.8/10 | 2/2.1 | 23.6/23.5 |
+| Klay Thompson | MIA | STARTER | 27.8 | 16.6/16.5 | 2.2/2.2 | 2.4/2.5 | 21.1/21.2 |
 
 ## CHA @ TOR
 
@@ -43,7 +43,7 @@ OUT exclusions: 18 · Role Flips: None
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Julius Randle | BKN | STARTER | 35.4 | 22.6/22.6 | 6.2/6.1 | 4.8/4.7 | 33.5/33.5 |
 | Michael Porter Jr. | BKN | STARTER | 36.2 | 21.8/21.6 | 7.4/7.3 | 2.1/2.2 | 31.3/31.1 |
-| Josh Giddey | CHI | STARTER | 30.8 | 11.1/11.3 | 6.8/6.8 | 9.9/9.6 | 27.7/27.9 |
+| Josh Giddey | CHI | STARTER, DAY_TO_DAY | 30.8 | 11.1/11.3 | 6.8/6.8 | 9.9/9.6 | 27.7/27.9 |
 | Jalen Smith | CHI | STARTER | 29.2 | 16/16.2 | 8.3/8.2 | 2.7/2.9 | 27.1/27.3 |
 | Matas Buzelis | CHI | STARTER | 31.6 | 17.9/18 | 5.3/5.3 | 2.1/2.1 | 25.3/25.4 |
 | Day'Ron Sharpe | BKN | STARTER | 27.2 | 10.8/10.9 | 8/8 | 4.6/4.5 | 23.4/23.5 |
@@ -64,7 +64,9 @@ OUT exclusions: 18 · Role Flips: None
 ## v2 vs v3 gaps
 
 Tyrese Haliburton AST: v2 9.7 vs v3 7.8 (Δ -1.9)
+Bobby Portis PTS: v2 6.3 vs v3 9.2 (Δ +2.9)
+Bobby Portis REB: v2 4.7 vs v3 6.8 (Δ +2.1)
 
 ## v3 vs v4 gaps
 
-No REB, AST, or PRA gaps at threshold.
+No matching v4 pregame snapshots yet.
