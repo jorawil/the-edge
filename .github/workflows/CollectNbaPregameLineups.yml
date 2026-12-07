@@ -8,6 +8,11 @@ on:
       timezone: "America/New_York"
     - cron: '17 18 * * *'
       timezone: "America/New_York"
+    # Sat/Sun 11:47 and 14:17 ET; UTC is 16:47/19:17 in EST, 15:47/18:17 in EDT.
+    - cron: '47 11 * * 0,6'
+      timezone: America/New_York
+    - cron: '17 14 * * 0,6'
+      timezone: America/New_York
   workflow_dispatch:
     inputs:
       date:

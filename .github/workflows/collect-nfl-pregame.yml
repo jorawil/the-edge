@@ -1,0 +1,86 @@
+name: Collect NFL Pregame Lineups
+
+on:
+  schedule:
+    # Sunday 11:47 and 14:47 ET: UTC 16:47/19:47 EST, 15:47/18:47 EDT.
+    - cron: '47 11,14 * * 0'
+      timezone: America/New_York
+    # Sun/Mon/Thu 19:02 ET: UTC 00:02 next day in EST, 23:02 same day in EDT.
+    - cron: '2 19 * * 0,1,4'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Show exclusions without publishing to historical-data
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nfl-pregame-lineups
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' || inputs.dry_run == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: historical-data
+          path: historical-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect NFL exclusions and publish only the NFL report
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          RUN_ID: ${{ github.run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          history=historical-data
+          slate_date="$(TZ=America/New_York date +%F)"
+          snapshot=forecasts/nfl_pregame_inactives.json
+          report=reports/today_nfl.md
+          if [ "$DRY_RUN" = true ]; then
+            python scripts/collect_nfl_pregame.py --root "$history" --date "$slate_date" --dry-run |
+              tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -C "$history" config user.name 'github-actions[bot]'
+          git -C "$history" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            if git -C "$history" fetch origin historical-data; then
+              # Rebuild from the latest report inputs after a competing write.
+              git -C "$history" reset --hard FETCH_HEAD
+              python scripts/collect_nfl_pregame.py --root "$history" --date "$slate_date" |
+                tee -a "$GITHUB_STEP_SUMMARY"
+              python scripts/export_daily_reports.py --root "$history" --date "$slate_date" --league nfl
+              paths=("$report")
+              if [ -f "$history/$snapshot" ]; then
+                paths+=("$snapshot")
+              fi
+              git -C "$history" add -f -- "${paths[@]}"
+              if git -C "$history" diff --cached --quiet -- "${paths[@]}"; then
+                exit 0
+              fi
+              git -C "$history" commit --only -m "Refresh NFL pregame exclusions and mobile report ($RUN_ID)" -- "${paths[@]}"
+              if git -C "$history" push origin HEAD:historical-data; then
+                exit 0
+              fi
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              sleep "$((attempt * 2))"
+            fi
+          done
+          echo "::error::Could not publish the NFL pregame snapshot and report after four attempts."
+          exit 1

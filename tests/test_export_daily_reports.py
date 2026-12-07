@@ -68,6 +68,7 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
         return io.BytesIO(json.dumps({"depthchart": [{"positions": positions}]}).encode())
 
     monkeypatch.setattr(exporter, "urlopen", fetch)
+    monkeypatch.setattr(exporter, "weather_for_games", lambda games: {"nfl1": "⚠️ WIND 28mph / RAIN"})
     forecast_schema = """
     CREATE TABLE forecast_snapshots (
         sport TEXT, event_id TEXT, event_start TEXT, player_id TEXT, player_name TEXT,
@@ -105,8 +106,8 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
             ("ir", "IR QB", "HOM", "PASS_YDS", 320),
             ("backup", "Backup QB", "HOM", "PASS_YDS", 300),
             ("rb1", "Home RB One", "HOM", "RUSH_YDS", 72),
-            ("rb2", "Home RB Two", "HOM", "RUSH_YDS", 25),
-            ("rb2", "Home RB Two", "HOM", "REC_YDS", 14),
+            ("rb2", "Home RB Two", "HOM", "RUSH_YDS", 25.01),
+            ("rb2", "Home RB Two", "HOM", "REC_YDS", 14.35),
             ("out-rb", "Out RB", "HOM", "RUSH_YDS", 95),
             ("rb", "RB One", "AWY", "RUSH_YDS", 72),
             ("wr", "WR One", "HOM", "REC_YDS", 88),
@@ -165,12 +166,38 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     assert nfl.count("| QB One |") == 1
     assert "| QB One | HOM | QB | 245 | 110 |" in nfl
     assert "| Home RB One | HOM | RB |" in nfl
-    assert "| Home RB Two | HOM | RB |" in nfl
-    assert "| Home RB Two | HOM | REC |" in nfl
+    assert "RUSH+REC" in nfl
+    assert "| Home RB Two | HOM | RB | — | 25 | — | 14.3 | 39.4 |" in nfl
+    assert "| Home RB Two | HOM | REC | — | 25 | — | 14.3 | 39.4 |" in nfl
+    assert "| RB One | AWY | RB | — | 72 | — | — | 72.0 |" in nfl
+    assert "| QB One | HOM | QB | 245 | 110 | — | — | — |" in nfl
+    assert "| Weather |" in nfl and "⚠️ WIND 28mph / RAIN" in nfl
     assert "| RB One | AWY | RB |" in nfl
     assert "| WR One | HOM | REC (questionable) |" in nfl
     assert all(name not in nfl for name in ("IR QB", "Backup QB", "Out RB", "Unknown Player"))
     assert "not confirmed starters" in nfl
+
+    snapshot = tmp_path / "forecasts" / "nfl_pregame_inactives.json"
+    inactive = {
+        "slate_date_et": "2026-12-05",
+        "events": {"nfl1": {"HOM": ["qb", "ir", "rb2"]}},
+    }
+    snapshot.write_text(json.dumps(inactive))
+    result = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc), league="nfl")
+    assert "nba" not in result and (tmp_path / "reports" / "today_nba.md").read_text() == nba
+    scrubbed = result["nfl"].read_text()
+    assert "OUT exclusions: 3" in scrubbed
+    assert "AWY @ HOM ⚠️ BACKUP QB | HOM 3 | 44.5" in scrubbed
+    assert "| Backup QB | HOM | QB |" in scrubbed
+    assert "| QB One |" not in scrubbed and "| Home RB Two |" not in scrubbed
+
+    inactive["slate_date_et"] = "2026-12-04"
+    snapshot.write_text(json.dumps(inactive))
+    stale = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc), league="nfl")
+    assert "OUT exclusions: 0" in stale["nfl"].read_text()
+    assert "Same-day NFL exclusion snapshot not available." in stale["nfl"].read_text()
+    assert "| QB One | HOM | QB |" in stale["nfl"].read_text()
+    assert "| Home RB Two | HOM | RB |" in stale["nfl"].read_text()
 
     def unavailable(request, *, timeout):
         raise URLError("ESPN unavailable")
@@ -182,6 +209,18 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     assert "HOM 3" in fallback_nfl and "44.5" in fallback_nfl
     assert "No verified depth chart for AWY, HOM." in fallback_nfl
     assert "QB One" not in fallback_nfl and "Unknown Player" not in fallback_nfl
+
+
+def test_removed_depth_chart_qb_still_flags_game_from_exclusion_position():
+    game = {"event_id": "g", "home_team": "HOM", "away_team": "AWY"}
+    players = {("HOM", "out"): {"PASS_YDS": 250}, ("HOM", "other"): {"PASS_YDS": 210}}
+    depth = {"HOM": {"other": ("QB", 0, "")}}
+    exclusions = {("g", "HOM"): {"out"}}
+    assert exporter._backup_qb(game, players, depth, exclusions, {"g": {"HOM": {"out": "QB"}}})
+    assert not exporter._backup_qb(game, players, depth, exclusions, {"g": {"HOM": {"out": "WR"}}})
+    depth["HOM"]["out"] = ("QB", 1, "injured reserve")
+    assert exporter._backup_qb(game, players, depth, {}, {}, same_day=True)
+    assert not exporter._backup_qb(game, players, depth, {}, {})
 
 
 def test_empty_archives_write_no_games_stubs(tmp_path):
