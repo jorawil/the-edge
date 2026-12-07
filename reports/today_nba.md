@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-07 ET
 
-Generated: 2026-12-07 06:17 PM ET
+Generated: 2026-12-07 06:18 PM ET
 Player projections: opportunity-rate-v3-pregame (morning v3 fallback) (v2 shown alongside)
 OUT exclusions: 19 · Role Flips: None
 
@@ -69,4 +69,4 @@ Bobby Portis REB: v2 4.7 vs v3 6.8 (Δ +2.1)
 
 ## v3 vs v4 gaps
 
-No matching v4 pregame snapshots yet.
+No REB, AST, or PRA gaps at threshold.
