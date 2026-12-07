@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-06 ET
 
-Generated: 2026-12-06 10:27 PM ET
+Generated: 2026-12-06 10:47 PM ET
 Player projections: opportunity-rate-v3-pregame (morning v3 fallback) (v2 shown alongside)
 OUT exclusions: 39 · Role Flips: None
 
@@ -40,18 +40,6 @@ OUT exclusions: 39 · Role Flips: None
 | Jusuf Nurkic | UTAH | STARTER | 21.4 | 10.2/8.9 | 8.3/7.6 | 5/6.6 | 23.5/23.4 |
 | Cormac Ryan | MIL | 24+ min | 32 | 18.5/17 | 3.5/4 | 2.3/2.5 | 24.2/23.3 |
 
-## ORL @ CLE
-
-| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Franz Wagner | ORL | STARTER | 34.8 | 23.6/23.6 | 6.8/6.8 | 7.5/7.4 | 37.8/37.9 |
-| Donovan Mitchell | CLE | STARTER | 35.6 | 26.2/26.2 | 4.5/4.4 | 5.6/5.5 | 36.2/36.1 |
-| James Harden | CLE | STARTER | 35.8 | 20.2/20.5 | 5/5 | 6.8/6.7 | 31.9/32.2 |
-| Jarrett Allen | CLE | STARTER | 31.6 | 15.2/15.1 | 9.6/9.7 | 1.9/2.1 | 26.8/26.8 |
-| Desmond Bane | ORL | STARTER | 33.2 | 17.9/18 | 3.7/3.6 | 2.9/3 | 24.4/24.7 |
-| Anthony Black | ORL | STARTER | 30.2 | 14.3/13.7 | 4.8/4.8 | 4.8/4.9 | 23.8/23.4 |
-| Wendell Carter Jr. | ORL | STARTER | 32.8 | 12.5/12.5 | 8.8/8.7 | 1.6/1.8 | 23/22.9 |
-
 ## WSH @ NY
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
@@ -63,6 +51,18 @@ OUT exclusions: 39 · Role Flips: None
 | Kyshawn George | WSH | STARTER | 33.4 | 18/18 | 4.6/4.7 | 4.5/4.5 | 27.1/27.1 |
 | Trae Young | WSH | STARTER | 31 | 15.6/15.5 | 2.7/2.6 | 7.8/7.6 | 25.9/25.8 |
 | Josh Hart | NY | STARTER | 35.4 | 9.1/9.1 | 7/7.4 | 4.8/5.2 | 21/21.7 |
+
+## ORL @ CLE
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Franz Wagner | ORL | STARTER | 34.8 | 23.6/23.6 | 6.8/6.8 | 7.5/7.4 | 37.8/37.9 |
+| Donovan Mitchell | CLE | STARTER | 35.6 | 26.2/26.2 | 4.5/4.4 | 5.6/5.5 | 36.2/36.1 |
+| James Harden | CLE | STARTER | 35.8 | 20.2/20.5 | 5/5 | 6.8/6.7 | 31.9/32.2 |
+| Jarrett Allen | CLE | STARTER | 31.6 | 15.2/15.1 | 9.6/9.7 | 1.9/2.1 | 26.8/26.8 |
+| Desmond Bane | ORL | STARTER | 33.2 | 17.9/18 | 3.7/3.6 | 2.9/3 | 24.4/24.7 |
+| Anthony Black | ORL | STARTER | 30.2 | 14.3/13.7 | 4.8/4.8 | 4.8/4.9 | 23.8/23.4 |
+| Wendell Carter Jr. | ORL | STARTER | 32.8 | 12.5/12.5 | 8.8/8.7 | 1.6/1.8 | 23/22.9 |
 
 ## LAC @ MIN
 
@@ -104,3 +104,7 @@ OUT exclusions: 39 · Role Flips: None
 
 Jusuf Nurkic AST: v2 5 vs v3 6.6 (Δ +1.6)
 Josh Okogie PTS: v2 3.5 vs v3 5.7 (Δ +2.1)
+
+## v3 vs v4 gaps
+
+No matching v4 pregame snapshots yet.

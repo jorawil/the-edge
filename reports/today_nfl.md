@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-06 ET
 
-Generated: 2026-12-06 10:27 PM ET
+Generated: 2026-12-06 10:47 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo.
@@ -22,8 +22,8 @@ Same-day NFL exclusion snapshot not available.
 | CAR @ MIN | MIN -3 | 44.1 | 6:09 AM | Dome |
 | BUF @ NE ⚠️ BACKUP QB | NE 2.1 | 46.2 | 6:09 AM | Clear |
 | HOU @ PIT | PIT -1.7 | 44.2 | 6:09 AM | ⚠️ WIND 42mph / RAIN |
-| DAL @ SEA | SEA -3.2 | 47.7 | 10:20 PM | ⚠️ WIND 28mph |
-| MIN @ NE | NE -0.4 | 42.5 | 10:20 PM | Clear |
+| DAL @ SEA | SEA -3.2 | 47.7 | 10:40 PM | ⚠️ WIND 28mph |
+| MIN @ NE | NE -0.4 | 42.5 | 10:40 PM | Clear |
 
 ## DET @ ATL
 
@@ -222,7 +222,7 @@ Same-day NFL exclusion snapshot not available.
 | Tank Dell | HOU | REC | — | 4.4 | 3.6 | 54.7 | 59.1 |
 | Mason Rudolph | PIT | QB | 142.1 | 7 | — | — | — |
 | Jaylen Warren | PIT | RB | — | 65.9 | 2.7 | 25.8 | 91.7 |
-| Rico Dowdle | PIT | RB (questionable) | — | 41.3 | 2.7 | 21.2 | 62.5 |
+| Lew Nichols | PIT | RB | — | 13.1 | — | — | 13.1 |
 | Michael Pittman Jr. | PIT | REC | — | — | 4.1 | 40.5 | 40.5 |
 | DK Metcalf | PIT | REC | — | — | 3.9 | 46.6 | 46.6 |
 | Germie Bernard | PIT | REC | — | — | 3.9 | 39.3 | 39.3 |
