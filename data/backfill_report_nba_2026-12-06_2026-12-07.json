@@ -7,14 +7,14 @@
   ],
   "skipped_season_type": [],
   "final": 6,
-  "already_covered": 0,
-  "added": 6,
+  "already_covered": 6,
+  "added": 0,
   "repaired": 0,
   "missing": [
    {
     "id": "401937102",
     "name": "Sacramento Kings at Denver Nuggets",
-    "reason": "not final (In Progress)"
+    "reason": "not final (Halftime)"
    },
    {
     "id": "401937103",
