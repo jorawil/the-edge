@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-07 ET
 
-Generated: 2026-12-07 06:44 AM ET
+Generated: 2026-12-07 05:07 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo.
@@ -10,12 +10,12 @@ Same-day NFL exclusion snapshot not available.
 
 | Game | Fair spread | Total | Forecast ET | Weather |
 | --- | --- | --- | --- | --- |
-| DAL @ SEA | SEA -3.2 | 47.7 | 6:33 AM | ⚠️ WIND 28mph |
+| DAL @ SEA | SEA -3.2 | 47.7 | 6:33 AM | ⚠️ WIND 30mph |
 | MIN @ NE | NE -0.4 | 42.5 | 6:33 AM | Clear |
-| KC @ CIN | CIN -0.6 | 44.1 | 6:33 AM | ⚠️ WIND 30mph / RAIN |
+| KC @ CIN | CIN -0.6 | 44.1 | 6:33 AM | ⚠️ WIND 27mph / RAIN |
 | ATL @ CLE | CLE -3.8 | 42.8 | 6:33 AM | ⚠️ WIND 24mph |
 | TEN @ DET | DET -8.4 | 47.7 | 6:33 AM | Dome |
-| CHI @ MIA | MIA 6 | 44.1 | 6:33 AM | ⚠️ WIND 25mph |
+| CHI @ MIA | MIA 6 | 44.1 | 6:33 AM | ⚠️ WIND 21mph |
 | DEN @ NYJ | NYJ 1.6 | 44.2 | 6:33 AM | Clear |
 | IND @ PHI | PHI -2.3 | 45.9 | 6:33 AM | Clear |
 | HOU @ WSH | WSH 0.2 | 45.2 | 6:33 AM | Clear |
@@ -23,8 +23,8 @@ Same-day NFL exclusion snapshot not available.
 | TB @ BAL | BAL 0.6 | 45.3 | 6:33 AM | Clear |
 | LAC @ LV | LV -4.5 | 46.1 | 6:33 AM | Dome |
 | LAR @ SF | SF -3.7 | 45.5 | 6:33 AM | Clear |
-| NYG @ SEA | SEA -3.5 | 43.5 | 6:33 AM | Clear |
-| BUF @ GB | GB 1.5 | 45.9 | 6:33 AM | Clear |
+| NYG @ SEA | SEA -3.5 | 43.5 | 6:33 AM | ⚠️ WIND 28mph |
+| BUF @ GB | GB 1.5 | 45.9 | 6:33 AM | ⚠️ WIND 22mph |
 
 ## DAL @ SEA
 
@@ -32,6 +32,7 @@ Same-day NFL exclusion snapshot not available.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Dak Prescott | DAL | QB | 278 | 14.1 | — | — | — |
 | Javonte Williams | DAL | RB | — | 80.4 | 2.1 | 14.2 | 94.6 |
+| Kendre Miller | DAL | RB | — | 30.8 | 1.4 | 11.9 | 42.7 |
 | CeeDee Lamb | DAL | REC | — | 4.2 | 6.8 | 90.1 | 94.4 |
 | George Pickens | DAL | REC | — | 6.5 | 5.6 | 78 | 84.5 |
 | Ryan Flournoy | DAL | REC | — | 5.8 | 3.3 | 37.8 | 43.7 |
