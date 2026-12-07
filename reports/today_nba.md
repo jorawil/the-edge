@@ -67,4 +67,4 @@ Tyrese Haliburton AST: v2 9.7 vs v3 7.8 (Δ -1.9)
 
 ## v3 vs v4 gaps
 
-No matching v4 pregame snapshots yet.
+No REB, AST, or PRA gaps at threshold.
