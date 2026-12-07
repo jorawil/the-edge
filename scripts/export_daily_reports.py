@@ -16,6 +16,11 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from .nfl_stadium_weather import weather_for_games
+else:
+    from nfl_stadium_weather import weather_for_games
+
 EASTERN = ZoneInfo("America/New_York")
 NBA_MARKETS = ("PTS", "REB", "AST", "PRA")
 MODEL_V2 = "opportunity-rate-v2"
@@ -401,6 +406,85 @@ def _nfl_depth_chart(team):
     return players
 
 
+def _nfl_inactives(root, day):
+    path = root / "forecasts" / "nfl_pregame_inactives.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, {}, False
+    if not isinstance(payload, dict) or payload.get("slate_date_et") != day.isoformat():
+        return {}, {}, False
+    events, positions = payload.get("events"), payload.get("excluded_positions")
+    exclusions = {
+        (event, team): {str(player_id) for player_id in player_ids}
+        for event, teams in events.items() if isinstance(teams, dict)
+        for team, player_ids in teams.items() if isinstance(player_ids, list)
+    } if isinstance(events, dict) else {}
+    return exclusions, positions if isinstance(positions, dict) else {}, isinstance(events, dict)
+
+
+def _nfl_players(rows):
+    players = defaultdict(dict)
+    for (player_id, market), row in rows.items():
+        team = row.get("team")
+        player = players[(team, player_id)]
+        player["name"] = row.get("player_name") or player_id
+        player["team"] = team
+        player[market] = row.get("projected_value")
+    return players
+
+
+def _backup_qb(game, players, depth, exclusions, excluded_positions, *, same_day=False):
+    """Compare with the leading archived QB before applying the game exclusion."""
+    event = str(game.get("event_id"))
+    event_positions = excluded_positions.get(event)
+    for team in (game.get("home_team"), game.get("away_team")):
+        chart = depth.get(team, {})
+        ruled_out = exclusions.get((event, team), set())
+        if same_day:
+            # The game injury feed can omit season-long IR. A same-day
+            # depth chart can still verify that a forecasted QB is unavailable.
+            ruled_out = ruled_out | {
+                pid for pid, (role, _, status) in chart.items()
+                if role == "QB" and status in {"inactive", "out", "injured reserve", "ir"}
+            }
+        if not ruled_out:
+            continue
+        team_positions = event_positions.get(team) if isinstance(event_positions, dict) else {}
+        candidates = []
+        for (player_team, pid), player in players.items():
+            if player_team != team or _number(player.get("PASS_YDS")) is None:
+                continue
+            role, rank, _ = chart.get(pid, (None, 999, ""))
+            if role is None and isinstance(team_positions, dict):
+                role = team_positions.get(pid)
+            if role == "QB":
+                candidates.append((pid, _number(player["PASS_YDS"]), rank))
+        if candidates:
+            primary = max(candidates, key=lambda row: (row[1], -row[2], row[0]))[0]
+            if primary in ruled_out:
+                return True
+        elif not chart:
+            # No verified roster for this team. A leading passing forecast can
+            # warn about stale game lines, but cannot create a player role.
+            passing = [
+                (pid, _number(player.get("PASS_YDS")))
+                for (player_team, pid), player in players.items()
+                if player_team == team and _number(player.get("PASS_YDS")) is not None
+            ]
+            if passing and max(passing, key=lambda row: (row[1], row[0]))[0] in ruled_out:
+                return True
+    return False
+
+
+def _rush_plus_rec(player, tag):
+    if tag == "QB":
+        return "—"
+    parts = [_number(player.get(market)) for market in ("RUSH_YDS", "REC_YDS")]
+    values = [number for number in parts if number is not None]
+    return f"{sum(values):.1f}" if values else "—"
+
+
 def _nfl_report(root, day, generated_at):
     end_day = day + timedelta(days=7)
     games = _game_rows(root, "nfl", day, end_day)
@@ -408,52 +492,60 @@ def _nfl_report(root, day, generated_at):
     by_event = defaultdict(dict)
     for row in forecasts:
         by_event[row.get("event_id")][(str(row.get("player_id")), row.get("market"))] = row
+    exclusions, excluded_positions, has_inactives = _nfl_inactives(root, day)
+    players_by_event = {event: _nfl_players(rows) for event, rows in by_event.items()}
+    # A historical date override cannot be verified with a current depth chart.
+    team_codes = sorted({
+        row["team"] for row in forecasts if row.get("team")
+    }) if day == generated_at.astimezone(EASTERN).date() and games else []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        depth = dict(zip(team_codes, pool.map(_nfl_depth_chart, team_codes)))
+    weather = weather_for_games(games) if games else {}
     lines = [
         f"# NFL cheat sheet — {day:%Y-%m-%d} ET",
         "",
         f"Generated: {generated_at.astimezone(EASTERN):%Y-%m-%d %I:%M %p ET}",
         "Projection source: active opportunity-rate-v2 snapshots",
-        "Player roles and reported availability: ESPN depth charts at generation time, not confirmed starters.",
+        f"OUT exclusions: {sum(map(len, exclusions.values()))} (game feed)",
+        "Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo.",
+        *([] if has_inactives else ["Same-day NFL exclusion snapshot not available."]),
         "",
         "## Fair game lines (today + next 6 days)",
         "",
     ]
     if games:
-        _table(lines, ["Game", "Fair spread", "Total", "Forecast ET"], [
-            (_game_label(row), f"{row.get('home_team')} {_fmt(row.get('fair_home_spread'))}",
-             _fmt(row.get("projected_total")), _fmt_timestamp(row.get("forecast_timestamp")))
-            for row in sorted(games, key=lambda row: row.get("scheduled_start_utc", ""))
-        ])
+        fair_rows = []
+        for game in sorted(games, key=_event_sort):
+            event = game.get("event_id")
+            label = _game_label(game)
+            if _backup_qb(
+                game, players_by_event.get(event, {}), depth, exclusions, excluded_positions,
+                same_day=_event_day(game) == day,
+            ):
+                label += " ⚠️ BACKUP QB"
+            fair_rows.append((
+                label, f"{game.get('home_team')} {_fmt(game.get('fair_home_spread'))}",
+                _fmt(game.get("projected_total")), _fmt_timestamp(game.get("forecast_timestamp")),
+                weather.get(event, "N/A"),
+            ))
+        _table(lines, ["Game", "Fair spread", "Total", "Forecast ET", "Weather"], fair_rows)
     else:
         lines.append("No games scheduled.")
     if not games:
         return "\n".join(lines).rstrip() + "\n"
 
-    # A historical date override cannot be verified with a current depth chart.
-    team_codes = sorted({
-        row["team"] for row in forecasts if row.get("team")
-    }) if day == generated_at.astimezone(EASTERN).date() else []
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        depth = dict(zip(team_codes, pool.map(_nfl_depth_chart, team_codes)))
-
-    for game in sorted(games, key=lambda row: row.get("scheduled_start_utc", "")):
-        rows = by_event.get(game.get("event_id"), {})
+    for game in sorted(games, key=_event_sort):
+        event = game.get("event_id")
+        players = players_by_event.get(event, {})
         teams = sorted({team for team in (game.get("home_team"), game.get("away_team")) if team})
-        players = defaultdict(dict)
-        for (player_id, market), row in rows.items():
-            team = row.get("team")
-            player = players[(team, player_id)]
-            player["name"] = row.get("player_name") or player_id
-            player["team"] = team
-            player[market] = row.get("projected_value")
-
         chosen = []
         for team in teams:
             chart = depth.get(team, {})
+            ruled_out = exclusions.get((str(event), team), set())
             eligible = {
                 player_id: (role, rank, status)
                 for player_id, (role, rank, status) in chart.items()
-                if status not in NFL_UNAVAILABLE
+                if status not in NFL_UNAVAILABLE and player_id not in ruled_out
             }
             qb_id = min(
                 (pid for pid in eligible if eligible[pid][0] == "QB"),
@@ -479,23 +571,24 @@ def _nfl_report(root, day, generated_at):
                 reverse=True,
             )[:3])
         lines.extend(["", f"## {_game_label(game)}", ""])
-        missing = [team for team in teams if not depth.get(team)] if rows else []
+        missing = [team for team in teams if not depth.get(team)] if players else []
         if missing:
             lines.extend(["No verified depth chart for " + ", ".join(missing) + ".", ""])
         if chosen:
-            _table(lines, ["Player", "Team", "Tag", "PASS_YDS", "RUSH_YDS", "REC", "REC_YDS"], [
+            _table(lines, ["Player", "Team", "Tag", "PASS_YDS", "RUSH_YDS", "REC", "REC_YDS", "RUSH+REC"], [
                 (p["name"], p["team"], f"{tag} ({status})" if status else tag,
                  _fmt(p.get("PASS_YDS")), _fmt(p.get("RUSH_YDS")), _fmt(p.get("REC")),
-                 _fmt(p.get("REC_YDS"))) for tag, p, status in chosen
+                 _fmt(p.get("REC_YDS")), _rush_plus_rec(p, tag))
+                for tag, p, status in chosen
             ])
-        elif rows:
+        elif players:
             lines.append("No eligible v2 player projections with verified positions.")
         else:
             lines.append("No v2 player projections available.")
     return "\n".join(lines).rstrip() + "\n"
 
 
-def export_reports(root: Path, *, now=None, report_day=None):
+def export_reports(root: Path, *, now=None, report_day=None, league=None):
     root = Path(root)
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
@@ -503,12 +596,13 @@ def export_reports(root: Path, *, now=None, report_day=None):
     day = report_day or now.astimezone(EASTERN).date()
     reports = root / "reports"
     reports.mkdir(parents=True, exist_ok=True)
-    nba = _nba_report(root, day, now)
-    nfl = _nfl_report(root, day, now)
-    (reports / "today_nba.md").write_text(nba, encoding="utf-8")
-    (reports / "today_nfl.md").write_text(nfl, encoding="utf-8")
-    return {"date_et": day.isoformat(), "nba": reports / "today_nba.md",
-            "nfl": reports / "today_nfl.md"}
+    paths = {"date_et": day.isoformat()}
+    for name, render in (("nba", _nba_report), ("nfl", _nfl_report)):
+        if league is None or league == name:
+            path = reports / f"today_{name}.md"
+            path.write_text(render(root, day, now), encoding="utf-8")
+            paths[name] = path
+    return paths
 
 
 def main(argv=None):
@@ -517,9 +611,12 @@ def main(argv=None):
                         help="historical-data checkout root (default: current directory)")
     parser.add_argument("--date", type=date.fromisoformat,
                         help="Eastern slate date override (defaults to today ET)")
+    parser.add_argument("--league", choices=("nba", "nfl"),
+                        help="Only write this league's report (default: both)")
     args = parser.parse_args(argv)
-    result = export_reports(args.root, report_day=args.date)
-    print(f"Wrote {result['nba']} and {result['nfl']} for {result['date_et']} ET")
+    result = export_reports(args.root, report_day=args.date, league=args.league)
+    paths = " and ".join(str(path) for key, path in result.items() if key != "date_et")
+    print(f"Wrote {paths} for {result['date_et']} ET")
     return 0
 
 
