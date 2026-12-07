@@ -6,16 +6,11 @@
    2
   ],
   "skipped_season_type": [],
-  "final": 11,
+  "final": 12,
   "already_covered": 11,
-  "added": 0,
+  "added": 1,
   "repaired": 0,
   "missing": [
-   {
-    "id": "401873107",
-    "name": "Houston Texans at Pittsburgh Steelers",
-    "reason": "not final (In Progress)"
-   },
    {
     "id": "401873108",
     "name": "Dallas Cowboys at Seattle Seahawks",
