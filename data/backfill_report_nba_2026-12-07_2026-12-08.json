@@ -1,0 +1,26 @@
+[
+ {
+  "sport": "nba",
+  "events_in_window": 6,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 4,
+  "already_covered": 0,
+  "added": 4,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401937079",
+    "name": "Boston Celtics at Atlanta Hawks",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401937080",
+    "name": "San Antonio Spurs at Memphis Grizzlies",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
