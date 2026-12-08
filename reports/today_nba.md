@@ -37,18 +37,6 @@ OUT exclusions: 19 · Role Flips: None
 | Moussa Diabate | CHA | STARTER | 32.8 | 9.8/10.6 | 10.6/11 | 2.7/2.7 | 23.3/24.2 |
 | Jakob Poeltl | TOR | STARTER | 29.6 | 11.3/11.4 | 8.4/8.4 | 2.4/2.5 | 22.2/22.3 |
 
-## BKN @ CHI
-
-| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Julius Randle | BKN | STARTER | 35.4 | 22.6/22.6 | 6.2/6.1 | 4.8/4.7 | 33.5/33.5 |
-| Michael Porter Jr. | BKN | STARTER | 36.2 | 21.8/21.6 | 7.4/7.3 | 2.1/2.2 | 31.3/31.1 |
-| Jalen Smith | CHI | STARTER | 29.2 | 16/16.2 | 8.3/8.2 | 2.7/2.9 | 27.1/27.3 |
-| Matas Buzelis | CHI | STARTER | 31.6 | 17.9/18 | 5.3/5.3 | 2.1/2.1 | 25.3/25.4 |
-| Tre Jones | CHI | STARTER | 27.2 | 13.9/15.5 | 2.9/3.2 | 5.5/6 | 22.1/24.7 |
-| Day'Ron Sharpe | BKN | STARTER | 27.2 | 10.8/10.9 | 8/8 | 4.6/4.5 | 23.4/23.5 |
-| Buddy Hield | CHI | STARTER | 26.6 | 15.6/14.6 | 4.2/4.3 | 2.9/2.9 | 22.7/21.8 |
-
 ## GS @ NO
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
@@ -60,6 +48,18 @@ OUT exclusions: 19 · Role Flips: None
 | Brandin Podziemski | GS | STARTER | 35 | 17.5/17.6 | 4.8/4.7 | 3.9/3.9 | 26.3/26.2 |
 | Trey Murphy III | NO | STARTER | 33.6 | 17.2/17.7 | 5.2/5.1 | 2.8/2.9 | 25.1/25.8 |
 | Saddiq Bey | NO | 24+ min | 31.4 | 15.3/15.1 | 4.7/4.7 | 2.8/2.8 | 22.9/22.6 |
+
+## BKN @ CHI
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Julius Randle | BKN | STARTER | 35.4 | 22.6/22.6 | 6.2/6.1 | 4.8/4.7 | 33.5/33.5 |
+| Michael Porter Jr. | BKN | STARTER | 36.2 | 21.8/21.6 | 7.4/7.3 | 2.1/2.2 | 31.3/31.1 |
+| Jalen Smith | CHI | STARTER | 29.2 | 16/16.2 | 8.3/8.2 | 2.7/2.9 | 27.1/27.3 |
+| Matas Buzelis | CHI | STARTER | 31.6 | 17.9/18 | 5.3/5.3 | 2.1/2.1 | 25.3/25.4 |
+| Tre Jones | CHI | STARTER | 27.2 | 13.9/15.5 | 2.9/3.2 | 5.5/6 | 22.1/24.7 |
+| Day'Ron Sharpe | BKN | STARTER | 27.2 | 10.8/10.9 | 8/8 | 4.6/4.5 | 23.4/23.5 |
+| Buddy Hield | CHI | STARTER | 26.6 | 15.6/14.6 | 4.2/4.3 | 2.9/2.9 | 22.7/21.8 |
 
 ## v2 vs v3 gaps
 
