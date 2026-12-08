@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-08 ET
 
-Generated: 2026-12-08 03:46 PM ET
+Generated: 2026-12-08 05:13 PM ET
 Player projections: opportunity-rate-v3-pregame (morning v3 fallback) (v2 shown alongside)
 OUT exclusions: 14 · Role Flips: None
 
@@ -41,4 +41,4 @@ No PTS, REB, or AST gaps above threshold.
 
 ## v3 vs v4 gaps
 
-- Jalen Johnson (ATL): PRA 36.5→33.6 (-2.8)
+No matching v4 pregame snapshots yet.

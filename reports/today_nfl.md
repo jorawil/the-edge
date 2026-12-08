@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-08 ET
 
-Generated: 2026-12-08 03:45 PM ET
+Generated: 2026-12-08 05:13 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo.
@@ -24,7 +24,7 @@ Same-day NFL exclusion snapshot not available.
 | LAR @ SF | SF -3.7 | 45.5 | 6:17 AM | Clear |
 | NYG @ SEA | SEA -4.1 | 43.6 | 6:17 AM | Clear |
 | BUF @ GB | GB 1.5 | 45.9 | 6:17 AM | Clear |
-| PIT @ JAX | JAX -4.6 | 43 | 6:17 AM | ⚠️ WIND 31mph / RAIN |
+| PIT @ JAX | JAX -4.6 | 43 | 6:17 AM | ⚠️ WIND 31mph |
 
 ## MIN @ NE
 
