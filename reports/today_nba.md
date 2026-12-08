@@ -1,72 +1,44 @@
-# NBA cheat sheet — 2026-12-07 ET
+# NBA cheat sheet — 2026-12-08 ET
 
-Generated: 2026-12-07 07:07 PM ET
-Player projections: opportunity-rate-v3-pregame (morning v3 fallback) (v2 shown alongside)
-OUT exclusions: 19 · Role Flips: None
+Generated: 2026-12-08 06:26 AM ET
+Player projections: morning opportunity-rate-v3 (v2 shown alongside)
+OUT exclusions: 0 · Role Flips: None
 
 ## Fair game lines
 
 | Game | Fair spread | Total | Forecast ET |
 | --- | --- | --- | --- |
-| MIA @ IND | IND 0.4 | 230.2 | 6:33 AM |
-| CHA @ TOR | TOR -5.4 | 220.5 | 6:33 AM |
-| BKN @ CHI | CHI -4.2 | 230.9 | 6:33 AM |
-| GS @ NO | NO -0.6 | 228.1 | 6:33 AM |
+| BOS @ ATL | ATL -1.1 | 221.8 | 6:17 AM |
+| SA @ MEM | MEM -0.1 | 225 | 6:17 AM |
 
-## MIA @ IND
+## BOS @ ATL
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bam Adebayo | MIA | STARTER | 36.2 | 20.7/20.6 | 9.3/9.3 | 4/4.1 | 34.1/34.1 |
-| Tyrese Haliburton | IND | STARTER | 29.6 | 18.5/19.2 | 3.6/4.2 | 9.7/7.8 | 31.7/31.6 |
-| Pascal Siakam | IND | STARTER | 31.2 | 21.8/21.7 | 5.6/5.6 | 3.6/3.6 | 31/30.9 |
-| Davion Mitchell | MIA | STARTER | 37.4 | 17.6/17.5 | 2.7/2.7 | 9.1/9 | 29.3/29.3 |
-| Andrew Nembhard | IND | STARTER | 32.8 | 14.6/14.5 | 2.4/2.4 | 7.7/7.4 | 24.6/24.3 |
-| Ivica Zubac | IND | STARTER | 26.6 | 11.7/11.3 | 9.8/10 | 2/2.1 | 23.6/23.5 |
-| Klay Thompson | MIA | STARTER | 27.8 | 16.6/16.5 | 2.2/2.2 | 2.4/2.5 | 21.1/21.2 |
+| Jayson Tatum | BOS | 24+ min | 35.4 | 27.2/26.8 | 7.4/7.4 | 6.8/6.7 | 41.4/40.9 |
+| Jalen Johnson | ATL | 24+ min | 34 | 20.9/20.9 | 9.4/9.3 | 6.4/6.2 | 36.6/36.5 |
+| Paul George | BOS | 24+ min | 31 | 19.3/19.1 | 5.4/5.4 | 4/4 | 28.8/28.5 |
+| Nickeil Alexander-Walker | ATL | 24+ min | 30.6 | 19.4/19.2 | 3.3/3.3 | 2.6/2.7 | 25.3/25.2 |
+| Dyson Daniels | ATL | 24+ min | 35 | 9.8/10.1 | 8.7/8.8 | 6.3/6.1 | 24.9/25 |
+| Onyeka Okongwu | ATL | 24+ min | 30.6 | 13.7/13.6 | 7.9/7.8 | 2.1/2.2 | 23.8/23.6 |
+| Payton Pritchard | BOS | 24+ min | 29.6 | 13.6/13.6 | 3.3/3.2 | 4.5/4.5 | 21.3/21.3 |
 
-## CHA @ TOR
-
-| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Scottie Barnes | TOR | STARTER | 37.4 | 27.2/28.9 | 7.3/7 | 6.1/5.6 | 40.6/41.6 |
-| Naz Reid | CHA | STARTER | 34.4 | 19/18.9 | 8.4/8.3 | 2.6/2.7 | 30.1/29.8 |
-| Immanuel Quickley | TOR | STARTER | 33.8 | 18/18.3 | 3.9/3.9 | 7.4/7.3 | 29.2/29.6 |
-| Coby White | CHA | STARTER | 29 | 22/21.4 | 3.4/3.4 | 4.5/4.5 | 29.8/29.3 |
-| Brandon Miller | CHA | STARTER | 33.8 | 21.2/20.7 | 4.4/4.4 | 2.9/3.1 | 28.5/28.2 |
-| Moussa Diabate | CHA | STARTER | 32.8 | 9.8/10.6 | 10.6/11 | 2.7/2.7 | 23.3/24.2 |
-| Jakob Poeltl | TOR | STARTER | 29.6 | 11.3/11.4 | 8.4/8.4 | 2.4/2.5 | 22.2/22.3 |
-
-## GS @ NO
+## SA @ MEM
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Zion Williamson | NO | STARTER | 36.2 | 24.5/24.4 | 6.3/6.4 | 3.3/3.4 | 34/34.1 |
-| Yaxel Lendeborg | GS | STARTER | 33.4 | 20.5/20.3 | 7.9/7.9 | 3.8/3.8 | 32.3/31.9 |
-| Stephen Curry | GS | STARTER | 24.8 | 23.2/24.4 | 3.1/3.5 | 3.6/3.6 | 29.9/31.5 |
-| Jeremiah Fears | NO | STARTER | 35.2 | 18.6/18.5 | 5.4/5.4 | 6.9/6.8 | 30.9/30.6 |
-| Brandin Podziemski | GS | STARTER | 35 | 17.5/17.6 | 4.8/4.7 | 3.9/3.9 | 26.3/26.2 |
-| Trey Murphy III | NO | STARTER | 33.6 | 17.2/17.7 | 5.2/5.1 | 2.8/2.9 | 25.1/25.8 |
-| Saddiq Bey | NO | 24+ min | 31.4 | 15.3/15.1 | 4.7/4.7 | 2.8/2.8 | 22.9/22.6 |
-
-## BKN @ CHI
-
-| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Julius Randle | BKN | STARTER | 35.4 | 22.6/22.6 | 6.2/6.1 | 4.8/4.7 | 33.5/33.5 |
-| Michael Porter Jr. | BKN | STARTER | 36.2 | 21.8/21.6 | 7.4/7.3 | 2.1/2.2 | 31.3/31.1 |
-| Jalen Smith | CHI | STARTER | 29.2 | 16/16.2 | 8.3/8.2 | 2.7/2.9 | 27.1/27.3 |
-| Matas Buzelis | CHI | STARTER | 31.6 | 17.9/18 | 5.3/5.3 | 2.1/2.1 | 25.3/25.4 |
-| Tre Jones | CHI | STARTER | 27.2 | 13.9/15.5 | 2.9/3.2 | 5.5/6 | 22.1/24.7 |
-| Day'Ron Sharpe | BKN | STARTER | 27.2 | 10.8/10.9 | 8/8 | 4.6/4.5 | 23.4/23.5 |
-| Buddy Hield | CHI | STARTER | 26.6 | 15.6/14.6 | 4.2/4.3 | 2.9/2.9 | 22.7/21.8 |
+| Victor Wembanyama | SA | 24+ min | 34.4 | 36.1/35.7 | 13.2/13.2 | 3.5/3.6 | 53/52.4 |
+| Stephon Castle | SA | 24+ min | 34.2 | 19/19.1 | 6.1/6.1 | 7.5/7.4 | 32.5/32.7 |
+| Dylan Harper | SA | 24+ min | 30.4 | 19/19.3 | 5/5 | 4.3/4.3 | 28.3/28.6 |
+| Cedric Coward | MEM | 24+ min | 29.6 | 16.4/16.4 | 7.9/7.9 | 3.5/3.5 | 27.9/27.8 |
+| Cameron Boozer | MEM | 24+ min | 27.6 | 14.8/14.9 | 8.1/8.1 | 4.8/4.7 | 27.8/27.7 |
+| Ty Jerome | MEM | 24+ min | 27.2 | 20.3/19.8 | 3.2/3.3 | 4.5/4.4 | 27.9/27.5 |
+| Cam Spencer | MEM | 24+ min | 28.2 | 15/15 | 3.6/3.6 | 7/6.7 | 25.6/25.3 |
 
 ## v2 vs v3 gaps
 
-Tyrese Haliburton AST: v2 9.7 vs v3 7.8 (Δ -1.9)
-Bobby Portis PTS: v2 6.3 vs v3 9.2 (Δ +2.9)
-Bobby Portis REB: v2 4.7 vs v3 6.8 (Δ +2.1)
+No PTS, REB, or AST gaps above threshold.
 
 ## v3 vs v4 gaps
 
-No REB, AST, or PRA gaps at threshold.
+No matching v4 pregame snapshots yet.
