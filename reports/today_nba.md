@@ -41,4 +41,4 @@ No PTS, REB, or AST gaps above threshold.
 
 ## v3 vs v4 gaps
 
-No matching v4 pregame snapshots yet.
+- Jalen Johnson (ATL): PRA 36.5→33.6 (-2.8)
