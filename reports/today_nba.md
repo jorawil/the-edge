@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-10 ET
 
-Generated: 2026-12-10 06:36 PM ET
+Generated: 2026-12-10 06:39 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 67 · Role Flips: None
 
@@ -13,14 +13,14 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | NY @ CHA | CHA +3.3 | 217.7 | +4.5 / 207.5 | +1.2 / +10.2 | 5:32 PM |
 | CHI @ ORL | ORL -5.2 | 226.6 | -9.5 / 221.5 | -4.3 / +5.1 | 5:32 PM |
 | IND @ WSH | WSH -0.2 | 226.9 | +5.5 / 234.5 | +5.7 / -7.6 | 5:32 PM |
-| DET @ PHI | PHI -0.8 | 222.1 | -4.5 / 214.5 | -3.7 / +7.6 | 5:32 PM |
+| DET @ PHI | PHI -0.8 | 222.1 | -4.5 / 213.5 | -3.7 / +8.6 | 5:32 PM |
 | NO @ BKN | BKN -1.5 | 230.1 | +1.5 / 228.5 | +3.0 / +1.6 | 5:32 PM |
 | CLE @ MIA | MIA -2.1 | 232.8 | -2.5 / 235.5 | -0.4 / -2.7 | 5:32 PM |
 | TOR @ MIL | MIL +1.5 | 226.8 | +6.5 / 228.5 | +5.0 / -1.7 | 5:32 PM |
 | POR @ DAL | DAL +1.0 | 224.8 | -1.5 / 226.5 | -2.5 / -1.7 | 5:32 PM |
 | OKC @ PHX | PHX -1.5 | 225.2 | +3.5 / 223.5 | +5.0 / +1.7 | 5:32 PM |
 | DEN @ GS | GS -0.1 | 226.1 | +1.5 / 232.5 | +1.6 / -6.4 | 5:32 PM |
-| UTAH @ LAL | LAL -5.3 | 226.5 | -6.5 / 223.5 | -1.2 / +3.0 | 5:32 PM |
+| UTAH @ LAL | LAL -5.3 | 226.5 | -6.5 / 222.5 | -1.2 / +4.0 | 5:32 PM |
 | MIN @ SAC | SAC +8.8 | 224.1 | +10.5 / 216.5 | +1.7 / +7.6 | 5:32 PM |
 | HOU @ LAC | LAC +6.2 | 225.9 | +9.5 / 220.5 | +3.3 / +5.4 | 5:32 PM |
 
