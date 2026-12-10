@@ -195,4 +195,5 @@ Kyle Filipowski REB: v2 4.7 vs v3 7.3 (Δ +2.7)
 
 ## v3 vs v4 gaps
 
-No matching v4 pregame snapshots yet.
+- Josh Giddey (CHI): PRA 27.9→24.8 (-3.0)
+- Domantas Sabonis (SAC): PRA 29.7→26.8 (-2.9)
