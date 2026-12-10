@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-10 ET
 
-Generated: 2026-12-10 05:33 PM ET
+Generated: 2026-12-10 05:34 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 66 · Role Flips: None
 
@@ -195,4 +195,5 @@ Kyle Filipowski REB: v2 4.7 vs v3 7.3 (Δ +2.7)
 
 ## v3 vs v4 gaps
 
-No matching v4 pregame snapshots yet.
+- Josh Giddey (CHI): PRA 27.9→24.8 (-3.0)
+- Domantas Sabonis (SAC): PRA 29.7→26.8 (-2.9)
