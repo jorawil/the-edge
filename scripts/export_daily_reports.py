@@ -17,8 +17,12 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 if __package__:
+    from .collect_espn_game_lines import load_market_lines
+    from .game_line_grading import game_line_deltas, matched_market_line
     from .nfl_stadium_weather import weather_for_games
 else:
+    from collect_espn_game_lines import load_market_lines
+    from game_line_grading import game_line_deltas, matched_market_line
     from nfl_stadium_weather import weather_for_games
 
 EASTERN = ZoneInfo("America/New_York")
@@ -28,6 +32,7 @@ MODEL_V3 = "opportunity-rate-v3"
 MODEL_V3_PREGAME = "opportunity-rate-v3-pregame"
 MODEL_V4 = "opportunity-rate-v4"
 GAME_MODEL = "game-outcomes-v1"
+MARKET_LEGEND = "Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under."
 
 
 @contextmanager
@@ -175,6 +180,27 @@ def _fmt(value):
 def _fmt_spread(value):
     number = _number(value)
     return f"{number:+.1f}" if number is not None and number > 0 else _fmt(number)
+
+
+def _market_cells(fair, markets, sport, as_of):
+    market = matched_market_line(
+        fair, markets.get((sport, str(fair.get("event_id")))), as_of=as_of,
+    ) or {}
+    spread, total = market.get("market_home_spread"), market.get("market_total")
+    spread_delta, total_delta = game_line_deltas(fair, market)
+
+    def quote(value, *, signed=False):
+        if value is None:
+            return "N/A"
+        value = round(value, 1)
+        return f"{value:+.1f}" if signed and value else f"{value or 0:.1f}"
+
+    def pair(first, second, *, sign_second=False):
+        if first is None and second is None:
+            return "N/A"
+        return f"{quote(first, signed=True)} / {quote(second, signed=sign_second)}"
+
+    return pair(spread, total), pair(spread_delta, total_delta, sign_second=True)
 
 
 def _nba_pa(values):
@@ -402,9 +428,12 @@ def _nba_report(root, day, generated_at):
         "",
     ]
     if lines_by_game:
-        _table(lines, ["Game", "Fair spread", "Total", "Forecast ET"], [
+        market_lines = load_market_lines(root)
+        lines.extend([MARKET_LEGEND, ""])
+        _table(lines, ["Game", "Fair spread", "Total", "Mkt", "Δ", "Forecast ET"], [
             (_game_label(row), f"{row.get('home_team')} {_fmt_spread(row.get('fair_home_spread'))}",
              _fmt(row.get("projected_total")),
+             *_market_cells(row, market_lines, "nba", generated_at),
              _fmt_timestamp(row.get("forecast_timestamp")))
             for row in sorted(lines_by_game, key=lambda row: row.get("scheduled_start_utc", ""))
         ])
@@ -599,6 +628,8 @@ def _nfl_report(root, day, generated_at):
         "",
     ]
     if games:
+        market_lines = load_market_lines(root)
+        lines.extend([MARKET_LEGEND, ""])
         fair_rows = []
         for game in sorted(games, key=_event_sort):
             event = game.get("event_id")
@@ -610,10 +641,10 @@ def _nfl_report(root, day, generated_at):
                 label += " ⚠️ BACKUP QB"
             fair_rows.append((
                 label, f"{game.get('home_team')} {_fmt_spread(game.get('fair_home_spread'))}",
-                _fmt(game.get("projected_total")), _fmt_timestamp(game.get("forecast_timestamp")),
-                weather.get(event, "N/A"),
+                _fmt(game.get("projected_total")), *_market_cells(game, market_lines, "nfl", generated_at),
+                _fmt_timestamp(game.get("forecast_timestamp")), weather.get(event, "N/A"),
             ))
-        _table(lines, ["Game", "Fair spread", "Total", "Forecast ET", "Weather"], fair_rows)
+        _table(lines, ["Game", "Fair spread", "Total", "Mkt", "Δ", "Forecast ET", "Weather"], fair_rows)
     else:
         lines.append("No games scheduled.")
     if not games:

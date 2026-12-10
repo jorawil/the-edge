@@ -258,3 +258,31 @@ docs/ODDS_PROVIDER.md
 ```
 
 The old root-level modules were moved back into `betting_model/` so install and tests work without renaming `__init__.py`.
+
+### ESPN pregame game lines
+
+The **Collect ESPN Pregame Game Lines** workflow samples NBA and NFL games
+every 15 minutes from 8:11 a.m. through 11:56 p.m. ET. The first sweep also
+checks the NFL sheet's six upcoming days. The archive at
+`historical-data/forecasts/espn_game_lines.json` keeps the latest observed
+pregame value for each event and market, with provider and capture time.
+It prefers a named consensus when ESPN supplies one; otherwise it uses an
+ESPN-listed book, not an inferred consensus. Missing quotes do not erase
+an earlier valid line. A scheduled run is a sample, not a guaranteed
+sportsbook closing quote. Run a read-only smoke check with:
+
+```bash
+python -m scripts.collect_espn_game_lines --dry-run
+```
+
+In the mobile sheets, **Mkt** is the home spread / total pair. **Δ** is
+market home spread minus fair home spread, then fair total minus market
+total. Positive gaps point toward home/over; negative gaps toward
+away/under. These are point gaps, not implied probabilities or EV.
+
+The 14-day scorecard settles those directions against the last observed
+pregame market line for final games, separately for ATS and O/U and for
+absolute gaps of at least two points. Exact model/market ties are no picks;
+pushes are shown but excluded from win percentage. Games without an
+archived line are not backfilled from postgame odds; player-prop grading is
+unchanged.
