@@ -317,3 +317,92 @@ def test_partial_nba_capture_keeps_out_until_an_explicit_newer_update(tmp_path, 
     report = render()
     assert "OUT exclusions: 0" in report
     assert "| Withheld Player | AWY | STARTER |" in report
+
+
+def test_midday_base_reexport_preserves_saved_pregame_overlays(tmp_path, monkeypatch):
+    from scripts.collect_espn_game_lines import merge_records
+
+    base_at = "2026-12-05T15:00:00Z"
+    lineup_at = "2026-12-05T16:00:00Z"
+    pregame_at = "2026-12-05T16:30:00Z"
+    start = "2026-12-05T23:00:00Z"
+    forecast_schema = """
+    CREATE TABLE forecast_snapshots (
+        sport TEXT, event_id TEXT, event_start TEXT, player_id TEXT, player_name TEXT,
+        team TEXT, market TEXT, projected_value REAL, projected_opportunity REAL,
+        model_version TEXT, projection_at TEXT, archived_at TEXT, payload_json TEXT
+    );
+    """
+    v3_rows = [
+        _forecast("nba1", "1", "Saved Starter", "HOM", "REB", 8, exporter.MODEL_V3_PREGAME, pregame_at),
+        _forecast("nba1", "2", "Saved OUT", "AWY", "PTS", 19, exporter.MODEL_V3, base_at),
+    ]
+    _write_archive(tmp_path, "forecasts/opportunity_rate_v3_shadow.sqlite.gz", forecast_schema,
+                   {"forecast_snapshots": v3_rows})
+    _write_archive(tmp_path, "forecasts/opportunity_rate_v4_shadow.sqlite.gz", forecast_schema,
+                   {"forecast_snapshots": [
+                       _forecast("nba1", "1", "Saved Starter", "HOM", "REB", 10, exporter.MODEL_V4,
+                                 "2026-12-05T16:45:00Z",
+                                 payload={"v3_projection_at": pregame_at, "lineup_captured_at": lineup_at}),
+                   ]})
+    _write_archive(tmp_path, "forecasts/nba_pregame_lineups.sqlite.gz", """
+    CREATE TABLE snapshots (
+        captured_at_utc TEXT, slate_date_et TEXT, espn_event_id TEXT, tipoff_utc TEXT,
+        team_abbr TEXT, espn_athlete_id TEXT, player_name TEXT, injury_status TEXT,
+        expected_role TEXT, source TEXT, is_pregame INTEGER
+    );
+    """, {"snapshots": [
+        (lineup_at, "2026-12-05", "nba1", start, "HOM", "1", "Saved Starter", "ACTIVE", "starter", "ESPN", 1),
+        (lineup_at, "2026-12-05", "nba1", start, "AWY", "2", "Saved OUT", "OUT", "starter", "ESPN", 1),
+    ]})
+    (tmp_path / "forecasts" / "nfl_pregame_inactives.json").write_text(json.dumps({
+        "slate_date_et": "2026-12-05", "events": {"nfl1": {"HOM": ["out-qb"]}},
+    }))
+    game_schema = """
+    CREATE TABLE game_forecasts (
+        sport TEXT, event_id TEXT, home_team TEXT, away_team TEXT,
+        scheduled_start_utc TEXT, fair_home_spread REAL, projected_total REAL,
+        model_version TEXT, forecast_timestamp TEXT
+    );
+    """
+    def write_base(when):
+        _write_archive(tmp_path, "forecasts/game_outcomes.sqlite.gz", game_schema, {"game_forecasts": [
+            _game("nba", "nba1", "HOM", "AWY", -4, 220, when),
+            _game("nfl", "nfl1", "HOM", "AWY", 3, 44.5, when),
+        ]})
+
+    def mark(sport, event, captured, spread, total):
+        return dict(sport=sport, event_id=event, home_team="HOM", away_team="AWY",
+                    scheduled_start_utc=start, captured_at_utc=captured,
+                    market_home_spread=spread, market_total=total, provider="ESPN test")
+
+    nba_market = mark("nba", "nba1", lineup_at, -1.5, 222.5)
+    nfl_market = mark("nfl", "nfl1", lineup_at, 2, 42.0)
+    assert merge_records(tmp_path, [nba_market, nfl_market]) == 2
+    monkeypatch.setattr(exporter, "weather_for_games", lambda games: {})
+    write_base(base_at)
+    first = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
+    assert "Saved Starter (HOM): REB 8→10 (+2.0)" in first["nba"].read_text()
+
+    # A subsequent base workflow publishes a newer morning projection and game lines,
+    # while the odds refresh is partial and supplies no quote for the NFL game.
+    later = "2026-12-05T20:00:00Z"
+    write_base(later)
+    v3_rows.append(_forecast("nba1", "1", "Saved Starter", "HOM", "REB", 13, exporter.MODEL_V3, later))
+    _write_archive(tmp_path, "forecasts/opportunity_rate_v3_shadow.sqlite.gz", forecast_schema,
+                   {"forecast_snapshots": v3_rows})
+    assert merge_records(tmp_path, [
+        mark("nba", "nba1", later, None, 224.0),
+        mark("nfl", "nfl1", later, None, None),
+    ]) == 1
+    second = export_reports(tmp_path, now=datetime(2026, 12, 5, 21, 42, tzinfo=timezone.utc))
+    nba = second["nba"].read_text()
+    assert "Generated: 2026-12-05 04:42 PM ET" in nba
+    assert "Player projections: opportunity-rate-v3-pregame (v2 shown alongside)" in nba
+    assert "OUT exclusions: 1" in nba and "Saved OUT" not in nba
+    assert "Saved Starter (HOM): REB 8→10 (+2.0)" in nba
+    assert "-1.5 / 224.0 | +2.5 / -4.0" in nba
+    nfl = second["nfl"].read_text()
+    assert "OUT exclusions: 1 (game feed)" in nfl
+    assert "Same-day NFL exclusion snapshot not available." not in nfl
+    assert "+2.0 / 42.0 | -1.0 / +2.5" in nfl
