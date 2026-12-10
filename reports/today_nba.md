@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-10 ET
 
-Generated: 2026-12-10 05:22 PM ET
+Generated: 2026-12-10 05:33 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 66 · Role Flips: None
 
@@ -11,12 +11,12 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
 | NY @ CHA | CHA +3.3 | 217.7 | +4.5 / 207.5 | +1.2 / +10.2 | 4:28 PM |
-| CHI @ ORL | ORL -5.2 | 226.6 | -8.5 / 222.5 | -3.3 / +4.1 | 4:28 PM |
+| CHI @ ORL | ORL -5.2 | 226.6 | -9.5 / 221.5 | -4.3 / +5.1 | 4:28 PM |
 | IND @ WSH | WSH -0.2 | 226.9 | +5.5 / 233.5 | +5.7 / -6.6 | 4:28 PM |
 | DET @ PHI | PHI -0.8 | 222.1 | -4.5 / 213.5 | -3.7 / +8.6 | 4:28 PM |
 | NO @ BKN | BKN -1.5 | 230.1 | +1.5 / 228.5 | +3.0 / +1.6 | 4:28 PM |
 | CLE @ MIA | MIA -2.1 | 232.8 | -1.5 / 233.5 | +0.6 / -0.7 | 4:28 PM |
-| TOR @ MIL | MIL +1.5 | 226.8 | +6.5 / 227.5 | +5.0 / -0.7 | 4:28 PM |
+| TOR @ MIL | MIL +1.5 | 226.8 | +6.5 / 228.5 | +5.0 / -1.7 | 4:28 PM |
 | POR @ DAL | DAL +1.0 | 224.8 | -1.5 / 226.5 | -2.5 / -1.7 | 4:28 PM |
 | OKC @ PHX | PHX -1.5 | 225.2 | +3.5 / 222.5 | +5.0 / +2.7 | 4:28 PM |
 | DEN @ GS | GS -0.1 | 226.1 | +1.5 / 232.5 | +1.6 / -6.4 | 4:28 PM |
@@ -195,5 +195,4 @@ Kyle Filipowski REB: v2 4.7 vs v3 7.3 (Δ +2.7)
 
 ## v3 vs v4 gaps
 
-- Josh Giddey (CHI): PRA 27.9→24.8 (-3.0)
-- Domantas Sabonis (SAC): PRA 29.7→26.8 (-2.9)
+No matching v4 pregame snapshots yet.
