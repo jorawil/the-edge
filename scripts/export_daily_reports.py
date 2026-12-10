@@ -121,17 +121,35 @@ def _lineup_rows(root, day):
         and (_parsed(row.get("tipoff_utc")) is not None)
         and _parsed(row["captured_at_utc"]) < _parsed(row["tipoff_utc"])
     ]
+    def team_key(row):
+        return row.get("espn_event_id"), row.get("team_abbr")
+
+    def player_key(row):
+        return row.get("espn_event_id"), str(row.get("espn_athlete_id"))
+
     latest_capture = {}
     for row in eligible:
-        event_id = row.get("espn_event_id")
-        latest_capture[event_id] = max(
-            latest_capture.get(event_id, ""), str(row.get("captured_at_utc") or "")
-        )
-    return {
-        (row.get("espn_event_id"), str(row.get("espn_athlete_id"))): row
-        for row in eligible
-        if row.get("captured_at_utc") == latest_capture.get(row.get("espn_event_id"))
+        key, captured = team_key(row), _parsed(row["captured_at_utc"])
+        if key not in latest_capture or captured > latest_capture[key]:
+            latest_capture[key] = captured
+    selected = {
+        player_key(row): row for row in eligible
+        if _parsed(row["captured_at_utc"]) == latest_capture[team_key(row)]
     }
+    # A partial refresh or UNKNOWN observation does not clear a known OUT.
+    # Carry forward only the exclusion, never stale starter/bench assignments.
+    latest_availability = {}
+    for row in eligible:
+        if row.get("injury_status") not in {"ACTIVE", "OUT", "DOUBTFUL", "QUESTIONABLE", "DAY_TO_DAY", "PROBABLE"}:
+            continue
+        key, captured = player_key(row), _parsed(row["captured_at_utc"])
+        previous = latest_availability.get(key)
+        if previous is None or captured > previous[0]:
+            latest_availability[key] = (captured, row)
+    for key, (_, row) in latest_availability.items():
+        if row.get("injury_status") == "OUT":
+            selected[key] = row
+    return selected
 
 
 def _payload(row):

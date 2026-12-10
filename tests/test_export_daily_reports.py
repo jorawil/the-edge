@@ -269,3 +269,38 @@ def test_nba_live_v3_header_pa_and_positive_spread(tmp_path, monkeypatch):
     report = render()
     assert "Player projections: morning opportunity-rate-v3 (v2 shown alongside)" in report
     assert "| —/— | —/12.0 |" in report
+
+
+def test_partial_nba_capture_keeps_out_until_an_explicit_newer_update(tmp_path, monkeypatch):
+    lineup_rows = []
+
+    def lineup(stamp, team, pid, status):
+        return {"espn_event_id": "g", "espn_athlete_id": pid, "team_abbr": team,
+                "captured_at_utc": f"2026-12-05T{stamp}:00:00Z", "slate_date_et": "2026-12-05",
+                "tipoff_utc": "2026-12-05T23:00:00Z", "is_pregame": 1, "source": "ESPN",
+                "injury_status": status, "expected_role": "starter"}
+
+    forecast = {"event_id": "g", "player_id": "b", "team": "AWY", "player_name": "Withheld Player",
+                "market": "PTS", "projected_value": 20, "projected_opportunity": 31}
+    lineup_rows.extend([lineup("17", "HOM", "a", "ACTIVE"), lineup("17", "AWY", "b", "OUT"),
+                        lineup("18", "HOM", "a", "ACTIVE")])
+    monkeypatch.setattr(exporter, "_rows", lambda path, table: lineup_rows if table == "snapshots" else [])
+    monkeypatch.setattr(exporter, "_forecast_rows", lambda root, name, *args: (
+        [forecast] if name == "forecast_archive.sqlite.gz" else []
+    ))
+    now = datetime(2026, 12, 5, 21, tzinfo=timezone.utc)
+
+    def render():
+        return export_reports(tmp_path, now=now, league="nba")["nba"].read_text()
+
+    report = render()
+    assert "OUT exclusions: 1" in report
+    assert "Withheld Player" not in report
+    lineup_rows.append(lineup("19", "AWY", "b", "UNKNOWN"))
+    report = render()
+    assert "OUT exclusions: 1" in report
+    assert "Withheld Player" not in report
+    lineup_rows.append(lineup("20", "AWY", "b", "ACTIVE"))
+    report = render()
+    assert "OUT exclusions: 0" in report
+    assert "| Withheld Player | AWY | STARTER |" in report
