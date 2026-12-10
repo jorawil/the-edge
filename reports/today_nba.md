@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-10 ET
 
-Generated: 2026-12-10 05:45 PM ET
+Generated: 2026-12-10 06:36 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
-OUT exclusions: 66 · Role Flips: None
+OUT exclusions: 67 · Role Flips: None
 
 ## Fair game lines
 
@@ -12,17 +12,17 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- |
 | NY @ CHA | CHA +3.3 | 217.7 | +4.5 / 207.5 | +1.2 / +10.2 | 5:32 PM |
 | CHI @ ORL | ORL -5.2 | 226.6 | -9.5 / 221.5 | -4.3 / +5.1 | 5:32 PM |
-| IND @ WSH | WSH -0.2 | 226.9 | +5.5 / 233.5 | +5.7 / -6.6 | 5:32 PM |
-| DET @ PHI | PHI -0.8 | 222.1 | -4.5 / 213.5 | -3.7 / +8.6 | 5:32 PM |
+| IND @ WSH | WSH -0.2 | 226.9 | +5.5 / 234.5 | +5.7 / -7.6 | 5:32 PM |
+| DET @ PHI | PHI -0.8 | 222.1 | -4.5 / 214.5 | -3.7 / +7.6 | 5:32 PM |
 | NO @ BKN | BKN -1.5 | 230.1 | +1.5 / 228.5 | +3.0 / +1.6 | 5:32 PM |
-| CLE @ MIA | MIA -2.1 | 232.8 | -1.5 / 233.5 | +0.6 / -0.7 | 5:32 PM |
+| CLE @ MIA | MIA -2.1 | 232.8 | -2.5 / 235.5 | -0.4 / -2.7 | 5:32 PM |
 | TOR @ MIL | MIL +1.5 | 226.8 | +6.5 / 228.5 | +5.0 / -1.7 | 5:32 PM |
 | POR @ DAL | DAL +1.0 | 224.8 | -1.5 / 226.5 | -2.5 / -1.7 | 5:32 PM |
 | OKC @ PHX | PHX -1.5 | 225.2 | +3.5 / 223.5 | +5.0 / +1.7 | 5:32 PM |
 | DEN @ GS | GS -0.1 | 226.1 | +1.5 / 232.5 | +1.6 / -6.4 | 5:32 PM |
-| UTAH @ LAL | LAL -5.3 | 226.5 | -6.5 / 222.5 | -1.2 / +4.0 | 5:32 PM |
+| UTAH @ LAL | LAL -5.3 | 226.5 | -6.5 / 223.5 | -1.2 / +3.0 | 5:32 PM |
 | MIN @ SAC | SAC +8.8 | 224.1 | +10.5 / 216.5 | +1.7 / +7.6 | 5:32 PM |
-| HOU @ LAC | LAC +6.2 | 225.9 | +9.5 / 219.5 | +3.3 / +6.4 | 5:32 PM |
+| HOU @ LAC | LAC +6.2 | 225.9 | +9.5 / 220.5 | +3.3 / +5.4 | 5:32 PM |
 
 ## NY @ CHA
 
@@ -54,7 +54,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Anthony Davis | WSH | STARTER | 37 | 27.1/27 | 11.1/11.2 | 2.6/2.7 | 40.9/40.9 | 29.7/29.7 |
 | Tyrese Haliburton | IND | STARTER | 27 | 17.5/21.1 | 3.4/3.9 | 8.6/6.8 | 29.4/32.1 | 26.1/27.9 |
-| AJ Dybantsa | WSH | STARTER, DAY_TO_DAY | 36 | 18.2/18.3 | 7.8/7.9 | 3.2/3.3 | 29.2/29.5 | 21.4/21.6 |
+| AJ Dybantsa | WSH | STARTER | 36 | 18.2/18.3 | 7.8/7.9 | 3.2/3.3 | 29.2/29.5 | 21.4/21.6 |
 | Pascal Siakam | IND | STARTER | 29.2 | 20.5/20.5 | 5.2/5.1 | 3.5/3.4 | 29.1/29 | 23.9/23.9 |
 | Kyshawn George | WSH | STARTER | 33.8 | 18/18 | 4.4/4.4 | 4.6/4.6 | 26.9/27 | 22.6/22.6 |
 | Trae Young | WSH | STARTER | 32.4 | 15.8/15.8 | 2.7/2.6 | 8.2/8.1 | 26.6/26.6 | 24.0/23.9 |
@@ -93,8 +93,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Bam Adebayo | MIA | STARTER | 36 | 21.1/20.9 | 8.8/8.8 | 3.8/3.9 | 33.8/33.6 | 24.9/24.8 |
 | James Harden | CLE | STARTER | 34.8 | 19.4/19.5 | 4.9/4.9 | 6.6/6.5 | 30.9/31 | 26.0/26.0 |
 | Davion Mitchell | MIA | STARTER | 36.2 | 16.6/16.6 | 2.6/2.6 | 9/8.8 | 28.1/28.1 | 25.6/25.4 |
+| Evan Mobley | CLE | STARTER | 31 | 17.3/16.5 | 8.3/7.3 | 3.5/3.5 | 29.1/27.3 | 20.8/20.0 |
 | Jarrett Allen | CLE | STARTER | 32.2 | 15.3/15.2 | 9.8/9.8 | 2.1/2.3 | 27.3/27.3 | 17.4/17.5 |
-| Klay Thompson | MIA | STARTER | 25.4 | 14.8/14.8 | 2/2 | 2.4/2.5 | 19.1/19.2 | 17.2/17.2 |
 
 ## TOR @ MIL
 
@@ -117,7 +117,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Donovan Clingan | POR | STARTER | 32.2 | 13.7/13.7 | 13/12.9 | 2.4/2.5 | 29.3/29.2 | 16.1/16.3 |
 | Kyrie Irving | DAL | STARTER | 31.4 | 20.8/20 | 3.8/3.8 | 4.8/5 | 29.4/28.8 | 25.6/25.0 |
 | Ja Morant | POR | STARTER | 27.8 | 18.7/17.7 | 2.9/2.9 | 7.3/5 | 28.7/25.6 | 25.9/22.7 |
-| P.J. Washington | DAL | STARTER, DAY_TO_DAY | 30.8 | 13.9/14 | 6.7/6.7 | 1.2/1.4 | 21.9/22 | 15.2/15.4 |
+| P.J. Washington | DAL | STARTER | 30.8 | 13.9/14 | 6.7/6.7 | 1.2/1.4 | 21.9/22 | 15.2/15.4 |
 | Scoot Henderson | POR | 24+ min | 32 | 15.2/15.3 | 3.5/3.5 | 2.4/2.5 | 21.1/21.3 | 17.6/17.8 |
 
 ## OKC @ PHX
@@ -195,5 +195,4 @@ Kyle Filipowski REB: v2 4.7 vs v3 7.3 (Δ +2.7)
 
 ## v3 vs v4 gaps
 
-- Josh Giddey (CHI): PRA 27.9→24.8 (-3.0)
-- Domantas Sabonis (SAC): PRA 29.7→26.8 (-2.9)
+No matching v4 pregame snapshots yet.
