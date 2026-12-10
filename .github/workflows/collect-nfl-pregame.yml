@@ -56,18 +56,36 @@ jobs:
               tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          markets="$(mktemp -d)"
+          trap 'rm -rf "$markets"' EXIT
+          # shellcheck disable=SC1091
+          source scripts/report_market_inputs.sh
+          capture_report_markets "$markets" "$slate_date" nfl
           git -C "$history" config user.name 'github-actions[bot]'
           git -C "$history" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3 4; do
             if git -C "$history" fetch origin historical-data; then
               # Rebuild from the latest report inputs after a competing write.
               git -C "$history" reset --hard FETCH_HEAD
-              python scripts/collect_nfl_pregame.py --root "$history" --date "$slate_date" |
-                tee -a "$GITHUB_STEP_SUMMARY"
-              python scripts/export_daily_reports.py --root "$history" --date "$slate_date" --league nfl
-              paths=("$report")
+              if ! python scripts/collect_nfl_pregame.py --root "$history" --date "$slate_date" |
+                tee -a "$GITHUB_STEP_SUMMARY"; then
+                echo "::warning::NFL inactives unavailable; using saved same-day exclusions."
+              fi
+              merge_report_markets "$history" "$markets"
+              paths=()
+              if python scripts/export_daily_reports.py --root "$history" --date "$slate_date" --league nfl; then
+                paths+=("$report")
+              else
+                echo "::warning::Could not export NFL report; saving the available inputs independently."
+              fi
+              if [ -s "$history/$MARKET_ARCHIVE" ]; then
+                paths+=("$MARKET_ARCHIVE")
+              fi
               if [ -f "$history/$snapshot" ]; then
                 paths+=("$snapshot")
+              fi
+              if [ "${#paths[@]}" -eq 0 ]; then
+                exit 0
               fi
               git -C "$history" add -f -- "${paths[@]}"
               if git -C "$history" diff --cached --quiet -- "${paths[@]}"; then

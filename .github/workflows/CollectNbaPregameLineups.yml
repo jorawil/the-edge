@@ -120,7 +120,8 @@ jobs:
 
   pregame-shadow:
     needs: collect
-    if: github.ref == 'refs/heads/main' && inputs.dry_run != true
+    # Markets and previously saved pregame inputs are useful even when the lineup feed fails.
+    if: "!cancelled() && github.ref == 'refs/heads/main' && inputs.dry_run != true"
     continue-on-error: true
     outputs:
       v3_ready: ${{ steps.refresh-v3.outputs.ready }}
@@ -140,70 +141,74 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install requests
-      - name: Update v3 pregame archive and publish NBA mobile report
+      - name: Refresh ESPN odds, v3 pregame archive, and NBA mobile report
         id: refresh-v3
         env:
           SLATE_DATE: ${{ inputs.date }}
           RUN_ID: ${{ github.run_id }}
         shell: bash
-        working-directory: historical-data
         run: |
           set -euo pipefail
+          history=historical-data
           STORED=forecasts/opportunity_rate_v3_shadow.sqlite.gz
           ARCHIVE="$RUNNER_TEMP/opportunity_rate_v3_shadow.sqlite"
           LINEUPS="$RUNNER_TEMP/nba_pregame_lineups.sqlite"
           SUMMARY="$RUNNER_TEMP/nba_v3_pregame_summary.md"
-          args=(--archive "$ARCHIVE" --lineups "$LINEUPS" --data-root historical-data/data
-                --capture-id "$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT")
-          if [ -n "$SLATE_DATE" ]; then
-            args+=(--date "$SLATE_DATE")
-          fi
-          report_args=(--root . --league nba)
-          if [ -n "$SLATE_DATE" ]; then
-            report_args+=(--date "$SLATE_DATE")
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          slate_date="${SLATE_DATE:-$(TZ=America/New_York date +%F)}"
+          markets="$(mktemp -d)"
+          trap 'rm -rf "$markets"' EXIT
+          # shellcheck disable=SC1091
+          source scripts/report_market_inputs.sh
+          capture_report_markets "$markets" "$slate_date" nba
+          git -C "$history" config user.name "github-actions[bot]"
+          git -C "$history" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           for attempt in 1 2 3 4; do
-            # Rebuild from the newest archives so reports and projections share the same lineup snapshot.
-            if git fetch origin historical-data; then
-              git reset --hard FETCH_HEAD
-              rm -f "$ARCHIVE" "$LINEUPS"
-              if [ -s "$STORED" ]; then
-                gzip -dc "$STORED" > "$ARCHIVE"
+            # Rebuild from the newest archives after another publisher's write.
+            if git -C "$history" fetch origin historical-data; then
+              git -C "$history" reset --hard FETCH_HEAD
+              rm -f "$ARCHIVE" "$ARCHIVE-wal" "$ARCHIVE-shm" "$LINEUPS"
+              if [ -s "$history/$STORED" ]; then
+                gzip -dc "$history/$STORED" > "$ARCHIVE"
               fi
-              if [ -s forecasts/nba_pregame_lineups.sqlite.gz ]; then
-                gzip -dc forecasts/nba_pregame_lineups.sqlite.gz > "$LINEUPS"
-              fi
-              (cd .. && python -m scripts.run_opportunity_rate_v3_pregame_shadow "${args[@]}") > "$SUMMARY"
-              archive_changed=false
-              if [ -s "$ARCHIVE" ] && { [ ! -s "$STORED" ] || ! gzip -dc "$STORED" | cmp -s - "$ARCHIVE"; }; then
-                mkdir -p forecasts
-                gzip -n -9 -c "$ARCHIVE" > "$STORED"
-                archive_changed=true
+              if [ -s "$history/forecasts/nba_pregame_lineups.sqlite.gz" ]; then
+                gzip -dc "$history/forecasts/nba_pregame_lineups.sqlite.gz" > "$LINEUPS"
               fi
               changed_paths=()
-              if python ../scripts/export_daily_reports.py "${report_args[@]}"; then
+              v3_ready=false
+              if python -m scripts.run_opportunity_rate_v3_pregame_shadow \
+                --archive "$ARCHIVE" --lineups "$LINEUPS" --data-root "$history/data" \
+                --capture-id "$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" --date "$slate_date" > "$SUMMARY"; then
+                v3_ready=true
+                if [ -s "$ARCHIVE" ] && { [ ! -s "$history/$STORED" ] || ! gzip -dc "$history/$STORED" | cmp -s - "$ARCHIVE"; }; then
+                  mkdir -p "$history/forecasts"
+                  gzip -n -9 -c "$ARCHIVE" > "$history/$STORED"
+                  changed_paths+=("$STORED")
+                fi
+              else
+                echo "::warning::NBA v3 pregame failed; keeping saved snapshots and refreshing market data."
+              fi
+              merge_report_markets "$history" "$markets"
+              if [ -s "$history/$MARKET_ARCHIVE" ]; then
+                changed_paths+=("$MARKET_ARCHIVE")
+              fi
+              if python -m scripts.export_daily_reports --root "$history" --date "$slate_date" --league nba; then
                 changed_paths+=(reports/today_nba.md)
               else
-                echo "::warning::NBA mobile export failed; publishing pregame snapshots independently."
-              fi
-              if [ "$archive_changed" = true ]; then
-                changed_paths+=("$STORED")
+                echo "::warning::NBA mobile export failed; publishing saved inputs independently."
               fi
               if [ "${#changed_paths[@]}" -gt 0 ]; then
-                git add -f -- "${changed_paths[@]}"
+                git -C "$history" add -f -- "${changed_paths[@]}"
               fi
-              if [ "${#changed_paths[@]}" -eq 0 ] || git diff --cached --quiet -- "${changed_paths[@]}"; then
+              if [ "${#changed_paths[@]}" -eq 0 ] || git -C "$history" diff --cached --quiet -- "${changed_paths[@]}"; then
                 tee -a "$GITHUB_STEP_SUMMARY" < "$SUMMARY"
-                echo "ready=true" >> "$GITHUB_OUTPUT"
+                echo "ready=$v3_ready" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
-              git commit --only -m "Refresh NBA v3 pregame archive and mobile reports ($RUN_ID)" -- "${changed_paths[@]}"
-              if git push origin HEAD:historical-data; then
+              git -C "$history" commit --only -m "Refresh NBA v3 pregame archive and mobile report ($RUN_ID)" -- "${changed_paths[@]}"
+              if git -C "$history" push origin HEAD:historical-data; then
                 tee -a "$GITHUB_STEP_SUMMARY" < "$SUMMARY"
-                echo "ready=true" >> "$GITHUB_OUTPUT"
+                echo "ready=$v3_ready" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
             fi
@@ -211,7 +216,7 @@ jobs:
               sleep "$((attempt * 2))"
             fi
           done
-          echo "::error::Could not publish the NBA v3 pregame archive and mobile reports after four attempts."
+          echo "::error::Could not publish the NBA v3 pregame archive and mobile report after four attempts."
           exit 1
 
   pregame-v4-shadow:
