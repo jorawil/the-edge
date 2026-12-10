@@ -1,4 +1,4 @@
-"""Export a read-only, 14-day accuracy scorecard from graded prop archives."""
+"""Export a read-only, 14-day accuracy scorecard for props and game lines."""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +14,14 @@ from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+if __package__:
+    from .collect_espn_game_lines import load_market_lines
+    from .game_line_grading import game_line_scorecard
+else:
+    from collect_espn_game_lines import load_market_lines
+    from game_line_grading import game_line_scorecard
+
 
 EASTERN = ZoneInfo("America/New_York")
 WINDOW_DAYS = 14
@@ -175,7 +183,8 @@ def export_scorecard(root: Path, *, now=None, report_day=None) -> Path:
     first_day = end_day - timedelta(days=WINDOW_DAYS - 1)
     first = datetime.combine(first_day, time.min, EASTERN)
     end = datetime.combine(end_day + timedelta(days=1), time.min, EASTERN)
-    groups = _collect(root, first, end, min(now, end))
+    as_of = min(now, end)
+    groups = _collect(root, first, end, as_of)
     lines = [
         "# Prop accuracy · 14 days", "",
         f"{first_day:%b %d, %Y} to {end_day:%b %d, %Y} ET · final results only", "",
@@ -194,6 +203,7 @@ def export_scorecard(root: Path, *, now=None, report_day=None) -> Path:
         n, mae, bias, direction = _metrics(groups[("nfl", V2, market)])
         lines.append(f"| {market} | {n} | {mae} | {bias} | {direction} |")
     lines.extend(["", "RUSH+REC requires both graded yards from the same forecast; no combined market line is inferred."])
+    lines.extend(game_line_scorecard(root, load_market_lines(root), first, end, as_of))
     path = root / "reports" / "scorecard.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

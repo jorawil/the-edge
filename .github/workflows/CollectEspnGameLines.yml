@@ -1,0 +1,121 @@
+name: Collect ESPN Pregame Game Lines
+
+on:
+  schedule:
+    # Off-peak, every 15 minutes during ET game windows (including early NFL).
+    - cron: '11 8 * * *'
+      timezone: America/New_York
+    - cron: '26,41,56 8 * * *'
+      timezone: America/New_York
+    - cron: '11,26,41,56 9-23 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      league:
+        description: League to collect
+        type: choice
+        options: [both, nba, nfl]
+        default: both
+      dry_run:
+        description: Check ESPN only; do not publish to historical-data
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: espn-pregame-game-lines
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' || inputs.dry_run == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: inputs.dry_run != true
+        with:
+          ref: historical-data
+          path: historical-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sample ESPN and publish pregame market lines
+        env:
+          LEAGUE: ${{ inputs.league || 'both' }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SWEEP_CRON: ${{ github.event.schedule }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          history=historical-data
+          archive=forecasts/espn_game_lines.json
+          slate_date="$(TZ=America/New_York date +%F)"
+          captured="$(mktemp -d)"
+          trap 'rm -rf "$captured"' EXIT
+          args=(--root "$captured" --date "$slate_date")
+          if [ "$LEAGUE" != both ]; then
+            args+=(--league "$LEAGUE")
+          fi
+          if [ "$DRY_RUN" = true ]; then
+            python -m scripts.collect_espn_game_lines "${args[@]}" --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Keep the original pre-tip observations even if a push retry crosses tipoff.
+          python -m scripts.collect_espn_game_lines "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$SWEEP_CRON" = '11 8 * * *' ]; then
+            # The NFL cheat sheet also lists six upcoming days.
+            next_day="$(date -d "$slate_date + 1 day" +%F)"
+            python -m scripts.collect_espn_game_lines --root "$captured" --date "$next_day" --days 6 --league nfl |
+              tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ ! -s "$captured/$archive" ]; then
+            exit 0
+          fi
+          seen="$(python -c 'import sys; from pathlib import Path; from scripts.collect_espn_game_lines import load_market_lines; print(" ".join(sorted({sport for sport, _ in load_market_lines(Path(sys.argv[1]))})))' "$captured")"
+          read -r -a leagues <<< "$seen"
+          git -C "$history" config user.name 'github-actions[bot]'
+          git -C "$history" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          for attempt in 1 2 3 4; do
+            if git -C "$history" fetch origin historical-data; then
+              git -C "$history" reset --hard FETCH_HEAD
+              python -m scripts.collect_espn_game_lines --root "$history" --merge-from "$captured"
+              if [ ! -s "$history/$archive" ]; then
+                exit 0
+              fi
+              git -C "$history" add -f -- "$archive"
+              if git -C "$history" diff --cached --quiet -- "$archive"; then
+                exit 0
+              fi
+              paths=("$archive")
+              # Render only leagues observed in this sweep; preserve the valid archive
+              # even if a report is temporarily unavailable.
+              if [ "$(TZ=America/New_York date +%F)" = "$slate_date" ]; then
+                for league in "${leagues[@]}"; do
+                  if python -m scripts.export_daily_reports --root "$history" --date "$slate_date" --league "$league"; then
+                    paths+=("reports/today_${league}.md")
+                  else
+                    echo "::warning::Could not refresh the $league mobile report; saving odds independently."
+                  fi
+                done
+              fi
+              git -C "$history" add -f -- "${paths[@]}"
+              git -C "$history" commit --only -m "Refresh ESPN pregame game lines ($GITHUB_RUN_ID)" -- "${paths[@]}"
+              if git -C "$history" push origin HEAD:historical-data; then
+                exit 0
+              fi
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              sleep "$((attempt * 2))"
+            fi
+          done
+          echo "::error::Could not publish ESPN game lines after four attempts."
+          exit 1

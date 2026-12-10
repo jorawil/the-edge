@@ -153,6 +153,17 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     _write_archive(tmp_path, "forecasts/game_outcomes.sqlite.gz", game_schema,
                    {"game_forecasts": games})
 
+    market_lines = {
+        ("nba", "nba1"): {"sport": "nba", "event_id": "nba1", "home_team": "HOM", "away_team": "AWY",
+                          "scheduled_start_utc": "2026-12-05T23:00:00Z",
+                          "captured_at_utc": "2026-12-05T16:15:00Z",
+                          "market_home_spread": -1.5, "market_total": 222.5, "provider": "DraftKings"},
+        ("nfl", "nfl1"): {"sport": "nfl", "event_id": "nfl1", "home_team": "HOM", "away_team": "AWY",
+                          "scheduled_start_utc": "2026-12-05T23:00:00Z",
+                          "captured_at_utc": "2026-12-05T16:15:00Z",
+                          "market_home_spread": None, "market_total": 42.0, "provider": "DraftKings"},
+    }
+    monkeypatch.setattr(exporter, "load_market_lines", lambda root: market_lines)
     result = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
     nba = result["nba"].read_text()
     nfl = result["nfl"].read_text()
@@ -164,10 +175,12 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     assert "Out C" not in nba
     assert "27/31" in nba
     assert "Starter A (bench→starter)" in nba
-    assert "HOM -4" in nba and "220" in nba
+    assert "| Fair spread | Total | Mkt | Δ |" in nba
+    assert "| HOM -4 | 220 | -1.5 / 222.5 | +2.5 / -2.5 |" in nba
     assert "NFL cheat sheet — 2026-12-05 ET" in nfl
-    assert "HOM +3.0" in nfl and "44.5" in nfl
-    assert "| BUF @ IND | IND +0.4 |" in nfl
+    assert "| Fair spread | Total | Mkt | Δ |" in nfl
+    assert "| HOM +3.0 | 44.5 | N/A / 42.0 | N/A / +2.5 |" in nfl
+    assert "| BUF @ IND | IND +0.4 | 40 | N/A | N/A |" in nfl
     assert "## BUF @ IND" not in nfl
     assert "No v2 player projections available." not in nfl
     assert nfl.count("| QB One |") == 1

@@ -117,3 +117,91 @@ def test_nfl_combo_requires_both_graded_legs_from_same_forecast(tmp_path):
     assert "| RUSH+REC | 1 | 6.00 | -6.00 | N/A (0) |" in report
     assert "| RUSH_YDS | 4 | 10.00 | +10.00 | N/A (0) |" in report
     assert "| REC_YDS | 3 | 16.00 | -16.00 | N/A (0) |" in report
+
+
+def test_game_lines_latest_pregame_push_safe_and_keeps_prop_grades(tmp_path, monkeypatch):
+    from scripts import export_prop_scorecard as exporter
+
+    root = tmp_path / "forecasts"
+    root.mkdir()
+    db = root / "game_outcomes.sqlite"
+    pre = GAME - timedelta(hours=2)
+    full = GAME + timedelta(hours=3)
+    # market ATS = home -3, O/U = 220. +2 ATS edge is a home pick.
+    cases = [
+        ("win", "nba", -5, 223, 6, 222, "final"),
+        ("loss", "nba", -2, 221, 8, 213, "final"),  # away +3 doesn't cover
+        ("push", "nba", -5, 218, 3, 220, "final"),
+        ("noedge", "nba", -3, 220, 3, 220, "final"),
+        ("nonfinal", "nba", -5, 223, None, None, "suspended"),
+        ("noodds", "nba", -5, 223, 6, 222, "final"),
+        ("lateodds", "nba", -5, 223, 6, 222, "final"),
+        ("swapped", "nba", -5, 223, 6, 222, "final"),
+        ("partial", "nfl", -5, 42, 7, 47, "final"),
+        ("totalunder", "nfl", -1, 42, 6, 42, "final"),
+    ]
+    market = {}
+    with sqlite3.connect(db) as conn:
+        conn.executescript("""
+            CREATE TABLE game_forecasts (
+                forecast_id TEXT, sport TEXT, event_id TEXT, home_team TEXT, away_team TEXT,
+                scheduled_start_utc TEXT, fair_home_spread REAL, projected_total REAL,
+                forecast_timestamp TEXT, input_cutoff_timestamp TEXT, model_version TEXT);
+            CREATE TABLE game_results (
+                result_id TEXT, sport TEXT, event_id TEXT, retrieved_at TEXT, actual_margin REAL,
+                actual_total REAL, status TEXT, supersedes_result_id TEXT);
+        """)
+        for event, sport, fair, projected, margin, actual, status in cases:
+            identity = (sport, event, "HOM", "AWY", GAME.isoformat())
+            conn.execute("INSERT INTO game_forecasts VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                         (event, *identity, fair, projected, pre.isoformat(), pre.isoformat(),
+                          "game-outcomes-v1"))
+            conn.execute("INSERT INTO game_results VALUES (?,?,?,?,?,?,?,?)",
+                         (event, sport, event, full.isoformat(), margin, actual, status, None))
+            market[(sport, event)] = {
+                "sport": sport, "event_id": event, "home_team": "HOM", "away_team": "AWY",
+                "scheduled_start_utc": GAME.isoformat(), "captured_at_utc": pre.isoformat(),
+                "market_home_spread": -3, "market_total": 220 if sport == "nba" else 44,
+            }
+        conn.execute("INSERT INTO game_forecasts VALUES (?,?,?,?,?,?,?,?,?,?,?)", (
+            "older", "nba", "win", "HOM", "AWY", GAME.isoformat(), 0, 218,
+            (pre - timedelta(hours=1)).isoformat(), (pre - timedelta(hours=1)).isoformat(), "game-outcomes-v1",
+        ))
+        conn.execute("INSERT INTO game_forecasts VALUES (?,?,?,?,?,?,?,?,?,?,?)", (
+            "late", "nba", "win", "HOM", "AWY", GAME.isoformat(), 0, 218,
+            GAME.isoformat(), pre.isoformat(), "game-outcomes-v1",
+        ))
+        conn.execute("INSERT INTO game_results VALUES (?,?,?,?,?,?,?,?)", (
+            "corrected", "nba", "loss", (full + timedelta(hours=1)).isoformat(), 2, 213, "final", "loss",
+        ))
+        conn.execute("INSERT INTO game_results VALUES (?,?,?,?,?,?,?,?)", (
+            "future", "nba", "loss", (NOW + timedelta(hours=1)).isoformat(), 40, 350, "final", "corrected",
+        ))
+    with db.open("rb") as src, gzip.open(str(db) + ".gz", "wb") as dst:
+        shutil.copyfileobj(src, dst)
+    market.pop(("nba", "noodds"))
+    market[("nba", "lateodds")]["captured_at_utc"] = GAME.isoformat()
+    market[("nba", "swapped")].update(home_team="AWY", away_team="HOM")
+    market[("nfl", "partial")]["total_captured_at_utc"] = GAME.isoformat()
+    monkeypatch.setattr(exporter, "load_market_lines", lambda _: market)
+    report = export_scorecard(tmp_path, now=NOW).read_text()
+    assert "## Game Lines (ATS & O/U)" in report
+    assert "| NBA ATS | 2-0-1 · 100% | 1-0-1 · 100% |" in report
+    assert "| NBA O/U | 1-1-1 · 50% | 1-0-1 · 100% |" in report
+    assert "| NFL ATS | 1-1-0 · 50% | 1-1-0 · 50% |" in report
+    assert "| NFL O/U | 1-0-0 · 100% | 1-0-0 · 100% |" in report
+    assert "| PTS | v2 | 0 | — | — | N/A (0) |" in report
+
+
+def test_game_line_deltas_and_settlement_do_not_guess_missing_lines():
+    from scripts.game_line_grading import game_line_deltas, settle_game_line
+
+    fair = {"fair_home_spread": -4.5, "projected_total": 230}
+    assert game_line_deltas(fair, {"market_home_spread": -2.5, "market_total": 232}) == (2, -2)
+    assert game_line_deltas(fair, {"market_home_spread": float("nan"), "market_total": None}) == (None, None)
+    assert settle_game_line(2, 0) == "P"
+    assert settle_game_line(-2, 0) == "P"
+    assert settle_game_line(0, 0) is None
+    assert settle_game_line(-2, None) is None
+    assert settle_game_line(-2, -1) == "W"
+    assert settle_game_line(-2, 1) == "L"
