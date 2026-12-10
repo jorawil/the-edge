@@ -1,6 +1,6 @@
 # Prop accuracy · 14 days
 
-Nov 26, 2026 to Dec 09, 2026 ET · final results only
+Nov 27, 2026 to Dec 10, 2026 ET · final results only
 
 Bias = actual − projection (+ means projected too low). Direction = same side of an archived book line (N excludes ties). Samples can differ by model.
 
@@ -25,9 +25,9 @@ Bias = actual − projection (+ means projected too low). Direction = same side 
 
 | Prop | N | MAE | Bias | Direction (N) |
 | --- | ---: | ---: | ---: | ---: |
-| RUSH+REC | 108 | 26.06 | +2.17 | N/A (0) |
-| RUSH_YDS | 191 | 19.48 | +1.43 | N/A (0) |
-| REC_YDS | 426 | 19.05 | +0.49 | N/A (0) |
-| PASS_YDS | 64 | 80.29 | -6.96 | N/A (0) |
+| RUSH+REC | 96 | 25.47 | +0.41 | N/A (0) |
+| RUSH_YDS | 171 | 19.68 | +0.97 | N/A (0) |
+| REC_YDS | 382 | 18.67 | +0.66 | N/A (0) |
+| PASS_YDS | 58 | 77.71 | -9.90 | N/A (0) |
 
 RUSH+REC requires both graded yards from the same forecast; no combined market line is inferred.
