@@ -1,26 +1,28 @@
 # NBA cheat sheet — 2026-12-10 ET
 
-Generated: 2026-12-10 04:10 PM ET
+Generated: 2026-12-10 04:42 PM ET
 Player projections: morning opportunity-rate-v3 (v2 shown alongside)
 OUT exclusions: 0 · Role Flips: None
 
 ## Fair game lines
 
-| Game | Fair spread | Total | Forecast ET |
-| --- | --- | --- | --- |
-| NY @ CHA | CHA +3.3 | 217.7 | 3:59 PM |
-| CHI @ ORL | ORL -5.2 | 226.6 | 3:59 PM |
-| IND @ WSH | WSH -0.2 | 226.9 | 3:59 PM |
-| DET @ PHI | PHI -0.8 | 222.1 | 3:59 PM |
-| NO @ BKN | BKN -1.5 | 230.1 | 3:59 PM |
-| CLE @ MIA | MIA -2.1 | 232.8 | 3:59 PM |
-| TOR @ MIL | MIL +1.5 | 226.8 | 3:59 PM |
-| POR @ DAL | DAL +1.0 | 224.8 | 3:59 PM |
-| OKC @ PHX | PHX -1.5 | 225.2 | 3:59 PM |
-| DEN @ GS | GS -0.1 | 226.1 | 3:59 PM |
-| UTAH @ LAL | LAL -5.3 | 226.5 | 3:59 PM |
-| MIN @ SAC | SAC +8.8 | 224.1 | 3:59 PM |
-| HOU @ LAC | LAC +6.2 | 225.9 | 3:59 PM |
+Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
+
+| Game | Fair spread | Total | Mkt | Δ | Forecast ET |
+| --- | --- | --- | --- | --- | --- |
+| NY @ CHA | CHA +3.3 | 217.7 | N/A | N/A | 4:28 PM |
+| CHI @ ORL | ORL -5.2 | 226.6 | N/A | N/A | 4:28 PM |
+| IND @ WSH | WSH -0.2 | 226.9 | N/A | N/A | 4:28 PM |
+| DET @ PHI | PHI -0.8 | 222.1 | N/A | N/A | 4:28 PM |
+| NO @ BKN | BKN -1.5 | 230.1 | N/A | N/A | 4:28 PM |
+| CLE @ MIA | MIA -2.1 | 232.8 | N/A | N/A | 4:28 PM |
+| TOR @ MIL | MIL +1.5 | 226.8 | N/A | N/A | 4:28 PM |
+| POR @ DAL | DAL +1.0 | 224.8 | N/A | N/A | 4:28 PM |
+| OKC @ PHX | PHX -1.5 | 225.2 | N/A | N/A | 4:28 PM |
+| DEN @ GS | GS -0.1 | 226.1 | N/A | N/A | 4:28 PM |
+| UTAH @ LAL | LAL -5.3 | 226.5 | N/A | N/A | 4:28 PM |
+| MIN @ SAC | SAC +8.8 | 224.1 | N/A | N/A | 4:28 PM |
+| HOU @ LAC | LAC +6.2 | 225.9 | N/A | N/A | 4:28 PM |
 
 ## NY @ CHA
 
