@@ -239,3 +239,69 @@ def test_evening_revisions_grade_and_compare_without_overwriting_morning(
     point_rows = [line for line in overall.splitlines() if line.startswith("| PTS |")]
     expected = f"15.00 → 16.00 → {24 - latest:.2f}"
     assert point_rows == [f"| PTS | 1 | {expected} | {expected} | {expected} | 16.00 → 16.00 → 5.43 (1) |"]
+
+
+def test_evening_refresh_uses_same_sweep_when_second_scoreboard_call_fails(
+    tmp_path, modules, monkeypatch,
+):
+    runner, morning, collector, _ = modules
+    v4 = importlib.import_module("scripts.run_opportunity_rate_v4_shadow")
+    now = NOW
+    for module, name in ((runner, "_utc_now"), (v4, "_utc_now"), (forecast_archive, "_now")):
+        monkeypatch.setattr(module, name, lambda: now)
+    monkeypatch.setattr(runner, "sleep", lambda _: None)
+    requests = []
+
+    def unavailable(url):
+        requests.append(url)
+        raise TimeoutError("ESPN timed out after collector validated the slate")
+
+    monkeypatch.setattr(runner, "fetch_json", unavailable)
+    nba = tmp_path / "nba"
+    nba.mkdir()
+    (nba / "games.json").write_text(json.dumps({"games": season()}))
+    history, lineups, shadow = (tmp_path / file for file in ("v3.sqlite", "lineups.sqlite", "v4.sqlite"))
+    capture_id = "current-attempt"
+    captured_at = NOW - timedelta(minutes=2)
+    # Only one team returned usable live data. A player's current injury
+    # status is known without pretending to know their expected role.
+    collector.append_snapshots(lineups, [
+        collector.SnapshotRow(captured_at.isoformat(), DAY.isoformat(), "event", TIP.isoformat(),
+                              "IND", "1", "One", "QUESTIONABLE", "", "unknown", "injury_only",
+                              "ESPN", True, captured_at.isoformat()),
+        collector.SnapshotRow(captured_at.isoformat(), DAY.isoformat(), "event", TIP.isoformat(),
+                              "IND", "2", "Two", "OUT", "", "out", "injury_only",
+                              "ESPN", True, captured_at.isoformat()),
+    ], capture_id=capture_id, schedule=[
+        ("event", DAY.isoformat(), captured_at.isoformat(), TIP.isoformat(), "IND", "CHI"),
+    ])
+    with pytest.raises(RuntimeError, match="revalidate"):
+        runner.generate(tmp_path, history, lineups, DAY, capture_id="different-attempt")
+    assert not history.exists()
+    assert runner.generate(tmp_path, history, lineups, DAY, capture_id=capture_id) == [
+        ("CHI / IND", 5, [], ["Two"]),
+    ]
+    assert len(requests) == 6
+    with sqlite3.connect(history) as conn:
+        rows = conn.execute("""
+            SELECT model_version, player_id, json_extract(payload_json, '$.lineup_captured_at'),
+                   json_extract(payload_json, '$.role_metadata.is_role_flip'),
+                   json_extract(payload_json, '$.role_metadata.pregame_availability_status')
+            FROM forecast_snapshots
+        """).fetchall()
+        assert rows == [(PREGAME_MODEL_VERSION, "1", captured_at.isoformat(), 0, "QUESTIONABLE")] * 5
+    assert v4.generate(tmp_path, shadow, history, lineups, DAY) == {"event": 4}
+    with sqlite3.connect(shadow) as conn:
+        assert conn.execute("""
+            SELECT DISTINCT player_id, json_extract(payload_json, '$.lineup_captured_at')
+            FROM forecast_snapshots
+        """).fetchall() == [("1", captured_at.isoformat())]
+
+    now += timedelta(minutes=16)
+    with pytest.raises(RuntimeError, match="revalidate"):
+        runner.generate(tmp_path, history, lineups, DAY, capture_id=capture_id)
+
+    # A fresh successful ESPN response with no eligible games is not an outage.
+    now = NOW
+    monkeypatch.setattr(runner, "fetch_json", lambda _: {"events": []})
+    assert runner.generate(tmp_path, tmp_path / "unused.sqlite", lineups, DAY, capture_id=capture_id) == []

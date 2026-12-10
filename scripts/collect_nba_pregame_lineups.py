@@ -5,6 +5,7 @@ import argparse
 import json
 import re
 import sqlite3
+import unicodedata
 from contextlib import closing
 from dataclasses import astuple, dataclass
 from datetime import date, datetime, timezone
@@ -185,7 +186,8 @@ def project_starters(positions, confirmed, out):
     return starters
 
 
-def team_players(team_id, summary, depth, team_injuries, league_injuries, pregame):
+def team_players(team_id, summary, depth, team_injuries, league_injuries, pregame,
+                 *, roster=(), nba_starters=()):
     names = {}
     injuries = {}
     confirmed = set()
@@ -240,20 +242,71 @@ def team_players(team_id, summary, depth, team_injuries, league_injuries, pregam
         if pid and pregame and entry.get("starter") is True:
             confirmed.add(pid)
 
+    for athlete in roster:
+        add_athlete(athlete)
+    cdn_confirmed = set()
+    if pregame and not confirmed and nba_starters:
+        name_ids = {}
+        for pid, name in names.items():
+            name_ids.setdefault(_name_key(name), []).append(pid)
+        cdn_confirmed = {
+            name_ids[name][0] for name in nba_starters if name and len(name_ids.get(name, ())) == 1
+        }
+        confirmed.update(cdn_confirmed)
+
     out = {pid for pid, (status, _, _) in injuries.items() if status == "OUT"}
     confirmed -= out
     projected = project_starters(positions, confirmed, out)
     for pid, name in names.items():
-        status, detail, _ = injuries.get(pid, ("ACTIVE", "", ""))
+        known_role = pid in confirmed or pid in projected or any(positions) or len(confirmed) == 5
+        status, detail, _ = injuries.get(pid, ("ACTIVE" if known_role else "UNKNOWN", "", ""))
         if pid in confirmed:
-            role, confidence = "starter", "confirmed_pregame"
+            role, confidence = "starter", "confirmed_nba_cdn" if pid in cdn_confirmed else "confirmed_pregame"
         elif pid in projected:
             role, confidence = "starter", "projected_depth_chart"
         elif pid in out:
-            role, confidence = "out", "projected_depth_chart"
-        else:
+            role, confidence = "out", "projected_depth_chart" if any(positions) else "injury_only"
+        elif known_role:
             role, confidence = "bench", "projected_depth_chart"
+        else:
+            role, confidence = "unknown", "injury_only"
         yield pid, name, status, detail, role, confidence
+
+
+def _name_key(name):
+    normalized = unicodedata.normalize("NFKD", name).casefold()
+    return "".join(char for char in normalized if char.isalnum())
+
+
+# ESPN and NBA.com use different abbreviations for these teams.
+_NBA_TEAM_NAMES = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA",
+                   "WSH": "WAS", "BKN": "BKN", "BRK": "BKN", "PHO": "PHX"}
+
+
+def _nba_team(abbr):
+    return _NBA_TEAM_NAMES.get(abbr, abbr)
+
+
+def _cdn_pregame_games(day):
+    scoreboard = fetch_json(f"{NBA_CDN}/scoreboard/todaysScoreboard_00.json", timeout=3)["scoreboard"]
+    if scoreboard.get("gameDate") != day.isoformat():
+        return []
+    return [game for game in scoreboard["games"]
+            if game.get("gameStatus") == 1 and game.get("gameTimeUTC")
+            and timestamp(game["gameTimeUTC"]) > utc_now()]
+
+
+def _cdn_starters(game):
+    box = fetch_json(f"{NBA_CDN}/boxscore/boxscore_{game['gameId']}.json", timeout=3)["game"]
+    if box.get("gameStatus") != 1 or utc_now() >= timestamp(game["gameTimeUTC"]):
+        return {}
+    return {
+        side: {_name_key(player.get("name") or " ".join((player.get("firstName", ""),
+                                                         player.get("familyName", ""))))
+               for player in box[side].get("players", [])
+               if player.get("starter") in ("1", 1, True)}
+        for side in ("awayTeam", "homeTeam")
+    }
 
 
 def probe_nba_cdn(day):
@@ -279,7 +332,8 @@ def probe_nba_cdn(day):
         return f"probe unavailable ({error})"
 
 
-def collect(day, *, include_started=False):
+def collect(day, *, include_started=False, use_nba_cdn=False, cdn_diagnostics=None,
+            capture_schedule=None):
     warnings = []
     now = utc_now()
     scoreboard = fetch_json(f"{ESPN}/scoreboard?dates={day:%Y%m%d}")
@@ -294,13 +348,27 @@ def collect(day, *, include_started=False):
         if tipoff.astimezone(EASTERN).date() == day and (
             is_pregame(status, tipoff, now) or (include_started and started)
         ):
-            events.append((event["id"], competition, tipoff, status))
+            season_type = (event.get("season") or {}).get("type")
+            if isinstance(season_type, dict):
+                season_type = season_type.get("id")
+            events.append((event["id"], competition, tipoff, status, str(season_type) == "2"))
 
     league_injuries = optional_espn("injuries", warnings) if events else {}
+    nba_games = []
+    if use_nba_cdn and events:
+        try:
+            nba_games = _cdn_pregame_games(day)
+            if cdn_diagnostics is not None:
+                cdn_diagnostics.append(
+                    f"reachable ({len(nba_games)} pre-tip games available for lineup fallback)"
+                )
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+            if cdn_diagnostics is not None:
+                cdn_diagnostics.append(f"unavailable ({error}); ESPN inputs still usable")
     team_feeds = {}
     games = []
     rows = []
-    for event_id, competition, tipoff, status in events:
+    for event_id, competition, tipoff, status, regular_season in events:
         matchup = {}
         players = []
         for competitor in competition["competitors"]:
@@ -322,28 +390,63 @@ def collect(day, *, include_started=False):
              summary.get("header", {}).get("competitions", [])),
             {},
         )
+        has_summary_starters = {
+            team_id: any(entry.get("starter") is True for entry in lineup_entries(summary, team_id))
+            for team_id, _, _, _ in players
+        }
+        nba_starters = {}
+        if nba_games and not all(has_summary_starters.values()):
+            matches = [game for game in nba_games
+                       if game.get("awayTeam", {}).get("teamTricode") == _nba_team(matchup["away"])
+                       and game.get("homeTeam", {}).get("teamTricode") == _nba_team(matchup["home"])
+                       and timestamp(game["gameTimeUTC"]) == tipoff]
+            if len(matches) == 1:
+                try:
+                    nba_starters = _cdn_starters(matches[0])
+                except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+                    if cdn_diagnostics is not None:
+                        cdn_diagnostics.append(f"box score unavailable ({error})")
+        game_players = []
+        for team_id, abbr, depth, team_injuries in players:
+            side = "awayTeam" if abbr == matchup["away"] else "homeTeam"
+            starters = nba_starters.get(side, ())
+            has_injuries = bool(injury_rows(league_injuries, team_id) or injury_rows(summary, team_id)
+                                or team_injuries.get("injuries"))
+            roster = ()
+            if not depth_positions(depth) and not has_summary_starters[team_id] and (starters or has_injuries):
+                roster = optional_espn(f"teams/{team_id}/roster", warnings).get("athletes", [])
+            game_players.append((abbr, (team_id, summary, depth, team_injuries, league_injuries),
+                                 roster, starters))
         captured = utc_now()
         pregame = is_pregame(status, tipoff, captured) and (
             not current_status or is_pregame(current_status, tipoff, captured)
         )
         if not pregame and not include_started:
             continue
-        game_rows = []
-        for team_id, abbr, depth, team_injuries in players:
-            for player in team_players(team_id, summary, depth, team_injuries, league_injuries, pregame):
-                game_rows.append(SnapshotRow(
-                    captured.isoformat(), day.isoformat(), str(event_id), tipoff.isoformat(), abbr,
-                    *player, "ESPN", pregame, captured.replace(second=0, microsecond=0).isoformat(),
-                ))
+        observations = [
+            (abbr, player) for abbr, feeds, roster, starters in game_players
+            for player in team_players(*feeds, pregame, roster=roster, nba_starters=starters)
+        ]
+        source = (
+            "ESPN+NBA CDN" if any(player[-1] == "confirmed_nba_cdn" for _, player in observations) else "ESPN"
+        )
+        game_rows = [
+            SnapshotRow(captured.isoformat(), day.isoformat(), str(event_id), tipoff.isoformat(), abbr,
+                        *player, source, pregame, captured.replace(second=0, microsecond=0).isoformat())
+            for abbr, player in observations
+        ]
         if game_rows:
             games.append((str(event_id), f"{matchup['away']} @ {matchup['home']}", tipoff, pregame))
             rows.extend(game_rows)
+            if capture_schedule is not None and pregame and regular_season:
+                capture_schedule.append((str(event_id), day.isoformat(), captured.isoformat(),
+                                         tipoff.isoformat(), matchup["home"], matchup["away"]))
         else:
             warnings.append(f"event {event_id} returned no players")
     return games, rows, warnings
 
 
-def append_snapshots(archive, rows):
+def append_snapshots(archive, rows, *, capture_id=None, schedule=()):
     if not rows:
         return 0
     archive.parent.mkdir(parents=True, exist_ok=True)
@@ -371,6 +474,20 @@ def append_snapshots(archive, rows):
             INSERT INTO snapshots VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT (captured_at_bucket, espn_event_id, espn_athlete_id, source) DO NOTHING
         """, (astuple(row) for row in rows))
+        if capture_id and schedule:
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS pregame_capture_schedule (
+                    capture_id TEXT NOT NULL, event_id TEXT NOT NULL, slate_date TEXT NOT NULL,
+                    captured_at TEXT NOT NULL, tipoff_at TEXT NOT NULL, home_team TEXT NOT NULL,
+                    away_team TEXT NOT NULL, PRIMARY KEY (capture_id, event_id)
+                )
+            """)
+            connection.executemany("""
+                INSERT OR IGNORE INTO pregame_capture_schedule
+                SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (
+                    SELECT 1 FROM snapshots WHERE espn_event_id = ? AND captured_at_utc = ?
+                )
+            """, ((capture_id, *item, item[0], item[2]) for item in schedule))
         return result.rowcount
 
 
@@ -393,7 +510,7 @@ def slate_summary(day, games, rows, warnings, probe):
     for event_id, matchup, tipoff, pregame in games:
         game_rows = [row for row in rows if row.espn_event_id == event_id]
         starters = [row for row in game_rows if row.expected_role == "starter"]
-        confirmed = sum(row.role_confidence == "confirmed_pregame" for row in starters)
+        confirmed = sum(row.role_confidence in {"confirmed_pregame", "confirmed_nba_cdn"} for row in starters)
         flagged = []
         for label, statuses in (
             ("OUT", {"OUT"}), ("Q", {"QUESTIONABLE"}), ("DTD", {"DAY_TO_DAY"}), ("D", {"DOUBTFUL"})
@@ -417,23 +534,33 @@ def main(argv=None):
     parser.add_argument("--dry-run", action="store_true", help="Print the summary without opening SQLite")
     parser.add_argument("--include-started", action="store_true", help="Include post-tip snapshots")
     parser.add_argument("--probe-nba-cdn", action="store_true", help="Log NBA CDN pre-tip data availability")
+    parser.add_argument("--use-nba-cdn", action="store_true", help="Use official NBA pre-tip starter flags when available")
+    parser.add_argument("--capture-id", help="Unique workflow attempt for same-sweep schedule handoff")
     parser.add_argument("--archive", type=Path, default=Path("nba_pregame_lineups.sqlite"))
     args = parser.parse_args(argv)
     try:
         day = slate_date(utc_now(), args.date)
     except ValueError:
         parser.error("--date must be a real date in YYYY-MM-DD format")
+    cdn_diagnostics = []
+    capture_schedule = []
     try:
-        games, rows, warnings = collect(day, include_started=args.include_started)
+        games, rows, warnings = collect(
+            day, include_started=args.include_started, use_nba_cdn=args.use_nba_cdn,
+            cdn_diagnostics=cdn_diagnostics, capture_schedule=capture_schedule,
+        )
     except FETCH_ERRORS as error:
         print(f"### NBA pregame lineups · {day} ET\n\n- ESPN scoreboard unavailable ({error})")
         return 1
-    probe = probe_nba_cdn(day) if args.probe_nba_cdn else "skipped"
+    probe = ("; ".join(cdn_diagnostics) or "no eligible ESPN slate games") if args.use_nba_cdn else (
+        probe_nba_cdn(day) if args.probe_nba_cdn else "skipped"
+    )
     print(slate_summary(day, games, rows, warnings, probe))
     if args.dry_run:
         print("\nDry run. SQLite writes skipped.")
     else:
-        print(f"\nArchive rows appended: {append_snapshots(args.archive, rows)}")
+        written = append_snapshots(args.archive, rows, capture_id=args.capture_id, schedule=capture_schedule)
+        print(f"\nArchive rows appended: {written}")
     return 0
 
 

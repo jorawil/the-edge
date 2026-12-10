@@ -113,7 +113,9 @@ class TipoffPassed(Exception):
 
 def _snapshots(rows, entries, context, projection_at):
     lineup = {(row["team_abbr"], str(row["espn_athlete_id"])): row for row in entries}
-    teams = {row["team_abbr"] for row in entries}
+    # A valid pre-tip capture can cover just one team. The v3 parent stores
+    # both schedule teams; the exact capture still controls player eligibility.
+    teams = {team for row in rows for team in (row["team"], row["opponent"]) if team}
     if len(teams) != 2:
         return []
     players = defaultdict(dict)
