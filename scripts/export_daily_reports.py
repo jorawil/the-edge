@@ -116,7 +116,7 @@ def _lineup_rows(root, day):
     rows = _rows(root / "forecasts" / "nba_pregame_lineups.sqlite.gz", "snapshots")
     eligible = [
         row for row in rows if row.get("slate_date_et") == day.isoformat()
-        and row.get("is_pregame") == 1 and row.get("source") == "ESPN"
+        and row.get("is_pregame") == 1 and row.get("source") in {"ESPN", "ESPN+NBA CDN"}
         and (_parsed(row.get("captured_at_utc")) is not None)
         and (_parsed(row.get("tipoff_utc")) is not None)
         and _parsed(row["captured_at_utc"]) < _parsed(row["tipoff_utc"])
@@ -152,6 +152,16 @@ def _number(value):
 def _fmt(value):
     number = _number(value)
     return "—" if number is None else f"{number:.1f}".rstrip("0").rstrip(".")
+
+
+def _fmt_spread(value):
+    number = _number(value)
+    return f"{number:+.1f}" if number is not None and number > 0 else _fmt(number)
+
+
+def _nba_pa(values):
+    points, assists = values.get("PTS"), values.get("AST")
+    return "—" if points is None or assists is None else f"{points + assists:.1f}"
 
 
 def _cell(value):
@@ -280,7 +290,6 @@ def _nba_report(root, day, generated_at):
 
     out_count = sum(1 for row in lineups.values() if row.get("injury_status") == "OUT")
     flips = set()
-    has_pregame = False
     player_rows = defaultdict(list)
     for (event_id, player_id), markets in by_player.items():
         lineup = lineups.get((event_id, player_id))
@@ -290,7 +299,9 @@ def _nba_report(root, day, generated_at):
         fallback_meta = {}
         for row in payload_rows:
             fallback_meta.update(_payload(row).get("role_metadata") or {})
-        role = (lineup or {}).get("expected_role") or fallback_meta.get("pregame_expected_role") or fallback_meta.get("role")
+        role = (lineup or {}).get("expected_role")
+        if role not in {"starter", "bench"}:
+            role = fallback_meta.get("pregame_expected_role") or fallback_meta.get("role")
         status = (lineup or {}).get("injury_status") or fallback_meta.get("pregame_availability_status") or "—"
         flip_meta = fallback_meta
         is_flip = bool(flip_meta.get("is_role_flip"))
@@ -298,17 +309,19 @@ def _nba_report(root, day, generated_at):
             old_role = flip_meta.get("historical_role") or "?"
             new_role = flip_meta.get("pregame_expected_role") or role or "?"
             flips.add(f"{(lineup or {}).get('player_name') or next(iter(markets.values())).get('player_name') or player_id} ({old_role}→{new_role})")
-        if any(key[0] == event_id and key[1] == player_id for key in pregame_map):
-            has_pregame = True
-        v2_values, v3_values, selected_rows = {}, {}, []
+        v2_values, v3_values, v3_sources = {}, {}, set()
         for market in NBA_MARKETS:
             key = (event_id, player_id, market)
             old = v2_map.get(key)
-            selected = pregame_map.get(key) or morning_map.get(key)
             v2_values[market] = _number(old.get("projected_value")) if old else None
-            v3_values[market] = _number(selected.get("projected_value")) if selected else None
-            if selected:
-                selected_rows.append(selected)
+            v3_values[market] = None
+            for candidate, source in ((pregame_map.get(key), MODEL_V3_PREGAME),
+                                      (morning_map.get(key), MODEL_V3)):
+                value = _number(candidate.get("projected_value")) if candidate else None
+                if value is not None:
+                    v3_values[market] = value
+                    v3_sources.add(source)
+                    break
         minute = None
         for candidate in [pregame_map.get((event_id, player_id, "PTS")),
                           morning_map.get((event_id, player_id, "PTS")),
@@ -342,17 +355,24 @@ def _nba_report(root, day, generated_at):
             tags.append("ROLE FLIP")
         player_rows[event_id].append({
             "name": name, "team": team, "tags": ", ".join(tags) or "—", "minute": minute,
-            "v2": v2_values, "v3": v3_values, "is_starter": is_starter, "player_id": player_id,
+            "v2": v2_values, "v3": v3_values, "v3_sources": v3_sources,
+            "is_starter": is_starter, "player_id": player_id,
             "rank": v3_values.get("PRA") or v2_values.get("PRA") or v3_values.get("PTS") or v2_values.get("PTS") or 0,
         })
 
-    v3_mode = (
-        "opportunity-rate-v3-pregame (morning v3 fallback)"
-        if has_pregame else
-        "morning opportunity-rate-v3"
-        if morning_map else
-        "v3 unavailable"
-    )
+    displayed = {
+        event_id: sorted(rows, key=lambda row: row["rank"], reverse=True)[:7]
+        for event_id, rows in player_rows.items()
+    }
+    sources = {source for rows in displayed.values() for row in rows for source in row["v3_sources"]}
+    if MODEL_V3_PREGAME in sources:
+        v3_mode = MODEL_V3_PREGAME
+        if MODEL_V3 in sources:
+            v3_mode += " (some values use morning v3)"
+    elif MODEL_V3 in sources:
+        v3_mode = "morning opportunity-rate-v3"
+    else:
+        v3_mode = "v3 unavailable"
     lines = [
         f"# NBA cheat sheet — {day:%Y-%m-%d} ET",
         "",
@@ -365,24 +385,23 @@ def _nba_report(root, day, generated_at):
     ]
     if lines_by_game:
         _table(lines, ["Game", "Fair spread", "Total", "Forecast ET"], [
-            (_game_label(row), f"{row.get('home_team')} {_fmt(row.get('fair_home_spread'))}",
+            (_game_label(row), f"{row.get('home_team')} {_fmt_spread(row.get('fair_home_spread'))}",
              _fmt(row.get("projected_total")),
              _fmt_timestamp(row.get("forecast_timestamp")))
             for row in sorted(lines_by_game, key=lambda row: row.get("scheduled_start_utc", ""))
         ])
     else:
         lines.append("No games scheduled.")
-    events_with_props = set(player_rows)
-    for event_id in sorted(events_with_props, key=lambda eid: _event_sort(events.get(eid, {}))):
+    for event_id in sorted(displayed, key=lambda eid: _event_sort(events.get(eid, {}))):
         game = events.get(event_id, {})
-        candidates = sorted(player_rows[event_id], key=lambda row: row["rank"], reverse=True)[:7]
         lines.extend(["", f"## {_game_label(game)}", ""])
         table_rows = []
-        for row in candidates:
+        for row in displayed[event_id]:
             vals = [f"{_fmt(row['v2'][market])}/{_fmt(row['v3'][market])}" for market in NBA_MARKETS]
+            vals.append(f"{_nba_pa(row['v2'])}/{_nba_pa(row['v3'])}")
             table_rows.append([row["name"], row["team"], row["tags"], _fmt(row["minute"]), *vals])
         _table(lines, ["Player", "Team", "Tag", "Min", "PTS (v2/v3)", "REB (v2/v3)",
-                       "AST (v2/v3)", "PRA (v2/v3)"], table_rows)
+                       "AST (v2/v3)", "PRA (v2/v3)", "PA (v2/v3)"], table_rows)
 
     gaps = []
     for rows in player_rows.values():
@@ -555,7 +574,7 @@ def _nfl_report(root, day, generated_at):
         f"Generated: {generated_at.astimezone(EASTERN):%Y-%m-%d %I:%M %p ET}",
         "Projection source: active opportunity-rate-v2 snapshots",
         f"OUT exclusions: {sum(map(len, exclusions.values()))} (game feed)",
-        "Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo.",
+        "Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).",
         *([] if has_inactives else ["Same-day NFL exclusion snapshot not available."]),
         "",
         "## Fair game lines (today + next 6 days)",
@@ -572,7 +591,7 @@ def _nfl_report(root, day, generated_at):
             ):
                 label += " ⚠️ BACKUP QB"
             fair_rows.append((
-                label, f"{game.get('home_team')} {_fmt(game.get('fair_home_spread'))}",
+                label, f"{game.get('home_team')} {_fmt_spread(game.get('fair_home_spread'))}",
                 _fmt(game.get("projected_total")), _fmt_timestamp(game.get("forecast_timestamp")),
                 weather.get(event, "N/A"),
             ))
@@ -585,6 +604,8 @@ def _nfl_report(root, day, generated_at):
     for game in sorted(games, key=_event_sort):
         event = game.get("event_id")
         players = players_by_event.get(event, {})
+        if not players and _event_day(game) != day:
+            continue
         teams = sorted({team for team in (game.get("home_team"), game.get("away_team")) if team})
         chosen = []
         for team in teams:

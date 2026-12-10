@@ -1,6 +1,7 @@
 """Mock the Open-Meteo hourly response; report tests must not use the network."""
 import io
 import json
+from datetime import datetime, timedelta
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -15,13 +16,17 @@ def _game(event_id, team="BUF", kickoff="2026-12-06T21:25:00Z", **fields):
     }
 
 
-def _payload(hour="2026-12-06T16:00", wind=14.9, gust=19.9, chance=49):
-    return {
-        "hourly": {
-            "time": [hour], "wind_speed_10m": [wind], "wind_gusts_10m": [gust],
-            "precipitation_probability": [chance], "precipitation": [0],
-        },
-    }
+def _window(hour, sample):
+    start = datetime.fromisoformat(hour)
+    return [((start + timedelta(hours=i)).isoformat(timespec="minutes"), *sample)
+            for i in range(4)]
+
+
+def _payload(hour="2026-12-06T16:00", wind=14.9, gust=19.9, chance=49, *, rows=None):
+    if rows is None:
+        rows = _window(hour, (wind, gust, chance, 0))
+    return {"hourly": {key: [row[i] for row in rows]
+                       for i, key in enumerate(("time", *weather.HOURLY_FIELDS))}}
 
 
 def test_all_nfl_teams_covered_and_shared_venues_match():
@@ -99,12 +104,45 @@ def test_shared_stadium_uses_one_request_across_multiple_dates(monkeypatch):
 
     def fetch(url, *, timeout):
         requested.append(parse_qs(urlparse(url).query))
-        return io.BytesIO(json.dumps(_payload(hour="2026-09-20T13:00")).encode())
+        rows = _window("2026-09-20T13:00", (6, 12, 0, 0))
+        rows += _window("2026-09-20T20:00", (13, 32, 55, 0))
+        return io.BytesIO(json.dumps(_payload(rows=rows)).encode())
 
     monkeypatch.setattr(weather, "urlopen", fetch)
     assert weather.weather_for_games([
         _game("giants", "NYG", "2026-09-20T17:00:00Z"),
         _game("jets", "NYJ", "2026-09-21T00:20:00Z"),
-    ]) == {"giants": "Clear", "jets": "N/A"}
+    ]) == {"giants": "Clear", "jets": "⚠️ WIND 32mph / RAIN"}
     assert len(requested) == 1
     assert requested[0]["start_date"] == requested[0]["end_date"] == ["2026-09-20"]
+
+
+def test_peak_weather_across_midnight_and_outside_window_excluded(monkeypatch):
+    rows = [
+        ("2026-12-06T20:00", 22, 60, 100, 12),  # before kickoff hour
+        ("2026-12-06T21:00", 5, 8, 0, 0),
+        ("2026-12-06T22:00", 12, 23, 0, 0),
+        ("2026-12-06T23:00", 8, 12, 35, 0.2),  # measurable precipitation
+        ("2026-12-07T00:00", 18, 34, 0, 0),  # last included hour and wind peak
+        ("2026-12-07T01:00", 30, 71, 100, 9),  # after the full window
+    ]
+
+    def fetch(url, *, timeout):
+        qs = parse_qs(urlparse(url).query)
+        assert qs["start_date"] == ["2026-12-06"]
+        assert qs["end_date"] == ["2026-12-07"]
+        return io.BytesIO(json.dumps(_payload(rows=rows)).encode())
+
+    monkeypatch.setattr(weather, "urlopen", fetch)
+    assert weather.weather_for_games([_game("buf", kickoff="2026-12-07T02:15:00Z")]) == {
+        "buf": "⚠️ WIND 34mph / RAIN",
+    }
+
+
+@pytest.mark.parametrize(("gust", "expected"), [(12, "N/A"), (26, "⚠️ WIND 26mph")])
+def test_partial_forecast_is_not_clear_and_preserves_known_warning(monkeypatch, gust, expected):
+    rows = [("2026-12-06T18:00", 7, gust, 12, 0)]
+    monkeypatch.setattr(weather, "urlopen", lambda *a, **k: io.BytesIO(
+        json.dumps(_payload(rows=rows)).encode(),
+    ))
+    assert weather.weather_for_games([_game("buf")]) == {"buf": expected}

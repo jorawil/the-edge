@@ -1,11 +1,11 @@
-"""Compact kickoff weather for the NFL mobile report (2026 home venues)."""
+"""Compact game-window weather for the NFL mobile report (2026 home venues)."""
 from __future__ import annotations
 
 import json
 import math
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from http.client import HTTPException
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -58,14 +58,17 @@ TEAM_ALIASES = {"ARZ": "ARI", "GNB": "GB", "JAC": "JAX", "KAN": "KC",
                 "SFO": "SF", "TAM": "TB", "WAS": "WSH"}
 
 
-def _kickoff_hour(value):
+def _game_hours(value):
     try:
         utc_stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
         if utc_stamp.tzinfo is None:
-            return None
-        return utc_stamp.astimezone(EASTERN).replace(minute=0, second=0, microsecond=0)
+            return ()
+        # Advance in absolute time and label in ET. Include the hour containing
+        # kickoff and the hour containing the game-window endpoint.
+        start = utc_stamp.astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0)
+        return tuple((start + timedelta(hours=i)).astimezone(EASTERN) for i in range(4))
     except (TypeError, ValueError, OverflowError):
-        return None
+        return ()
 
 
 def _metric(hourly, key, idx):
@@ -81,19 +84,37 @@ def _metric(hourly, key, idx):
         return None
 
 
-def _hour_tag(hourly, idx):
-    wind = _metric(hourly, "wind_speed_10m", idx)
-    gust = _metric(hourly, "wind_gusts_10m", idx)
-    chance = _metric(hourly, "precipitation_probability", idx)
-    if None in (wind, gust, chance) or chance > 100:
-        return "N/A"
+def _window_tag(samples):
+    peak_wind = None
+    rain = False
+    complete = True
+    for sample in samples:
+        if sample is None:
+            complete = False
+            continue
+        wind, gust, chance, precipitation = sample
+        complete = complete and None not in sample and chance <= 100
+        # Preserve the existing thresholds, but consider each hour separately.
+        if (gust is not None and gust >= 20) or (wind is not None and wind >= 15):
+            hour_peak = max(value for value in (wind, gust) if value is not None)
+            peak_wind = hour_peak if peak_wind is None else max(peak_wind, hour_peak)
+        # A measurable forecast amount also warrants the compact rain cue.
+        if ((chance is not None and 50 <= chance <= 100)
+                or (precipitation is not None and precipitation > 0)):
+            rain = True
 
     warnings = []
-    if gust >= 20 or wind >= 15:
-        warnings.append(f"WIND {max(wind, gust):.0f}mph")
-    if chance >= 50:
+    if peak_wind is not None:
+        warnings.append(f"WIND {peak_wind:.0f}mph")
+    if rain:
         warnings.append("RAIN")
-    return "⚠️ " + " / ".join(warnings) if warnings else "Clear"
+    if warnings:
+        return "⚠️ " + " / ".join(warnings)
+    return "Clear" if complete else "N/A"
+
+
+def _hour_key(hour):
+    return hour.isoformat(timespec="minutes")[:16]
 
 
 def _site_forecasts(location, hours):
@@ -114,9 +135,10 @@ def _site_forecasts(location, hours):
     times = hourly.get("time") if isinstance(hourly, dict) else None
     if not isinstance(times, list):
         return {}
-    requested = {hour.isoformat(timespec="minutes")[:16] for hour in hours}
+    requested = {_hour_key(hour) for hour in hours}
     return {
-        stamp: _hour_tag(hourly, idx) for idx, stamp in enumerate(times)
+        stamp: tuple(_metric(hourly, field, idx) for field in HOURLY_FIELDS)
+        for idx, stamp in enumerate(times)
         if isinstance(stamp, str) and stamp in requested
     }
 
@@ -144,17 +166,19 @@ def weather_for_games(games):
         if roof != "open":
             result[event_id] = "Dome"
             continue
-        hour = _kickoff_hour(game.get("scheduled_start_utc"))
-        if hour is not None:
-            outdoor[(latitude, longitude)].append((event_id, hour))
+        hours = _game_hours(game.get("scheduled_start_utc"))
+        if hours:
+            outdoor[(latitude, longitude)].append((event_id, hours))
 
     if outdoor:
         def forecast(item):
             location, games_at_location = item
-            tags = _site_forecasts(location, [hour for _, hour in games_at_location])
+            observations = _site_forecasts(
+                location, [hour for _, hours in games_at_location for hour in hours],
+            )
             return {
-                event_id: tags.get(hour.isoformat(timespec="minutes")[:16], "N/A")
-                for event_id, hour in games_at_location
+                event_id: _window_tag(observations.get(_hour_key(hour)) for hour in hours)
+                for event_id, hours in games_at_location
             }
 
         with ThreadPoolExecutor(max_workers=min(8, len(outdoor))) as pool:

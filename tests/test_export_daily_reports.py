@@ -129,7 +129,7 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     captured = "2026-12-05T16:00:00Z"
     lineup_rows = [
         (captured, "2026-12-05", "nba1", "2026-12-05T23:00:00Z", "HOM", "1",
-         "Starter A", "QUESTIONABLE", "", "starter", "confirmed_pregame", "ESPN", 1, captured),
+         "Starter A", "QUESTIONABLE", "", "starter", "confirmed_pregame", "ESPN+NBA CDN", 1, captured),
         (captured, "2026-12-05", "nba1", "2026-12-05T23:00:00Z", "HOM", "2",
          "Bench B", "ACTIVE", "", "bench", "projected_depth_chart", "ESPN", 1, captured),
         (captured, "2026-12-05", "nba1", "2026-12-05T23:00:00Z", "AWY", "3",
@@ -147,6 +147,8 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     games = [
         _game("nba", "nba1", "HOM", "AWY", -4, 220, "2026-12-05T16:00:00Z"),
         _game("nfl", "nfl1", "HOM", "AWY", 3, 44.5, "2026-12-05T16:00:00Z"),
+        _game("nfl", "future", "IND", "BUF", 0.39, 40, "2026-12-05T16:00:00Z",
+              start="2026-12-06T18:00:00Z"),
     ]
     _write_archive(tmp_path, "forecasts/game_outcomes.sqlite.gz", game_schema,
                    {"game_forecasts": games})
@@ -154,7 +156,9 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     result = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
     nba = result["nba"].read_text()
     nfl = result["nfl"].read_text()
-    assert "opportunity-rate-v3-pregame" in nba
+    assert "opportunity-rate-v3-pregame (some values use morning v3)" in nba
+    assert "| PRA (v2/v3) | PA (v2/v3) |" in nba
+    assert "| 38/37 | 32.0/35.0 |" in nba
     assert "OUT exclusions: 1" in nba
     assert "Starter A" in nba and "QUESTIONABLE" in nba and "ROLE FLIP" in nba
     assert "Out C" not in nba
@@ -162,7 +166,10 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     assert "Starter A (bench→starter)" in nba
     assert "HOM -4" in nba and "220" in nba
     assert "NFL cheat sheet — 2026-12-05 ET" in nfl
-    assert "HOM 3" in nfl and "44.5" in nfl
+    assert "HOM +3.0" in nfl and "44.5" in nfl
+    assert "| BUF @ IND | IND +0.4 |" in nfl
+    assert "## BUF @ IND" not in nfl
+    assert "No v2 player projections available." not in nfl
     assert nfl.count("| QB One |") == 1
     assert "| QB One | HOM | QB | 245 | 110 |" in nfl
     assert "| Home RB One | HOM | RB |" in nfl
@@ -187,7 +194,7 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     assert "nba" not in result and (tmp_path / "reports" / "today_nba.md").read_text() == nba
     scrubbed = result["nfl"].read_text()
     assert "OUT exclusions: 3" in scrubbed
-    assert "AWY @ HOM ⚠️ BACKUP QB | HOM 3 | 44.5" in scrubbed
+    assert "AWY @ HOM ⚠️ BACKUP QB | HOM +3.0 | 44.5" in scrubbed
     assert "| Backup QB | HOM | QB |" in scrubbed
     assert "| QB One |" not in scrubbed and "| Home RB Two |" not in scrubbed
 
@@ -206,7 +213,7 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     fallback = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
     assert fallback["nba"].read_text() == nba
     fallback_nfl = fallback["nfl"].read_text()
-    assert "HOM 3" in fallback_nfl and "44.5" in fallback_nfl
+    assert "HOM +3.0" in fallback_nfl and "44.5" in fallback_nfl
     assert "No verified depth chart for AWY, HOM." in fallback_nfl
     assert "QB One" not in fallback_nfl and "Unknown Player" not in fallback_nfl
 
@@ -227,3 +234,38 @@ def test_empty_archives_write_no_games_stubs(tmp_path):
     result = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
     assert "No games scheduled." in result["nba"].read_text()
     assert "No games scheduled." in result["nfl"].read_text()
+
+def test_nba_live_v3_header_pa_and_positive_spread(tmp_path, monkeypatch):
+    game = {"event_id": "g", "home_team": "MIA", "away_team": "ATL",
+            "fair_home_spread": 6, "projected_total": 220}
+    def forecast(market, value, version, pid="1"):
+        return {"event_id": "g", "player_id": pid, "player_name": f"Player {pid}",
+                "team": "MIA", "market": market, "projected_value": value,
+                "model_version": version, "projected_opportunity": 20,
+                "payload_json": '{"role_metadata": {"role": "starter"}}'}
+
+    live = [forecast("PTS", 20.2, exporter.MODEL_V3_PREGAME),
+            forecast("AST", 4.1, exporter.MODEL_V3_PREGAME)]
+    morning = [forecast("PTS", 10, exporter.MODEL_V3),
+               forecast("AST", 2, exporter.MODEL_V3)]
+    old = [forecast("PTS", 19, exporter.MODEL_V2)]
+    monkeypatch.setattr(exporter, "_forecast_rows",
+                        lambda root, name, *args: old if name == "forecast_archive.sqlite.gz" else morning + live)
+    monkeypatch.setattr(exporter, "_game_rows", lambda *args: [game])
+    monkeypatch.setattr(exporter, "_lineup_rows", lambda *args: {
+        ("g", "1"): {"expected_role": "unknown", "injury_status": "QUESTIONABLE"},
+    })
+    now = datetime(2026, 12, 5, 23, tzinfo=timezone.utc)
+
+    def render():
+        return export_reports(tmp_path, now=now, league="nba")["nba"].read_text()
+
+    report = render()
+    assert "Player projections: opportunity-rate-v3-pregame (v2 shown alongside)" in report
+    assert "| ATL @ MIA | MIA +6.0 |" in report
+    assert "| Player 1 | MIA | STARTER, QUESTIONABLE | 20 |" in report
+    assert "| —/— | —/24.3 |" in report
+    live.clear()
+    report = render()
+    assert "Player projections: morning opportunity-rate-v3 (v2 shown alongside)" in report
+    assert "| —/— | —/12.0 |" in report

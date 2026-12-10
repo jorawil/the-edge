@@ -5,7 +5,9 @@ import argparse
 import sqlite3
 from collections import defaultdict
 from contextlib import closing
+from datetime import timedelta
 from pathlib import Path
+from time import sleep
 
 from betting_model.forecast_archive import archive_forecast, connect
 from betting_model.opportunity_rate_v3 import (
@@ -13,7 +15,7 @@ from betting_model.opportunity_rate_v3 import (
     project_opportunity_rate_v3,
 )
 from scripts.backtest_opportunity_rate_v3 import _WalkForwardIndex
-from scripts.collect_nba_pregame_lineups import ESPN, fetch_json, is_pregame, slate_date
+from scripts.collect_nba_pregame_lineups import ESPN, FETCH_ERRORS, fetch_json, is_pregame, slate_date
 from scripts.generate_pregame_forecasts import _season_type_id
 from scripts.grade_forecast_archive import grade
 from scripts.run_opportunity_rate_v3_shadow import (
@@ -36,7 +38,7 @@ def latest_lineups(path, day, as_of):
             WITH eligible AS (
                 SELECT *, MAX(captured_at_utc) OVER (PARTITION BY espn_event_id) AS latest
                 FROM snapshots
-                WHERE slate_date_et = ? AND is_pregame = 1 AND source = 'ESPN'
+                WHERE slate_date_et = ? AND is_pregame = 1 AND source IN ('ESPN', 'ESPN+NBA CDN')
                   AND julianday(captured_at_utc) < julianday(tipoff_utc)
                   AND julianday(captured_at_utc) <= julianday(?)
             )
@@ -49,8 +51,18 @@ def latest_lineups(path, day, as_of):
 
 
 def _scheduled_events(day):
-    scoreboard = fetch_json(f"{ESPN}/scoreboard?dates={day:%Y%m%d}")
-    for event in scoreboard["events"]:
+    for attempt in range(3):
+        try:
+            scoreboard = fetch_json(f"{ESPN}/scoreboard?dates={day:%Y%m%d}")
+            events = scoreboard["events"]
+            if not isinstance(events, list):
+                raise ValueError("ESPN scoreboard has no usable event array")
+            break
+        except FETCH_ERRORS + (KeyError,) as error:
+            if attempt == 2:
+                raise RuntimeError("Could not revalidate pre-tip ESPN schedule") from error
+            sleep(attempt + 1)
+    for event in events:
         if _season_type_id(event) != 2 or not event.get("competitions"):
             continue
         competition = event["competitions"][0]
@@ -61,6 +73,32 @@ def _scheduled_events(day):
             teams = {entry["team"]["abbreviation"] for entry in competition["competitors"]}
             if len(teams) == 2:
                 yield str(event["id"]), start, teams
+
+
+def _captured_schedule(path, capture_id, day, as_of, lineups):
+    """Use only the same workflow attempt's recent, validated pre-tip events."""
+    if not capture_id:
+        return []
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
+        if not conn.execute("""
+            SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'pregame_capture_schedule'
+        """).fetchone():
+            return []
+        rows = conn.execute("""
+            SELECT event_id, captured_at, tipoff_at, home_team, away_team
+            FROM pregame_capture_schedule WHERE capture_id = ? AND slate_date = ?
+        """, (capture_id, day.isoformat())).fetchall()
+    events = []
+    for event, captured, start, home, away in rows:
+        entries = lineups.get(event, [])
+        capture_time, tipoff = _aware_time(captured), _aware_time(start)
+        if (not entries or home == away or capture_time is None or tipoff is None
+                or not as_of - timedelta(minutes=15) <= capture_time <= as_of < tipoff
+                or tipoff.astimezone(EASTERN).date() != day
+                or any(row["captured_at_utc"] != captured for row in entries)):
+            continue
+        events.append((event, tipoff, {home, away}))
+    return events
 
 
 def _check_archive(path):
@@ -106,21 +144,30 @@ def _save_event(path, event_id, start, captured_at, snapshots, out_count):
     return len(snapshots)
 
 
-def generate(data_root, archive, lineup_archive, day):
+def generate(data_root, archive, lineup_archive, day, *, capture_id=None):
     _check_archive(archive)
     as_of = _utc_now()
     lineups = latest_lineups(lineup_archive, day, as_of)
     if not lineups:
         return []
+    try:
+        scheduled_events = list(_scheduled_events(day))
+    except RuntimeError:
+        scheduled_events = _captured_schedule(lineup_archive, capture_id, day, _utc_now(), lineups)
+        if not scheduled_events:
+            raise
+        print("ESPN schedule recheck unavailable; using validated same-sweep pre-tip schedules.")
     games, updated = _load_games("nba", data_root)
     if updated and _aware_time(updated) > as_of:
         raise ValueError("historical data update is after the forecast input cutoff")
     observed = _observed_games(games, as_of)
     indexes = {}
     output = []
-    for event_id, start, teams in _scheduled_events(day):
+    for event_id, start, teams in scheduled_events:
         entries = lineups.get(event_id, [])
-        if not entries or {row["team_abbr"] for row in entries} != teams:
+        if not entries or not {row["team_abbr"] for row in entries} <= teams:
+            continue
+        if any(_aware_time(row["tipoff_utc"]) != start for row in entries):
             continue
         captured_at = entries[0]["captured_at_utc"]
         if _aware_time(captured_at) >= start:
@@ -142,11 +189,20 @@ def generate(data_root, archive, lineup_archive, day):
             if role == "out" or injury == "OUT":
                 exclusions.append(name)
                 continue
+            # Injury/roster data can be current without a verified role or
+            # active status. Keep the historical role instead of forcing bench.
+            role = role if role in {"starter", "bench"} else None
+            injury = injury if injury != "UNKNOWN" else None
             player_flip = None
             for market, (_, opp_window, eff_window, shrinkage) in MARKETS.items():
                 history = index.player_history(pid, market)
                 if len(history) < 3:
                     continue
+                confidence = player["role_confidence"]
+                # NBA's official pre-tip flag is equivalent to an ESPN
+                # confirmation for the existing v3 role confidence weights.
+                if confidence == "confirmed_nba_cdn":
+                    confidence = "confirmed_pregame"
                 result = project_opportunity_rate_v3(
                     market, history[-eff_window:], history[-opp_window:],
                     games={}, player_id=pid, before_event_time=event_start,
@@ -154,7 +210,7 @@ def generate(data_root, archive, lineup_archive, day):
                     role_context=index.role_context(pid, market, event_start, expected_role=role)
                     if market != "3PM" else None,
                     pregame_expected_role=role, pregame_injury_status=injury,
-                    role_confidence=player["role_confidence"], role_minutes_baselines=baselines,
+                    role_confidence=confidence, role_minutes_baselines=baselines,
                 )
                 if not result["ok"]:
                     continue
@@ -167,12 +223,14 @@ def generate(data_root, archive, lineup_archive, day):
                     "opponent": next(iter(teams - {team})), "market": market,
                     "model_version": PREGAME_MODEL_VERSION, "projection_at": _utc_now().isoformat(),
                     "projection_input_at": max(filter(None, (updated, captured_at)), key=_aware_time),
-                    "projection_input_source": "NBA games.json and ESPN lineup capture",
+                    "projection_input_source": f"NBA games.json and {player['source']} lineup capture",
                     "lineup_captured_at": captured_at,
-                    "source": "ESPN pregame availability and prior final NBA box scores",
+                    "source": f"{player['source']} pregame availability and prior final NBA box scores",
                 })
             if player_flip:
                 flips.append(player_flip)
+        if not snapshots:
+            continue
         try:
             count = _save_event(archive, event_id, start, captured_at, snapshots, len(exclusions))
         except TipoffPassed:
@@ -188,9 +246,10 @@ def main():
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--lineups", type=Path, required=True)
     parser.add_argument("--date")
+    parser.add_argument("--capture-id")
     args = parser.parse_args()
     day = slate_date(_utc_now(), args.date)
-    revisions = generate(args.data_root, args.archive, args.lineups, day)
+    revisions = generate(args.data_root, args.archive, args.lineups, day, capture_id=args.capture_id)
     print(f"### NBA v3 pregame shadow · {day} ET\n")
     if revisions:
         print("| Game | Forecasts | Role flips (spot starters / demotions) | OUT exclusions |")
@@ -198,7 +257,7 @@ def main():
         for matchup, count, flips, exclusions in revisions:
             print(f"| {matchup} | {count} | {', '.join(flips) or '—'} | {', '.join(exclusions) or '—'} |")
     else:
-        print("No new pre-tip lineup revisions.")
+        print("No new eligible pre-tip v3 forecasts; existing snapshots are unchanged.")
     if args.archive.exists():
         graded = grade(args.archive, args.data_root)
         print(f"\nNew grades across shadow versions: {graded['graded']} final, {graded['void_dnp']} DNP.")

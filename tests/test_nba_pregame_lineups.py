@@ -212,3 +212,61 @@ def test_archive_appends_idempotently_by_capture_minute(collector, monkeypatch, 
             (rows[0].espn_athlete_id,),
         ).fetchall()
     assert written == [(NOW.isoformat(), str(DAY), 1, "ESPN"), (later, str(DAY), 1, "ESPN")]
+
+
+def test_official_nba_flags_fall_back_to_exact_espn_roster_identity(collector, monkeypatch, tmp_path):
+    tip = NOW + timedelta(hours=1)
+    fixture = event("future", tipoff=tip)
+    fixture["season"] = {"type": {"id": "2"}}
+    mock_slate(collector, monkeypatch, [fixture], {
+        "summary?event=future": {},
+        "teams/1/depthcharts": {},
+        "teams/1/roster": {"athletes": [athlete(1, "Luka Dončić"), athlete(2, "Possibly Out"),
+                                       athlete(3, "Unknown Role"), athlete(4, "Duplicate Name"),
+                                       athlete(5, "Duplicate Name")]},
+        "teams/1/injuries": {"injuries": [{"athlete": athlete(2, "Possibly Out"), "status": "Out"}]},
+    })
+    espn = collector.fetch_json
+
+    def fetch(url, *, timeout=None):
+        if not url.startswith(collector.NBA_CDN):
+            return espn(url)
+        assert timeout == 3
+        if "/scoreboard/" in url:
+            return {"scoreboard": {"gameDate": str(DAY), "games": [{
+                "gameId": "002", "gameStatus": 1, "gameTimeUTC": tip.isoformat(),
+                "homeTeam": {"teamTricode": "IND"}, "awayTeam": {"teamTricode": "CHI"},
+            }]}}
+        return {"game": {"gameStatus": 1, "homeTeam": {"players": [
+            {"name": "Luka Doncic", "starter": "1"}, {"name": "Duplicate Name", "starter": "1"},
+            {"name": "Possibly Out", "starter": "1"},
+        ]}, "awayTeam": {"players": []}}}
+
+    monkeypatch.setattr(collector, "fetch_json", fetch)
+    archive = tmp_path / "lineups.sqlite"
+    assert collector.main(["--archive", str(archive), "--use-nba-cdn", "--capture-id", "100/1"]) == 0
+    with sqlite3.connect(archive) as conn:
+        rows = conn.execute("""
+            SELECT espn_athlete_id, injury_status, expected_role, role_confidence, source
+            FROM snapshots WHERE team_abbr = 'IND' ORDER BY espn_athlete_id
+        """).fetchall()
+        assert rows == [
+            ("1", "ACTIVE", "starter", "confirmed_nba_cdn", "ESPN+NBA CDN"),
+            ("2", "OUT", "out", "injury_only", "ESPN+NBA CDN"),
+            ("3", "UNKNOWN", "unknown", "injury_only", "ESPN+NBA CDN"),
+            ("4", "UNKNOWN", "unknown", "injury_only", "ESPN+NBA CDN"),
+            ("5", "UNKNOWN", "unknown", "injury_only", "ESPN+NBA CDN"),
+        ]
+        assert conn.execute("SELECT * FROM pregame_capture_schedule").fetchone() == (
+            "100/1", "future", str(DAY), NOW.isoformat(), tip.isoformat(), "IND", "CHI",
+        )
+
+
+def test_injury_feed_without_depth_chart_does_not_invent_roles(collector):
+    players = list(collector.team_players("1", {}, {}, {"injuries": [
+        {"athlete": athlete(1), "status": "Questionable"},
+        {"athlete": athlete(2), "status": "Out"},
+    ]}, {}, True, roster=[athlete(3)]))
+    assert {row[0]: (row[2], row[4]) for row in players} == {
+        "1": ("QUESTIONABLE", "unknown"), "2": ("OUT", "out"), "3": ("UNKNOWN", "unknown"),
+    }
