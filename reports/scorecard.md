@@ -31,3 +31,16 @@ Bias = actual − projection (+ means projected too low). Direction = same side 
 | PASS_YDS | 58 | 77.71 | -9.90 | N/A (0) |
 
 RUSH+REC requires both graded yards from the same forecast; no combined market line is inferred.
+
+## Game Lines (ATS & O/U)
+
+Latest pregame ESPN line vs. latest pregame fair line. Win % excludes pushes; zero edge is no pick.
+
+| Market | All W-L-P · Win % | Abs Δ ≥2 W-L-P · Win % |
+| --- | ---: | ---: |
+| NBA ATS | 0-0-0 · N/A | 0-0-0 · N/A |
+| NBA O/U | 0-0-0 · N/A | 0-0-0 · N/A |
+| NFL ATS | 0-0-0 · N/A | 0-0-0 · N/A |
+| NFL O/U | 0-0-0 · N/A | 0-0-0 · N/A |
+
+No eligible final games with archived pregame lines yet.
