@@ -1,0 +1,21 @@
+[
+ {
+  "sport": "nba",
+  "events_in_window": 14,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 13,
+  "already_covered": 0,
+  "added": 13,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401909456",
+    "name": "San Antonio Spurs at Boston Celtics",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
