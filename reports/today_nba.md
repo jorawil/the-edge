@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-10 ET
 
-Generated: 2026-12-10 06:39 PM ET
+Generated: 2026-12-10 07:21 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
-OUT exclusions: 67 · Role Flips: None
+OUT exclusions: 68 · Role Flips: None
 
 ## Fair game lines
 
@@ -14,13 +14,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | CHI @ ORL | ORL -5.2 | 226.6 | -9.5 / 221.5 | -4.3 / +5.1 | 5:32 PM |
 | IND @ WSH | WSH -0.2 | 226.9 | +5.5 / 234.5 | +5.7 / -7.6 | 5:32 PM |
 | DET @ PHI | PHI -0.8 | 222.1 | -4.5 / 213.5 | -3.7 / +8.6 | 5:32 PM |
-| NO @ BKN | BKN -1.5 | 230.1 | +1.5 / 228.5 | +3.0 / +1.6 | 5:32 PM |
-| CLE @ MIA | MIA -2.1 | 232.8 | -2.5 / 235.5 | -0.4 / -2.7 | 5:32 PM |
-| TOR @ MIL | MIL +1.5 | 226.8 | +6.5 / 228.5 | +5.0 / -1.7 | 5:32 PM |
+| NO @ BKN | BKN -1.5 | 230.1 | +1.5 / 227.5 | +3.0 / +2.6 | 5:32 PM |
+| CLE @ MIA | MIA -2.1 | 232.8 | -2.5 / 234.5 | -0.4 / -1.7 | 5:32 PM |
+| TOR @ MIL | MIL +1.5 | 226.8 | +7.5 / 228.5 | +6.0 / -1.7 | 5:32 PM |
 | POR @ DAL | DAL +1.0 | 224.8 | -1.5 / 226.5 | -2.5 / -1.7 | 5:32 PM |
 | OKC @ PHX | PHX -1.5 | 225.2 | +3.5 / 223.5 | +5.0 / +1.7 | 5:32 PM |
-| DEN @ GS | GS -0.1 | 226.1 | +1.5 / 232.5 | +1.6 / -6.4 | 5:32 PM |
-| UTAH @ LAL | LAL -5.3 | 226.5 | -6.5 / 222.5 | -1.2 / +4.0 | 5:32 PM |
+| DEN @ GS | GS -0.1 | 226.1 | +1.5 / 233.5 | +1.6 / -7.4 | 5:32 PM |
+| UTAH @ LAL | LAL -5.3 | 226.5 | -6.5 / 223.5 | -1.2 / +3.0 | 5:32 PM |
 | MIN @ SAC | SAC +8.8 | 224.1 | +10.5 / 216.5 | +1.7 / +7.6 | 5:32 PM |
 | HOU @ LAC | LAC +6.2 | 225.9 | +9.5 / 220.5 | +3.3 / +5.4 | 5:32 PM |
 
@@ -88,7 +88,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Giannis Antetokounmpo | MIA | STARTER, DAY_TO_DAY | 33.2 | 29/28.7 | 12.9/12.9 | 5.2/5.1 | 47.3/46.8 | 34.2/33.8 |
+| Giannis Antetokounmpo | MIA | STARTER | 33.2 | 29/28.7 | 12.9/12.9 | 5.2/5.1 | 47.3/46.8 | 34.2/33.8 |
 | Donovan Mitchell | CLE | STARTER | 35.6 | 26.6/26.5 | 4.5/4.4 | 5.8/5.7 | 36.7/36.7 | 32.3/32.2 |
 | Bam Adebayo | MIA | STARTER | 36 | 21.1/20.9 | 8.8/8.8 | 3.8/3.9 | 33.8/33.6 | 24.9/24.8 |
 | James Harden | CLE | STARTER | 34.8 | 19.4/19.5 | 4.9/4.9 | 6.6/6.5 | 30.9/31 | 26.0/26.0 |
@@ -101,12 +101,12 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Scottie Barnes | TOR | STARTER | 37.8 | 29.6/31.2 | 7.4/7 | 6/5.7 | 43/44 | 35.6/36.9 |
+| RJ Barrett | TOR | STARTER | 36 | 22.2/21.9 | 6.4/6.7 | 4.3/4.5 | 33/33.1 | 26.6/26.3 |
 | Tyler Herro | MIL | STARTER | 33.8 | 22.4/22.4 | 4.7/4.6 | 4.8/4.8 | 31.8/31.8 | 27.2/27.1 |
 | Immanuel Quickley | TOR | STARTER | 33.6 | 17.5/17.6 | 3.9/3.9 | 7.5/7.5 | 28.9/29 | 25.1/25.0 |
 | Ryan Rollins | MIL | STARTER | 32.8 | 15.2/15.2 | 5.5/5.5 | 5.6/5.5 | 26.2/26.2 | 20.7/20.7 |
 | Kel'el Ware | MIL | STARTER | 28.4 | 13.2/13.4 | 9.5/9.5 | 1.8/1.9 | 24.7/24.8 | 15.0/15.3 |
 | Jakob Poeltl | TOR | STARTER | 30.8 | 11.8/12.2 | 8.8/8.8 | 2.4/2.6 | 23.1/23.5 | 14.3/14.7 |
-| Cormac Ryan | MIL | 24+ min | 32 | 18.5/16.8 | 3.5/3.9 | 2.3/2.5 | 24.2/23.3 | 20.8/19.3 |
 
 ## POR @ DAL
 
@@ -196,4 +196,3 @@ Kyle Filipowski REB: v2 4.7 vs v3 7.3 (Δ +2.7)
 ## v3 vs v4 gaps
 
 - Josh Giddey (CHI): PRA 27.9→24.8 (-3.0)
-- Domantas Sabonis (SAC): PRA 29.7→26.8 (-2.9)
