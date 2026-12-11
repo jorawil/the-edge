@@ -30,4 +30,5 @@ No PTS, REB, or AST gaps above threshold.
 
 ## v3 vs v4 gaps
 
-No matching v4 pregame snapshots yet.
+- Victor Wembanyama (SA): PRA 52.7→48.5 (-4.2)
+- Stephon Castle (SA): PRA 32.2→29.5 (-2.7)
