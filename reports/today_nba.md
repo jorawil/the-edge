@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-11 ET
 
-Generated: 2026-12-11 06:22 PM ET
+Generated: 2026-12-11 06:56 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 4 · Role Flips: None
 
