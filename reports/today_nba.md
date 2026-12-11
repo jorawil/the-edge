@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-11 ET
 
-Generated: 2026-12-11 05:25 PM ET
+Generated: 2026-12-11 05:26 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 4 · Role Flips: None
 
@@ -30,4 +30,5 @@ No PTS, REB, or AST gaps above threshold.
 
 ## v3 vs v4 gaps
 
-No matching v4 pregame snapshots yet.
+- Victor Wembanyama (SA): PRA 52.7→48.5 (-4.2)
+- Stephon Castle (SA): PRA 32.2→29.5 (-2.7)
