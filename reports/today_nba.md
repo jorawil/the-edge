@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-11 ET
 
-Generated: 2026-12-11 03:18 PM ET
+Generated: 2026-12-11 04:34 PM ET
 Player projections: morning opportunity-rate-v3 (v2 shown alongside)
 OUT exclusions: 0 · Role Flips: None
 
@@ -10,7 +10,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| SA @ BOS | BOS -0.3 | 220.8 | +1.5 / 213.5 | +1.8 / +7.3 | 6:49 AM |
+| SA @ BOS | BOS -0.3 | 220.8 | +2.5 / 213.5 | +2.8 / +7.3 | 6:49 AM |
 
 ## SA @ BOS
 
