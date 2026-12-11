@@ -2,7 +2,7 @@
   "lines": [
     {
       "away_team": "SA",
-      "captured_at_utc": "2026-12-11T21:34:11.841551+00:00",
+      "captured_at_utc": "2026-12-11T22:24:05.452465+00:00",
       "event_id": "401909456",
       "home_team": "BOS",
       "market_home_spread": 2.5,
@@ -10,10 +10,10 @@
       "provider": "DraftKings",
       "scheduled_start_utc": "2026-12-12T01:00:00+00:00",
       "sport": "nba",
-      "spread_captured_at_utc": "2026-12-11T21:34:11.841551+00:00",
+      "spread_captured_at_utc": "2026-12-11T22:24:05.452465+00:00",
       "spread_provider": "DraftKings",
       "spread_source": "scoreboard",
-      "total_captured_at_utc": "2026-12-11T21:34:11.841551+00:00",
+      "total_captured_at_utc": "2026-12-11T22:24:05.452465+00:00",
       "total_provider": "DraftKings",
       "total_source": "scoreboard"
     },
