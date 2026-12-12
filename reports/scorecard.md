@@ -1,6 +1,6 @@
 # Prop accuracy · 14 days
 
-Nov 28, 2026 to Dec 11, 2026 ET · final results only
+Nov 29, 2026 to Dec 12, 2026 ET · final results only
 
 Bias = actual − projection (+ means projected too low). Direction = same side of an archived book line (N excludes ties). Samples can differ by model.
 
@@ -8,21 +8,21 @@ Bias = actual − projection (+ means projected too low). Direction = same side 
 
 | Prop | Model | N | MAE | Bias | Direction (N) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| PRA | v2 | 1569 | 5.94 | -0.47 | N/A (0) |
-| PRA | v3-pregame | 896 | 5.92 | -0.74 | N/A (0) |
-| PRA | v4 shadow | 414 | 5.70 | -1.09 | N/A (0) |
-| PA | v2 | 1569 | 5.02 | -0.38 | N/A (0) |
-| PA | v3-pregame | 896 | 4.98 | -0.57 | N/A (0) |
-| PA | v4 shadow | 414 | 4.90 | -0.91 | N/A (0) |
-| REB | v2 | 1569 | 1.85 | -0.08 | N/A (0) |
-| REB | v3-pregame | 896 | 1.87 | -0.17 | N/A (0) |
-| REB | v4 shadow | 414 | 1.82 | -0.17 | N/A (0) |
-| AST | v2 | 1569 | 1.34 | -0.09 | N/A (0) |
-| AST | v3-pregame | 896 | 1.32 | -0.16 | N/A (0) |
-| AST | v4 shadow | 414 | 1.36 | -0.27 | N/A (0) |
-| PTS | v2 | 1569 | 4.59 | -0.30 | N/A (0) |
-| PTS | v3-pregame | 896 | 4.57 | -0.41 | N/A (0) |
-| PTS | v4 shadow | 414 | 4.48 | -0.64 | N/A (0) |
+| PRA | v2 | 1483 | 5.91 | -0.64 | N/A (0) |
+| PRA | v3-pregame | 917 | 5.90 | -0.78 | N/A (0) |
+| PRA | v4 shadow | 435 | 5.63 | -1.10 | N/A (0) |
+| PA | v2 | 1483 | 5.01 | -0.54 | N/A (0) |
+| PA | v3-pregame | 917 | 4.97 | -0.62 | N/A (0) |
+| PA | v4 shadow | 435 | 4.85 | -0.96 | N/A (0) |
+| REB | v2 | 1483 | 1.85 | -0.10 | N/A (0) |
+| REB | v3-pregame | 917 | 1.87 | -0.15 | N/A (0) |
+| REB | v4 shadow | 435 | 1.81 | -0.14 | N/A (0) |
+| AST | v2 | 1483 | 1.34 | -0.13 | N/A (0) |
+| AST | v3-pregame | 917 | 1.32 | -0.16 | N/A (0) |
+| AST | v4 shadow | 435 | 1.35 | -0.27 | N/A (0) |
+| PTS | v2 | 1483 | 4.60 | -0.41 | N/A (0) |
+| PTS | v3-pregame | 917 | 4.56 | -0.46 | N/A (0) |
+| PTS | v4 shadow | 435 | 4.45 | -0.69 | N/A (0) |
 
 PA requires both graded legs from the same pre-tip revision.
 
@@ -32,11 +32,11 @@ Only exact graded v3 parents of v4 forecasts. Δ = v4 MAE − v3 MAE, before rou
 
 | Prop | N | v3 MAE | v4 MAE | Δ MAE | v3 Bias | v4 Bias |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| PRA | 414 | 5.64 | 5.70 | +0.06 | -1.06 | -1.09 |
-| PA | 414 | 4.84 | 4.90 | +0.05 | -0.87 | -0.91 |
-| REB | 414 | 1.82 | 1.82 | +0.00 | -0.18 | -0.17 |
-| AST | 414 | 1.36 | 1.36 | -0.01 | -0.27 | -0.27 |
-| PTS | 414 | 4.43 | 4.48 | +0.05 | -0.60 | -0.64 |
+| PRA | 435 | 5.61 | 5.63 | +0.02 | -1.12 | -1.10 |
+| PA | 435 | 4.83 | 4.85 | +0.02 | -0.97 | -0.96 |
+| REB | 435 | 1.81 | 1.81 | +0.00 | -0.14 | -0.14 |
+| AST | 435 | 1.36 | 1.35 | -0.01 | -0.28 | -0.27 |
+| PTS | 435 | 4.42 | 4.45 | +0.02 | -0.69 | -0.69 |
 
 ## NFL · v2
 
@@ -55,7 +55,7 @@ Latest pregame ESPN line vs. latest pregame fair line. Win % excludes pushes; ze
 
 | Market | All W-L-P · Win % | Abs Δ ≥2 W-L-P · Win % |
 | --- | ---: | ---: |
-| NBA ATS | 7-6-0 · 54% | 4-4-0 · 50% |
-| NBA O/U | 8-5-0 · 62% | 5-4-0 · 56% |
+| NBA ATS | 8-6-0 · 57% | 5-4-0 · 56% |
+| NBA O/U | 8-6-0 · 57% | 5-5-0 · 50% |
 | NFL ATS | 1-0-0 · 100% | 1-0-0 · 100% |
 | NFL O/U | 0-1-0 · 0% | 0-1-0 · 0% |
