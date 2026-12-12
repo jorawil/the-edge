@@ -6,16 +6,11 @@
    2
   ],
   "skipped_season_type": [],
-  "final": 0,
+  "final": 1,
   "already_covered": 0,
-  "added": 0,
+  "added": 1,
   "repaired": 0,
   "missing": [
-   {
-    "id": "401909456",
-    "name": "San Antonio Spurs at Boston Celtics",
-    "reason": "not final (In Progress)"
-   },
    {
     "id": "401910090",
     "name": "Milwaukee Bucks at Memphis Grizzlies",
