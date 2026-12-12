@@ -217,7 +217,9 @@ def main(argv=None):
     parser.add_argument("--v3-archive", type=Path)
     parser.add_argument("--lineups", type=Path)
     parser.add_argument("--date", help="Eastern slate date; defaults to today")
-    parser.add_argument("--grade-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--grade-only", action="store_true")
+    mode.add_argument("--skip-grade", action="store_true", help="Save current pregame forecasts without grading older games")
     args = parser.parse_args(argv)
     if args.grade_only:
         _check_archive(args.archive)
@@ -227,7 +229,7 @@ def main(argv=None):
         day = slate_date(_utc_now(), args.date)
         generated = generate(args.data_root, args.archive, args.v3_archive, args.lineups, day)
         print(f"NBA v4 shadow · {day} ET · {sum(generated.values())} forecasts across {len(generated)} events")
-    if args.archive.exists():
+    if not args.skip_grade and args.archive.exists():
         counts = grade(args.archive, args.data_root)
         print(f"NBA v4 shadow grading · {counts['graded']} final, {counts['void_dnp']} DNP")
     return 0

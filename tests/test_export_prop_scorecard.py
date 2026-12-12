@@ -15,12 +15,15 @@ V4 = "opportunity-rate-v4"
 
 
 def _snapshot(sid, *, sport="nba", market="PTS", version=V2, event="game", player="p",
-              start=GAME, projection=None, projected=10, book=None, line=None, input_at=None):
+              start=GAME, projection=None, projected=10, book=None, line=None, input_at=None,
+              capture=None, parent=None):
     projection = projection or start - timedelta(hours=2)
     return (
         sid, sport, event, start.isoformat(), player, "HOM", market, version,
         projected, projection.isoformat(), (input_at or start - timedelta(hours=3)).isoformat(),
-        projection.isoformat(), json.dumps({"book": book, "line": line}),
+        projection.isoformat(), json.dumps({
+            "book": book, "line": line, "lineup_captured_at": capture, "v3_snapshot_id": parent,
+        }),
     )
 
 
@@ -95,6 +98,61 @@ def test_shadow_model_grouping_and_empty_archive(tmp_path):
     assert "| AST | v2 | 0 | — | — | N/A (0) |" in report
     assert "| AST | v3-pregame | 1 | 2.00 | -2.00 | N/A (0) |" in report
     assert "| AST | v4 shadow | 1 | 1.00 | -1.00 | N/A (0) |" in report
+
+
+def test_nba_pa_uses_coherent_revisions_and_matched_table_uses_exact_v3_parent(tmp_path):
+    first_capture = (GAME - timedelta(hours=3)).isoformat()
+    latest_capture = (GAME - timedelta(hours=2)).isoformat()
+    v4_time = GAME - timedelta(hours=1, minutes=30)
+    _archive(tmp_path, "forecast_archive.sqlite.gz", [
+        _snapshot("v2_pts", projected=15, book="Book A", line=16),
+        _snapshot("v2_ast", market="AST", projected=8, book="Book A", line=5),
+        _snapshot("mixed_pts", player="mixed", projected=90),
+        _snapshot("mixed_ast", player="mixed", market="AST",
+                  input_at=GAME - timedelta(hours=4)),
+    ], [_result("v2_pts", 20), _result("v2_ast", 7), _result("mixed_pts", 1), _result("mixed_ast", 1)])
+
+    _archive(tmp_path, "opportunity_rate_v3_shadow.sqlite.gz", [
+        _snapshot("parent_pts", version=V3, projected=18, capture=first_capture),
+        _snapshot("parent_ast", version=V3, market="AST", projected=10, capture=first_capture),
+        _snapshot("latest_pts", version=V3, projected=30, capture=latest_capture,
+                  projection=GAME - timedelta(hours=1)),
+        _snapshot("latest_ast", version=V3, market="AST", projected=3, capture=latest_capture,
+                  projection=GAME - timedelta(hours=1)),
+        _snapshot("other_player", version=V3, player="other", projected=35),
+        _snapshot("reb_disagree", version=V3, market="REB", projected=4),
+    ], [
+        _result("parent_pts", 20), _result("parent_ast", 7),
+        _result("latest_pts", 20), _result("latest_ast", 7), _result("other_player", 20),
+        _result("reb_disagree", 7),
+    ])
+
+    _archive(tmp_path, "opportunity_rate_v4_shadow.sqlite.gz", [
+        _snapshot("child_pts", version=V4, parent="parent_pts", projected=22, capture=first_capture,
+                  projection=v4_time),
+        _snapshot("child_ast", version=V4, parent="parent_ast", market="AST", projected=5,
+                  capture=first_capture, projection=v4_time),
+        _snapshot("broken_parent", version=V4, parent="other_player", projected=99,
+                  projection=GAME - timedelta(hours=1)),
+        _snapshot("wrong_event", version=V4, parent="parent_pts", event="other_game", projected=88),
+        _snapshot("child_disagree", version=V4, parent="reb_disagree", market="REB", projected=5,
+                  projection=v4_time),
+        _snapshot("missing_parent", version=V4, market="PRA", projected=30),
+    ], [
+        _result("child_pts", 20), _result("child_ast", 7), _result("broken_parent", 20),
+        _result("wrong_event", 20), _result("child_disagree", 8), _result("missing_parent", 27),
+    ])
+
+    report = export_scorecard(tmp_path, now=NOW).read_text()
+    assert "| PA | v2 | 1 | 4.00 | +4.00 | N/A (0) |" in report
+    assert "| PA | v3-pregame | 1 | 6.00 | -6.00 | N/A (0) |" in report
+    assert "| PA | v4 shadow | 1 | 0.00 | +0.00 | N/A (0) |" in report
+    assert "Δ = v4 MAE − v3 MAE" in report
+    assert "| PA | 1 | 1.00 | 0.00 | -1.00 | -1.00 | +0.00 |" in report
+    assert "| PTS | 1 | 2.00 | 2.00 | +0.00 | +2.00 | -2.00 |" in report
+    assert "| AST | 1 | 3.00 | 2.00 | -1.00 | -3.00 | +2.00 |" in report
+    assert "| REB | 0 | — | — | — | — | — |" in report
+    assert "| PRA | 0 | — | — | — | — | — |" in report
 
 
 def test_nfl_combo_requires_both_graded_legs_from_same_forecast(tmp_path):

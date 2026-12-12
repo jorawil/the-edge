@@ -305,7 +305,7 @@ def _nba_v4_gaps(root, day, player_rows, pregame_map, lineups):
     return ["No REB, AST, or PRA gaps at threshold."] if matches else ["No matching v4 pregame snapshots yet."]
 
 
-def _nba_report(root, day, generated_at):
+def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
     today_end = day + timedelta(days=1)
     v2 = _forecast_rows(root, "forecast_archive.sqlite.gz", "nba", {MODEL_V2}, day, today_end)
     v3_rows = _forecast_rows(
@@ -460,6 +460,8 @@ def _nba_report(root, day, generated_at):
     lines.extend(["", "## v2 vs v3 gaps", ""])
     lines.extend(gaps or ["No PTS, REB, or AST gaps above threshold."])
     lines.extend(["", "## v3 vs v4 gaps", ""])
+    if v4_refresh_failed:
+        lines.extend(["v4 refresh failed; showing saved matches only.", ""])
     lines.extend(_nba_v4_gaps(root, day, player_rows, pregame_map, lineups))
     return "\n".join(lines).rstrip() + "\n"
 
@@ -706,7 +708,7 @@ def _nfl_report(root, day, generated_at):
     return "\n".join(lines).rstrip() + "\n"
 
 
-def export_reports(root: Path, *, now=None, report_day=None, league=None):
+def export_reports(root: Path, *, now=None, report_day=None, league=None, v4_refresh_failed=False):
     root = Path(root)
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
@@ -718,7 +720,8 @@ def export_reports(root: Path, *, now=None, report_day=None, league=None):
     for name, render in (("nba", _nba_report), ("nfl", _nfl_report)):
         if league is None or league == name:
             path = reports / f"today_{name}.md"
-            path.write_text(render(root, day, now), encoding="utf-8")
+            options = {"v4_refresh_failed": True} if name == "nba" and v4_refresh_failed else {}
+            path.write_text(render(root, day, now, **options), encoding="utf-8")
             paths[name] = path
     return paths
 
@@ -731,8 +734,11 @@ def main(argv=None):
                         help="Eastern slate date override (defaults to today ET)")
     parser.add_argument("--league", choices=("nba", "nfl"),
                         help="Only write this league's report (default: both)")
+    parser.add_argument("--v4-refresh-failed", action="store_true",
+                        help="Label saved v4 comparisons after a failed NBA shadow refresh")
     args = parser.parse_args(argv)
-    result = export_reports(args.root, report_day=args.date, league=args.league)
+    result = export_reports(args.root, report_day=args.date, league=args.league,
+                            v4_refresh_failed=args.v4_refresh_failed)
     paths = " and ".join(str(path) for key, path in result.items() if key != "date_et")
     print(f"Wrote {paths} for {result['date_et']} ET")
     return 0

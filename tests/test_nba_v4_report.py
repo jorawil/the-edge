@@ -60,3 +60,13 @@ def test_bad_v4_archive_does_not_break_existing_report(tmp_path, monkeypatch):
     report = exporter._nba_report(tmp_path, date(2026, 12, 5), now)
     assert "No games scheduled." in report
     assert "## v2 vs v3 gaps" in report and "v4 shadow archive unavailable." in report
+
+
+def test_export_marks_failed_v4_refresh_without_hiding_nba_report(tmp_path):
+    from scripts.export_daily_reports import main
+
+    assert main(["--root", str(tmp_path), "--league", "nba", "--date", "2026-12-10",
+                 "--v4-refresh-failed"]) == 0
+    report = (tmp_path / "reports" / "today_nba.md").read_text()
+    assert "## Fair game lines" in report
+    assert "## v3 vs v4 gaps\n\nv4 refresh failed; showing saved matches only." in report
