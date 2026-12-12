@@ -11,6 +11,9 @@ Bias = actual − projection (+ means projected too low). Direction = same side 
 | PRA | v2 | 1569 | 5.94 | -0.47 | N/A (0) |
 | PRA | v3-pregame | 896 | 5.92 | -0.74 | N/A (0) |
 | PRA | v4 shadow | 414 | 5.70 | -1.09 | N/A (0) |
+| PA | v2 | 1569 | 5.02 | -0.38 | N/A (0) |
+| PA | v3-pregame | 896 | 4.98 | -0.57 | N/A (0) |
+| PA | v4 shadow | 414 | 4.90 | -0.91 | N/A (0) |
 | REB | v2 | 1569 | 1.85 | -0.08 | N/A (0) |
 | REB | v3-pregame | 896 | 1.87 | -0.17 | N/A (0) |
 | REB | v4 shadow | 414 | 1.82 | -0.17 | N/A (0) |
@@ -20,6 +23,20 @@ Bias = actual − projection (+ means projected too low). Direction = same side 
 | PTS | v2 | 1569 | 4.59 | -0.30 | N/A (0) |
 | PTS | v3-pregame | 896 | 4.57 | -0.41 | N/A (0) |
 | PTS | v4 shadow | 414 | 4.48 | -0.64 | N/A (0) |
+
+PA requires both graded legs from the same pre-tip revision.
+
+### NBA matched · v3-pregame vs v4 shadow
+
+Only exact graded v3 parents of v4 forecasts. Δ = v4 MAE − v3 MAE, before rounding.
+
+| Prop | N | v3 MAE | v4 MAE | Δ MAE | v3 Bias | v4 Bias |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PRA | 414 | 5.64 | 5.70 | +0.06 | -1.06 | -1.09 |
+| PA | 414 | 4.84 | 4.90 | +0.05 | -0.87 | -0.91 |
+| REB | 414 | 1.82 | 1.82 | +0.00 | -0.18 | -0.17 |
+| AST | 414 | 1.36 | 1.36 | -0.01 | -0.27 | -0.27 |
+| PTS | 414 | 4.43 | 4.48 | +0.05 | -0.60 | -0.64 |
 
 ## NFL · v2
 
