@@ -191,3 +191,24 @@ def test_cli_uses_only_exact_newest_v3_pregame_revision_and_grades_v4_separately
         assert conn.execute("SELECT MAX(actual_stat) FROM forecast_results").fetchone()[0] == 35
     with runner._read_only(v3) as conn:
         assert conn.execute("SELECT COUNT(*) FROM forecast_results").fetchone()[0] == 0
+
+
+def test_pregame_publish_can_persist_v4_without_grading(tmp_path, monkeypatch):
+    monkeypatch.setattr(forecast_archive, "_now", lambda: NOW)
+    monkeypatch.setattr(runner, "_utc_now", lambda: NOW)
+
+    def unavailable(*args):
+        pytest.fail("pregame publisher must leave grading to the daily job")
+
+    monkeypatch.setattr(runner, "grade", unavailable)
+    data, v3, v4, lineups = (tmp_path / name for name in ("data", "v3.sqlite", "v4.sqlite", "lineups.sqlite"))
+    day = START.astimezone(EASTERN).date()
+    (data / "nba").mkdir(parents=True)
+    (data / "nba" / "games.json").write_text('{"games": {}}')
+    capture = NOW - timedelta(minutes=10)
+    _add_lineup(lineups, capture, day)
+    _add_parent(v3, capture)
+    assert runner.main(["--data-root", str(data), "--archive", str(v4), "--v3-archive", str(v3),
+                        "--lineups", str(lineups), "--date", day.isoformat(), "--skip-grade"]) == 0
+    with runner._read_only(v4) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM forecast_snapshots").fetchone()[0] == 4

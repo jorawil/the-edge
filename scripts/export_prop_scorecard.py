@@ -33,7 +33,8 @@ ARCHIVES = (
     ("opportunity_rate_v3_shadow.sqlite.gz", V3),
     ("opportunity_rate_v4_shadow.sqlite.gz", V4),
 )
-NBA_MARKETS = ("PRA", "REB", "AST", "PTS")
+NBA_MARKETS = ("PRA", "PA", "REB", "AST", "PTS")
+NBA_ARCHIVED_MARKETS = frozenset(NBA_MARKETS) - {"PA"}
 NFL_MARKETS = ("RUSH+REC", "RUSH_YDS", "REC_YDS", "PASS_YDS")
 NBA_MODELS = (("v2", V2), ("v3-pregame", V3), ("v4 shadow", V4))
 # Daily v2 calculates the two legs consecutively, but doesn't store a run ID.
@@ -66,13 +67,17 @@ def _number(value) -> float | None:
         return None
 
 
-def _archived_line(payload: str) -> float | None:
-    """Use a documented sportsbook line, never a projection or implied line."""
+def _payload(payload: str) -> dict:
     try:
         data = json.loads(payload)
     except (TypeError, ValueError):
-        return None
-    if not isinstance(data, dict) or not isinstance(data.get("book"), str) or not data["book"].strip():
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _archived_line(data: dict) -> float | None:
+    """Use a documented sportsbook line, never a projection or implied line."""
+    if not isinstance(data.get("book"), str) or not data["book"].strip():
         return None
     line = _number(data.get("line"))
     return line if line is not None and line >= 0 else None
@@ -113,7 +118,7 @@ def _rows(path, first, end, as_of):
             """, {"first": first.isoformat(), "end": end.isoformat(), "as_of": as_of.isoformat()})
 
 
-def _same_nfl_forecast(rush, rec):
+def _same_v2_revision(rush, rec):
     rush_input, rec_input = (_time(row["projection_input_at"]) for row in (rush, rec))
     return (
         rush_input is not None and rush_input == rec_input
@@ -123,14 +128,68 @@ def _same_nfl_forecast(rush, rec):
     )
 
 
+def _same_player_game(a, b):
+    return (
+        (a["sport"], a["event_id"], a["player_id"], a["team"])
+        == (b["sport"], b["event_id"], b["player_id"], b["team"])
+        and _time(a["event_start"]) == _time(b["event_start"])
+    )
+
+
+def _same_pa_revision(model, pts, ast):
+    pts_row, ast_row = pts[1], ast[1]
+    if not _same_player_game(pts_row, ast_row):
+        return False
+    if model == V2:
+        return _same_v2_revision(pts_row, ast_row)
+    capture = _time(pts[3].get("lineup_captured_at"))
+    return (
+        capture is not None and capture == _time(ast[3].get("lineup_captured_at"))
+        and (model != V4 or pts[0][0] == ast[0][0])
+    )
+
+
+def _latest_pa_pair(model, entries, *, parents=None):
+    candidates = []
+    for pts in entries.get("PTS", ()):
+        for ast in entries.get("AST", ()):
+            if not _same_pa_revision(model, pts, ast):
+                continue
+            if parents is not None and not _same_pa_revision(
+                V3, parents[pts[1]["snapshot_id"]], parents[ast[1]["snapshot_id"]],
+            ):
+                continue
+            candidates.append((pts, ast))
+    return max(candidates, key=lambda pair: (max(pair[0][0], pair[1][0]), min(pair[0][0], pair[1][0])),
+               default=None)
+
+
+def _combined(first, second):
+    # Independent prop lines cannot make a combo line.
+    return Sample(first.projected + second.projected, first.actual + second.actual, None)
+
+
+def _matched_parent(child, v3_by_id):
+    parent_id = child[3].get("v3_snapshot_id")
+    parent = v3_by_id.get(parent_id) if isinstance(parent_id, str) else None
+    if parent is None:
+        return None
+    if (not _same_player_game(parent[1], child[1]) or parent[1]["market"] != child[1]["market"]
+            or parent[0][0] > child[0][0] or parent[2].actual != child[2].actual):
+        return None
+    return parent
+
+
 def _collect(root, first, end, as_of):
     selected = {}
+    pa_revisions = defaultdict(lambda: defaultdict(list))
+    v3_by_id, v4_rows = {}, []
     for filename, archive_model in ARCHIVES:
         for row in _rows(root / "forecasts" / filename, first, end, as_of):
             model = row["model_version"].split(":")[0]
             sport, market = row["sport"], row["market"]
             if model != archive_model or (
-                not (sport == "nba" and market in NBA_MARKETS)
+                not (sport == "nba" and market in NBA_ARCHIVED_MARKETS)
                 and not (sport == "nfl" and model == V2 and market in NFL_MARKETS[1:])
             ):
                 continue
@@ -143,20 +202,52 @@ def _collect(root, first, end, as_of):
                 continue
             key = (sport, model, row["event_id"], row["player_id"], market)
             order = (projection, archive_time, row["snapshot_id"])
+            metadata = _payload(row["payload_json"])
+            entry = (order, row, Sample(projected, actual, _archived_line(metadata)), metadata)
             if key not in selected or order > selected[key][0]:
-                selected[key] = (order, row, Sample(projected, actual, _archived_line(row["payload_json"])))
+                selected[key] = entry
+            if sport == "nba":
+                if market in ("PTS", "AST"):
+                    pa_revisions[(model, row["event_id"], row["player_id"])][market].append(entry)
+                if model == V3:
+                    v3_by_id[row["snapshot_id"]] = entry
+                elif model == V4:
+                    v4_rows.append(entry)
 
     groups = defaultdict(list)
-    for (sport, model, event_id, player_id, market), (_, row, sample) in selected.items():
+    for (sport, model, event_id, player_id, market), (_, row, sample, _) in selected.items():
         groups[(sport, model, market)].append(sample)
         if sport == "nfl" and market == "RUSH_YDS":
             receiving = selected.get((sport, model, event_id, player_id, "REC_YDS"))
-            if receiving is not None and _same_nfl_forecast(row, receiving[1]):
+            if receiving is not None and _same_v2_revision(row, receiving[1]):
                 rec = receiving[2]
-                # Independent rushing/receiving lines cannot make a combo line.
-                groups[(sport, model, "RUSH+REC")].append(
-                    Sample(sample.projected + rec.projected, sample.actual + rec.actual, None))
-    return groups
+                groups[(sport, model, "RUSH+REC")].append(_combined(sample, rec))
+    for (model, _, _), entries in pa_revisions.items():
+        if pair := _latest_pa_pair(model, entries):
+            groups[("nba", model, "PA")].append(_combined(pair[0][2], pair[1][2]))
+
+    joined, matched_pa, parents = {}, defaultdict(lambda: defaultdict(list)), {}
+    for child in v4_rows:
+        if (parent := _matched_parent(child, v3_by_id)) is None:
+            continue
+        order, row, _, _ = child
+        event, player, market = (row[key] for key in ("event_id", "player_id", "market"))
+        key = (event, player, market)
+        if key not in joined or order > joined[key][1][0]:
+            joined[key] = (parent, child)
+        if market in ("PTS", "AST"):
+            matched_pa[(event, player)][market].append(child)
+            parents[row["snapshot_id"]] = parent
+
+    matched = defaultdict(list)
+    for (_, _, market), (parent, child) in joined.items():
+        matched[market].append((parent[2], child[2]))
+    for entries in matched_pa.values():
+        if pair := _latest_pa_pair(V4, entries, parents=parents):
+            pts, ast = pair
+            pts_parent, ast_parent = (parents[leg[1]["snapshot_id"]] for leg in pair)
+            matched["PA"].append((_combined(pts_parent[2], ast_parent[2]), _combined(pts[2], ast[2])))
+    return groups, matched
 
 
 def _metrics(samples):
@@ -174,6 +265,16 @@ def _metrics(samples):
     return n, f"{math.fsum(map(abs, errors)) / n:.2f}", f"{bias:+.2f}", direction
 
 
+def _matched_line(market, pairs):
+    n = len(pairs)
+    if not n:
+        return f"| {market} | 0 | — | — | — | — | — |"
+    v3, v4 = ([s.actual - s.projected for s in samples] for samples in zip(*pairs))
+    v3_mae, v4_mae = (math.fsum(map(abs, errors)) / n for errors in (v3, v4))
+    return (f"| {market} | {n} | {v3_mae:.2f} | {v4_mae:.2f} | {v4_mae - v3_mae:+.2f} | "
+            f"{math.fsum(v3) / n:+.2f} | {math.fsum(v4) / n:+.2f} |")
+
+
 def export_scorecard(root: Path, *, now=None, report_day=None) -> Path:
     root = Path(root)
     now = now or datetime.now(timezone.utc)
@@ -184,7 +285,7 @@ def export_scorecard(root: Path, *, now=None, report_day=None) -> Path:
     first = datetime.combine(first_day, time.min, EASTERN)
     end = datetime.combine(end_day + timedelta(days=1), time.min, EASTERN)
     as_of = min(now, end)
-    groups = _collect(root, first, end, as_of)
+    groups, matched = _collect(root, first, end, as_of)
     lines = [
         "# Prop accuracy · 14 days", "",
         f"{first_day:%b %d, %Y} to {end_day:%b %d, %Y} ET · final results only", "",
@@ -197,6 +298,15 @@ def export_scorecard(root: Path, *, now=None, report_day=None) -> Path:
         for label, model in NBA_MODELS:
             n, mae, bias, direction = _metrics(groups[("nba", model, market)])
             lines.append(f"| {market} | {label} | {n} | {mae} | {bias} | {direction} |")
+    lines.extend([
+        "", "PA requires both graded legs from the same pre-tip revision.",
+        "", "### NBA matched · v3-pregame vs v4 shadow", "",
+        "Only exact graded v3 parents of v4 forecasts. Δ = v4 MAE − v3 MAE, before rounding.",
+        "",
+        "| Prop | N | v3 MAE | v4 MAE | Δ MAE | v3 Bias | v4 Bias |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    lines.extend(_matched_line(market, matched[market]) for market in NBA_MARKETS)
     lines.extend(["", "## NFL · v2", "", "| Prop | N | MAE | Bias | Direction (N) |",
                   "| --- | ---: | ---: | ---: | ---: |"])
     for market in NFL_MARKETS:

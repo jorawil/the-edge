@@ -284,5 +284,17 @@ The 14-day scorecard settles those directions against the last observed
 pregame market line for final games, separately for ATS and O/U and for
 absolute gaps of at least two points. Exact model/market ties are no picks;
 pushes are shown but excluded from win percentage. Games without an
-archived line are not backfilled from postgame odds; player-prop grading is
-unchanged.
+archived line are not backfilled from postgame odds. ESPN game lines are
+not used to grade player props.
+
+### NBA shadow scorecard
+
+The rolling 14-day prop scorecard includes PA (points + assists) for v2,
+pre-tip v3, and shadow v4. PA sums the forecast and actual components
+before grading the combined error; it does not infer a sportsbook line.
+
+Use **NBA matched · v3-pregame vs v4 shadow** to compare models on the
+same graded player-games and the exact v3 forecasts that fed v4. Bias is
+actual minus projection. Δ MAE is v4 minus v3; a negative value means
+v4 had lower error on that matched sample. The separate per-model rows
+can have different sample sizes and are not a head-to-head comparison.
