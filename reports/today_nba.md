@@ -1,7 +1,7 @@
 # NBA cheat sheet — 2026-12-12 ET
 
-Generated: 2026-12-12 12:42 PM ET
-Player projections: morning opportunity-rate-v3 (v2 shown alongside)
+Generated: 2026-12-12 12:45 PM ET
+Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 43 · Role Flips: None
 
 ## Fair game lines
@@ -26,9 +26,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Tyler Herro | MIL | STARTER | 34 | 22.9/22.8 | 4.6/4.6 | 4.9/4.9 | 32.5/32.3 | 27.9/27.7 |
 | Cedric Coward | MEM | STARTER | 30.8 | 16.8/16.9 | 8.2/8.1 | 3.6/3.6 | 28.7/28.6 | 20.4/20.5 |
 | Cam Spencer | MEM | 24+ min | 30 | 15.9/15.9 | 3.7/3.7 | 7.2/6.8 | 26.8/26.5 | 23.1/22.7 |
-| Kel'el Ware | MIL | STARTER | 30 | 13.8/13.9 | 9.9/9.9 | 1.9/1.9 | 25.8/25.9 | 15.7/15.8 |
-| Cormac Ryan | MIL | 24+ min | 32 | 18.5/18.3 | 3.5/4.2 | 2.3/2.3 | 24.2/24.3 | 20.8/20.5 |
+| Kel'el Ware | MIL | STARTER | 30 | 13.8/14 | 9.9/10 | 1.9/2 | 25.8/25.9 | 15.7/16.0 |
 | Ryan Rollins | MIL | STARTER | 30.2 | 13.5/13.6 | 5/4.9 | 5.1/5 | 23.6/23.5 | 18.6/18.6 |
+| Cormac Ryan | MIL | 24+ min | 32 | 18.5/16.8 | 3.5/3.9 | 2.3/2.5 | 24.2/23.3 | 20.8/19.3 |
 | Jaime Jaquez Jr. | MIL | STARTER | 29.6 | 14.8/14.8 | 5.2/5.2 | 3.2/3.2 | 23.1/23.2 | 17.9/18.0 |
 
 ## CHA @ WSH
@@ -89,7 +89,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Bones Hyland | MIN | 24+ min | 24.8 | 18.3/17.9 | 2.8/2.8 | 4.8/4.5 | 25.8/25.3 | 23.1/22.4 |
 | Dillon Brooks | PHX | STARTER | 31.6 | 18.5/18.7 | 3.9/3.8 | 2.4/2.4 | 24.7/24.9 | 20.9/21.1 |
 | Miles Bridges | PHX | STARTER | 28.6 | 13.9/13.8 | 6.9/6.8 | 3.1/3.1 | 23.9/23.8 | 17.0/17.0 |
-| Terrence Shannon Jr. | MIN | STARTER | 29.8 | 16.4/16.4 | 3.7/3.6 | 3.8/3.7 | 23.9/23.7 | 20.2/20.2 |
+| Terrence Shannon Jr. | MIN | STARTER | 29.8 | 16.4/16.4 | 3.7/3.6 | 3.8/3.7 | 23.9/23.8 | 20.2/20.1 |
 
 ## DEN @ UTAH
 
@@ -117,9 +117,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 ## v2 vs v3 gaps
 
+Scotty Pippen Jr. PTS: v2 7.8 vs v3 10.8 (Δ +2.9)
 Lauri Markkanen PTS: v2 22.9 vs v3 20.5 (Δ -2.4)
 Ja Morant AST: v2 7 vs v3 4.6 (Δ -2.4)
 
 ## v3 vs v4 gaps
 
-No matching v4 pregame snapshots yet.
+No REB, AST, or PRA gaps at threshold.
