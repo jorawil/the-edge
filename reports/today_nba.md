@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-12 ET
 
-Generated: 2026-12-12 03:21 PM ET
+Generated: 2026-12-12 03:32 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
-OUT exclusions: 43 · Role Flips: None
+OUT exclusions: 44 · Role Flips: None
 
 ## Fair game lines
 
@@ -16,7 +16,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | GS @ CLE | CLE -0.3 | 228.3 | -2.5 / 233.5 | -2.2 / -5.2 | 6:26 AM |
 | NY @ MIA | MIA -2.7 | 226.2 | -2.5 / 221.5 | +0.2 / +4.7 | 6:26 AM |
 | MIN @ PHX | PHX +3.4 | 224.4 | +1.5 / 216.5 | -1.9 / +7.9 | 6:26 AM |
-| DEN @ UTAH | UTAH -1.4 | 227.1 | +6.5 / 236.5 | +7.9 / -9.4 | 6:26 AM |
+| DEN @ UTAH | UTAH -1.4 | 227.1 | +5.5 / 236.5 | +6.9 / -9.4 | 6:26 AM |
 | ATL @ POR | POR -1.1 | 225.2 | -1.5 / 227.5 | -0.4 / -2.3 | 6:26 AM |
 
 ## MIL @ MEM
@@ -89,7 +89,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Bones Hyland | MIN | 24+ min | 24.8 | 18.3/17.9 | 2.8/2.8 | 4.8/4.5 | 25.8/25.3 | 23.1/22.4 |
 | Dillon Brooks | PHX | STARTER | 31.6 | 18.5/18.7 | 3.9/3.8 | 2.4/2.4 | 24.7/24.9 | 20.9/21.1 |
 | Miles Bridges | PHX | STARTER | 28.6 | 13.9/13.8 | 6.9/6.8 | 3.1/3.1 | 23.9/23.8 | 17.0/17.0 |
-| Terrence Shannon Jr. | MIN | STARTER | 29.8 | 16.4/16.4 | 3.7/3.6 | 3.8/3.7 | 23.9/23.8 | 20.2/20.1 |
+| Terrence Shannon Jr. | MIN | STARTER, DAY_TO_DAY | 29.8 | 16.4/16.4 | 3.7/3.6 | 3.8/3.7 | 23.9/23.8 | 20.2/20.1 |
 
 ## DEN @ UTAH
 
