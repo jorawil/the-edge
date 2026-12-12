@@ -1,8 +1,8 @@
-# NBA cheat sheet — 2026-12-11 ET
+# NBA cheat sheet — 2026-12-12 ET
 
-Generated: 2026-12-11 09:32 PM ET
-Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
-OUT exclusions: 4 · Role Flips: None
+Generated: 2026-12-12 06:39 AM ET
+Player projections: morning opportunity-rate-v3 (v2 shown alongside)
+OUT exclusions: 0 · Role Flips: None
 
 ## Fair game lines
 
@@ -10,25 +10,116 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| SA @ BOS | BOS -0.3 | 220.8 | +2.5 / 213.5 | +2.8 / +7.3 | 6:49 AM |
+| MIL @ MEM | MEM -10.7 | 225.6 | -8.5 / 226.5 | +2.2 / -0.9 | 6:26 AM |
+| CHA @ WSH | WSH -2.8 | 221.3 | -1.5 / 218.5 | +1.3 / +2.8 | 6:26 AM |
+| ORL @ PHI | PHI -2.5 | 221.8 | -3.5 / 215.5 | -1.0 / +6.3 | 6:26 AM |
+| GS @ CLE | CLE -0.3 | 228.3 | -2.5 / 232.5 | -2.2 / -4.2 | 6:26 AM |
+| NY @ MIA | MIA -2.7 | 226.2 | -2.5 / 223.5 | +0.2 / +2.7 | 6:26 AM |
+| MIN @ PHX | PHX +3.4 | 224.4 | +2.5 / 215.5 | -0.9 / +8.9 | 6:26 AM |
+| DEN @ UTAH | UTAH -1.4 | 227.1 | +5.5 / 236.5 | +6.9 / -9.4 | 6:26 AM |
+| ATL @ POR | POR -1.1 | 225.2 | -1.5 / 228.5 | -0.4 / -3.3 | 6:26 AM |
 
-## SA @ BOS
+## MIL @ MEM
 
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Victor Wembanyama | SA | STARTER, DAY_TO_DAY | 34.4 | 36.4/35.9 | 13.5/13.4 | 3.5/3.4 | 53.5/52.7 | 39.8/39.3 |
-| Jayson Tatum | BOS | STARTER | 35.2 | 26.9/26.6 | 7.4/7.5 | 6.6/6.4 | 40.9/40.5 | 33.5/33.0 |
-| Stephon Castle | SA | STARTER | 33.8 | 18.9/19 | 6/6 | 7.3/7.2 | 32.1/32.2 | 26.2/26.2 |
-| Paul George | BOS | STARTER | 31.2 | 19/18.5 | 5.4/5.3 | 4/3.9 | 28.3/27.8 | 22.9/22.5 |
-| De'Aaron Fox | SA | STARTER | 31.8 | 13.4/13.4 | 4.3/4.3 | 6/5.9 | 23.5/23.6 | 19.3/19.2 |
-| Dylan Harper | SA | STARTER, DAY_TO_DAY | 25 | 15.7/15.9 | 4.1/4.1 | 3.5/3.5 | 23.3/23.5 | 19.3/19.4 |
-| Payton Pritchard | BOS | 24+ min | 29.2 | 14/14 | 3.2/3.1 | 4.4/4.3 | 21.5/21.4 | 18.4/18.3 |
+| Tyler Herro | MIL | 24+ min | 34 | 22.9/22.8 | 4.6/4.6 | 4.9/4.9 | 32.5/32.3 | 27.9/27.7 |
+| Cedric Coward | MEM | 24+ min | 30.8 | 16.8/16.9 | 8.2/8.1 | 3.6/3.6 | 28.7/28.6 | 20.4/20.5 |
+| Cameron Boozer | MEM | 24+ min | 27.6 | 14.8/14.9 | 8.1/8.1 | 4.8/4.7 | 27.8/27.7 | 19.6/19.6 |
+| Ty Jerome | MEM | 24+ min | 27.2 | 20.3/19.8 | 3.2/3.3 | 4.5/4.4 | 27.9/27.5 | 24.8/24.2 |
+| Cam Spencer | MEM | 24+ min | 30 | 15.9/15.9 | 3.7/3.7 | 7.2/6.8 | 26.8/26.5 | 23.1/22.7 |
+| Kel'el Ware | MIL | 24+ min | 30 | 13.8/13.9 | 9.9/9.9 | 1.9/1.9 | 25.8/25.9 | 15.7/15.8 |
+| Cormac Ryan | MIL | 24+ min | 32 | 18.5/18.3 | 3.5/4.2 | 2.3/2.3 | 24.2/24.3 | 20.8/20.5 |
+
+## CHA @ WSH
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Anthony Davis | WSH | 24+ min | 37 | 26.1/26 | 11.3/11.4 | 2.8/3 | 40.3/40.3 | 28.9/29.0 |
+| Coby White | CHA | 24+ min | 31.2 | 23.4/22.5 | 3.6/3.6 | 5/5 | 31.9/31.2 | 28.4/27.6 |
+| Naz Reid | CHA | 24+ min | 35 | 19.3/19.2 | 8.6/8.5 | 2.2/2.4 | 30.2/30.1 | 21.5/21.6 |
+| AJ Dybantsa | WSH | 24+ min | 34.8 | 17.5/17.6 | 7.6/7.8 | 3/3.1 | 28.2/28.4 | 20.5/20.7 |
+| Trae Young | WSH | 24+ min | 32 | 15.9/16 | 2.6/2.6 | 8.3/8.2 | 26.7/26.9 | 24.2/24.2 |
+| Kyshawn George | WSH | 24+ min | 33.4 | 17.4/17.5 | 4.5/4.5 | 4.5/4.4 | 26.4/26.5 | 22.0/21.9 |
+| Brandon Miller | CHA | 24+ min | 32.2 | 19.5/19.2 | 4.3/4.3 | 2.9/3 | 26.7/26.4 | 22.4/22.1 |
+
+## ORL @ PHI
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Franz Wagner | ORL | 24+ min | 35.8 | 24.7/24.8 | 6.8/6.9 | 7.8/7.6 | 39.3/39.3 | 32.5/32.3 |
+| Paolo Banchero | ORL | 24+ min | 32.2 | 20.8/21.3 | 7.2/6.9 | 5.5/6 | 33.5/34.2 | 26.3/27.3 |
+| Joel Embiid | PHI | 24+ min | 31.8 | 19.9/19.5 | 9.1/8.9 | 4.4/4.5 | 33.5/33 | 24.3/24.0 |
+| LeBron James | PHI | 24+ min | 33.6 | 18.7/18.5 | 7/7 | 6.8/6.5 | 32.5/32.1 | 25.5/25.1 |
+| Tyrese Maxey | PHI | 24+ min | 34 | 23/22.7 | 3.3/3.4 | 5.6/5.5 | 31.9/31.6 | 28.6/28.2 |
+| Jaylen Brown | PHI | 24+ min | 29.4 | 19.8/19.1 | 5.1/5.3 | 2.9/3 | 27.9/27.3 | 22.7/22.1 |
+| Desmond Bane | ORL | 24+ min | 33.6 | 18.3/18.4 | 3.5/3.5 | 2.9/3 | 24.7/24.8 | 21.2/21.4 |
+
+## GS @ CLE
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Donovan Mitchell | CLE | 24+ min | 34.6 | 25.9/25.8 | 4.4/4.4 | 5.5/5.4 | 35.7/35.6 | 31.3/31.1 |
+| Stephen Curry | GS | 24+ min | 24.2 | 24/24.9 | 2.9/3 | 3.3/3.5 | 30.1/31.5 | 27.3/28.4 |
+| Yaxel Lendeborg | GS | 24+ min | 32.2 | 19.7/19.4 | 7.6/7.6 | 3.8/3.8 | 31.1/30.9 | 23.5/23.2 |
+| James Harden | CLE | 24+ min | 32.6 | 18.8/18.9 | 4.5/4.5 | 6.1/6 | 29.3/29.4 | 24.8/24.9 |
+| Brandin Podziemski | GS | 24+ min | 35 | 17.5/17.6 | 5.2/5.2 | 4/4 | 26.7/26.7 | 21.5/21.5 |
+| Jimmy Butler III | GS | 24+ min | 27.2 | 17.5/17.3 | 4.8/4.7 | 4.3/4.1 | 26.6/26 | 21.8/21.4 |
+| Jarrett Allen | CLE | 24+ min | 30.6 | 14.2/14.2 | 9.2/9.2 | 2.1/2.2 | 25.7/25.5 | 16.3/16.4 |
+
+## NY @ MIA
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Giannis Antetokounmpo | MIA | 24+ min | 31.4 | 26.9/26.7 | 12.2/12.1 | 5.2/5.1 | 44.4/43.9 | 32.1/31.8 |
+| Karl-Anthony Towns | NY | 24+ min | 34 | 22.7/22.6 | 13.5/13.3 | 4.6/4.6 | 40.9/40.6 | 27.3/27.2 |
+| Jalen Brunson | NY | 24+ min | 35.8 | 26.9/26.4 | 3.2/3.2 | 6.5/6.3 | 36.5/36 | 33.3/32.8 |
+| Bam Adebayo | MIA | 24+ min | 33.2 | 19.9/19.8 | 8.5/8.5 | 3.7/3.8 | 32.2/32.1 | 23.6/23.6 |
+| Davion Mitchell | MIA | 24+ min | 33.8 | 15.1/15.1 | 2.6/2.6 | 8.3/8.1 | 25.9/25.9 | 23.4/23.2 |
+| OG Anunoby | NY | 24+ min | 35.2 | 16.2/16.6 | 5.7/5.7 | 2.3/2.3 | 24.2/24.6 | 18.5/18.9 |
+| Mikal Bridges | NY | 24+ min | 33 | 13/13.3 | 4.5/4.4 | 3.2/3.3 | 20.6/21 | 16.2/16.6 |
+
+## MIN @ PHX
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Anthony Edwards | MIN | 24+ min | 32.4 | 27.4/29.2 | 4.3/4.5 | 3.6/3.5 | 35.3/37 | 31.0/32.6 |
+| Devin Booker | PHX | 24+ min | 36 | 25.2/25 | 2.7/2.7 | 5.4/5.3 | 33.2/33 | 30.6/30.3 |
+| LaMelo Ball | MIN | 24+ min | 31.4 | 19.1/18.9 | 5/5 | 6.3/6.1 | 30.4/30 | 25.4/25.0 |
+| Ayo Dosunmu | MIN | 24+ min | 34.6 | 19.7/19.5 | 4.4/4.3 | 3.5/3.5 | 27.5/27.2 | 23.1/22.9 |
+| Jaden McDaniels | MIN | 24+ min | 32.8 | 17.1/17 | 6.2/6.3 | 3.9/3.9 | 27.2/27.1 | 21.0/20.9 |
+| Bones Hyland | MIN | 24+ min | 24.8 | 18.3/17.9 | 2.8/2.8 | 4.8/4.5 | 25.8/25.3 | 23.1/22.4 |
+| Dillon Brooks | PHX | 24+ min | 31.6 | 18.5/18.7 | 3.9/3.8 | 2.4/2.4 | 24.7/24.9 | 20.9/21.1 |
+
+## DEN @ UTAH
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Nikola Jokic | DEN | 24+ min | 36.2 | 23.9/23.8 | 10.7/10.7 | 9/8.7 | 43.6/43.3 | 32.8/32.5 |
+| Keyonte George | UTAH | 24+ min | 38.2 | 22.9/22.8 | 4.4/4.4 | 7/6.9 | 34.2/34.2 | 29.9/29.7 |
+| Jamal Murray | DEN | 24+ min | 34.6 | 25.3/25 | 4/4 | 5.2/5.1 | 34.4/34 | 30.4/30.0 |
+| Lauri Markkanen | UTAH | 24+ min | 32.4 | 22.9/20.5 | 6.9/6.8 | 2.1/2.1 | 31.9/29.3 | 25.0/22.6 |
+| Darryn Peterson | UTAH | 24+ min | 34.8 | 18.8/18.7 | 4.6/4.6 | 4.7/4.6 | 28/27.9 | 23.5/23.3 |
+| Ace Bailey | UTAH | 24+ min | 34.8 | 15.8/16 | 6/5.9 | 2.1/2.2 | 23.9/24.1 | 17.9/18.3 |
+| Brice Sensabaugh | UTAH | 24+ min | 29.2 | 16/15.8 | 4.6/4.5 | 2.9/2.9 | 23.5/23.3 | 18.9/18.7 |
+
+## ATL @ POR
+
+| Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Jalen Johnson | ATL | 24+ min | 34.2 | 20.4/20.5 | 9.2/9.1 | 6.4/6.1 | 36/35.8 | 26.8/26.6 |
+| Deni Avdija | POR | 24+ min | 31 | 22.8/22.7 | 6.7/6.9 | 5.7/5.6 | 35.3/35.2 | 28.5/28.2 |
+| Damian Lillard | POR | 24+ min | 32.4 | 21.9/22.4 | 3.3/3.5 | 4.4/4.5 | 29.5/30.4 | 26.3/26.9 |
+| Donovan Clingan | POR | 24+ min | 31.4 | 13.1/13.1 | 12.8/12.7 | 2.5/2.6 | 28.6/28.4 | 15.6/15.7 |
+| Nickeil Alexander-Walker | ATL | 24+ min | 31.4 | 19.9/19.7 | 3.4/3.4 | 2.7/2.8 | 25.9/25.8 | 22.6/22.4 |
+| Ja Morant | POR | 24+ min | 29.6 | 19.4/17.8 | 3/3 | 7/4.6 | 29.3/25.5 | 26.4/22.5 |
+| Onyeka Okongwu | ATL | 24+ min | 31.4 | 14.3/14.3 | 8.4/8.3 | 2.5/2.6 | 25.2/25.1 | 16.8/16.8 |
 
 ## v2 vs v3 gaps
 
-No PTS, REB, or AST gaps above threshold.
+Lauri Markkanen PTS: v2 22.9 vs v3 20.5 (Δ -2.4)
+Ja Morant AST: v2 7 vs v3 4.6 (Δ -2.4)
 
 ## v3 vs v4 gaps
 
-- Victor Wembanyama (SA): PRA 52.7→48.5 (-4.2)
-- Stephon Castle (SA): PRA 32.2→29.5 (-2.7)
+No matching v4 pregame snapshots yet.
