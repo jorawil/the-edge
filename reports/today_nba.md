@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 03:25 PM ET
+Generated: 2026-12-13 03:31 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 33 · Role Flips: Alex Caruso (bench→starter), Allen Graves (starter→bench), Elijah Harkless (bench→starter), Herbert Jones (starter→bench), Jordan McLaughlin (bench→starter), Julian Champagnie (starter→bench), Kevin Huerter (starter→bench), Precious Achiuwa (bench→starter), Zach LaVine (starter→bench)
 
@@ -38,7 +38,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | RJ Barrett | TOR | STARTER | 33.4 | 20.9/20.5 | 6/6.1 | 4/4.2 | 30.8/30.8 | 24.8/24.7 |
 | Immanuel Quickley | TOR | STARTER | 34.2 | 18/17.8 | 4.1/4.2 | 7.8/7.8 | 29.8/29.8 | 25.7/25.6 |
 | Ajay Mitchell | OKC | STARTER | 33.4 | 20.6/20.2 | 4.1/4.1 | 4.5/4.5 | 29.1/28.8 | 25.1/24.7 |
-| Aday Mara | OKC | STARTER | 25.6 | 11.6/11.7 | 8.5/8.8 | 2.1/2.1 | 22.4/22.6 | 13.7/13.8 |
+| Aday Mara | OKC | STARTER | 25.6 | 11.6/11.9 | 8.5/8.7 | 2.1/2.2 | 22.4/22.7 | 13.7/14.0 |
 | Jakob Poeltl | TOR | STARTER | 28.4 | 11.3/11.5 | 8.2/8.2 | 2.2/2.3 | 21.8/22.1 | 13.5/13.8 |
 
 ## DET @ IND
@@ -101,3 +101,4 @@ Zach LaVine PTS: v2 21 vs v3 14.7 (Δ -6.3)
 ## v3 vs v4 gaps
 
 - Julius Randle (BKN): PRA 34.5→31.7 (-2.8)
+- Darius Acuff Jr. (SAC): PRA 37.1→40 (+2.9)
