@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import URLError
 
+import pytest
+
 from scripts import export_daily_reports as exporter
 from scripts.export_daily_reports import export_reports
 
@@ -44,7 +46,10 @@ def _game(sport, event_id, home, away, spread, total, stamp,
     )
 
 
-def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, monkeypatch):
+@pytest.mark.parametrize("reverse_archive_order", [False, True])
+def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(
+    tmp_path, monkeypatch, reverse_archive_order,
+):
     charts = {
         "hom": {
             "qb": [
@@ -90,6 +95,15 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
             "pregame_expected_role": "starter",
         }},
     ))
+    # 3PM stores availability but does not apply the model's role override.
+    # Its later metadata must not erase the flip in the displayed PTS row.
+    v3_rows.append(_forecast(
+        "nba1", "1", "Starter A", "HOM", "3PM", 3, "opportunity-rate-v3-pregame",
+        "2026-12-05T16:31:00Z", payload={"role_metadata": {
+            "is_role_flip": False, "historical_role": None,
+            "pregame_expected_role": "starter",
+        }},
+    ))
     for market, value in (("PTS", 18), ("REB", 4), ("AST", 2), ("PRA", 24)):
         v2_rows.append(_forecast("nba1", "2", "Bench B", "HOM", market, value,
                                  f"opportunity-rate-v2:nba:{market}:test", "2026-12-05T15:00:00Z"))
@@ -116,6 +130,8 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     ]
     _write_archive(tmp_path, "forecasts/forecast_archive.sqlite.gz", forecast_schema,
                    {"forecast_snapshots": v2_rows + nfl_rows})
+    if reverse_archive_order:
+        v3_rows.reverse()
     _write_archive(tmp_path, "forecasts/opportunity_rate_v3_shadow.sqlite.gz", forecast_schema,
                    {"forecast_snapshots": v3_rows})
     lineup_schema = """
@@ -171,7 +187,7 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(tmp_path, mon
     assert "| PRA (v2/v3) | PA (v2/v3) |" in nba
     assert "| 38/37 | 32.0/35.0 |" in nba
     assert "OUT exclusions: 1" in nba
-    assert "Starter A" in nba and "QUESTIONABLE" in nba and "ROLE FLIP" in nba
+    assert "| Starter A | HOM | STARTER, QUESTIONABLE, ROLE FLIP | 30 | 27/31 |" in nba
     assert "Out C" not in nba
     assert "27/31" in nba
     assert "Starter A (bench→starter)" in nba

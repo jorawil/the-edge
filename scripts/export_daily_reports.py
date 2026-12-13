@@ -347,12 +347,7 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
         if role not in {"starter", "bench"}:
             role = fallback_meta.get("pregame_expected_role") or fallback_meta.get("role")
         status = (lineup or {}).get("injury_status") or fallback_meta.get("pregame_availability_status") or "—"
-        flip_meta = fallback_meta
-        is_flip = bool(flip_meta.get("is_role_flip"))
-        if is_flip:
-            old_role = flip_meta.get("historical_role") or "?"
-            new_role = flip_meta.get("pregame_expected_role") or role or "?"
-            flips.add(f"{(lineup or {}).get('player_name') or next(iter(markets.values())).get('player_name') or player_id} ({old_role}→{new_role})")
+        flip_meta = None
         v2_values, v3_values, v3_sources = {}, {}, set()
         for market in NBA_MARKETS:
             key = (event_id, player_id, market)
@@ -365,7 +360,18 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
                 if value is not None:
                     v3_values[market] = value
                     v3_sources.add(source)
+                    # Only a displayed pregame forecast can supply a flip.
+                    # Morning fallbacks and 3PM cannot overwrite that metadata.
+                    if flip_meta is None and source == MODEL_V3_PREGAME:
+                        meta = _payload(candidate).get("role_metadata") or {}
+                        if meta.get("is_role_flip"):
+                            flip_meta = meta
                     break
+        is_flip = flip_meta is not None
+        if is_flip:
+            old_role = flip_meta.get("historical_role") or "?"
+            new_role = flip_meta.get("pregame_expected_role") or role or "?"
+            flips.add(f"{(lineup or {}).get('player_name') or next(iter(markets.values())).get('player_name') or player_id} ({old_role}→{new_role})")
         minute = None
         for candidate in [pregame_map.get((event_id, player_id, "PTS")),
                           morning_map.get((event_id, player_id, "PTS")),
