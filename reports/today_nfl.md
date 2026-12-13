@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 11:50 AM ET
+Generated: 2026-12-13 12:37 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 108 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
@@ -11,23 +11,23 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| KC @ CIN | CIN -0.6 | 44.1 | +2.5 / 49.5 | +3.1 / -5.4 | 6:44 AM | ⚠️ RAIN |
-| ATL @ CLE ⚠️ BACKUP QB | CLE -3.8 | 42.8 | -3.0 / 37.5 | +0.8 / +5.3 | 6:44 AM | ⚠️ RAIN |
-| TEN @ DET | DET -8.4 | 47.7 | -9.5 / 53.5 | -1.1 / -5.8 | 6:44 AM | Dome |
-| CHI @ MIA | MIA +5.9 | 44.1 | +16.5 / 39.5 | +10.6 / +4.6 | 6:44 AM | ⚠️ WIND 27mph |
-| DEN @ NYJ | NYJ +1.6 | 44.2 | +3.0 / 43.5 | +1.4 / +0.7 | 6:44 AM | ⚠️ WIND 20mph |
-| IND @ PHI ⚠️ BACKUP QB | PHI -2.3 | 45.9 | -3.0 / 41.5 | -0.7 / +4.4 | 6:44 AM | ⚠️ WIND 22mph |
-| HOU @ WSH | WSH +0.2 | 45.2 | +3.0 / 45.5 | +2.8 / -0.3 | 6:44 AM | ⚠️ WIND 25mph |
-| NO @ CAR ⚠️ BACKUP QB | CAR -3.8 | 47.1 | -5.5 / 45.5 | -1.7 / +1.6 | 6:44 AM | Clear |
-| TB @ BAL ⚠️ BACKUP QB | BAL +0.5 | 45.3 | -2.5 / 43.5 | -3.0 / +1.8 | 6:44 AM | Clear |
-| LAC @ LV | LV -4.5 | 46.1 | -3.0 / 43.5 | +1.5 / +2.6 | 6:44 AM | Dome |
-| LAR @ SF | SF -3.7 | 45.5 | -5.5 / 46.5 | -1.8 / -1.0 | 6:44 AM | Clear |
-| NYG @ SEA | SEA -4.1 | 43.6 | -8.5 / 39.5 | -4.4 / +4.1 | 6:44 AM | ⚠️ RAIN |
-| BUF @ GB | GB +1.5 | 45.9 | +2.5 / 51.5 | +1.0 / -5.6 | 6:44 AM | Clear |
-| PIT @ JAX | JAX -4.6 | 43 | -6.5 / 37.5 | -1.9 / +5.5 | 6:44 AM | ⚠️ RAIN |
-| SF @ LAC | LAC +6.9 | 45.8 | +13.5 / 46.5 | +6.6 / -0.8 | 6:44 AM | Dome |
-| SEA @ PHI | PHI +3.3 | 43.6 | +7.0 / 40.5 | +3.7 / +3.1 | 6:44 AM | Clear |
-| CHI @ BUF | BUF -2.5 | 46.7 | -1.5 / 52.5 | +1.0 / -5.8 | 6:44 AM | Clear |
+| KC @ CIN | CIN -0.6 | 44.1 | +2.5 / 49.5 | +3.1 / -5.4 | 12:19 PM | ⚠️ RAIN |
+| ATL @ CLE ⚠️ BACKUP QB | CLE -3.8 | 42.8 | -3.0 / 37.5 | +0.8 / +5.3 | 12:19 PM | ⚠️ RAIN |
+| TEN @ DET | DET -8.4 | 47.7 | -9.5 / 53.5 | -1.1 / -5.8 | 12:19 PM | Dome |
+| CHI @ MIA | MIA +5.9 | 44.1 | +16.5 / 39.5 | +10.6 / +4.6 | 12:19 PM | ⚠️ WIND 27mph |
+| DEN @ NYJ | NYJ +1.6 | 44.2 | +3.0 / 43.5 | +1.4 / +0.7 | 12:19 PM | Clear |
+| IND @ PHI ⚠️ BACKUP QB | PHI -2.3 | 45.9 | -3.0 / 41.5 | -0.7 / +4.4 | 12:19 PM | ⚠️ WIND 22mph |
+| HOU @ WSH | WSH +0.2 | 45.2 | +3.0 / 44.5 | +2.8 / +0.7 | 12:19 PM | ⚠️ WIND 24mph |
+| NO @ CAR ⚠️ BACKUP QB | CAR -3.8 | 47.1 | -6.0 / 45.5 | -2.2 / +1.6 | 12:19 PM | Clear |
+| TB @ BAL ⚠️ BACKUP QB | BAL +0.5 | 45.3 | -2.5 / 43.5 | -3.0 / +1.8 | 12:19 PM | Clear |
+| LAC @ LV | LV -4.5 | 46.1 | -3.0 / 43.5 | +1.5 / +2.6 | 12:19 PM | Dome |
+| LAR @ SF | SF -3.7 | 45.5 | -5.5 / 46.5 | -1.8 / -1.0 | 12:19 PM | Clear |
+| NYG @ SEA | SEA -4.1 | 43.6 | -9.5 / 39.5 | -5.4 / +4.1 | 12:19 PM | ⚠️ RAIN |
+| BUF @ GB | GB +1.5 | 45.9 | +2.5 / 51.5 | +1.0 / -5.6 | 12:19 PM | Clear |
+| PIT @ JAX | JAX -4.6 | 43 | -6.5 / 37.5 | -1.9 / +5.5 | 12:19 PM | ⚠️ RAIN |
+| SF @ LAC | LAC +6.9 | 45.8 | +13.5 / 46.5 | +6.6 / -0.8 | 12:19 PM | Dome |
+| SEA @ PHI | PHI +3.3 | 43.6 | +7.0 / 40.5 | +3.7 / +3.1 | 12:19 PM | Clear |
+| CHI @ BUF | BUF -2.5 | 46.7 | -1.5 / 52.5 | +1.0 / -5.8 | 12:19 PM | Clear |
 
 ## KC @ CIN
 
