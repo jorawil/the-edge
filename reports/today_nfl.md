@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 01:57 PM ET
+Generated: 2026-12-13 03:25 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 112 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
@@ -11,22 +11,22 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| KC @ CIN | CIN -0.6 | 44.1 | +2.5 / 49.5 | +3.1 / -5.4 | 12:19 PM | ⚠️ RAIN |
-| ATL @ CLE ⚠️ BACKUP QB | CLE -3.8 | 42.8 | -3.5 / 37.5 | +0.3 / +5.3 | 12:19 PM | ⚠️ RAIN |
+| KC @ CIN | CIN -0.6 | 44.1 | +2.5 / 49.5 | +3.1 / -5.4 | 12:19 PM | N/A |
+| ATL @ CLE ⚠️ BACKUP QB | CLE -3.8 | 42.8 | -3.5 / 37.5 | +0.3 / +5.3 | 12:19 PM | N/A |
 | TEN @ DET | DET -8.4 | 47.7 | -9.5 / 53.5 | -1.1 / -5.8 | 12:19 PM | Dome |
-| CHI @ MIA | MIA +5.9 | 44.1 | +16.5 / 39.5 | +10.6 / +4.6 | 12:19 PM | ⚠️ WIND 27mph |
-| DEN @ NYJ | NYJ +1.6 | 44.2 | +3.0 / 43.5 | +1.4 / +0.7 | 12:19 PM | Clear |
-| IND @ PHI ⚠️ BACKUP QB | PHI -2.3 | 45.9 | -3.0 / 41.5 | -0.7 / +4.4 | 12:19 PM | ⚠️ WIND 21mph |
-| HOU @ WSH | WSH +0.2 | 45.2 | +3.0 / 44.5 | +2.8 / +0.7 | 12:19 PM | ⚠️ WIND 22mph |
-| NO @ CAR ⚠️ BACKUP QB | CAR -3.8 | 47.1 | -6.0 / 45.5 | -2.2 / +1.6 | 12:19 PM | Clear |
-| TB @ BAL ⚠️ BACKUP QB | BAL +0.5 | 45.3 | -2.5 / 43.5 | -3.0 / +1.8 | 12:19 PM | Clear |
-| LAC @ LV | LV -4.5 | 46.1 | -3.0 / 43.5 | +1.5 / +2.6 | 12:19 PM | Dome |
+| CHI @ MIA | MIA +5.9 | 44.1 | +16.5 / 39.5 | +10.6 / +4.6 | 12:19 PM | N/A |
+| DEN @ NYJ | NYJ +1.6 | 44.2 | +3.0 / 43.5 | +1.4 / +0.7 | 12:19 PM | N/A |
+| IND @ PHI ⚠️ BACKUP QB | PHI -2.3 | 45.9 | -3.0 / 41.5 | -0.7 / +4.4 | 12:19 PM | N/A |
+| HOU @ WSH | WSH +0.2 | 45.2 | +3.0 / 44.5 | +2.8 / +0.7 | 12:19 PM | N/A |
+| NO @ CAR ⚠️ BACKUP QB | CAR -3.8 | 47.1 | -6.0 / 45.5 | -2.2 / +1.6 | 12:19 PM | N/A |
+| TB @ BAL ⚠️ BACKUP QB | BAL +0.5 | 45.3 | -2.5 / 43.5 | -3.0 / +1.8 | 12:19 PM | N/A |
+| LAC @ LV ⚠️ BACKUP QB | LV -4.5 | 46.1 | -3.0 / 43.5 | +1.5 / +2.6 | 12:19 PM | Dome |
 | LAR @ SF | SF -3.7 | 45.5 | -4.5 / 46.5 | -0.8 / -1.0 | 12:19 PM | Clear |
 | NYG @ SEA | SEA -4.1 | 43.6 | -9.5 / 39.5 | -5.4 / +4.1 | 12:19 PM | ⚠️ RAIN |
-| BUF @ GB | GB +1.5 | 45.9 | +2.5 / 51.5 | +1.0 / -5.6 | 12:19 PM | Clear |
+| BUF @ GB | GB +1.5 | 45.9 | +2.5 / 51.5 | +1.0 / -5.6 | 12:19 PM | ⚠️ WIND 25mph |
 | PIT @ JAX | JAX -4.6 | 43 | -6.5 / 37.5 | -1.9 / +5.5 | 12:19 PM | ⚠️ RAIN |
 | SF @ LAC | LAC +6.9 | 45.8 | +13.5 / 46.5 | +6.6 / -0.8 | 12:19 PM | Dome |
-| SEA @ PHI | PHI +3.3 | 43.6 | +7.0 / 40.5 | +3.7 / +3.1 | 12:19 PM | Clear |
+| SEA @ PHI | PHI +3.3 | 43.6 | +7.0 / 40.5 | +3.7 / +3.1 | 12:19 PM | N/A |
 | CHI @ BUF | BUF -2.5 | 46.7 | -1.5 / 52.5 | +1.0 / -5.8 | 12:19 PM | Clear |
 
 ## KC @ CIN
@@ -61,14 +61,14 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Hassan Haskins | CLE | RB | — | 12.5 | 1.3 | 10.9 | 23.4 |
 | Harold Fannin Jr. | CLE | REC | — | 3.9 | 4.5 | 51.6 | 55.5 |
 | KC Concepcion | CLE | REC | — | 7.1 | 4 | 49.4 | 56.5 |
-| Denzel Boston | CLE | REC (questionable) | — | — | 3.3 | 47.9 | 47.9 |
+| Jerry Jeudy | CLE | REC | — | 8.9 | 2.8 | 35.4 | 44.3 |
 
 ## TEN @ DET
 
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Jared Goff | DET | QB | 279.9 | 12.6 | 0.5 | — | — |
-| Sione Vaki | DET | RB | — | 33.7 | 1.1 | 10.4 | 44.1 |
+| Sione Vaki | DET | RB (questionable) | — | 33.7 | 1.1 | 10.4 | 44.1 |
 | Isiah Pacheco | DET | RB | — | 29.6 | 2.4 | 17 | 46.6 |
 | Amon-Ra St. Brown | DET | REC | — | 6 | 6.8 | 84.6 | 90.6 |
 | Jameson Williams | DET | REC | — | 5.1 | 4.1 | 64.8 | 69.8 |
@@ -188,14 +188,14 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Justin Herbert | LAC | QB | 192.7 | 22.2 | 0.7 | — | — |
 | Omarion Hampton | LAC | RB | — | 80 | 2.4 | 17.2 | 97.2 |
-| Jaleel McLaughlin | LAC | RB | — | 26.4 | 1.5 | 9.7 | 36.1 |
+| Keaton Mitchell | LAC | RB | — | 13.5 | 1.6 | 14 | 27.5 |
 | Ladd McConkey | LAC | REC | — | — | 3.8 | 51.3 | 51.3 |
 | David Njoku | LAC | REC | — | — | 3.6 | 31.3 | 31.3 |
-| Tre' Harris | LAC | REC (questionable) | — | — | 2.7 | 32.6 | 32.6 |
+| Quentin Johnston | LAC | REC | — | 4.5 | 2.5 | 35.2 | 39.7 |
 | Fernando Mendoza | LV | QB | 157.9 | 17.8 | — | — | — |
 | Mike Washington Jr. | LV | RB | — | 41.9 | 0.7 | 6.4 | 48.3 |
 | Ashton Jeanty | LV | RB | — | 35.8 | 4.2 | 39.8 | 75.6 |
-| Brock Bowers | LV | REC (questionable) | — | 4.6 | 5.7 | 66.8 | 71.4 |
+| Brock Bowers | LV | REC | — | 4.6 | 5.7 | 66.8 | 71.4 |
 | Ashton Jeanty | LV | REC | — | 35.8 | 4.2 | 39.8 | 75.6 |
 | Michael Mayer | LV | REC | — | — | 3.5 | 35.5 | 35.5 |
 
@@ -213,7 +213,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Christian McCaffrey | SF | RB | — | 65.2 | 4.5 | 40.9 | 106.1 |
 | Kaelon Black | SF | RB | — | 32.6 | 1 | 7.9 | 40.5 |
 | George Kittle | SF | REC | — | — | 5 | 61.6 | 61.6 |
-| Mike Evans | SF | REC (questionable) | — | — | 4.6 | 61.6 | 61.6 |
+| Mike Evans | SF | REC | — | — | 4.6 | 61.6 | 61.6 |
 | Christian McCaffrey | SF | REC | — | 65.2 | 4.5 | 40.9 | 106.1 |
 
 ## NYG @ SEA
@@ -222,7 +222,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | J.J. McCarthy | NYG | QB | 189.5 | 18.4 | — | — | — |
 | Cam Skattebo | NYG | RB | — | 69 | 2.6 | 24.7 | 93.7 |
-| Tyrone Tracy Jr. | NYG | RB (questionable) | — | 13.7 | 2.5 | 25.4 | 39.1 |
+| Tyrone Tracy Jr. | NYG | RB | — | 13.7 | 2.5 | 25.4 | 39.1 |
 | Malik Nabers | NYG | REC | — | — | 5.9 | 74.9 | 74.9 |
 | Isaiah Likely | NYG | REC | — | — | 4.3 | 48.7 | 48.7 |
 | Malachi Fields | NYG | REC | — | — | 2.7 | 42.8 | 42.8 |
