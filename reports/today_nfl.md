@@ -1,10 +1,9 @@
 # NFL cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 11:32 AM ET
+Generated: 2026-12-13 11:50 AM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 0 (game feed)
+OUT exclusions: 108 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
-Same-day NFL exclusion snapshot not available.
 
 ## Fair game lines (today + next 6 days)
 
@@ -20,7 +19,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | IND @ PHI ⚠️ BACKUP QB | PHI -2.3 | 45.9 | -3.0 / 41.5 | -0.7 / +4.4 | 6:44 AM | ⚠️ WIND 22mph |
 | HOU @ WSH | WSH +0.2 | 45.2 | +3.0 / 45.5 | +2.8 / -0.3 | 6:44 AM | ⚠️ WIND 25mph |
 | NO @ CAR ⚠️ BACKUP QB | CAR -3.8 | 47.1 | -5.5 / 45.5 | -1.7 / +1.6 | 6:44 AM | Clear |
-| TB @ BAL | BAL +0.5 | 45.3 | -2.5 / 43.5 | -3.0 / +1.8 | 6:44 AM | Clear |
+| TB @ BAL ⚠️ BACKUP QB | BAL +0.5 | 45.3 | -2.5 / 43.5 | -3.0 / +1.8 | 6:44 AM | Clear |
 | LAC @ LV | LV -4.5 | 46.1 | -3.0 / 43.5 | +1.5 / +2.6 | 6:44 AM | Dome |
 | LAR @ SF | SF -3.7 | 45.5 | -5.5 / 46.5 | -1.8 / -1.0 | 6:44 AM | Clear |
 | NYG @ SEA | SEA -4.1 | 43.6 | -8.5 / 39.5 | -4.4 / +4.1 | 6:44 AM | ⚠️ RAIN |
@@ -56,7 +55,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Trey Sermon | ATL | RB | — | 24.1 | 1.3 | 10.4 | 34.5 |
 | Drake London | ATL | REC | — | — | 5.5 | 80.6 | 80.6 |
 | Bijan Robinson | ATL | REC | — | 83.6 | 3.9 | 36.9 | 120.5 |
-| Kyle Pitts Sr. | ATL | REC (questionable) | — | — | 3.9 | 42 | 42.0 |
+| Kyle Pitts Sr. | ATL | REC | — | — | 3.9 | 42 | 42.0 |
 | Shedeur Sanders | CLE | QB | 146.7 | 35.3 | — | — | — |
 | Dylan Sampson | CLE | RB | — | 15.9 | 2.7 | 24.4 | 40.3 |
 | Hassan Haskins | CLE | RB | — | 12.5 | 1.3 | 10.9 | 23.4 |
@@ -69,11 +68,11 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Jared Goff | DET | QB | 279.9 | 12.6 | 0.5 | — | — |
-| Jahmyr Gibbs | DET | RB (questionable) | — | 109.4 | 4.9 | 46.7 | 156.0 |
 | Sione Vaki | DET | RB | — | 33.7 | 1.1 | 10.4 | 44.1 |
+| Isiah Pacheco | DET | RB | — | 29.6 | 2.4 | 17 | 46.6 |
 | Amon-Ra St. Brown | DET | REC | — | 6 | 6.8 | 84.6 | 90.6 |
-| Jahmyr Gibbs | DET | REC (questionable) | — | 109.4 | 4.9 | 46.7 | 156.0 |
 | Jameson Williams | DET | REC | — | 5.1 | 4.1 | 64.8 | 69.8 |
+| Sam LaPorta | DET | REC | — | — | 4 | 46.7 | 46.7 |
 | Cam Ward | TEN | QB | 196.2 | 24.7 | — | — | — |
 | Tony Pollard | TEN | RB | — | 89.3 | 2.1 | 16.4 | 105.7 |
 | Nicholas Singleton | TEN | RB | — | 8.4 | — | — | 8.4 |
@@ -87,13 +86,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Caleb Williams | CHI | QB | 244.7 | 14.6 | — | — | — |
 | Kyle Monangai | CHI | RB | — | 54.7 | 1.3 | 12.5 | 67.2 |
-| D'Andre Swift | CHI | RB (questionable) | — | 53.4 | 2.1 | 20 | 73.4 |
+| Roschon Johnson | CHI | RB | — | 22.7 | 2.4 | 19 | 41.7 |
 | Luther Burden III | CHI | REC | — | 6.5 | 4.6 | 58.9 | 65.3 |
 | Rome Odunze | CHI | REC | — | — | 3.6 | 56.2 | 56.2 |
 | Kalif Raymond | CHI | REC | — | 6.7 | 2.7 | 28.6 | 35.2 |
 | Kyle McCord | MIA | QB | 180.4 | 6.7 | — | — | — |
-| Ollie Gordon II | MIA | RB (doubtful) | — | 60 | 1.6 | 12.2 | 72.2 |
 | Kaytron Allen | MIA | RB | — | 13.8 | 0.7 | — | 13.8 |
+| Jaylen Wright | MIA | RB | — | 11 | 1 | 8.5 | 19.5 |
 | Caleb Douglas | MIA | REC | — | — | 3.7 | 55.4 | 55.4 |
 | Greg Dulcich | MIA | REC | — | — | 3 | 33.7 | 33.7 |
 | Chris Bell | MIA | REC | — | — | 1.8 | 21.8 | 21.8 |
@@ -127,7 +126,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Quez Watkins | IND | REC | — | — | 2.4 | 23.6 | 23.6 |
 | Joe Milton III | PHI | QB | 135.1 | 23.6 | — | — | — |
 | Saquon Barkley | PHI | RB | — | 48.6 | 1.7 | 17.7 | 66.3 |
-| Tank Bigsby | PHI | RB (questionable) | — | 36.5 | 0.7 | 7.1 | 43.6 |
+| Tank Bigsby | PHI | RB | — | 36.5 | 0.7 | 7.1 | 43.6 |
 | DeVonta Smith | PHI | REC | — | — | 5.3 | 71.9 | 71.9 |
 | Makai Lemon | PHI | REC | — | — | 3.8 | 37.4 | 37.4 |
 | Zach Ertz | PHI | REC | — | — | 3.3 | 34.3 | 34.3 |
@@ -141,7 +140,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Jawhar Jordan | HOU | RB | — | 46.2 | 2 | 18.1 | 64.3 |
 | Nico Collins | HOU | REC | — | 4.9 | 5 | 71.4 | 76.3 |
 | Dalton Schultz | HOU | REC | — | — | 3.8 | 38 | 38.0 |
-| Tank Dell | HOU | REC (questionable) | — | 4.4 | 3.5 | 49.1 | 53.5 |
+| Tank Dell | HOU | REC | — | 4.4 | 3.5 | 49.1 | 53.5 |
 | Jayden Daniels | WSH | QB | 187 | 25.2 | — | — | — |
 | Jacory Croskey-Merritt | WSH | RB | — | 44.7 | 1.1 | 10.9 | 55.6 |
 | Rachaad White | WSH | RB | — | 34.4 | 2.1 | 15.3 | 49.7 |
@@ -158,7 +157,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Jonathon Brooks | CAR | RB | — | 14.4 | 1.5 | 19.4 | 33.8 |
 | Tetairoa McMillan | CAR | REC | — | — | 4.8 | 66.8 | 66.8 |
 | Jalen Coker | CAR | REC | — | — | 3.6 | 47.3 | 47.3 |
-| Darren Waller | CAR | REC (questionable) | — | — | 2.8 | 33.9 | 33.9 |
+| Chuba Hubbard | CAR | REC | — | 105.8 | 2.6 | 21.6 | 127.4 |
 | Spencer Rattler | NO | QB | 168.8 | 17.4 | — | — | — |
 | Travis Etienne Jr. | NO | RB | — | 61.8 | 2.4 | 19.6 | 81.3 |
 | Audric Estime | NO | RB | — | 46.1 | 1.8 | 16.1 | 62.2 |
@@ -181,7 +180,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Sean Tucker | TB | RB | — | 18.4 | 1.2 | 11.6 | 30.0 |
 | Emeka Egbuka | TB | REC | — | 4.7 | 4 | 43.5 | 48.2 |
 | Cade Otton | TB | REC | — | — | 3.5 | 34.6 | 34.6 |
-| Chris Godwin Jr. | TB | REC (questionable) | — | 4.8 | 3.5 | 34.2 | 39.1 |
+| Bucky Irving | TB | REC | — | 110.5 | 3 | 27.2 | 137.7 |
 
 ## LAC @ LV
 
