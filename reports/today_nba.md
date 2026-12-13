@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 10:20 AM ET
+Generated: 2026-12-13 11:32 AM ET
 Player projections: morning opportunity-rate-v3 (v2 shown alongside)
 OUT exclusions: 0 · Role Flips: None
 
@@ -10,8 +10,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| BOS @ BKN | BKN +3.1 | 220.6 | +8.5 / 211.5 | +5.4 / +9.1 | 6:44 AM |
-| TOR @ OKC | OKC -1.7 | 224.9 | -5.5 / 222.5 | -3.8 / +2.4 | 6:44 AM |
+| BOS @ BKN | BKN +3.1 | 220.6 | +8.5 / 213.5 | +5.4 / +7.1 | 6:44 AM |
+| TOR @ OKC | OKC -1.7 | 224.9 | -4.5 / 222.5 | -2.8 / +2.4 | 6:44 AM |
 | DET @ IND | IND +1.2 | 223 | -1.5 / 218.5 | -2.7 / +4.5 | 6:44 AM |
 | HOU @ CHI | CHI +4.9 | 229.9 | +10.5 / 226.5 | +5.6 / +3.4 | 6:44 AM |
 | LAC @ SA | SA -9 | 224.2 | -7.5 / 220.5 | +1.5 / +3.7 | 6:44 AM |
