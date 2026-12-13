@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 03:39 PM ET
+Generated: 2026-12-13 04:34 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 130 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
@@ -11,7 +11,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| KC @ CIN | CIN -0.6 | 44.1 | +2.5 / 49.5 | +3.1 / -5.4 | 12:19 PM | N/A |
+| KC @ CIN | CIN -0.6 | 44.1 | +2.5 / 49.5 | +3.1 / -5.4 | 12:19 PM | ⚠️ RAIN |
 | ATL @ CLE ⚠️ BACKUP QB | CLE -3.8 | 42.8 | -3.5 / 37.5 | +0.3 / +5.3 | 12:19 PM | ⚠️ RAIN |
 | TEN @ DET | DET -8.4 | 47.7 | -9.5 / 53.5 | -1.1 / -5.8 | 12:19 PM | Dome |
 | CHI @ MIA | MIA +5.9 | 44.1 | +16.5 / 39.5 | +10.6 / +4.6 | 12:19 PM | ⚠️ WIND 26mph |
@@ -61,7 +61,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Hassan Haskins | CLE | RB | — | 12.5 | 1.3 | 10.9 | 23.4 |
 | Harold Fannin Jr. | CLE | REC | — | 3.9 | 4.5 | 51.6 | 55.5 |
 | KC Concepcion | CLE | REC | — | 7.1 | 4 | 49.4 | 56.5 |
-| Jerry Jeudy | CLE | REC | — | 8.9 | 2.8 | 35.4 | 44.3 |
+| Denzel Boston | CLE | REC (questionable) | — | — | 3.3 | 47.9 | 47.9 |
 
 ## TEN @ DET
 

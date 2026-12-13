@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 03:31 PM ET
+Generated: 2026-12-13 04:34 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 33 · Role Flips: Alex Caruso (bench→starter), Allen Graves (starter→bench), Elijah Harkless (bench→starter), Herbert Jones (starter→bench), Jordan McLaughlin (bench→starter), Julian Champagnie (starter→bench), Kevin Huerter (starter→bench), Precious Achiuwa (bench→starter), Zach LaVine (starter→bench)
 
@@ -12,10 +12,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- |
 | BOS @ BKN | BKN +3.1 | 220.6 | +7.5 / 213.5 | +4.4 / +7.1 | 12:19 PM |
 | TOR @ OKC | OKC -1.7 | 224.9 | -3.5 / 222.5 | -1.8 / +2.4 | 12:19 PM |
-| DET @ IND | IND +1.2 | 223 | -2.5 / 218.5 | -3.7 / +4.5 | 12:19 PM |
+| DET @ IND | IND +1.2 | 223 | +1.5 / 216.5 | +0.3 / +6.5 | 12:19 PM |
 | HOU @ CHI | CHI +4.9 | 229.9 | +10.5 / 227.5 | +5.6 / +2.4 | 12:19 PM |
-| LAC @ SA | SA -9 | 224.2 | -7.5 / 220.5 | +1.5 / +3.7 | 12:19 PM |
-| NO @ SAC | SAC +0.7 | 229 | +4.5 / 230.5 | +3.8 / -1.5 | 12:19 PM |
+| LAC @ SA | SA -9 | 224.2 | -6.5 / 220.5 | +2.5 / +3.7 | 12:19 PM |
+| NO @ SAC | SAC +0.7 | 229 | +4.5 / 229.5 | +3.8 / -0.5 | 12:19 PM |
 
 ## BOS @ BKN
 
