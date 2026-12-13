@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 12:41 PM ET
-Player projections: morning opportunity-rate-v3 (v2 shown alongside)
-OUT exclusions: 30 · Role Flips: None
+Generated: 2026-12-13 12:51 PM ET
+Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
+OUT exclusions: 30 · Role Flips: Alex Caruso (bench→starter), Allen Graves (starter→bench), Elijah Harkless (bench→starter), Herbert Jones (starter→bench), Jordan McLaughlin (bench→starter), Julian Champagnie (starter→bench), Kevin Huerter (starter→bench), Precious Achiuwa (bench→starter), Zach LaVine (starter→bench)
 
 ## Fair game lines
 
@@ -39,7 +39,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Immanuel Quickley | TOR | STARTER | 34.2 | 18/17.8 | 4.1/4.2 | 7.8/7.8 | 29.8/29.8 | 25.7/25.6 |
 | Ajay Mitchell | OKC | STARTER | 33.4 | 20.6/20.2 | 4.1/4.1 | 4.5/4.5 | 29.1/28.8 | 25.1/24.7 |
 | Isaiah Hartenstein | OKC | STARTER | 30 | 8.3/8.5 | 12.6/12.5 | 4.2/4.1 | 25.3/25.1 | 12.5/12.5 |
-| Aday Mara | OKC | 24+ min | 25.6 | 11.6/11.8 | 8.5/8.7 | 2.1/2.1 | 22.4/22.8 | 13.7/13.9 |
+| Aday Mara | OKC | 24+ min | 25.6 | 11.6/11.7 | 8.5/8.8 | 2.1/2.1 | 22.4/22.6 | 13.7/13.8 |
 
 ## DET @ IND
 
@@ -48,10 +48,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Tyrese Haliburton | IND | STARTER, DAY_TO_DAY | 25.8 | 16.9/19.2 | 3.2/3.4 | 8.2/6.7 | 28.2/29.6 | 25.1/25.9 |
 | Pascal Siakam | IND | STARTER | 29.8 | 20.8/20.8 | 5.3/5.2 | 3.4/3.4 | 29.4/29.3 | 24.2/24.2 |
 | Ausar Thompson | DET | STARTER | 32.4 | 12.4/12.5 | 8.9/8.8 | 6.3/6.2 | 27.6/27.6 | 18.6/18.7 |
-| Isaiah Joe | DET | 24+ min | 32.6 | 21.5/19.9 | 3.3/3.3 | 2.9/3.4 | 27.6/26.5 | 24.4/23.3 |
+| Isaiah Joe | DET | 24+ min | 32.6 | 21.5/19.6 | 3.3/3.2 | 2.9/3.4 | 27.6/26.3 | 24.4/23.0 |
 | Ivica Zubac | IND | STARTER | 27.8 | 12.5/12.3 | 10.7/10.8 | 2.2/2.2 | 25.6/25.3 | 14.7/14.5 |
 | Daniss Jenkins | DET | STARTER | 33.4 | 15.4/15.5 | 3.5/3.5 | 4.6/4.5 | 23.4/23.5 | 20.0/20.0 |
-| Kelly Oubre Jr. | IND | 24+ min | 31.4 | 16.7/16.7 | 4.7/4.7 | 1.1/1.1 | 22.5/22.5 | 17.8/17.8 |
+| Kelly Oubre Jr. | IND | 24+ min | 31.4 | 16.7/16.6 | 4.7/4.7 | 1.1/1.1 | 22.5/22.4 | 17.8/17.7 |
 
 ## HOU @ CHI
 
@@ -84,15 +84,21 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Darius Acuff Jr. | SAC | STARTER | 38 | 26.1/25.9 | 4/4 | 7.4/7.2 | 37.4/37.1 | 33.5/33.1 |
 | Zion Williamson | NO | STARTER | 35 | 24.2/24.3 | 6.3/6.4 | 3.3/3.5 | 33.9/34.1 | 27.6/27.7 |
 | Michael Porter Jr. | NO | STARTER | 38 | 22/21.9 | 7.8/7.8 | 2.2/2.3 | 32/32 | 24.2/24.3 |
-| Zach LaVine | SAC | 24+ min | 33.4 | 21/20.3 | 4/4 | 2.6/2.7 | 27.6/27 | 23.6/23.0 |
 | Domantas Sabonis | SAC | STARTER | 27.8 | 11.9/12 | 10.8/10.9 | 4/4 | 26.9/26.9 | 15.9/16.0 |
 | Jeremiah Fears | NO | STARTER | 31.4 | 16/15.8 | 4.6/4.6 | 5.7/5.5 | 26.2/26 | 21.6/21.4 |
 | De'Andre Hunter | SAC | STARTER | 35 | 15.4/15.5 | 4.7/4.7 | 2.2/2.3 | 22.3/22.5 | 17.6/17.9 |
+| Saddiq Bey | NO | 24+ min | 30.2 | 14.5/14.2 | 4.7/4.7 | 2.7/2.7 | 21.8/21.5 | 17.2/16.8 |
 
 ## v2 vs v3 gaps
 
 Tyrese Haliburton PTS: v2 16.9 vs v3 19.2 (Δ +2.3)
+Elijah Harkless PTS: v2 5.6 vs v3 8 (Δ +2.4)
+Elijah Harkless AST: v2 2.7 vs v3 4.7 (Δ +2.0)
+Jordan McLaughlin PTS: v2 2.4 vs v3 5.7 (Δ +3.3)
+Jordan McLaughlin REB: v2 1.3 vs v3 2.9 (Δ +1.6)
+Zach LaVine PTS: v2 21 vs v3 14.7 (Δ -6.3)
 
 ## v3 vs v4 gaps
 
-No matching v4 pregame snapshots yet.
+- Julius Randle (BKN): PRA 34.5→31.7 (-2.8)
+- Darius Acuff Jr. (SAC): PRA 37.1→40 (+2.9)
