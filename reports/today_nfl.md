@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 12:37 PM ET
+Generated: 2026-12-13 12:41 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 108 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
