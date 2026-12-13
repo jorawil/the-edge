@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 05:30 PM ET
+Generated: 2026-12-13 05:44 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 34 · Role Flips: Alex Caruso (bench→starter), Allen Graves (starter→bench), Elijah Harkless (bench→starter), Herbert Jones (starter→bench), Jordan McLaughlin (bench→starter), Julian Champagnie (starter→bench), Kevin Huerter (starter→bench), Leaky Black (bench→starter), Precious Achiuwa (bench→starter), Zach LaVine (starter→bench)
 
@@ -15,7 +15,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | DET @ IND | IND +1.2 | 223 | +1.5 / 216.5 | +0.3 / +6.5 | 12:19 PM |
 | HOU @ CHI | CHI +4.9 | 229.9 | +10.5 / 227.5 | +5.6 / +2.4 | 12:19 PM |
 | LAC @ SA | SA -9 | 224.2 | -6.5 / 220.5 | +2.5 / +3.7 | 12:19 PM |
-| NO @ SAC | SAC +0.7 | 229 | +4.5 / 229.5 | +3.8 / -0.5 | 12:19 PM |
+| NO @ SAC | SAC +0.7 | 229 | +4.5 / 230.5 | +3.8 / -1.5 | 12:19 PM |
 
 ## BOS @ BKN
 

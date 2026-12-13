@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 04:34 PM ET
+Generated: 2026-12-13 05:44 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 130 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
@@ -12,7 +12,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
 | KC @ CIN | CIN -0.6 | 44.1 | +2.5 / 49.5 | +3.1 / -5.4 | 12:19 PM | ⚠️ RAIN |
-| ATL @ CLE ⚠️ BACKUP QB | CLE -3.8 | 42.8 | -3.5 / 37.5 | +0.3 / +5.3 | 12:19 PM | ⚠️ RAIN |
+| ATL @ CLE ⚠️ BACKUP QB | CLE -3.8 | 42.8 | -3.5 / 37.5 | +0.3 / +5.3 | 12:19 PM | Clear |
 | TEN @ DET | DET -8.4 | 47.7 | -9.5 / 53.5 | -1.1 / -5.8 | 12:19 PM | Dome |
 | CHI @ MIA | MIA +5.9 | 44.1 | +16.5 / 39.5 | +10.6 / +4.6 | 12:19 PM | ⚠️ WIND 26mph |
 | DEN @ NYJ | NYJ +1.6 | 44.2 | +3.0 / 43.5 | +1.4 / +0.7 | 12:19 PM | Clear |
@@ -23,7 +23,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | LAC @ LV ⚠️ BACKUP QB | LV -4.5 | 46.1 | -3.0 / 43.5 | +1.5 / +2.6 | 12:19 PM | Dome |
 | LAR @ SF | SF -3.7 | 45.5 | -4.5 / 46.5 | -0.8 / -1.0 | 12:19 PM | Clear |
 | NYG @ SEA | SEA -4.1 | 43.6 | -9.5 / 39.5 | -5.4 / +4.1 | 12:19 PM | ⚠️ RAIN |
-| BUF @ GB | GB +1.5 | 45.9 | +2.5 / 51.5 | +1.0 / -5.6 | 12:19 PM | ⚠️ WIND 29mph |
+| BUF @ GB | GB +1.5 | 45.9 | +2.5 / 51.5 | +1.0 / -5.6 | 12:19 PM | ⚠️ WIND 28mph |
 | PIT @ JAX | JAX -4.6 | 43 | -6.5 / 37.5 | -1.9 / +5.5 | 12:19 PM | ⚠️ RAIN |
 | SF @ LAC | LAC +6.9 | 45.8 | +13.5 / 46.5 | +6.6 / -0.8 | 12:19 PM | Dome |
 | SEA @ PHI | PHI +3.3 | 43.6 | +7.0 / 40.5 | +3.7 / +3.1 | 12:19 PM | Clear |
@@ -39,7 +39,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Ja'Marr Chase | CIN | REC | — | 5.5 | 6.9 | 88.4 | 94.0 |
 | Tee Higgins | CIN | REC | — | — | 5 | 75 | 75.0 |
 | Chase Brown | CIN | REC | — | 33.5 | 4.5 | 29.8 | 63.2 |
-| Patrick Mahomes | KC | QB | 263.1 | 12 | 0.7 | — | — |
+| Patrick Mahomes | KC | QB (questionable) | 263.1 | 12 | 0.7 | — | — |
 | Kenneth Walker III | KC | RB | — | 79.5 | 2.6 | 22.4 | 101.9 |
 | Emmett Johnson | KC | RB | — | 64.5 | 2.8 | 34.6 | 99.1 |
 | Rashee Rice | KC | REC | — | 6.3 | 5.9 | 67.1 | 73.4 |
