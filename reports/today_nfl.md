@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 09:40 AM ET
+Generated: 2026-12-13 10:20 AM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
@@ -17,10 +17,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | TEN @ DET | DET -8.4 | 47.7 | -9.5 / 53.5 | -1.1 / -5.8 | 6:44 AM | Dome |
 | CHI @ MIA | MIA +5.9 | 44.1 | +16.5 / 39.5 | +10.6 / +4.6 | 6:44 AM | ⚠️ WIND 27mph |
 | DEN @ NYJ | NYJ +1.6 | 44.2 | +3.0 / 43.5 | +1.4 / +0.7 | 6:44 AM | ⚠️ WIND 21mph |
-| IND @ PHI ⚠️ BACKUP QB | PHI -2.3 | 45.9 | -3.0 / 41.5 | -0.7 / +4.4 | 6:44 AM | ⚠️ WIND 21mph |
+| IND @ PHI ⚠️ BACKUP QB | PHI -2.3 | 45.9 | -3.0 / 41.5 | -0.7 / +4.4 | 6:44 AM | ⚠️ WIND 22mph |
 | HOU @ WSH | WSH +0.2 | 45.2 | +3.0 / 45.5 | +2.8 / -0.3 | 6:44 AM | ⚠️ WIND 25mph |
-| NO @ CAR ⚠️ BACKUP QB | CAR -3.8 | 47.1 | -5.5 / 44.5 | -1.7 / +2.6 | 6:44 AM | Clear |
-| TB @ BAL | BAL +0.5 | 45.3 | -2.5 / 43.5 | -3.0 / +1.8 | 6:44 AM | Clear |
+| NO @ CAR ⚠️ BACKUP QB | CAR -3.8 | 47.1 | -5.5 / 45.5 | -1.7 / +1.6 | 6:44 AM | Clear |
+| TB @ BAL | BAL +0.5 | 45.3 | -2.5 / 43.5 | -3.0 / +1.8 | 6:44 AM | ⚠️ WIND 23mph |
 | LAC @ LV | LV -4.5 | 46.1 | -3.0 / 43.5 | +1.5 / +2.6 | 6:44 AM | Dome |
 | LAR @ SF | SF -3.7 | 45.5 | -5.5 / 46.5 | -1.8 / -1.0 | 6:44 AM | Clear |
 | NYG @ SEA | SEA -4.1 | 43.6 | -9.5 / 39.5 | -5.4 / +4.1 | 6:44 AM | ⚠️ RAIN |
