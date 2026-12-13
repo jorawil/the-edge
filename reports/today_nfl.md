@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 05:44 PM ET
+Generated: 2026-12-13 06:52 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 130 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
@@ -23,7 +23,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | LAC @ LV ⚠️ BACKUP QB | LV -4.5 | 46.1 | -3.0 / 43.5 | +1.5 / +2.6 | 12:19 PM | Dome |
 | LAR @ SF | SF -3.7 | 45.5 | -4.5 / 46.5 | -0.8 / -1.0 | 12:19 PM | Clear |
 | NYG @ SEA | SEA -4.1 | 43.6 | -9.5 / 39.5 | -5.4 / +4.1 | 12:19 PM | ⚠️ RAIN |
-| BUF @ GB | GB +1.5 | 45.9 | +2.5 / 51.5 | +1.0 / -5.6 | 12:19 PM | ⚠️ WIND 28mph |
+| BUF @ GB | GB +1.5 | 45.9 | +2.5 / 51.5 | +1.0 / -5.6 | 12:19 PM | ⚠️ WIND 27mph |
 | PIT @ JAX | JAX -4.6 | 43 | -6.5 / 37.5 | -1.9 / +5.5 | 12:19 PM | ⚠️ RAIN |
 | SF @ LAC | LAC +6.9 | 45.8 | +13.5 / 46.5 | +6.6 / -0.8 | 12:19 PM | Dome |
 | SEA @ PHI | PHI +3.3 | 43.6 | +7.0 / 40.5 | +3.7 / +3.1 | 12:19 PM | Clear |
