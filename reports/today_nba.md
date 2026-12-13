@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-12 ET
 
-Generated: 2026-12-12 06:55 PM ET
+Generated: 2026-12-12 07:23 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
-OUT exclusions: 45 · Role Flips: None
+OUT exclusions: 46 · Role Flips: None
 
 ## Fair game lines
 
@@ -12,9 +12,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- |
 | MIL @ MEM | MEM -10.7 | 225.6 | -7.5 / 227.5 | +3.2 / -1.9 | 6:26 AM |
 | CHA @ WSH | WSH -2.8 | 221.3 | +1.5 / 216.5 | +4.3 / +4.8 | 6:26 AM |
-| ORL @ PHI | PHI -2.5 | 221.8 | -1.5 / 212.5 | +1.0 / +9.3 | 6:26 AM |
+| ORL @ PHI | PHI -2.5 | 221.8 | -1.5 / 211.5 | +1.0 / +10.3 | 6:26 AM |
 | GS @ CLE | CLE -0.3 | 228.3 | -2.5 / 233.5 | -2.2 / -5.2 | 6:26 AM |
-| NY @ MIA | MIA -2.7 | 226.2 | -2.5 / 222.5 | +0.2 / +3.7 | 6:26 AM |
+| NY @ MIA | MIA -2.7 | 226.2 | -1.5 / 221.5 | +1.2 / +4.7 | 6:26 AM |
 | MIN @ PHX | PHX +3.4 | 224.4 | +1.5 / 215.5 | -1.9 / +8.9 | 6:26 AM |
 | DEN @ UTAH | UTAH -1.4 | 227.1 | +5.5 / 236.5 | +6.9 / -9.4 | 6:26 AM |
 | ATL @ POR | POR -1.1 | 225.2 | -1.5 / 227.5 | -0.4 / -2.3 | 6:26 AM |
@@ -76,7 +76,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Jalen Brunson | NY | STARTER | 35.8 | 26.9/26.4 | 3.2/3.2 | 6.5/6.3 | 36.5/36 | 33.3/32.8 |
 | Bam Adebayo | MIA | STARTER | 33.2 | 19.9/19.8 | 8.5/8.5 | 3.7/3.8 | 32.2/32.1 | 23.6/23.6 |
 | Davion Mitchell | MIA | STARTER | 33.8 | 15.1/15.1 | 2.6/2.6 | 8.3/8.1 | 25.9/25.9 | 23.4/23.2 |
-| OG Anunoby | NY | STARTER, DAY_TO_DAY | 35.2 | 16.2/16.6 | 5.7/5.7 | 2.3/2.3 | 24.2/24.6 | 18.5/18.9 |
+| OG Anunoby | NY | STARTER | 35.2 | 16.2/16.6 | 5.7/5.7 | 2.3/2.3 | 24.2/24.6 | 18.5/18.9 |
 | Mikal Bridges | NY | STARTER | 33 | 13/13.3 | 4.5/4.4 | 3.2/3.3 | 20.6/21 | 16.2/16.6 |
 
 ## MIN @ PHX
@@ -84,12 +84,12 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Devin Booker | PHX | STARTER | 36 | 25.2/25 | 2.7/2.7 | 5.4/5.3 | 33.2/33 | 30.6/30.3 |
+| Bones Hyland | MIN | STARTER | 27.4 | 18.3/19.9 | 2.8/3.2 | 4.8/5 | 25.8/28.2 | 23.1/24.9 |
 | Ayo Dosunmu | MIN | STARTER | 34.6 | 19.7/19.5 | 4.4/4.3 | 3.5/3.5 | 27.5/27.2 | 23.1/22.9 |
 | Jaden McDaniels | MIN | STARTER | 32.8 | 17.1/17 | 6.2/6.3 | 3.9/3.9 | 27.2/27.1 | 21.0/20.9 |
-| Bones Hyland | MIN | 24+ min | 24.8 | 18.3/17.9 | 2.8/2.8 | 4.8/4.5 | 25.8/25.3 | 23.1/22.4 |
 | Dillon Brooks | PHX | STARTER | 31.6 | 18.5/18.7 | 3.9/3.8 | 2.4/2.4 | 24.7/24.9 | 20.9/21.1 |
 | Miles Bridges | PHX | STARTER | 28.6 | 13.9/13.8 | 6.9/6.8 | 3.1/3.1 | 23.9/23.8 | 17.0/17.0 |
-| Terrence Shannon Jr. | MIN | STARTER, DAY_TO_DAY | 29.8 | 16.4/16.4 | 3.7/3.6 | 3.8/3.7 | 23.9/23.8 | 20.2/20.1 |
+| Jonathan Kuminga | MIN | STARTER | 33.4 | 14.9/15 | 5.7/5.7 | 2.9/2.9 | 23.5/23.7 | 17.8/18.0 |
 
 ## DEN @ UTAH
 
