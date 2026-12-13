@@ -1,8 +1,8 @@
 # NFL cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 03:25 PM ET
+Generated: 2026-12-13 03:39 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 112 (game feed)
+OUT exclusions: 130 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
 
 ## Fair game lines (today + next 6 days)
@@ -12,21 +12,21 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
 | KC @ CIN | CIN -0.6 | 44.1 | +2.5 / 49.5 | +3.1 / -5.4 | 12:19 PM | N/A |
-| ATL @ CLE ⚠️ BACKUP QB | CLE -3.8 | 42.8 | -3.5 / 37.5 | +0.3 / +5.3 | 12:19 PM | N/A |
+| ATL @ CLE ⚠️ BACKUP QB | CLE -3.8 | 42.8 | -3.5 / 37.5 | +0.3 / +5.3 | 12:19 PM | ⚠️ RAIN |
 | TEN @ DET | DET -8.4 | 47.7 | -9.5 / 53.5 | -1.1 / -5.8 | 12:19 PM | Dome |
-| CHI @ MIA | MIA +5.9 | 44.1 | +16.5 / 39.5 | +10.6 / +4.6 | 12:19 PM | N/A |
-| DEN @ NYJ | NYJ +1.6 | 44.2 | +3.0 / 43.5 | +1.4 / +0.7 | 12:19 PM | N/A |
-| IND @ PHI ⚠️ BACKUP QB | PHI -2.3 | 45.9 | -3.0 / 41.5 | -0.7 / +4.4 | 12:19 PM | N/A |
-| HOU @ WSH | WSH +0.2 | 45.2 | +3.0 / 44.5 | +2.8 / +0.7 | 12:19 PM | N/A |
-| NO @ CAR ⚠️ BACKUP QB | CAR -3.8 | 47.1 | -6.0 / 45.5 | -2.2 / +1.6 | 12:19 PM | N/A |
-| TB @ BAL ⚠️ BACKUP QB | BAL +0.5 | 45.3 | -2.5 / 43.5 | -3.0 / +1.8 | 12:19 PM | N/A |
+| CHI @ MIA | MIA +5.9 | 44.1 | +16.5 / 39.5 | +10.6 / +4.6 | 12:19 PM | ⚠️ WIND 26mph |
+| DEN @ NYJ | NYJ +1.6 | 44.2 | +3.0 / 43.5 | +1.4 / +0.7 | 12:19 PM | Clear |
+| IND @ PHI ⚠️ BACKUP QB | PHI -2.3 | 45.9 | -3.0 / 41.5 | -0.7 / +4.4 | 12:19 PM | ⚠️ WIND 21mph |
+| HOU @ WSH | WSH +0.2 | 45.2 | +3.0 / 44.5 | +2.8 / +0.7 | 12:19 PM | Clear |
+| NO @ CAR ⚠️ BACKUP QB | CAR -3.8 | 47.1 | -6.0 / 45.5 | -2.2 / +1.6 | 12:19 PM | Clear |
+| TB @ BAL ⚠️ BACKUP QB | BAL +0.5 | 45.3 | -2.5 / 43.5 | -3.0 / +1.8 | 12:19 PM | Clear |
 | LAC @ LV ⚠️ BACKUP QB | LV -4.5 | 46.1 | -3.0 / 43.5 | +1.5 / +2.6 | 12:19 PM | Dome |
 | LAR @ SF | SF -3.7 | 45.5 | -4.5 / 46.5 | -0.8 / -1.0 | 12:19 PM | Clear |
 | NYG @ SEA | SEA -4.1 | 43.6 | -9.5 / 39.5 | -5.4 / +4.1 | 12:19 PM | ⚠️ RAIN |
-| BUF @ GB | GB +1.5 | 45.9 | +2.5 / 51.5 | +1.0 / -5.6 | 12:19 PM | ⚠️ WIND 25mph |
+| BUF @ GB | GB +1.5 | 45.9 | +2.5 / 51.5 | +1.0 / -5.6 | 12:19 PM | ⚠️ WIND 29mph |
 | PIT @ JAX | JAX -4.6 | 43 | -6.5 / 37.5 | -1.9 / +5.5 | 12:19 PM | ⚠️ RAIN |
 | SF @ LAC | LAC +6.9 | 45.8 | +13.5 / 46.5 | +6.6 / -0.8 | 12:19 PM | Dome |
-| SEA @ PHI | PHI +3.3 | 43.6 | +7.0 / 40.5 | +3.7 / +3.1 | 12:19 PM | N/A |
+| SEA @ PHI | PHI +3.3 | 43.6 | +7.0 / 40.5 | +3.7 / +3.1 | 12:19 PM | Clear |
 | CHI @ BUF | BUF -2.5 | 46.7 | -1.5 / 52.5 | +1.0 / -5.8 | 12:19 PM | Clear |
 
 ## KC @ CIN
@@ -93,7 +93,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Kyle McCord | MIA | QB | 180.4 | 6.7 | — | — | — |
 | Kaytron Allen | MIA | RB | — | 13.8 | 0.7 | — | 13.8 |
 | Jaylen Wright | MIA | RB | — | 11 | 1 | 8.5 | 19.5 |
-| Caleb Douglas | MIA | REC | — | — | 3.7 | 55.4 | 55.4 |
+| Caleb Douglas | MIA | REC (questionable) | — | — | 3.7 | 55.4 | 55.4 |
 | Greg Dulcich | MIA | REC | — | — | 3 | 33.7 | 33.7 |
 | Chris Bell | MIA | REC | — | — | 1.8 | 21.8 | 21.8 |
 
