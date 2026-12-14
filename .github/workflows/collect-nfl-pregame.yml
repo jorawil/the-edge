@@ -5,8 +5,23 @@ on:
     # Sunday 11:47 and 14:47 ET: UTC 16:47/19:47 EST, 15:47/18:47 EDT.
     - cron: '47 11,14 * * 0'
       timezone: America/New_York
-    # Sun/Mon/Thu 19:02 ET: UTC 00:02 next day in EST, 23:02 same day in EDT.
-    - cron: '2 19 * * 0,1,4'
+    # Sun/Mon/Thu prime time: first sweep just after the 90-minute list deadline,
+    # then another if GitHub or the feed is delayed. All times are ET.
+    - cron: '57 18 * * 0,1,4'
+      timezone: America/New_York
+    - cron: '17 19 * * 0,1,4'
+      timezone: America/New_York
+    # December/January Friday and Saturday slates: 1:00 and 4:30 p.m. kickoffs.
+    - cron: '47 11 * 1,12 5,6'
+      timezone: America/New_York
+    - cron: '7 15 * 1,12 5,6'
+      timezone: America/New_York
+    # Saturday 5:00 p.m. games need a sweep after their 3:30 p.m. list deadline.
+    - cron: '37 15 * 1,12 6'
+      timezone: America/New_York
+    - cron: '57 18 * 1,12 5,6'
+      timezone: America/New_York
+    - cron: '17 19 * 1,12 5,6'
       timezone: America/New_York
   workflow_dispatch:
     inputs:
