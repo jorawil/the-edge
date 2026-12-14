@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-13 ET
 
-Generated: 2026-12-13 06:52 PM ET
+Generated: 2026-12-13 07:18 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 34 · Role Flips: Alex Caruso (bench→starter), Allen Graves (starter→bench), Elijah Harkless (bench→starter), Herbert Jones (starter→bench), Jordan McLaughlin (bench→starter), Julian Champagnie (starter→bench), Kevin Huerter (starter→bench), Leaky Black (bench→starter), Precious Achiuwa (bench→starter), Zach LaVine (starter→bench)
 
