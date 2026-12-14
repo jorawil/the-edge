@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-14 ET
 
-Generated: 2026-12-14 12:02 AM ET
+Generated: 2026-12-14 07:47 AM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
@@ -12,23 +12,36 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| PIT @ JAX | JAX -4.6 | 43 | -6.0 / 37.5 | -1.4 / +5.5 | 12:19 PM | ⚠️ RAIN |
-| SF @ LAC | LAC +6.9 | 45.8 | +13.5 / 46.5 | +6.6 / -0.8 | 12:19 PM | Dome |
-| SEA @ PHI | PHI +3.3 | 43.6 | +7.0 / 40.5 | +3.7 / +3.1 | 12:19 PM | Clear |
-| CHI @ BUF | BUF -2.5 | 46.7 | -1.5 / 52.5 | +1.0 / -5.8 | 12:19 PM | Clear |
-| MIA @ GB | GB -7 | 43.4 | N/A | N/A | 12:19 PM | Clear |
-| IND @ TEN | TEN -1.6 | 46.7 | N/A | N/A | 12:19 PM | Clear |
-| CLE @ NYG | NYG -2.7 | 43.5 | N/A | N/A | 12:19 PM | Clear |
-| BAL @ PIT | PIT -5.8 | 44 | N/A | N/A | 12:19 PM | Clear |
-| NO @ TB | TB -4.7 | 44.5 | N/A | N/A | 12:19 PM | ⚠️ WIND 30mph / RAIN |
-| ATL @ WSH | WSH -3.6 | 44.7 | N/A | N/A | 12:19 PM | Clear |
-| CIN @ CAR | CAR +1.2 | 47.8 | N/A | N/A | 12:19 PM | ⚠️ WIND 28mph |
-| JAX @ HOU | HOU +0.7 | 45.1 | N/A | N/A | 12:19 PM | Dome |
-| NYJ @ ARI | ARI +0.9 | 45.6 | N/A | N/A | 12:19 PM | Dome |
-| DEN @ LV | LV +1.7 | 46.6 | N/A | N/A | 12:19 PM | Dome |
-| DAL @ LAR | LAR -4.7 | 48.1 | N/A | N/A | 12:19 PM | Dome |
-| DET @ MIN | MIN -0.7 | 43.4 | N/A | N/A | 12:19 PM | Dome |
+| PIT @ JAX | JAX -4.6 | 43 | -6.0 / 37.5 | -1.4 / +5.5 | 7:27 AM | ⚠️ RAIN |
+| SF @ LAC | LAC +6.2 | 45.9 | +13.5 / 46.5 | +7.3 / -0.6 | 7:27 AM | Dome |
+| SEA @ PHI | PHI +5.0 | 43.3 | +7.0 / 40.5 | +2.0 / +2.8 | 7:27 AM | Clear |
+| CHI @ BUF | BUF -2.6 | 47.5 | -1.5 / 52.5 | +1.1 / -5.0 | 7:27 AM | ⚠️ WIND 21mph |
+| MIA @ GB | GB -7 | 44.4 | N/A | N/A | 7:27 AM | ⚠️ WIND 24mph |
+| IND @ TEN | TEN -0.5 | 46.4 | N/A | N/A | 7:27 AM | Clear |
+| CLE @ NYG | NYG -1.2 | 43.5 | N/A | N/A | 7:27 AM | Clear |
+| BAL @ PIT | PIT -5.8 | 44.4 | N/A | N/A | 7:27 AM | ⚠️ RAIN |
+| NO @ TB | TB -5.2 | 46 | N/A | N/A | 7:27 AM | Clear |
+| ATL @ WSH | WSH -4.5 | 44.5 | N/A | N/A | 7:27 AM | Clear |
+| CIN @ CAR | CAR +0.9 | 48.7 | N/A | N/A | 7:27 AM | Clear |
+| JAX @ HOU | HOU +0.9 | 45 | N/A | N/A | 7:27 AM | Dome |
+| NYJ @ ARI | ARI +1.0 | 45.7 | N/A | N/A | 7:27 AM | Dome |
+| DEN @ LV | LV +2.6 | 46.9 | N/A | N/A | 7:27 AM | Dome |
+| DAL @ LAR | LAR -4.2 | 48 | N/A | N/A | 7:27 AM | Dome |
+| DET @ MIN | MIN -0.7 | 43.5 | N/A | N/A | 7:27 AM | Dome |
 
 ## PIT @ JAX
 
-No v2 player projections available.
+| Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Trevor Lawrence | JAX | QB | 249.1 | 16.5 | — | — | — |
+| Bhayshul Tuten | JAX | RB (questionable) | — | 60.5 | 1.5 | 17 | 77.5 |
+| Ameer Abdullah | JAX | RB | — | 29.3 | 1.8 | 15.1 | 44.4 |
+| Jakobi Meyers | JAX | REC | 6.7 | 5.4 | 4.4 | 53.4 | 58.8 |
+| Brenton Strange | JAX | REC | — | — | 3.6 | 40.7 | 40.7 |
+| Travis Hunter | JAX | REC | — | 4.7 | 2.5 | 28.6 | 33.3 |
+| Mason Rudolph | PIT | QB | 149.1 | 8.7 | — | — | — |
+| Jaylen Warren | PIT | RB | — | 59.9 | 2.8 | 25.4 | 85.3 |
+| Rico Dowdle | PIT | RB (questionable) | — | 33.7 | 2.7 | 21.2 | 54.9 |
+| Michael Pittman Jr. | PIT | REC | — | — | 4 | 39.9 | 39.9 |
+| DK Metcalf | PIT | REC | — | — | 3.9 | 46.7 | 46.7 |
+| Germie Bernard | PIT | REC | — | — | 3.6 | 36.5 | 36.5 |
