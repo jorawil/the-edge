@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-14 ET
 
-Generated: 2026-12-14 06:14 PM ET
+Generated: 2026-12-14 06:37 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
-OUT exclusions: 63 · Role Flips: Ace Bailey (starter→bench), Baylor Scheierman (bench→starter), Bones Hyland (bench→starter), Buddy Hield (starter→bench), Cam Spencer (bench→starter), Charles Bassey (starter→bench), Collin Sexton (bench→starter), Herbert Jones (starter→bench), Keon Ellis (bench→starter), Kyle Filipowski (bench→starter), Landry Shamet (starter→bench), Marcus Smart (bench→starter), Nate Ament (bench→starter), Ousmane Dieng (bench→starter), Tristan da Silva (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
+OUT exclusions: 65 · Role Flips: Ace Bailey (starter→bench), Baylor Scheierman (bench→starter), Bones Hyland (bench→starter), Buddy Hield (starter→bench), Cam Spencer (bench→starter), Charles Bassey (starter→bench), Collin Sexton (bench→starter), Herbert Jones (starter→bench), Keon Ellis (bench→starter), Kyle Filipowski (bench→starter), Landry Shamet (starter→bench), Marcus Smart (bench→starter), Nate Ament (bench→starter), Ousmane Dieng (bench→starter), Tristan da Silva (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
 ## Fair game lines
 
@@ -11,13 +11,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
 | TOR @ CHA | CHA +2.1 | 220.6 | +1.5 / 211.5 | -0.6 / +9.1 | 7:27 AM |
-| BKN @ DET | DET -6.5 | 223.4 | -9.5 / 213.5 | -3.0 / +9.9 | 7:27 AM |
+| BKN @ DET | DET -6.5 | 223.4 | -8.5 / 213.5 | -2.0 / +9.9 | 7:27 AM |
 | PHI @ ORL | ORL -2.4 | 221.7 | +1.5 / 210.5 | +3.9 / +11.2 | 7:27 AM |
 | WSH @ BOS | BOS -8.7 | 220.3 | -8.5 / 212.5 | +0.2 / +7.8 | 7:27 AM |
 | MIA @ CHI | CHI +1.8 | 232.4 | +8.5 / 233.5 | +6.7 / -1.1 | 7:27 AM |
 | MIL @ DAL | DAL -7.6 | 227.4 | -7.5 / 232.5 | +0.1 / -5.1 | 7:27 AM |
 | GS @ MEM | MEM -5.7 | 224.8 | -1.5 / 224.5 | +4.2 / +0.3 | 7:27 AM |
-| NY @ HOU | HOU -5.8 | 222.7 | -3.5 / 214.5 | +2.3 / +8.2 | 7:27 AM |
+| NY @ HOU | HOU -5.8 | 222.7 | -3.5 / 215.5 | +2.3 / +7.2 | 7:27 AM |
 | ATL @ PHX | PHX +1.5 | 226.5 | -1.5 / 222.5 | -3.0 / +4.0 | 7:27 AM |
 | MIN @ UTAH | UTAH +4.6 | 224.8 | +5.5 / 228.5 | +0.9 / -3.7 | 7:27 AM |
 | NO @ LAL | LAL -9.3 | 229.7 | -7.5 / 225.5 | +1.8 / +4.2 | 7:27 AM |
@@ -65,7 +65,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Anthony Davis | WSH | STARTER | 36 | 25.6/25.2 | 11.1/11.2 | 2.8/3 | 39.5/39.3 | 28.4/28.2 |
 | Paul George | BOS | STARTER | 32.8 | 18.9/18.7 | 5.6/5.6 | 4.3/4.2 | 28.8/28.5 | 23.2/22.9 |
 | AJ Dybantsa | WSH | STARTER | 34.6 | 16.9/17 | 7.9/8 | 2.9/3 | 27.7/27.9 | 19.8/20.0 |
-| Kyshawn George | WSH | STARTER, DAY_TO_DAY | 34 | 18.1/18 | 4.8/4.9 | 4.3/4.3 | 27.2/27.2 | 22.4/22.3 |
+| Kyshawn George | WSH | STARTER | 34 | 18.1/18 | 4.8/4.9 | 4.3/4.3 | 27.2/27.2 | 22.4/22.3 |
 | Trae Young | WSH | STARTER | 32.6 | 16.3/16.4 | 2.5/2.5 | 8.3/8.1 | 26.9/27 | 24.5/24.5 |
 | Derrick White | BOS | STARTER | 33.2 | 14.9/15.1 | 3.3/3.3 | 5/4.9 | 23.1/23.3 | 19.9/20.0 |
 | Neemias Queta | BOS | STARTER | 22.6 | 10.1/10.1 | 7.1/7 | 1.9/2 | 19.2/19.2 | 12.0/12.1 |
@@ -88,11 +88,11 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cooper Flagg | DAL | STARTER | 38.2 | 27.4/27.3 | 7.2/7.2 | 7.9/7.8 | 42.6/42.5 | 35.4/35.2 |
 | Tyler Herro | MIL | STARTER | 33.4 | 22.2/22.1 | 4.1/4.1 | 4.7/4.7 | 31/30.9 | 26.9/26.8 |
-| Kyrie Irving | DAL | STARTER, DAY_TO_DAY | 33 | 21.3/20.7 | 4/4 | 5.2/5.3 | 30.4/30 | 26.5/26.0 |
 | Kel'el Ware | MIL | STARTER | 29.2 | 13/13.2 | 9.5/9.6 | 1.6/1.8 | 24.3/24.5 | 14.6/15.0 |
 | P.J. Washington | DAL | STARTER | 31.4 | 14.5/14.6 | 6.9/6.9 | 1.2/1.3 | 22.6/22.7 | 15.7/15.9 |
 | Cormac Ryan | MIL | 24+ min | 27.2 | 16.1/15.9 | 3.1/4 | 2/2.4 | 21.1/22.3 | 18.0/18.2 |
 | Daniel Gafford | DAL | STARTER | 27.2 | 12/12.2 | 6.7/6.6 | 2.3/2.3 | 21/21.1 | 14.3/14.5 |
+| Ryan Rollins | MIL | STARTER | 26.6 | 11.5/11.5 | 4.5/4.4 | 4.5/4.4 | 20.4/20.3 | 15.9/15.9 |
 
 ## GS @ MEM
 
@@ -157,6 +157,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 ## v2 vs v3 gaps
 
 Kawhi Leonard PTS: v2 26.2 vs v3 23.4 (Δ -2.8)
+Walter Clayton Jr. PTS: v2 4.8 vs v3 8.8 (Δ +4.0)
 Zuby Ejiofor PTS: v2 6.3 vs v3 8.7 (Δ +2.3)
 Lauri Markkanen PTS: v2 21.4 vs v3 19 (Δ -2.4)
 Kyle Filipowski PTS: v2 4.6 vs v3 9.2 (Δ +4.6)
