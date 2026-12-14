@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-14 ET
 
-Generated: 2026-12-14 03:47 PM ET
+Generated: 2026-12-14 04:53 PM ET
 Player projections: morning opportunity-rate-v3 (v2 shown alongside)
 OUT exclusions: 0 · Role Flips: None
 
@@ -13,14 +13,14 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | TOR @ CHA | CHA +2.1 | 220.6 | +1.5 / 211.5 | -0.6 / +9.1 | 7:27 AM |
 | BKN @ DET | DET -6.5 | 223.4 | -9.5 / 213.5 | -3.0 / +9.9 | 7:27 AM |
 | PHI @ ORL | ORL -2.4 | 221.7 | +2.5 / 210.5 | +4.9 / +11.2 | 7:27 AM |
-| WSH @ BOS | BOS -8.7 | 220.3 | -7.5 / 212.5 | +1.2 / +7.8 | 7:27 AM |
+| WSH @ BOS | BOS -8.7 | 220.3 | -8.5 / 212.5 | +0.2 / +7.8 | 7:27 AM |
 | MIA @ CHI | CHI +1.8 | 232.4 | +8.5 / 234.5 | +6.7 / -2.1 | 7:27 AM |
 | MIL @ DAL | DAL -7.6 | 227.4 | -6.5 / 232.5 | +1.1 / -5.1 | 7:27 AM |
-| GS @ MEM | MEM -5.7 | 224.8 | -1.5 / 224.5 | +4.2 / +0.3 | 7:27 AM |
+| GS @ MEM | MEM -5.7 | 224.8 | -1.5 / 225.5 | +4.2 / -0.7 | 7:27 AM |
 | NY @ HOU | HOU -5.8 | 222.7 | -3.5 / 213.5 | +2.3 / +9.2 | 7:27 AM |
 | ATL @ PHX | PHX +1.5 | 226.5 | -1.5 / 222.5 | -3.0 / +4.0 | 7:27 AM |
-| MIN @ UTAH | UTAH +4.6 | 224.8 | +4.5 / 226.5 | -0.1 / -1.7 | 7:27 AM |
-| NO @ LAL | LAL -9.3 | 229.7 | -7.5 / 226.5 | +1.8 / +3.2 | 7:27 AM |
+| MIN @ UTAH | UTAH +4.6 | 224.8 | +5.5 / 228.5 | +0.9 / -3.7 | 7:27 AM |
+| NO @ LAL | LAL -9.3 | 229.7 | -7.5 / 225.5 | +1.8 / +4.2 | 7:27 AM |
 
 ## TOR @ CHA
 
