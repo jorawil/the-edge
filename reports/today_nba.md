@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-14 ET
 
-Generated: 2026-12-14 10:21 AM ET
+Generated: 2026-12-14 10:59 AM ET
 Player projections: morning opportunity-rate-v3 (v2 shown alongside)
 OUT exclusions: 0 · Role Flips: None
 
@@ -12,7 +12,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- |
 | TOR @ CHA | CHA +2.1 | 220.6 | +1.5 / 212.5 | -0.6 / +8.1 | 7:27 AM |
 | BKN @ DET | DET -6.5 | 223.4 | -8.5 / 213.5 | -2.0 / +9.9 | 7:27 AM |
-| PHI @ ORL | ORL -2.4 | 221.7 | +1.5 / 210.5 | +3.9 / +11.2 | 7:27 AM |
+| PHI @ ORL | ORL -2.4 | 221.7 | +2.5 / 210.5 | +4.9 / +11.2 | 7:27 AM |
 | WSH @ BOS | BOS -8.7 | 220.3 | -9.5 / 214.5 | -0.8 / +5.8 | 7:27 AM |
 | MIA @ CHI | CHI +1.8 | 232.4 | +8.5 / 235.5 | +6.7 / -3.1 | 7:27 AM |
 | MIL @ DAL | DAL -7.6 | 227.4 | -7.5 / 231.5 | +0.1 / -4.1 | 7:27 AM |
