@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-14 ET
 
-Generated: 2026-12-14 04:53 PM ET
+Generated: 2026-12-14 06:14 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
@@ -12,7 +12,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| PIT @ JAX | JAX -4.6 | 43 | -5.5 / 37.5 | -0.9 / +5.5 | 7:27 AM | ⚠️ RAIN |
+| PIT @ JAX | JAX -4.6 | 43 | -5.5 / 37.5 | -0.9 / +5.5 | 7:27 AM | ⚠️ WIND 22mph / RAIN |
 | SF @ LAC | LAC +6.2 | 45.9 | +12.5 / 47.5 | +6.3 / -1.6 | 7:27 AM | Dome |
 | SEA @ PHI | PHI +5.0 | 43.3 | +10.0 / 39.5 | +5.0 / +3.8 | 7:27 AM | Clear |
 | CHI @ BUF | BUF -2.6 | 47.5 | -2.5 / 54.5 | +0.1 / -7.0 | 7:27 AM | Clear |
