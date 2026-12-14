@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-14 ET
 
-Generated: 2026-12-14 10:59 AM ET
+Generated: 2026-12-14 12:46 PM ET
 Player projections: morning opportunity-rate-v3 (v2 shown alongside)
 OUT exclusions: 0 · Role Flips: None
 
@@ -10,17 +10,17 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| TOR @ CHA | CHA +2.1 | 220.6 | +1.5 / 212.5 | -0.6 / +8.1 | 7:27 AM |
+| TOR @ CHA | CHA +2.1 | 220.6 | +1.5 / 210.5 | -0.6 / +10.1 | 7:27 AM |
 | BKN @ DET | DET -6.5 | 223.4 | -8.5 / 213.5 | -2.0 / +9.9 | 7:27 AM |
 | PHI @ ORL | ORL -2.4 | 221.7 | +2.5 / 210.5 | +4.9 / +11.2 | 7:27 AM |
-| WSH @ BOS | BOS -8.7 | 220.3 | -9.5 / 214.5 | -0.8 / +5.8 | 7:27 AM |
-| MIA @ CHI | CHI +1.8 | 232.4 | +8.5 / 235.5 | +6.7 / -3.1 | 7:27 AM |
+| WSH @ BOS | BOS -8.7 | 220.3 | -7.5 / 213.5 | +1.2 / +6.8 | 7:27 AM |
+| MIA @ CHI | CHI +1.8 | 232.4 | +8.5 / 233.5 | +6.7 / -1.1 | 7:27 AM |
 | MIL @ DAL | DAL -7.6 | 227.4 | -7.5 / 231.5 | +0.1 / -4.1 | 7:27 AM |
-| GS @ MEM | MEM -5.7 | 224.8 | +1.5 / 223.5 | +7.2 / +1.3 | 7:27 AM |
-| NY @ HOU | HOU -5.8 | 222.7 | -4.5 / 212.5 | +1.3 / +10.2 | 7:27 AM |
+| GS @ MEM | MEM -5.7 | 224.8 | +1.5 / 224.5 | +7.2 / +0.3 | 7:27 AM |
+| NY @ HOU | HOU -5.8 | 222.7 | -4.5 / 213.5 | +1.3 / +9.2 | 7:27 AM |
 | ATL @ PHX | PHX +1.5 | 226.5 | -1.5 / 223.5 | -3.0 / +3.0 | 7:27 AM |
 | MIN @ UTAH | UTAH +4.6 | 224.8 | +4.5 / 225.5 | -0.1 / -0.7 | 7:27 AM |
-| NO @ LAL | LAL -9.3 | 229.7 | -7.5 / 228.5 | +1.8 / +1.2 | 7:27 AM |
+| NO @ LAL | LAL -9.3 | 229.7 | -6.5 / 226.5 | +2.8 / +3.2 | 7:27 AM |
 
 ## TOR @ CHA
 
