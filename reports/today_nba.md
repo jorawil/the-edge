@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-14 ET
 
-Generated: 2026-12-14 06:37 PM ET
+Generated: 2026-12-14 07:31 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 65 · Role Flips: Ace Bailey (starter→bench), Baylor Scheierman (bench→starter), Bones Hyland (bench→starter), Buddy Hield (starter→bench), Cam Spencer (bench→starter), Charles Bassey (starter→bench), Collin Sexton (bench→starter), Herbert Jones (starter→bench), Keon Ellis (bench→starter), Kyle Filipowski (bench→starter), Landry Shamet (starter→bench), Marcus Smart (bench→starter), Nate Ament (bench→starter), Ousmane Dieng (bench→starter), Tristan da Silva (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
@@ -13,13 +13,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | TOR @ CHA | CHA +2.1 | 220.6 | +1.5 / 211.5 | -0.6 / +9.1 | 7:27 AM |
 | BKN @ DET | DET -6.5 | 223.4 | -8.5 / 213.5 | -2.0 / +9.9 | 7:27 AM |
 | PHI @ ORL | ORL -2.4 | 221.7 | +1.5 / 210.5 | +3.9 / +11.2 | 7:27 AM |
-| WSH @ BOS | BOS -8.7 | 220.3 | -8.5 / 212.5 | +0.2 / +7.8 | 7:27 AM |
-| MIA @ CHI | CHI +1.8 | 232.4 | +8.5 / 233.5 | +6.7 / -1.1 | 7:27 AM |
+| WSH @ BOS | BOS -8.7 | 220.3 | -7.5 / 212.5 | +1.2 / +7.8 | 7:27 AM |
+| MIA @ CHI | CHI +1.8 | 232.4 | +8.5 / 234.5 | +6.7 / -2.1 | 7:27 AM |
 | MIL @ DAL | DAL -7.6 | 227.4 | -7.5 / 232.5 | +0.1 / -5.1 | 7:27 AM |
-| GS @ MEM | MEM -5.7 | 224.8 | -1.5 / 224.5 | +4.2 / +0.3 | 7:27 AM |
-| NY @ HOU | HOU -5.8 | 222.7 | -3.5 / 215.5 | +2.3 / +7.2 | 7:27 AM |
+| GS @ MEM | MEM -5.7 | 224.8 | +1.5 / 224.5 | +7.2 / +0.3 | 7:27 AM |
+| NY @ HOU | HOU -5.8 | 222.7 | -2.5 / 216.5 | +3.3 / +6.2 | 7:27 AM |
 | ATL @ PHX | PHX +1.5 | 226.5 | -1.5 / 222.5 | -3.0 / +4.0 | 7:27 AM |
-| MIN @ UTAH | UTAH +4.6 | 224.8 | +5.5 / 228.5 | +0.9 / -3.7 | 7:27 AM |
+| MIN @ UTAH | UTAH +4.6 | 224.8 | +5.5 / 229.5 | +0.9 / -4.7 | 7:27 AM |
 | NO @ LAL | LAL -9.3 | 229.7 | -7.5 / 225.5 | +1.8 / +4.2 | 7:27 AM |
 
 ## TOR @ CHA
@@ -112,7 +112,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Alperen Sengun | HOU | STARTER, DAY_TO_DAY | 35.6 | 23.7/23.7 | 9.6/9.5 | 8.2/8.1 | 41.5/41.4 | 31.9/31.7 |
 | Karl-Anthony Towns | NY | STARTER | 33.4 | 22/21.9 | 13.3/13.2 | 4.4/4.4 | 39.9/39.5 | 26.4/26.3 |
-| Jalen Brunson | NY | STARTER, DAY_TO_DAY | 37 | 26.9/26.6 | 3.4/3.4 | 6.6/6.5 | 36.9/36.5 | 33.5/33.1 |
+| Jalen Brunson | NY | STARTER | 37 | 26.9/26.6 | 3.4/3.4 | 6.6/6.5 | 36.9/36.5 | 33.5/33.1 |
 | Kevin Durant | HOU | STARTER | 34.6 | 22.1/22.2 | 5/4.9 | 4.3/4.4 | 31.4/31.5 | 26.5/26.6 |
 | Amen Thompson | HOU | STARTER | 34.2 | 18/18.2 | 6.6/6.7 | 3/3 | 27.7/27.9 | 21.0/21.3 |
 | OG Anunoby | NY | STARTER | 33.2 | 15.9/16.2 | 5.7/5.6 | 2.2/2.2 | 23.8/24 | 18.1/18.4 |
@@ -166,5 +166,4 @@ Collin Sexton PTS: v2 7.9 vs v3 12.7 (Δ +4.7)
 
 ## v3 vs v4 gaps
 
-- Anthony Davis (WSH): PRA 39.3→36.4 (-2.9)
 - Cooper Flagg (DAL): PRA 42.5→45.6 (+3.1)
