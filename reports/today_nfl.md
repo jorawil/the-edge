@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-14 ET
 
-Generated: 2026-12-14 06:14 PM ET
+Generated: 2026-12-14 07:39 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).
@@ -34,14 +34,14 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Trevor Lawrence | JAX | QB | 249.1 | 16.5 | — | — | — |
-| Bhayshul Tuten | JAX | RB (questionable) | — | 60.5 | 1.5 | 17 | 77.5 |
+| Bhayshul Tuten | JAX | RB | — | 60.5 | 1.5 | 17 | 77.5 |
 | Ameer Abdullah | JAX | RB | — | 29.3 | 1.8 | 15.1 | 44.4 |
 | Jakobi Meyers | JAX | REC | 6.7 | 5.4 | 4.4 | 53.4 | 58.8 |
 | Brenton Strange | JAX | REC | — | — | 3.6 | 40.7 | 40.7 |
 | Travis Hunter | JAX | REC | — | 4.7 | 2.5 | 28.6 | 33.3 |
 | Mason Rudolph | PIT | QB | 149.1 | 8.7 | — | — | — |
 | Jaylen Warren | PIT | RB | — | 59.9 | 2.8 | 25.4 | 85.3 |
-| Rico Dowdle | PIT | RB (questionable) | — | 33.7 | 2.7 | 21.2 | 54.9 |
+| Rico Dowdle | PIT | RB | — | 33.7 | 2.7 | 21.2 | 54.9 |
 | Michael Pittman Jr. | PIT | REC | — | — | 4 | 39.9 | 39.9 |
 | DK Metcalf | PIT | REC | — | — | 3.9 | 46.7 | 46.7 |
 | Germie Bernard | PIT | REC | — | — | 3.6 | 36.5 | 36.5 |

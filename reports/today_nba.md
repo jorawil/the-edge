@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-14 ET
 
-Generated: 2026-12-14 07:31 PM ET
+Generated: 2026-12-14 07:39 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 65 · Role Flips: Ace Bailey (starter→bench), Baylor Scheierman (bench→starter), Bones Hyland (bench→starter), Buddy Hield (starter→bench), Cam Spencer (bench→starter), Charles Bassey (starter→bench), Collin Sexton (bench→starter), Herbert Jones (starter→bench), Keon Ellis (bench→starter), Kyle Filipowski (bench→starter), Landry Shamet (starter→bench), Marcus Smart (bench→starter), Nate Ament (bench→starter), Ousmane Dieng (bench→starter), Tristan da Silva (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
@@ -19,7 +19,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | GS @ MEM | MEM -5.7 | 224.8 | +1.5 / 224.5 | +7.2 / +0.3 | 7:27 AM |
 | NY @ HOU | HOU -5.8 | 222.7 | -2.5 / 216.5 | +3.3 / +6.2 | 7:27 AM |
 | ATL @ PHX | PHX +1.5 | 226.5 | -1.5 / 222.5 | -3.0 / +4.0 | 7:27 AM |
-| MIN @ UTAH | UTAH +4.6 | 224.8 | +5.5 / 229.5 | +0.9 / -4.7 | 7:27 AM |
+| MIN @ UTAH | UTAH +4.6 | 224.8 | +5.5 / 228.5 | +0.9 / -3.7 | 7:27 AM |
 | NO @ LAL | LAL -9.3 | 229.7 | -7.5 / 225.5 | +1.8 / +4.2 | 7:27 AM |
 
 ## TOR @ CHA
