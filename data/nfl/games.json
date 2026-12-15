@@ -1678987,7 +1678987,1527 @@
    ],
    "source": "ESPN https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122",
    "retrieved_at": "2026-12-14T11:54:37.761719+00:00"
+  },
+  "401873123": {
+   "id": "401873123",
+   "date_utc": "2026-12-15T01:15Z",
+   "name": "Pittsburgh Steelers at Jacksonville Jaguars",
+   "status": "Final",
+   "season_year": 2026,
+   "season_type_id": 2,
+   "season_type_name": null,
+   "scores": {
+    "JAX": 27,
+    "PIT": 9
+   },
+   "home": "JAX",
+   "week": 14,
+   "players": [
+    {
+     "team": "PIT",
+     "player": "Mason Rudolph",
+     "athlete_id": "3116407",
+     "category": "passing",
+     "stats": {
+      "completions/passingAttempts": "19/30",
+      "passingYards": "231",
+      "yardsPerPassAttempt": "7.7",
+      "passingTouchdowns": "0",
+      "interceptions": "1",
+      "sacks-sackYardsLost": "3-17",
+      "adjQBR": "22.8",
+      "QBRating": "73.1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Jaylen Warren",
+     "athlete_id": "4569987",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "13",
+      "rushingYards": "42",
+      "yardsPerRushAttempt": "3.2",
+      "rushingTouchdowns": "0",
+      "longRushing": "8"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Rico Dowdle",
+     "athlete_id": "4038815",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "6",
+      "rushingYards": "8",
+      "yardsPerRushAttempt": "1.3",
+      "rushingTouchdowns": "0",
+      "longRushing": "7"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Mason Rudolph",
+     "athlete_id": "3116407",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "2",
+      "rushingYards": "6",
+      "yardsPerRushAttempt": "3.0",
+      "rushingTouchdowns": "0",
+      "longRushing": "6"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "DK Metcalf",
+     "athlete_id": "4047650",
+     "category": "receiving",
+     "stats": {
+      "receptions": "3",
+      "receivingYards": "91",
+      "yardsPerReception": "30.3",
+      "receivingTouchdowns": "0",
+      "longReception": "54",
+      "receivingTargets": "6"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Pat Freiermuth",
+     "athlete_id": "4361411",
+     "category": "receiving",
+     "stats": {
+      "receptions": "4",
+      "receivingYards": "52",
+      "yardsPerReception": "13.0",
+      "receivingTouchdowns": "0",
+      "longReception": "33",
+      "receivingTargets": "4"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Germie Bernard",
+     "athlete_id": "4685261",
+     "category": "receiving",
+     "stats": {
+      "receptions": "3",
+      "receivingYards": "26",
+      "yardsPerReception": "8.7",
+      "receivingTouchdowns": "0",
+      "longReception": "20",
+      "receivingTargets": "4"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Jaylen Warren",
+     "athlete_id": "4569987",
+     "category": "receiving",
+     "stats": {
+      "receptions": "3",
+      "receivingYards": "22",
+      "yardsPerReception": "7.3",
+      "receivingTouchdowns": "0",
+      "longReception": "17",
+      "receivingTargets": "5"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Roman Wilson",
+     "athlete_id": "4431492",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "20",
+      "yardsPerReception": "20.0",
+      "receivingTouchdowns": "0",
+      "longReception": "20",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Michael Pittman Jr.",
+     "athlete_id": "4035687",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "7",
+      "yardsPerReception": "7.0",
+      "receivingTouchdowns": "0",
+      "longReception": "7",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Rico Dowdle",
+     "athlete_id": "4038815",
+     "category": "receiving",
+     "stats": {
+      "receptions": "3",
+      "receivingYards": "7",
+      "yardsPerReception": "2.3",
+      "receivingTouchdowns": "0",
+      "longReception": "6",
+      "receivingTargets": "3"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Darnell Washington",
+     "athlete_id": "4430802",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "6",
+      "yardsPerReception": "6.0",
+      "receivingTouchdowns": "0",
+      "longReception": "6",
+      "receivingTargets": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Cameron Heyward",
+     "athlete_id": "13977",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "1",
+      "fumblesLost": "0",
+      "fumblesRecovered": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Mason Rudolph",
+     "athlete_id": "3116407",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "1",
+      "fumblesLost": "0",
+      "fumblesRecovered": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Payton Wilson",
+     "athlete_id": "4361652",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "0",
+      "fumblesLost": "0",
+      "fumblesRecovered": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Alex Highsmith",
+     "athlete_id": "4037333",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "0",
+      "fumblesLost": "0",
+      "fumblesRecovered": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Zach Frazier",
+     "athlete_id": "4429775",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "0",
+      "fumblesLost": "0",
+      "fumblesRecovered": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Patrick Queen",
+     "athlete_id": "4242207",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "9",
+      "soloTackles": "4",
+      "sacks": "0",
+      "tacklesForLoss": "2",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Jamel Dean",
+     "athlete_id": "3873935",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "7",
+      "soloTackles": "5",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "2",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Jalen Ramsey",
+     "athlete_id": "3045373",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "7",
+      "soloTackles": "4",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Daylen Everette",
+     "athlete_id": "4685327",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "7",
+      "soloTackles": "4",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Payton Wilson",
+     "athlete_id": "4361652",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "7",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Jaquan Brisker",
+     "athlete_id": "4570044",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "6",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "T.J. Watt",
+     "athlete_id": "3045282",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "4",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Cameron Heyward",
+     "athlete_id": "13977",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "4",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "2",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Esezi Otomewo",
+     "athlete_id": "4240759",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Yahya Black",
+     "athlete_id": "4430947",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Keeanu Benton",
+     "athlete_id": "4426694",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Alex Highsmith",
+     "athlete_id": "4037333",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Robert Spears-Jennings",
+     "athlete_id": "4820584",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Kevin Jobity Jr.",
+     "athlete_id": "5084849",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Nick Herbig",
+     "athlete_id": "4429164",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Doneiko Slaughter",
+     "athlete_id": "4692628",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Riley Nowakowski",
+     "athlete_id": "4693370",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Mason Rudolph",
+     "athlete_id": "3116407",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Cole Holcomb",
+     "athlete_id": "3116689",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Rico Dowdle",
+     "athlete_id": "4038815",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Carson Bruener",
+     "athlete_id": "4429490",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Cameron Heyward",
+     "athlete_id": "13977",
+     "category": "interceptions",
+     "stats": {
+      "interceptions": "1",
+      "interceptionYards": "7",
+      "interceptionTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Max Hurleman",
+     "athlete_id": "4694237",
+     "category": "kickReturns",
+     "stats": {
+      "kickReturns": "6",
+      "kickReturnYards": "145",
+      "yardsPerKickReturn": "24.2",
+      "longKickReturn": "27",
+      "kickReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Chris Boswell",
+     "athlete_id": "17372",
+     "category": "kicking",
+     "stats": {
+      "fieldGoalsMade/fieldGoalAttempts": "3/3",
+      "fieldGoalPct": "100.0",
+      "longFieldGoalMade": "54",
+      "extraPointsMade/extraPointAttempts": "0/0",
+      "totalKickingPoints": "9"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "PIT",
+     "player": "Cameron Johnston",
+     "athlete_id": "3051397",
+     "category": "punting",
+     "stats": {
+      "punts": "2",
+      "puntYards": "88",
+      "grossAvgPuntYards": "44.0",
+      "touchbacks": "0",
+      "puntsInside20": "1",
+      "longPunt": "44"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Trevor Lawrence",
+     "athlete_id": "4360310",
+     "category": "passing",
+     "stats": {
+      "completions/passingAttempts": "17/28",
+      "passingYards": "175",
+      "yardsPerPassAttempt": "6.3",
+      "passingTouchdowns": "1",
+      "interceptions": "1",
+      "sacks-sackYardsLost": "0-0",
+      "adjQBR": "59.3",
+      "QBRating": "75.7"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Bhayshul Tuten",
+     "athlete_id": "4882093",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "20",
+      "rushingYards": "79",
+      "yardsPerRushAttempt": "4.0",
+      "rushingTouchdowns": "1",
+      "longRushing": "17"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "J.K. Dobbins",
+     "athlete_id": "4241985",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "9",
+      "rushingYards": "47",
+      "yardsPerRushAttempt": "5.2",
+      "rushingTouchdowns": "1",
+      "longRushing": "17"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Trevor Lawrence",
+     "athlete_id": "4360310",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "7",
+      "rushingYards": "2",
+      "yardsPerRushAttempt": "0.3",
+      "rushingTouchdowns": "0",
+      "longRushing": "12"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Jakobi Meyers",
+     "athlete_id": "3916433",
+     "category": "receiving",
+     "stats": {
+      "receptions": "9",
+      "receivingYards": "88",
+      "yardsPerReception": "9.8",
+      "receivingTouchdowns": "1",
+      "longReception": "24",
+      "receivingTargets": "12"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Josh Cameron",
+     "athlete_id": "4879194",
+     "category": "receiving",
+     "stats": {
+      "receptions": "5",
+      "receivingYards": "49",
+      "yardsPerReception": "9.8",
+      "receivingTouchdowns": "0",
+      "longReception": "24",
+      "receivingTargets": "6"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Nate Boerkircher",
+     "athlete_id": "4686248",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "17",
+      "yardsPerReception": "17.0",
+      "receivingTouchdowns": "0",
+      "longReception": "17",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "LeQuint Allen Jr.",
+     "athlete_id": "4911851",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "11",
+      "yardsPerReception": "11.0",
+      "receivingTouchdowns": "0",
+      "longReception": "11",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Brian Thomas Jr.",
+     "athlete_id": "4432773",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "10",
+      "yardsPerReception": "10.0",
+      "receivingTouchdowns": "0",
+      "longReception": "10",
+      "receivingTargets": "4"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Brenton Strange",
+     "athlete_id": "4430539",
+     "category": "receiving",
+     "stats": {
+      "receptions": "0",
+      "receivingYards": "0",
+      "yardsPerReception": "0.0",
+      "receivingTouchdowns": "0",
+      "longReception": "0",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Bhayshul Tuten",
+     "athlete_id": "4882093",
+     "category": "receiving",
+     "stats": {
+      "receptions": "0",
+      "receivingYards": "0",
+      "yardsPerReception": "0.0",
+      "receivingTouchdowns": "0",
+      "longReception": "0",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Trevor Lawrence",
+     "athlete_id": "4360310",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "1",
+      "fumblesLost": "1",
+      "fumblesRecovered": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Foyesade Oluokun",
+     "athlete_id": "3050073",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "8",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Travis Hunter",
+     "athlete_id": "4685415",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "5",
+      "soloTackles": "5",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "2",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Travon Walker",
+     "athlete_id": "4426349",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "5",
+      "soloTackles": "4",
+      "sacks": "2",
+      "tacklesForLoss": "2",
+      "passesDefended": "0",
+      "QBHits": "2",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Jourdan Lewis",
+     "athlete_id": "3045207",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "4",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Jessie Bates III",
+     "athlete_id": "3919512",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "4",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Antonio Johnson",
+     "athlete_id": "4429168",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Josh Hines-Allen",
+     "athlete_id": "3915239",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "2",
+      "sacks": "1",
+      "tacklesForLoss": "1",
+      "passesDefended": "1",
+      "QBHits": "2",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Montaric Brown",
+     "athlete_id": "4242149",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "2",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Dennis Gardeck",
+     "athlete_id": "4334300",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Branson Combs",
+     "athlete_id": "4572704",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Davon Godchaux",
+     "athlete_id": "3115383",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Wesley Williams",
+     "athlete_id": "4832922",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Arik Armstead",
+     "athlete_id": "2971275",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Jordan Davis",
+     "athlete_id": "4381558",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Jahlani Tavai",
+     "athlete_id": "3124587",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Ventrell Miller",
+     "athlete_id": "4240610",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Danny Striggow",
+     "athlete_id": "4573319",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Caleb Ransaw",
+     "athlete_id": "4683347",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Rayuan Lane III",
+     "athlete_id": "4880675",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Trevor Lawrence",
+     "athlete_id": "4360310",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Ruke Orhorhoro",
+     "athlete_id": "4430271",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Jaylon Jones",
+     "athlete_id": "4047655",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Brenton Strange",
+     "athlete_id": "4430539",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Emmanuel Pregnon",
+     "athlete_id": "4608929",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Travis Hunter",
+     "athlete_id": "4685415",
+     "category": "interceptions",
+     "stats": {
+      "interceptions": "1",
+      "interceptionYards": "28",
+      "interceptionTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Ameer Abdullah",
+     "athlete_id": "2576336",
+     "category": "kickReturns",
+     "stats": {
+      "kickReturns": "2",
+      "kickReturnYards": "65",
+      "yardsPerKickReturn": "32.5",
+      "longKickReturn": "38",
+      "kickReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Austin Trammell",
+     "athlete_id": "4244856",
+     "category": "kickReturns",
+     "stats": {
+      "kickReturns": "2",
+      "kickReturnYards": "50",
+      "yardsPerKickReturn": "25.0",
+      "longKickReturn": "27",
+      "kickReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Austin Trammell",
+     "athlete_id": "4244856",
+     "category": "puntReturns",
+     "stats": {
+      "puntReturns": "1",
+      "puntReturnYards": "-2",
+      "yardsPerPuntReturn": "-2.0",
+      "longPuntReturn": "-2",
+      "puntReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Cam Little",
+     "athlete_id": "4686361",
+     "category": "kicking",
+     "stats": {
+      "fieldGoalsMade/fieldGoalAttempts": "2/2",
+      "fieldGoalPct": "100.0",
+      "longFieldGoalMade": "28",
+      "extraPointsMade/extraPointAttempts": "3/3",
+      "totalKickingPoints": "9"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "JAX",
+     "player": "Logan Cooke",
+     "athlete_id": "3115480",
+     "category": "punting",
+     "stats": {
+      "punts": "2",
+      "puntYards": "80",
+      "grossAvgPuntYards": "40.0",
+      "touchbacks": "0",
+      "puntsInside20": "2",
+      "longPunt": "42"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    }
+   ],
+   "team_stats": [
+    {
+     "team": "PIT",
+     "stats": {
+      "firstDowns": "9",
+      "firstDownsPassing": "7",
+      "firstDownsRushing": "1",
+      "firstDownsPenalty": "1",
+      "thirdDownEff": "5-14",
+      "fourthDownEff": "0-3",
+      "totalOffensivePlays": "54",
+      "totalYards": "270",
+      "yardsPerPlay": "5.0",
+      "totalDrives": "10",
+      "netPassingYards": "214",
+      "completionAttempts": "19/30",
+      "yardsPerPass": "6.5",
+      "interceptions": "1",
+      "sacksYardsLost": "3-17",
+      "rushingYards": "56",
+      "rushingAttempts": "21",
+      "yardsPerRushAttempt": "2.7",
+      "redZoneAttempts": "0-2",
+      "totalPenaltiesYards": "7-62",
+      "turnovers": "1",
+      "fumblesLost": "0",
+      "defensiveTouchdowns": "0",
+      "possessionTime": "26:03"
+     }
+    },
+    {
+     "team": "JAX",
+     "stats": {
+      "firstDowns": "20",
+      "firstDownsPassing": "11",
+      "firstDownsRushing": "8",
+      "firstDownsPenalty": "1",
+      "thirdDownEff": "8-15",
+      "fourthDownEff": "1-1",
+      "totalOffensivePlays": "64",
+      "totalYards": "303",
+      "yardsPerPlay": "4.7",
+      "totalDrives": "10",
+      "netPassingYards": "175",
+      "completionAttempts": "17/28",
+      "yardsPerPass": "6.3",
+      "interceptions": "1",
+      "sacksYardsLost": "0-0",
+      "rushingYards": "128",
+      "rushingAttempts": "36",
+      "yardsPerRushAttempt": "3.6",
+      "redZoneAttempts": "3-5",
+      "totalPenaltiesYards": "4-20",
+      "turnovers": "2",
+      "fumblesLost": "1",
+      "defensiveTouchdowns": "0",
+      "possessionTime": "33:57"
+     }
+    }
+   ],
+   "source": "ESPN https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873123",
+   "retrieved_at": "2026-12-15T11:38:07.061793+00:00"
   }
  },
- "updated": "2026-12-14T11:54:37.761737+00:00"
+ "updated": "2026-12-15T11:38:07.061817+00:00"
 }
