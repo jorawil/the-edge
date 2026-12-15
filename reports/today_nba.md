@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-15 ET
 
-Generated: 2026-12-15 05:41 PM ET
+Generated: 2026-12-15 06:04 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 11 · Role Flips: Meleek Thomas (bench→starter), Peyton Watson (starter→bench)
 
