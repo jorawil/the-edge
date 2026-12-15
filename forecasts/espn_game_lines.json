@@ -427,7 +427,7 @@
     },
     {
       "away_team": "NO",
-      "captured_at_utc": "2026-12-15T00:39:15.186382+00:00",
+      "captured_at_utc": "2026-12-15T02:23:44.721043+00:00",
       "event_id": "401910114",
       "home_team": "LAL",
       "market_home_spread": -7.5,
@@ -435,10 +435,10 @@
       "provider": "DraftKings",
       "scheduled_start_utc": "2026-12-15T03:00:00+00:00",
       "sport": "nba",
-      "spread_captured_at_utc": "2026-12-15T00:39:15.186382+00:00",
+      "spread_captured_at_utc": "2026-12-15T02:23:44.721043+00:00",
       "spread_provider": "DraftKings",
       "spread_source": "scoreboard",
-      "total_captured_at_utc": "2026-12-15T00:39:15.186382+00:00",
+      "total_captured_at_utc": "2026-12-15T02:23:44.721043+00:00",
       "total_provider": "DraftKings",
       "total_source": "scoreboard"
     },

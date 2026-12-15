@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-14 ET
 
-Generated: 2026-12-14 07:39 PM ET
+Generated: 2026-12-14 09:23 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 65 · Role Flips: Ace Bailey (starter→bench), Baylor Scheierman (bench→starter), Bones Hyland (bench→starter), Buddy Hield (starter→bench), Cam Spencer (bench→starter), Charles Bassey (starter→bench), Collin Sexton (bench→starter), Herbert Jones (starter→bench), Keon Ellis (bench→starter), Kyle Filipowski (bench→starter), Landry Shamet (starter→bench), Marcus Smart (bench→starter), Nate Ament (bench→starter), Ousmane Dieng (bench→starter), Tristan da Silva (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
