@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-15 ET
 
-Generated: 2026-12-15 07:22 PM ET
+Generated: 2026-12-15 07:32 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
-OUT exclusions: 11 · Role Flips: Meleek Thomas (bench→starter), Peyton Watson (starter→bench)
+OUT exclusions: 12 · Role Flips: Jordan McLaughlin (bench→starter), Meleek Thomas (bench→starter), Peyton Watson (starter→bench)
 
 ## Fair game lines
 
@@ -22,8 +22,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Stephon Castle | SA | STARTER | 35.6 | 20.4/20.3 | 6.1/6.1 | 7.4/7.2 | 33.9/33.7 | 27.8/27.5 |
 | James Harden | CLE | STARTER | 32.8 | 18.8/18.8 | 4.5/4.5 | 6.1/6.1 | 29.3/29.4 | 24.9/24.9 |
 | Evan Mobley | CLE | STARTER, DAY_TO_DAY | 30.2 | 16.6/15.7 | 8.1/7.2 | 3.3/3.3 | 28.1/26.2 | 20.0/18.9 |
-| Dylan Harper | SA | STARTER, DAY_TO_DAY | 26.6 | 16.4/16.5 | 4.2/4.2 | 3.9/3.8 | 24.5/24.5 | 20.3/20.3 |
 | Jarrett Allen | CLE | STARTER | 28.8 | 12.6/12.6 | 8.5/8.4 | 2/2 | 23.2/23 | 14.6/14.6 |
+| Devin Vassell | SA | STARTER | 33.8 | 12.7/12.8 | 4.2/4.2 | 3.1/3.1 | 19.9/20.2 | 15.8/16.0 |
 
 ## DEN @ POR
 
@@ -39,6 +39,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 ## v2 vs v3 gaps
 
+Jordan McLaughlin PTS: v2 2.7 vs v3 5.6 (Δ +2.8)
 Ja Morant PTS: v2 21.1 vs v3 18.7 (Δ -2.4)
 Ja Morant AST: v2 7.4 vs v3 5 (Δ -2.4)
 
