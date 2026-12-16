@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-16 ET
 
-Generated: 2026-12-16 06:13 PM ET
+Generated: 2026-12-16 06:49 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
-OUT exclusions: 73 · Role Flips: Ace Bailey (starter→bench), Alex Caruso (bench→starter), Allen Graves (starter→bench), Brandon Williams (bench→starter), Buddy Hield (starter→bench), Cam Spencer (bench→starter), Charles Bassey (starter→bench), Herbert Jones (starter→bench), Meleek Thomas (bench→starter), Ousmane Dieng (bench→starter), Payton Pritchard (bench→starter), Peyton Watson (starter→bench), Precious Achiuwa (bench→starter), Santi Aldama (bench→starter), Svi Mykhailiuk (bench→starter), Tristan da Silva (bench→starter), Zaccharie Risacher (starter→bench), Zach LaVine (starter→bench)
+OUT exclusions: 77 · Role Flips: Ace Bailey (starter→bench), Alex Caruso (bench→starter), Allen Graves (starter→bench), Brandon Williams (bench→starter), Buddy Hield (starter→bench), Cam Spencer (bench→starter), Charles Bassey (starter→bench), Herbert Jones (starter→bench), John Collins (starter→bench), Meleek Thomas (bench→starter), Ousmane Dieng (bench→starter), Payton Pritchard (bench→starter), Peyton Watson (starter→bench), Precious Achiuwa (bench→starter), Sam Hauser (bench→starter), Santi Aldama (bench→starter), Svi Mykhailiuk (bench→starter), Tristan da Silva (bench→starter), Zaccharie Risacher (starter→bench), Zach LaVine (starter→bench)
 
 ## Fair game lines
 
@@ -10,17 +10,17 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| WSH @ BOS | BOS -10.3 | 220.8 | -11.5 / 218.5 | -1.2 / +2.3 | 6:23 AM |
+| WSH @ BOS | BOS -10.3 | 220.8 | -10.5 / 217.5 | -0.2 / +3.3 | 6:23 AM |
 | LAC @ CHA | CHA -1.4 | 220.3 | -4.5 / 210.5 | -3.1 / +9.8 | 6:23 AM |
 | PHX @ DET | DET -5.2 | 223.1 | -5.5 / 213.5 | -0.3 / +9.6 | 6:23 AM |
-| GS @ IND | IND -3 | 226.7 | -6.5 / 226.5 | -3.5 / +0.2 | 6:23 AM |
-| CLE @ ORL | ORL -7.2 | 224.5 | -2.5 / 221.5 | +4.7 / +3.0 | 6:23 AM |
-| DAL @ BKN | BKN +1.8 | 226 | +4.5 / 224.5 | +2.7 / +1.5 | 6:23 AM |
-| SA @ TOR | TOR +0.2 | 223 | -4.5 / 217.5 | -4.7 / +5.5 | 6:23 AM |
+| GS @ IND | IND -3 | 226.7 | -7.5 / 225.5 | -4.5 / +1.2 | 6:23 AM |
+| CLE @ ORL | ORL -7.2 | 224.5 | -2.5 / 220.5 | +4.7 / +4.0 | 6:23 AM |
+| DAL @ BKN | BKN +1.8 | 226 | +4.5 / 223.5 | +2.7 / +2.5 | 6:23 AM |
+| SA @ TOR | TOR +0.2 | 223 | +1.5 / 218.5 | +1.3 / +4.5 | 6:23 AM |
 | UTAH @ CHI | CHI -1.9 | 229.3 | +1.5 / 236.5 | +3.4 / -7.2 | 6:23 AM |
 | MIA @ MEM | MEM -3.7 | 229.3 | +1.5 / 228.5 | +5.2 / +0.8 | 6:23 AM |
-| NY @ NO | NO +1.6 | 225.2 | +6.5 / 225.5 | +4.9 / -0.3 | 6:23 AM |
-| SAC @ OKC | OKC -9 | 224.8 | -14.5 / 224.5 | -5.5 / +0.3 | 6:23 AM |
+| NY @ NO | NO +1.6 | 225.2 | +6.5 / 224.5 | +4.9 / +0.7 | 6:23 AM |
+| SAC @ OKC | OKC -9 | 224.8 | -15.5 / 224.5 | -6.5 / +0.3 | 6:23 AM |
 | MIL @ HOU | HOU -11 | 228.4 | -15.5 / 230.5 | -4.5 / -2.1 | 6:23 AM |
 | LAL @ MIN | MIN -3.9 | 226 | -3.5 / 223.5 | +0.4 / +2.5 | 6:23 AM |
 
@@ -30,11 +30,11 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Jayson Tatum | BOS | STARTER | 38.2 | 28.1/27.8 | 8.6/8.7 | 7.3/7.1 | 44/43.6 | 35.4/34.9 |
 | Anthony Davis | WSH | STARTER | 35 | 25.1/24.7 | 11.1/11.2 | 2.5/2.7 | 38.8/38.6 | 27.6/27.4 |
-| Paul George | BOS | STARTER | 32.6 | 18.8/18.5 | 5.5/5.4 | 4.5/4.4 | 28.8/28.4 | 23.3/22.9 |
 | AJ Dybantsa | WSH | STARTER | 34.8 | 16.8/16.9 | 7.8/7.8 | 3.1/3.1 | 27.6/27.8 | 19.9/20.0 |
 | Trae Young | WSH | STARTER | 32.6 | 16.2/16.4 | 2.4/2.4 | 8.2/8 | 26.7/26.9 | 24.4/24.4 |
 | Kyshawn George | WSH | STARTER | 33.6 | 17.5/17.3 | 5.1/5.2 | 4.3/4.3 | 26.9/26.8 | 21.9/21.6 |
 | Payton Pritchard | BOS | STARTER, ROLE FLIP | 29.6 | 13/13.4 | 3.1/3.1 | 4.4/4.4 | 20.5/20.8 | 17.4/17.7 |
+| Neemias Queta | BOS | STARTER | 23.8 | 10.7/10.8 | 7.4/7.3 | 2.2/2.2 | 20.4/20.4 | 12.8/13.0 |
 
 ## LAC @ CHA
 
@@ -53,8 +53,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Player | Team | Tag | Min | PTS (v2/v3) | REB (v2/v3) | AST (v2/v3) | PRA (v2/v3) | PA (v2/v3) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Devin Booker | PHX | STARTER | 35.6 | 25.6/25.3 | 2.5/2.5 | 5.1/5 | 33.1/32.8 | 30.7/30.3 |
+| Jalen Duren | DET | STARTER | 24 | 18.6/17.1 | 8/7.8 | 2.2/2.5 | 28.9/27.4 | 20.8/19.6 |
 | Ausar Thompson | DET | STARTER | 31.8 | 12.1/12.2 | 8.7/8.6 | 6/5.9 | 26.9/26.8 | 18.1/18.1 |
-| Isaiah Joe | DET | STARTER, DAY_TO_DAY | 33.2 | 20.2/18.3 | 3.3/3.4 | 3.4/3.9 | 26.8/25.6 | 23.6/22.2 |
 | Dillon Brooks | PHX | STARTER | 32.2 | 18.8/19.2 | 3.7/3.7 | 2.3/2.4 | 24.9/25.3 | 21.2/21.6 |
 | Daniss Jenkins | DET | STARTER | 33.6 | 16/16.2 | 3.4/3.3 | 4.6/4.5 | 23.9/24 | 20.6/20.7 |
 | Miles Bridges | PHX | STARTER | 28.4 | 14/14.2 | 6.8/6.8 | 3.1/3.1 | 24/24 | 17.2/17.2 |
