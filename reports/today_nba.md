@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-16 ET
 
-Generated: 2026-12-16 12:17 PM ET
+Generated: 2026-12-16 12:59 PM ET
 Player projections: morning opportunity-rate-v3 (v2 shown alongside)
 OUT exclusions: 0 · Role Flips: None
 
@@ -11,14 +11,14 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
 | WSH @ BOS | BOS -10.3 | 220.8 | -11.5 / 216.5 | -1.2 / +4.3 | 6:23 AM |
-| LAC @ CHA | CHA -1.4 | 220.3 | -3.5 / 212.5 | -2.1 / +7.8 | 6:23 AM |
+| LAC @ CHA | CHA -1.4 | 220.3 | -3.5 / 210.5 | -2.1 / +9.8 | 6:23 AM |
 | PHX @ DET | DET -5.2 | 223.1 | -5.5 / 214.5 | -0.3 / +8.6 | 6:23 AM |
-| GS @ IND | IND -3 | 226.7 | -3.5 / 229.5 | -0.5 / -2.8 | 6:23 AM |
-| CLE @ ORL | ORL -7.2 | 224.5 | -4.5 / 217.5 | +2.7 / +7.0 | 6:23 AM |
-| DAL @ BKN | BKN +1.8 | 226 | +3.5 / 224.5 | +1.7 / +1.5 | 6:23 AM |
-| SA @ TOR | TOR +0.2 | 223 | -1.5 / 217.5 | -1.7 / +5.5 | 6:23 AM |
-| UTAH @ CHI | CHI -1.9 | 229.3 | -1.5 / 235.5 | +0.4 / -6.2 | 6:23 AM |
-| MIA @ MEM | MEM -3.7 | 229.3 | +1.5 / 226.5 | +5.2 / +2.8 | 6:23 AM |
+| GS @ IND | IND -3 | 226.7 | -4.5 / 228.5 | -1.5 / -1.8 | 6:23 AM |
+| CLE @ ORL | ORL -7.2 | 224.5 | -4.5 / 219.5 | +2.7 / +5.0 | 6:23 AM |
+| DAL @ BKN | BKN +1.8 | 226 | +4.5 / 225.5 | +2.7 / +0.5 | 6:23 AM |
+| SA @ TOR | TOR +0.2 | 223 | -1.5 / 218.5 | -1.7 / +4.5 | 6:23 AM |
+| UTAH @ CHI | CHI -1.9 | 229.3 | +1.5 / 236.5 | +3.4 / -7.2 | 6:23 AM |
+| MIA @ MEM | MEM -3.7 | 229.3 | +1.5 / 227.5 | +5.2 / +1.8 | 6:23 AM |
 | NY @ NO | NO +1.6 | 225.2 | +6.5 / 224.5 | +4.9 / +0.7 | 6:23 AM |
 | SAC @ OKC | OKC -9 | 224.8 | -14.5 / 224.5 | -5.5 / +0.3 | 6:23 AM |
 | MIL @ HOU | HOU -11 | 228.4 | -14.5 / 228.5 | -3.5 / -0.1 | 6:23 AM |
