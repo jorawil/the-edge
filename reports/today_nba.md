@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-16 ET
 
-Generated: 2026-12-16 08:59 AM ET
+Generated: 2026-12-16 09:13 AM ET
 Player projections: morning opportunity-rate-v3 (v2 shown alongside)
 OUT exclusions: 0 · Role Flips: None
 
@@ -20,9 +20,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | UTAH @ CHI | CHI -1.9 | 229.3 | -1.5 / 235.5 | +0.4 / -6.2 | 6:23 AM |
 | MIA @ MEM | MEM -3.7 | 229.3 | +1.5 / 227.5 | +5.2 / +1.8 | 6:23 AM |
 | NY @ NO | NO +1.6 | 225.2 | +6.5 / 222.5 | +4.9 / +2.7 | 6:23 AM |
-| SAC @ OKC | OKC -9 | 224.8 | -13.5 / 226.5 | -4.5 / -1.7 | 6:23 AM |
+| SAC @ OKC | OKC -9 | 224.8 | -13.5 / 224.5 | -4.5 / +0.3 | 6:23 AM |
 | MIL @ HOU | HOU -11 | 228.4 | -14.5 / 228.5 | -3.5 / -0.1 | 6:23 AM |
-| LAL @ MIN | MIN -3.9 | 226 | -3.5 / 225.5 | +0.4 / +0.5 | 6:23 AM |
+| LAL @ MIN | MIN -3.9 | 226 | -3.5 / 224.5 | +0.4 / +1.5 | 6:23 AM |
 
 ## WSH @ BOS
 
