@@ -20,12 +20,14 @@ if __package__:
     from .collect_espn_game_lines import load_market_lines
     from .game_line_grading import game_line_deltas, matched_market_line
     from .nba_context import context_from_rows, read_schedule_history, team_key
-    from .nfl_stadium_weather import weather_for_games
+    from .nfl_stadium_weather import weather_observations_for_games
+    from .nfl_weather_archive import capture_weather, load_weather, weather_adjusted_game
 else:
     from collect_espn_game_lines import load_market_lines
     from game_line_grading import game_line_deltas, matched_market_line
     from nba_context import context_from_rows, read_schedule_history, team_key
-    from nfl_stadium_weather import weather_for_games
+    from nfl_stadium_weather import weather_observations_for_games
+    from nfl_weather_archive import capture_weather, load_weather, weather_adjusted_game
 
 EASTERN = ZoneInfo("America/New_York")
 NBA_MARKETS = ("PTS", "REB", "AST", "PRA")
@@ -109,13 +111,23 @@ def _forecast_rows(root, archive_name, sport, versions, start_day, end_day):
                    ("projection_at", "archived_at"))
 
 
-def _game_rows(root, sport, start_day, end_day):
+def _game_rows(root, sport, start_day, end_day, *, pregame_as_of=None):
     rows = _rows(root / "forecasts" / "game_outcomes.sqlite.gz", "game_forecasts")
     selected = [
         row for row in rows
         if row.get("sport") == sport and row.get("model_version") == GAME_MODEL
         and (day := _event_day(row)) is not None and start_day <= day < end_day
     ]
+    if pregame_as_of is not None:
+        selected = [
+            row for row in selected
+            if (forecast_at := _parsed(row.get("forecast_timestamp"))) is not None
+            and (start := _parsed(row.get("scheduled_start_utc"))) is not None
+            and forecast_at < start and forecast_at <= pregame_as_of
+            and ("input_cutoff_timestamp" not in row
+                 or (cutoff := _parsed(row["input_cutoff_timestamp"])) is not None
+                 and cutoff <= forecast_at)
+        ]
     return _latest(selected, ("sport", "event_id"), ("forecast_timestamp",))
 
 
@@ -598,6 +610,29 @@ def _backup_qb(game, players, depth, exclusions, excluded_positions, *, same_day
     return False
 
 
+def _nfl_script_team(game, market_lines, as_of):
+    """Return the underdog team that crosses the report's script threshold."""
+    market = matched_market_line(
+        game, market_lines.get(("nfl", str(game.get("event_id")))), as_of=as_of,
+    ) or {}
+    spread = _number(market.get("market_home_spread"))
+    if spread is None:
+        spread = _number(game.get("fair_home_spread"))
+    away_cutoff = 7.5 if game.get("neutral_site") else 6.5
+    if spread is not None and spread <= -away_cutoff:
+        return game.get("away_team")
+    if spread is not None and spread >= 7.5:
+        return game.get("home_team")
+    return None
+
+
+def _nfl_rb_tags(eligible):
+    """Rank available backs by verified depth order, not projected yardage."""
+    ranks = [(rank, pid) for pid, (role, rank, _) in eligible.items()
+             if role == "RB" and isinstance(rank, int) and rank >= 0]
+    return {pid: f"RB{number}" for number, (_, pid) in enumerate(sorted(ranks), 1)}
+
+
 def _rush_plus_rec(player, tag):
     if tag == "QB":
         return "—"
@@ -606,9 +641,13 @@ def _rush_plus_rec(player, tag):
     return f"{sum(values):.1f}" if values else "—"
 
 
-def _nfl_report(root, day, generated_at):
+def _nfl_report(root, day, generated_at, *, weather_clock=None):
     end_day = day + timedelta(days=7)
-    games = _game_rows(root, "nfl", day, end_day)
+    games = _game_rows(root, "nfl", day, end_day, pregame_as_of=generated_at)
+    for game in games:
+        payload = _payload(game)
+        if payload.get("neutral_site") is True:
+            game["neutral_site"] = True
     forecasts = _forecast_rows(root, "forecast_archive.sqlite.gz", "nfl", {MODEL_V2}, day, end_day)
     by_event = defaultdict(dict)
     for row in forecasts:
@@ -621,14 +660,20 @@ def _nfl_report(root, day, generated_at):
     }) if day == generated_at.astimezone(EASTERN).date() and games else []
     with ThreadPoolExecutor(max_workers=8) as pool:
         depth = dict(zip(team_codes, pool.map(_nfl_depth_chart, team_codes)))
-    weather = weather_for_games(games) if games else {}
+    weather = load_weather(root)
+    if weather_clock is not None and day == generated_at.astimezone(EASTERN).date():
+        try:
+            weather = capture_weather(root, games, observe=weather_observations_for_games, clock=weather_clock)
+            generated_at = weather_clock()
+        except OSError as exc:
+            print(f"::warning::Could not archive NFL weather; using saved captures: {exc}")
     lines = [
         f"# NFL cheat sheet — {day:%Y-%m-%d} ET",
         "",
         f"Generated: {generated_at.astimezone(EASTERN):%Y-%m-%d %I:%M %p ET}",
         "Projection source: active opportunity-rate-v2 snapshots",
         f"OUT exclusions: {sum(map(len, exclusions.values()))} (game feed)",
-        "Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo (game window).",
+        "Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.",
         *([] if has_inactives else ["Same-day NFL exclusion snapshot not available."]),
         "",
         "## Fair game lines (today + next 6 days)",
@@ -646,10 +691,11 @@ def _nfl_report(root, day, generated_at):
                 same_day=_event_day(game) == day,
             ):
                 label += " ⚠️ BACKUP QB"
+            adjusted, weather_tag = weather_adjusted_game(game, weather, generated_at)
             fair_rows.append((
                 label, f"{game.get('home_team')} {_fmt_spread(game.get('fair_home_spread'))}",
-                _fmt(game.get("projected_total")), *_market_cells(game, market_lines, "nfl", generated_at),
-                _fmt_timestamp(game.get("forecast_timestamp")), weather.get(event, "N/A"),
+                _fmt(adjusted.get("projected_total")), *_market_cells(adjusted, market_lines, "nfl", generated_at),
+                _fmt_timestamp(game.get("forecast_timestamp")), weather_tag,
             ))
         _table(lines, ["Game", "Fair spread", "Total", "Mkt", "Δ", "Forecast ET", "Weather"], fair_rows)
     else:
@@ -664,6 +710,7 @@ def _nfl_report(root, day, generated_at):
             continue
         teams = sorted({team for team in (game.get("home_team"), game.get("away_team")) if team})
         chosen = []
+        script_team = _nfl_script_team(game, market_lines, generated_at)
         for team in teams:
             chart = depth.get(team, {})
             ruled_out = exclusions.get((str(event), team), set())
@@ -678,19 +725,22 @@ def _nfl_report(root, day, generated_at):
             )
             qb = players.get((team, qb_id))
             if qb and qb.get("PASS_YDS") is not None:
-                chosen.append(("QB", qb, eligible[qb_id][2]))
+                chosen.append(("QB", qb, eligible[qb_id][2], False))
             rbs, catchers = [], []
+            rb_tags = _nfl_rb_tags(eligible)
             for player_id, (role, _, status) in eligible.items():
                 player = players.get((team, player_id))
                 if not player:
                     continue
                 if role == "RB" and player.get("RUSH_YDS") is not None:
-                    rbs.append(("RB", player, status))
+                    tag = rb_tags.get(player_id, "RB")
+                    if tag in {"RB1", "RB2", "RB"}:
+                        rbs.append((tag, player, status, script_team == team))
                 if role in {"WR", "TE", "RB", "FB"} and any(
                     player.get(market) is not None for market in ("REC_YDS", "REC")
                 ):
-                    catchers.append(("REC", player, status))
-            chosen.extend(sorted(rbs, key=lambda row: row[1]["RUSH_YDS"], reverse=True)[:2])
+                    catchers.append(("REC", player, status, role == "RB" and script_team == team))
+            chosen.extend(sorted(rbs, key=lambda row: (row[0] == "RB", row[0], -row[1]["RUSH_YDS"]))[:2])
             chosen.extend(sorted(
                 catchers, key=lambda row: (row[1].get("REC") or 0, row[1].get("REC_YDS") or 0),
                 reverse=True,
@@ -701,10 +751,10 @@ def _nfl_report(root, day, generated_at):
             lines.extend(["No verified depth chart for " + ", ".join(missing) + ".", ""])
         if chosen:
             _table(lines, ["Player", "Team", "Tag", "PASS_YDS", "RUSH_YDS", "REC", "REC_YDS", "RUSH+REC"], [
-                (p["name"], p["team"], f"{tag} ({status})" if status else tag,
+                (p["name"], p["team"], (f"{tag} ({status})" if status else tag) + (" ⚠️ SCRIPT" if script else ""),
                  _fmt(p.get("PASS_YDS")), _fmt(p.get("RUSH_YDS")), _fmt(p.get("REC")),
                  _fmt(p.get("REC_YDS")), _rush_plus_rec(p, tag))
-                for tag, p, status in chosen
+                for tag, p, status, script in chosen
             ])
         elif players:
             lines.append("No eligible v2 player projections with verified positions.")
@@ -713,8 +763,10 @@ def _nfl_report(root, day, generated_at):
     return "\n".join(lines).rstrip() + "\n"
 
 
-def export_reports(root: Path, *, now=None, report_day=None, league=None, v4_refresh_failed=False):
+def export_reports(root: Path, *, now=None, report_day=None, league=None, v4_refresh_failed=False,
+                   archive_nfl_weather=False):
     root = Path(root)
+    weather_clock = (lambda: now) if now is not None else (lambda: datetime.now(timezone.utc))
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
         raise ValueError("now must be timezone-aware")
@@ -726,6 +778,8 @@ def export_reports(root: Path, *, now=None, report_day=None, league=None, v4_ref
         if league is None or league == name:
             path = reports / f"today_{name}.md"
             options = {"v4_refresh_failed": True} if name == "nba" and v4_refresh_failed else {}
+            if name == "nfl" and archive_nfl_weather:
+                options["weather_clock"] = weather_clock
             path.write_text(render(root, day, now, **options), encoding="utf-8")
             paths[name] = path
     return paths
@@ -741,9 +795,11 @@ def main(argv=None):
                         help="Only write this league's report (default: both)")
     parser.add_argument("--v4-refresh-failed", action="store_true",
                         help="Label saved v4 comparisons after a failed NBA shadow refresh")
+    parser.add_argument("--archive-nfl-weather", action="store_true",
+                        help="Capture pre-kickoff NFL weather for publication with the report")
     args = parser.parse_args(argv)
     result = export_reports(args.root, report_day=args.date, league=args.league,
-                            v4_refresh_failed=args.v4_refresh_failed)
+                            v4_refresh_failed=args.v4_refresh_failed, archive_nfl_weather=args.archive_nfl_weather)
     paths = " and ".join(str(path) for key, path in result.items() if key != "date_et")
     print(f"Wrote {paths} for {result['date_et']} ET")
     return 0

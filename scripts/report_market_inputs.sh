@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Source in the model checkout / report publisher. A failed feed must not block reports.
 MARKET_ARCHIVE=forecasts/espn_game_lines.json
+NFL_WEATHER_ARCHIVE=forecasts/nfl_pregame_weather.json
 
 capture_report_markets() {
   local scratch="$1" day="$2" league="${3:-}"

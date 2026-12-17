@@ -56,7 +56,9 @@ jobs:
         run: |
           set -euo pipefail
           history=historical-data
-          archive=forecasts/espn_game_lines.json
+          # shellcheck disable=SC1091
+          source scripts/report_market_inputs.sh
+          archive="$MARKET_ARCHIVE"
           slate_date="$(TZ=America/New_York date +%F)"
           captured="$(mktemp -d)"
           trap 'rm -rf "$captured"' EXIT
@@ -100,8 +102,15 @@ jobs:
               # even if a report is temporarily unavailable.
               if [ "$(TZ=America/New_York date +%F)" = "$slate_date" ]; then
                 for league in "${leagues[@]}"; do
-                  if python -m scripts.export_daily_reports --root "$history" --date "$slate_date" --league "$league"; then
+                  report_args=(--root "$history" --date "$slate_date" --league "$league")
+                  if [ "$league" = nfl ]; then
+                    report_args+=(--archive-nfl-weather)
+                  fi
+                  if python -m scripts.export_daily_reports "${report_args[@]}"; then
                     paths+=("reports/today_${league}.md")
+                    if [ "$league" = nfl ] && [ -s "$history/$NFL_WEATHER_ARCHIVE" ]; then
+                      paths+=("$NFL_WEATHER_ARCHIVE")
+                    fi
                   else
                     echo "::warning::Could not refresh the $league mobile report; saving odds independently."
                   fi

@@ -5,6 +5,7 @@ import json
 import math
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from http.client import HTTPException
 from urllib.parse import urlencode
@@ -143,19 +144,77 @@ def _site_forecasts(location, hours):
     }
 
 
-def weather_for_games(games):
-    """Return an event-ID -> tag map, assuming the home venue unless marked neutral.
+@dataclass(frozen=True)
+class WeatherConfig:
+    medium_wind_mph: float = 15
+    strong_wind_mph: float = 20
+    medium_wind_penalty: float = 1.5
+    strong_wind_penalty: float = 3.0
+    precipitation_penalty: float = 1.5
+    max_penalty: float = 4.5
+    precipitation_probability: float = 50
 
-    The game-outcome archive does not record alternative venues. When callers
-    have explicit neutral-site metadata, skip the home lookup rather than
-    showing the wrong city's forecast.
+
+DEFAULT_WEATHER_CONFIG = WeatherConfig()
+
+
+def weather_adjustment(max_wind_mph, has_precipitation, *, config=DEFAULT_WEATHER_CONFIG):
+    """Return a nonpositive total-only adjustment from validated conditions."""
+    penalty = 0.0
+    if max_wind_mph >= config.strong_wind_mph:
+        penalty += config.strong_wind_penalty
+    elif max_wind_mph >= config.medium_wind_mph:
+        penalty += config.medium_wind_penalty
+    if has_precipitation:
+        penalty += config.precipitation_penalty
+    return -min(penalty, config.max_penalty) if penalty else 0.0
+
+
+def _window_observation(samples, config, *, require_complete):
+    complete = all(
+        sample is not None and None not in sample and sample[2] <= 100
+        for sample in samples
+    )
+    if not complete:
+        return ("N/A" if require_complete else _window_tag(samples)), 0.0
+    peak = max(max(wind, gust) for wind, gust, _, _ in samples)
+    wet = any(
+        chance >= config.precipitation_probability or amount > 0
+        for _, _, chance, amount in samples
+    )
+    tag = _window_tag(samples)
+    if require_complete:
+        warnings = [f"WIND {peak:.0f}mph"] if peak >= config.medium_wind_mph else []
+        if wet:
+            warnings.append("RAIN")
+        tag = "⚠️ " + " / ".join(warnings) if warnings else "Clear"
+    return tag, weather_adjustment(peak, wet, config=config)
+
+
+def weather_observations_for_games(games, *, config=DEFAULT_WEATHER_CONFIG):
+    """Return event-ID -> (weather label, total adjustment) from one forecast fetch.
+
+    N/A means no complete observation; a valid Clear/Dome can have a zero
+    adjustment. Without a confirmed open roof, treat retractable venues as Dome.
     """
+    return _weather_for_games(games, config, require_complete=True)
+
+
+def weather_for_games(games):
+    """Return the existing display-only weather tags, including partial alerts."""
+    return {
+        event_id: label for event_id, (label, _) in
+        _weather_for_games(games, DEFAULT_WEATHER_CONFIG, require_complete=False).items()
+    }
+
+
+def _weather_for_games(games, config, *, require_complete):
     result, outdoor = {}, defaultdict(list)
     for game in games:
         event_id = game.get("event_id")
         if event_id is None:
             continue
-        result[event_id] = "N/A"
+        result[event_id] = ("N/A", 0.0)
         if game.get("neutral_site") or game.get("neutralSite"):
             continue
         team = str(game.get("home_team") or "").strip().upper()
@@ -163,8 +222,9 @@ def weather_for_games(games):
         if not stadium:
             continue
         latitude, longitude, roof = stadium
-        if roof != "open":
-            result[event_id] = "Dome"
+        roof_status = str(game.get("roof_status") or "").strip().lower()
+        if roof == "dome" or (roof == "retractable" and roof_status != "open"):
+            result[event_id] = ("Dome", 0.0)
             continue
         hours = _game_hours(game.get("scheduled_start_utc"))
         if hours:
@@ -177,7 +237,10 @@ def weather_for_games(games):
                 location, [hour for _, hours in games_at_location for hour in hours],
             )
             return {
-                event_id: _window_tag(observations.get(_hour_key(hour)) for hour in hours)
+                event_id: _window_observation(
+                    tuple(observations.get(_hour_key(hour)) for hour in hours),
+                    config, require_complete=require_complete,
+                )
                 for event_id, hours in games_at_location
             }
 

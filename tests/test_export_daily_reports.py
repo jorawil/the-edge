@@ -73,7 +73,8 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(
         return io.BytesIO(json.dumps({"depthchart": [{"positions": positions}]}).encode())
 
     monkeypatch.setattr(exporter, "urlopen", fetch)
-    monkeypatch.setattr(exporter, "weather_for_games", lambda games: {"nfl1": "⚠️ WIND 28mph / RAIN"})
+    monkeypatch.setattr(exporter, "weather_observations_for_games",
+                        lambda games: {"nfl1": ("⚠️ WIND 28mph / RAIN", -4.5)})
     forecast_schema = """
     CREATE TABLE forecast_snapshots (
         sport TEXT, event_id TEXT, event_start TEXT, player_id TEXT, player_name TEXT,
@@ -180,7 +181,8 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(
                           "market_home_spread": None, "market_total": 42.0, "provider": "DraftKings"},
     }
     monkeypatch.setattr(exporter, "load_market_lines", lambda root: market_lines)
-    result = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
+    result = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc),
+                            archive_nfl_weather=True)
     nba = result["nba"].read_text()
     nfl = result["nfl"].read_text()
     assert "opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)" in nba
@@ -195,20 +197,20 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(
     assert "| HOM -4 | 220 | -1.5 / 222.5 | +2.5 / -2.5 |" in nba
     assert "NFL cheat sheet — 2026-12-05 ET" in nfl
     assert "| Fair spread | Total | Mkt | Δ |" in nfl
-    assert "| HOM +3.0 | 44.5 | N/A / 42.0 | N/A / +2.5 |" in nfl
+    assert "| HOM +3.0 | 40 | N/A / 42.0 | N/A / -2.0 |" in nfl
     assert "| BUF @ IND | IND +0.4 | 40 | N/A | N/A |" in nfl
     assert "## BUF @ IND" not in nfl
     assert "No v2 player projections available." not in nfl
     assert nfl.count("| QB One |") == 1
     assert "| QB One | HOM | QB | 245 | 110 |" in nfl
-    assert "| Home RB One | HOM | RB |" in nfl
+    assert "| Home RB One | HOM | RB1 |" in nfl
     assert "RUSH+REC" in nfl
-    assert "| Home RB Two | HOM | RB | — | 25 | — | 14.3 | 39.4 |" in nfl
+    assert "| Home RB Two | HOM | RB2 | — | 25 | — | 14.3 | 39.4 |" in nfl
     assert "| Home RB Two | HOM | REC | — | 25 | — | 14.3 | 39.4 |" in nfl
-    assert "| RB One | AWY | RB | — | 72 | — | — | 72.0 |" in nfl
+    assert "| RB One | AWY | RB1 | — | 72 | — | — | 72.0 |" in nfl
     assert "| QB One | HOM | QB | 245 | 110 | — | — | — |" in nfl
-    assert "| Weather |" in nfl and "⚠️ WIND 28mph / RAIN" in nfl
-    assert "| RB One | AWY | RB |" in nfl
+    assert "| Weather |" in nfl and "⚠️ WIND 28mph / RAIN (-4.5)" in nfl
+    assert "| RB One | AWY | RB1 |" in nfl
     assert "| WR One | HOM | REC (questionable) |" in nfl
     assert all(name not in nfl for name in ("IR QB", "Backup QB", "Out RB", "Unknown Player"))
     assert "not confirmed starters" in nfl
@@ -223,9 +225,15 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(
     assert "nba" not in result and (tmp_path / "reports" / "today_nba.md").read_text() == nba
     scrubbed = result["nfl"].read_text()
     assert "OUT exclusions: 3" in scrubbed
-    assert "AWY @ HOM ⚠️ BACKUP QB | HOM +3.0 | 44.5" in scrubbed
+    assert "AWY @ HOM ⚠️ BACKUP QB | HOM +3.0 | 40" in scrubbed
     assert "| Backup QB | HOM | QB |" in scrubbed
     assert "| QB One |" not in scrubbed and "| Home RB Two |" not in scrubbed
+
+    market_lines[("nfl", "nfl1")]["market_home_spread"] = -6.5
+    road_dog = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc), league="nfl")
+    assert "| RB One | AWY | RB1 ⚠️ SCRIPT |" in road_dog["nfl"].read_text()
+    assert "| Home RB One | HOM | RB1 |" in road_dog["nfl"].read_text()
+    market_lines[("nfl", "nfl1")]["market_home_spread"] = 7.5
 
     inactive["slate_date_et"] = "2026-12-04"
     snapshot.write_text(json.dumps(inactive))
@@ -233,7 +241,9 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(
     assert "OUT exclusions: 0" in stale["nfl"].read_text()
     assert "Same-day NFL exclusion snapshot not available." in stale["nfl"].read_text()
     assert "| QB One | HOM | QB |" in stale["nfl"].read_text()
-    assert "| Home RB Two | HOM | RB |" in stale["nfl"].read_text()
+    assert "| Home RB Two | HOM | RB2 ⚠️ SCRIPT |" in stale["nfl"].read_text()
+    assert "| Home RB Two | HOM | REC ⚠️ SCRIPT |" in stale["nfl"].read_text()
+    assert "| WR One | HOM | REC (questionable) |" in stale["nfl"].read_text()
 
     def unavailable(request, *, timeout):
         raise URLError("ESPN unavailable")
@@ -242,7 +252,7 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(
     fallback = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
     assert fallback["nba"].read_text() == nba
     fallback_nfl = fallback["nfl"].read_text()
-    assert "HOM +3.0" in fallback_nfl and "44.5" in fallback_nfl
+    assert "| HOM +3.0 | 40 |" in fallback_nfl
     assert "No verified depth chart for AWY, HOM." in fallback_nfl
     assert "QB One" not in fallback_nfl and "Unknown Player" not in fallback_nfl
 
@@ -399,7 +409,6 @@ def test_midday_base_reexport_preserves_saved_pregame_overlays(tmp_path, monkeyp
     nba_market = mark("nba", "nba1", lineup_at, -1.5, 222.5)
     nfl_market = mark("nfl", "nfl1", lineup_at, 2, 42.0)
     assert merge_records(tmp_path, [nba_market, nfl_market]) == 2
-    monkeypatch.setattr(exporter, "weather_for_games", lambda games: {})
     write_base(base_at)
     first = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
     assert "Saved Starter REB: v2 6 vs v4 10 (Δ +4.0)" in first["nba"].read_text()
@@ -426,3 +435,24 @@ def test_midday_base_reexport_preserves_saved_pregame_overlays(tmp_path, monkeyp
     assert "OUT exclusions: 1 (game feed)" in nfl
     assert "Same-day NFL exclusion snapshot not available." not in nfl
     assert "+2.0 / 42.0 | -1.0 / +2.5" in nfl
+
+
+
+def test_nfl_script_thresholds_and_market_precedence():
+    as_of = datetime(2026, 12, 5, 17, tzinfo=timezone.utc)
+    game = {"sport": "nfl", "event_id": "nfl1", "home_team": "HOM", "away_team": "AWY",
+            "scheduled_start_utc": "2026-12-05T23:00:00Z", "fair_home_spread": 8.0}
+    market = {"sport": "nfl", "event_id": "nfl1", "home_team": "HOM", "away_team": "AWY",
+              "scheduled_start_utc": game["scheduled_start_utc"],
+              "captured_at_utc": "2026-12-05T16:15:00Z", "market_total": 42.0}
+    for quote, expected in [(None, "HOM"), (-6.5, "AWY"), (-6.49, None),
+                            (7.49, None), (7.5, "HOM"), (0, None)]:
+        markets = {("nfl", "nfl1"): dict(market, market_home_spread=quote)}
+        assert exporter._nfl_script_team(game, markets, as_of) == expected
+    assert exporter._nfl_script_team(game, {}, as_of) == "HOM"
+
+
+def test_nfl_rb_tags_use_depth_order_and_ignore_unknown_rank():
+    eligible = {"backup": ("RB", 2, ""), "starter": ("RB", 0, ""),
+                "unknown": ("RB", None, ""), "qb": ("QB", 0, "")}
+    assert exporter._nfl_rb_tags(eligible) == {"starter": "RB1", "backup": "RB2"}

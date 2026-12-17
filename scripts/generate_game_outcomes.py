@@ -60,6 +60,7 @@ def generate(data_root,archive,run_id="local",days_ahead=7,now=None,fetcher=get)
     f=build_matchup_features(prior,sport,home_team=m["home_team"],away_team=m["away_team"],scheduled_start_utc=m["scheduled_start_utc"],event_id=m["event_id"],season_year=m["season_year"])
     p=project_game(f,calibrator=calibrator(prior,sport,start))
     row={**p,"forecast_timestamp":now.isoformat(),"input_cutoff_timestamp":now.isoformat(),"source":"ESPN scoreboard + historical-data games.json","warnings":["Same-day historical results excluded from pregame features."]}
+    if sport=="nfl":row["neutral_site"]=e["competitions"][0].get("neutralSite") is True
     saved=archive_forecast(row,archive)
     if not saved.get("ok"):counts["skipped_invalid"]+=1;continue
     counts["archived"]+=1;out["forecasts"].append({k:p[k] for k in ("sport","event_id","home_team","away_team","scheduled_start_utc","projected_home_score","projected_away_score","projected_margin","fair_home_spread","projected_total","home_win_prob","away_win_prob","fair_home_ml","fair_away_ml","model_version")})
