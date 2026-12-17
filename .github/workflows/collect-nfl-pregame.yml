@@ -88,8 +88,11 @@ jobs:
               fi
               merge_report_markets "$history" "$markets"
               paths=()
-              if python scripts/export_daily_reports.py --root "$history" --date "$slate_date" --league nfl; then
+              if python scripts/export_daily_reports.py --root "$history" --date "$slate_date" --league nfl --archive-nfl-weather; then
                 paths+=("$report")
+                if [ -s "$history/$NFL_WEATHER_ARCHIVE" ]; then
+                  paths+=("$NFL_WEATHER_ARCHIVE")
+                fi
               else
                 echo "::warning::Could not export NFL report; saving the available inputs independently."
               fi

@@ -17,6 +17,7 @@ def test_base_publisher_rebuilds_reports_and_keeps_new_pregame_inputs_after_push
     remote, history, other = (tmp_path / name for name in ("remote.git", "history", "other"))
     v3 = Path("forecasts/opportunity_rate_v3_shadow.sqlite.gz")
     markets = Path("forecasts/espn_game_lines.json")
+    weather = Path("forecasts/nfl_pregame_weather.json")
 
     def git(cwd, *args):
         return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
@@ -73,6 +74,9 @@ def test_base_publisher_rebuilds_reports_and_keeps_new_pregame_inputs_after_push
             odds = json.loads((root / markets).read_text())
             output = root / "reports" / f"today_{league}.md"
             output.parent.mkdir(exist_ok=True)
+            assert ("--archive-nfl-weather" in args) == (league == "nfl")
+            if league == "nfl":
+                (root / "forecasts/nfl_pregame_weather.json").write_text('{"adjustment": -3}')
             output.write_text(f"{reader}; {odds}")
             # Simulate another pregame publisher landing after the first render
             # started, but before the base publisher attempts to push.
@@ -102,4 +106,5 @@ def test_base_publisher_rebuilds_reports_and_keeps_new_pregame_inputs_after_push
         report = git(history, "show", f"HEAD:reports/today_{sport}.md")
         assert "morning+v3-pregame+daily" in report
         assert "'previous_quote': 1" in report and "'fresh_quote': 2" in report
+    assert json.loads(git(history, "show", f"HEAD:{weather}")) == {"adjustment": -3}
     assert git(history, "status", "--porcelain") == ""

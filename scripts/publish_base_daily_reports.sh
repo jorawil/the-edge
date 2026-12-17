@@ -45,8 +45,15 @@ for attempt in 1 2 3 4; do
     fi
     # One failed league render must not block the other league or durable inputs.
     for league in nba nfl; do
-      if python -m scripts.export_daily_reports --root "$history" --date "$day" --league "$league"; then
+      report_args=(--root "$history" --date "$day" --league "$league")
+      if [ "$league" = nfl ]; then
+        report_args+=(--archive-nfl-weather)
+      fi
+      if python -m scripts.export_daily_reports "${report_args[@]}"; then
         paths+=("reports/today_${league}.md")
+        if [ "$league" = nfl ] && [ -s "$history/$NFL_WEATHER_ARCHIVE" ]; then
+          paths+=("$NFL_WEATHER_ARCHIVE")
+        fi
       else
         echo "::warning::Could not export the $league mobile report."
       fi

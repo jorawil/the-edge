@@ -250,6 +250,19 @@ def test_game_lines_latest_pregame_push_safe_and_keeps_prop_grades(tmp_path, mon
     assert "| NBA O/U | 1-1-1 · 50% | 1-0-1 · 100% |" in report
     assert "| NFL ATS | 1-1-0 · 50% | 1-1-0 · 50% |" in report
     assert "| NFL O/U | 1-0-0 · 100% | 1-0-0 · 100% |" in report
+    # A fresh archived -4.5 changes a baseline over to an under; the late
+    # capture for another game is ignored even after its final is known.
+    from scripts.nfl_weather_archive import WEATHER_ARCHIVE
+    for event, capture in (("totalunder", pre), ("partial", GAME)):
+        market[("nfl", event)].update(market_total=40, total_captured_at_utc=pre.isoformat())
+    (tmp_path / WEATHER_ARCHIVE).write_text(json.dumps({
+        event: {**market[("nfl", event)], "captured_at_utc": capture.isoformat(),
+                "source": "Open-Meteo", "tag": "⚠️ WIND 22mph / RAIN", "total_adjustment": -4.5}
+        for event, capture in (("totalunder", pre), ("partial", GAME))
+    }))
+    adjusted = export_scorecard(tmp_path, now=NOW).read_text()
+    assert "| NFL O/U | 1-1-0 · 50% | 1-1-0 · 50% |" in adjusted
+    assert "| NFL ATS | 1-1-0 · 50% | 1-1-0 · 50% |" in adjusted
     assert "| PTS | v2 | 0 | — | — | N/A (0) |" in report
 
 

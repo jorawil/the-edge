@@ -11,6 +11,11 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .nfl_weather_archive import load_weather, weather_adjusted_game
+else:
+    from nfl_weather_archive import load_weather, weather_adjusted_game
+
 MODEL = "game-outcomes-v1"
 EDGE_BUCKET = 2.0
 # Guard against float representation errors at nominal pushes and thresholds.
@@ -125,9 +130,11 @@ def _game_line_groups(root, markets, first, end, as_of):
         if key not in selected or order > selected[key][0]:
             selected[key] = (order, fair, market)
 
+    weather = load_weather(root)
     groups = defaultdict(list)
     for (sport, _), (_, fair, market) in selected.items():
-        spread_edge, total_edge = game_line_deltas(fair, market)
+        adjusted, _ = weather_adjusted_game(fair, weather, as_of)
+        spread_edge, total_edge = game_line_deltas(adjusted, market)
         margin, actual_total = _number(fair["actual_margin"]), _number(fair["actual_total"])
         spread, total = market["market_home_spread"], market["market_total"]
         for label, edge, actual in (
@@ -156,7 +163,7 @@ def game_line_scorecard(root, markets, first, end, as_of):
         unavailable = True
     lines = [
         "", "## Game Lines (ATS & O/U)", "",
-        "Latest pregame ESPN line vs. latest pregame fair line. Win % excludes pushes; zero edge is no pick.", "",
+        "Latest pregame ESPN line vs. latest pregame fair line. Win % excludes pushes; zero edge is no pick. NFL totals use archived pre-kickoff weather when available.", "",
         "| Market | All W-L-P · Win % | Abs Δ ≥2 W-L-P · Win % |",
         "| --- | ---: | ---: |",
     ]

@@ -146,3 +146,47 @@ def test_partial_forecast_is_not_clear_and_preserves_known_warning(monkeypatch, 
         json.dumps(_payload(rows=rows)).encode(),
     ))
     assert weather.weather_for_games([_game("buf")]) == {"buf": expected}
+
+
+@pytest.mark.parametrize(("wind", "wet", "expected"), [
+    (14.99, False, 0.0), (15, False, -1.5), (19.99, True, -3.0),
+    (20, False, -3.0), (25, True, -4.5), (0, True, -1.5),
+])
+def test_total_adjustment_thresholds(wind, wet, expected):
+    assert weather.weather_adjustment(wind, wet) == expected
+
+
+def test_total_adjustment_config_is_injectable_and_capped():
+    config = weather.WeatherConfig(strong_wind_penalty=5, max_penalty=2)
+    assert weather.weather_adjustment(20, True, config=config) == -2
+
+
+def test_observation_one_fetch_late_weather_and_retractable_roofs(monkeypatch):
+    calls = []
+    rows = _window("2026-12-06T16:00", (8, 12, 0, 0))
+    rows[-1] = (rows[-1][0], 15, 25, 20, 1)
+
+    def fetch(url, *, timeout):
+        calls.append(url)
+        return io.BytesIO(json.dumps(_payload(rows=rows)).encode())
+
+    monkeypatch.setattr(weather, "urlopen", fetch)
+    assert weather.weather_observations_for_games([
+        _game("outside"), _game("closed", "DAL", roof_status="closed"),
+        _game("unknown", "DAL"), _game("open", "DAL", roof_status="open"),
+        _game("dome", "DET", roof_status="open"),
+    ]) == {
+        "outside": ("⚠️ WIND 25mph / RAIN", -4.5),
+        "open": ("⚠️ WIND 25mph / RAIN", -4.5),
+        "closed": ("Dome", 0.0), "unknown": ("Dome", 0.0), "dome": ("Dome", 0.0),
+    }
+    assert len(calls) == 2
+
+
+def test_partial_window_is_na_for_adjustment_but_preserves_partial_display(monkeypatch):
+    rows = _window("2026-12-06T16:00", (25, 28, 0, 0))[:1]
+    monkeypatch.setattr(weather, "urlopen", lambda *a, **k: io.BytesIO(
+        json.dumps(_payload(rows=rows)).encode()
+    ))
+    assert weather.weather_for_games([_game("buf")]) == {"buf": "⚠️ WIND 28mph"}
+    assert weather.weather_observations_for_games([_game("buf")]) == {"buf": ("N/A", 0.0)}

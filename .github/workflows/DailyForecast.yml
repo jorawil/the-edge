@@ -10,6 +10,8 @@ on:
       - "scripts/validate_forecast_distributions.py"
       - "scripts/generate_game_outcomes.py"
       - "scripts/export_daily_reports.py"
+      - "scripts/nfl_stadium_weather.py"
+      - "scripts/nfl_weather_archive.py"
       - "scripts/publish_base_daily_reports.sh"
       - "scripts/report_market_inputs.sh"
       - "scripts/grade_game_outcomes.py"
