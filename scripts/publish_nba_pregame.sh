@@ -9,11 +9,15 @@ scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 v3_path=forecasts/opportunity_rate_v3_shadow.sqlite.gz
 v4_path=forecasts/opportunity_rate_v4_shadow.sqlite.gz
+fair_path=forecasts/game_outcomes.sqlite.gz
+v5_path=forecasts/opportunity_rate_v5_shadow.sqlite.gz
 lineup_path=forecasts/nba_pregame_lineups.sqlite.gz
 report_path=reports/today_nba.md
 v3="$scratch/v3.sqlite"
 v4="$scratch/v4.sqlite"
 lineups="$scratch/lineups.sqlite"
+fair="$scratch/fair.sqlite"
+v5="$scratch/v5.sqlite"
 summary="$scratch/v3-summary.md"
 capture_id="${GITHUB_RUN_ID:-local}/${GITHUB_RUN_ATTEMPT:-1}"
 
@@ -50,6 +54,7 @@ for attempt in 1 2 3 4; do
     fi
     restore_archive "$lineup_path" "$lineups"
     changed_paths=()
+    v4_ready=false
     report_args=(--root "$history" --date "$slate_date" --league nba)
     if python -m scripts.run_opportunity_rate_v3_pregame_shadow \
         --archive "$v3" --lineups "$lineups" --data-root "$history/data" \
@@ -60,6 +65,7 @@ for attempt in 1 2 3 4; do
             --archive "$v4" --lineups "$lineups" --data-root "$history/data" \
             --v3-archive "$v3" --date "$slate_date" --skip-grade >> "$summary"; then
           save_archive "$v4_path" "$v4"
+          v4_ready=true
         else
           report_args+=(--v4-refresh-failed)
           echo "::warning::NBA v4 failed; keeping the saved v4 archive and publishing valid v3 inputs."
@@ -73,6 +79,24 @@ for attempt in 1 2 3 4; do
     merge_report_markets "$history" "$scratch/markets"
     if [ -s "$history/$MARKET_ARCHIVE" ]; then
       changed_paths+=("$MARKET_ARCHIVE")
+    fi
+    if [ -s "$lineups" ]; then
+      if restore_archive "$fair_path" "$fair" && python -m scripts.refresh_nba_fair_lines \
+          --archive "$fair" --lineups "$lineups" --data-root "$history/data" \
+          --date "$slate_date" >> "$summary"; then
+        save_archive "$fair_path" "$fair"
+      else
+        echo "::warning::NBA fair-line refresh failed; keeping saved game lines."
+      fi
+    fi
+    if [ "$v4_ready" = true ] && [ -s "$v4" ]; then
+      if restore_archive "$v5_path" "$v5" && python -m scripts.run_opportunity_rate_v5_shadow \
+          --archive "$v5" --v4-archive "$v4" --lineups "$lineups" --data-root "$history/data" \
+          --context-root "$history" --date "$slate_date" --skip-grade >> "$summary"; then
+        save_archive "$v5_path" "$v5"
+      else
+        echo "::warning::NBA v5 shadow failed; primary v4 publication continues."
+      fi
     fi
     if python -m scripts.export_daily_reports "${report_args[@]}"; then
       changed_paths+=("$report_path")

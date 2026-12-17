@@ -15,6 +15,8 @@ scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 archive=forecasts/opportunity_rate_v4_shadow.sqlite.gz
 database="$scratch/v4.sqlite"
+v5_archive=forecasts/opportunity_rate_v5_shadow.sqlite.gz
+v5="$scratch/v5.sqlite"
 git -C "$history" config user.name 'github-actions[bot]'
 git -C "$history" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
@@ -54,6 +56,19 @@ for attempt in 1 2 3 4; do
     fi
 
     if [ "$mode" = daily ]; then
+      rm -f "$v5" "$v5-wal" "$v5-shm"
+      if [ -s "$history/$v5_archive" ]; then
+        if gzip -dc "$history/$v5_archive" > "$v5" && python -m scripts.run_opportunity_rate_v5_shadow \
+            --archive "$v5" --data-root "$history/data" --grade-only --date "$day"; then
+          if ! gzip -dc "$history/$v5_archive" | cmp -s - "$v5"; then
+            gzip -n -9 -c "$v5" > "$scratch/v5.sqlite.gz"
+            mv "$scratch/v5.sqlite.gz" "$history/$v5_archive"
+            paths+=("$v5_archive")
+          fi
+        else
+          echo "::warning::v5 grades were not published. Keeping the last valid archive."
+        fi
+      fi
       python -m scripts.export_prop_scorecard --root "$history" --date "$day"
       paths+=(reports/scorecard.md)
     elif [ "${#paths[@]}" -gt 0 ]; then

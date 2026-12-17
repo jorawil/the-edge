@@ -16,6 +16,8 @@ def test_publisher_pairs_v3_and_v4_before_rendering_nba_report(tmp_path, v4_fail
     project = Path(__file__).resolve().parents[1]
     remote, history = (tmp_path / name for name in ("remote.git", "history"))
     v3 = Path("forecasts/opportunity_rate_v3_shadow.sqlite.gz")
+    fair = Path("forecasts/game_outcomes.sqlite.gz")
+    v5 = Path("forecasts/opportunity_rate_v5_shadow.sqlite.gz")
     v4 = Path("forecasts/opportunity_rate_v4_shadow.sqlite.gz")
     lineups = Path("forecasts/nba_pregame_lineups.sqlite.gz")
     report = Path("reports/today_nba.md")
@@ -66,17 +68,29 @@ def test_publisher_pairs_v3_and_v4_before_rendering_nba_report(tmp_path, v4_fail
             option("--archive").write_bytes(b"v4-fresh")
             if os.environ.get("FIXTURE_V4_FAILS") == "1":
                 raise SystemExit(1)  # even a partial v4 write must never be committed
+        elif module.endswith("refresh_nba_fair_lines"):
+            assert option("--lineups").read_bytes() == b"lineup-1"
+            option("--archive").write_bytes(b"fair-fresh")
+        elif module.endswith("run_opportunity_rate_v5_shadow"):
+            assert option("--v4-archive").read_bytes() == b"v4-fresh"
+            root = option("--context-root")
+            assert gzip.decompress((root / "forecasts/game_outcomes.sqlite.gz").read_bytes()) == b"fair-fresh"
+            option("--archive").write_bytes(b"v5-fresh")
         elif module.endswith("export_daily_reports"):
             root = option("--root")
             archives = [root / "forecasts" / f"opportunity_rate_v{v}_shadow.sqlite.gz"
                         for v in (3, 4)]
             raw = [gzip.decompress(a.read_bytes()) for a in archives]
+            assert gzip.decompress((root / "forecasts/game_outcomes.sqlite.gz").read_bytes()) == b"fair-fresh"
+            v5 = root / "forecasts/opportunity_rate_v5_shadow.sqlite.gz"
             if "--v4-refresh-failed" in args:
+                assert not v5.exists()
                 assert raw == [b"v3-fresh", b"v4-before"], raw
                 rendered = "Fresh v3; v4 refresh failed; showing saved matches only"
             else:
                 assert raw == [b"v3-fresh", b"v4-fresh"], raw
-                rendered = "Fresh v3 vs v4 gaps"
+                assert gzip.decompress(v5.read_bytes()) == b"v5-fresh"
+                rendered = "Fresh v2 vs v4 gaps"
             (root / "reports" / "today_nba.md").write_text(rendered)
         else:
             raise AssertionError(module)
@@ -94,11 +108,11 @@ def test_publisher_pairs_v3_and_v4_before_rendering_nba_report(tmp_path, v4_fail
     assert gzip.decompress((history / v3).read_bytes()) == b"v3-fresh"
     if v4_fails:
         assert "NBA v4 failed" in output.stdout
-        assert changed == {str(v3), str(report)}
+        assert changed == {str(v3), str(fair), str(report)}
         assert gzip.decompress((history / v4).read_bytes()) == b"v4-before"
         assert (history / report).read_text() == "Fresh v3; v4 refresh failed; showing saved matches only"
     else:
-        assert changed == {str(v3), str(v4), str(report)}
+        assert changed == {str(v3), str(v4), str(v5), str(fair), str(report)}
         assert gzip.decompress((history / v4).read_bytes()) == b"v4-fresh"
-        assert (history / report).read_text() == "Fresh v3 vs v4 gaps"
+        assert (history / report).read_text() == "Fresh v2 vs v4 gaps"
     assert (history / scorecard).read_text() == "Last scorecard from daily grading"

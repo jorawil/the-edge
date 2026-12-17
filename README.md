@@ -298,3 +298,25 @@ same graded player-games and the exact v3 forecasts that fed v4. Bias is
 actual minus projection. Δ MAE is v4 minus v3; a negative value means
 v4 had lower error on that matched sample. The separate per-model rows
 can have different sample sizes and are not a head-to-head comparison.
+
+### NBA pregame context and v5 shadow
+
+The NBA lineup sweeps now refresh fair game lines before tip when both sides
+have a verified same-day availability capture. The refresh uses prior observed
+games and a conservative scoring adjustment for OUT players: 12% of their
+average points over the team's last five games, capped at five points per team.
+This is not a calibrated injury model. Games without validated coverage retain
+their previous fair-line timestamp. The morning baseline and all NFL runs keep
+their existing behavior.
+
+The phone sheet shows B2B for teams that played the previous Eastern date,
+BLOWOUT at an absolute market spread of 10.5 or more (fair spread only when the
+market spread is unavailable), and CHECK NEWS at a four-point absolute spread
+gap. These are context flags, not recommendations.
+
+The separate v5 shadow takes 5% off projected minutes for B2B players at 30+
+minutes and 6% for starters in BLOWOUT games, capped at 10% when combined.
+The v5 runner accepts `--b2b-penalty`, `--blowout-penalty`, and `--max-penalty`
+fractions. It retains the v4 stat rates, grades only exact matched v4 parents,
+and derives PA from the matched PTS and AST rows. The main player projections
+remain v4.
