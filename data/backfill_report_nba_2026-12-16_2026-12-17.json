@@ -1,0 +1,31 @@
+[
+ {
+  "sport": "nba",
+  "events_in_window": 16,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 13,
+  "already_covered": 0,
+  "added": 13,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401910130",
+    "name": "Portland Trail Blazers at Indiana Pacers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910131",
+    "name": "Dallas Mavericks at Philadelphia 76ers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910132",
+    "name": "Atlanta Hawks at Denver Nuggets",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
