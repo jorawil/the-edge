@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-16 ET
 
-Generated: 2026-12-16 08:06 PM ET
+Generated: 2026-12-16 08:58 PM ET
 Player projections: opportunity-rate-v3-pregame (v2 shown alongside)
 OUT exclusions: 77 · Role Flips: Ace Bailey (starter→bench), Alex Caruso (bench→starter), Allen Graves (starter→bench), Brandon Williams (bench→starter), Buddy Hield (starter→bench), Cam Spencer (bench→starter), Charles Bassey (starter→bench), Herbert Jones (starter→bench), John Collins (starter→bench), Meleek Thomas (bench→starter), Ousmane Dieng (bench→starter), Payton Pritchard (bench→starter), Peyton Watson (starter→bench), Precious Achiuwa (bench→starter), Sam Hauser (bench→starter), Santi Aldama (bench→starter), Svi Mykhailiuk (bench→starter), Tristan da Silva (bench→starter), Zaccharie Risacher (starter→bench), Zach LaVine (starter→bench)
 
@@ -22,7 +22,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | NY @ NO | NO +1.6 | 225.2 | +6.5 / 224.5 | +4.9 / +0.7 | 6:23 AM |
 | SAC @ OKC | OKC -9 | 224.8 | -15.5 / 224.5 | -6.5 / +0.3 | 6:23 AM |
 | MIL @ HOU | HOU -11 | 228.4 | -16.5 / 231.5 | -5.5 / -3.1 | 6:23 AM |
-| LAL @ MIN | MIN -3.9 | 226 | +1.5 / 224.5 | +5.4 / +1.5 | 6:23 AM |
+| LAL @ MIN | MIN -3.9 | 226 | +1.5 / 223.5 | +5.4 / +2.5 | 6:23 AM |
 
 ## WSH @ BOS
 
