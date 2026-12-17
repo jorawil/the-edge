@@ -36,7 +36,7 @@ ARCHIVES = (
 NBA_MARKETS = ("PRA", "PA", "REB", "AST", "PTS")
 NBA_ARCHIVED_MARKETS = frozenset(NBA_MARKETS) - {"PA"}
 NFL_MARKETS = ("RUSH+REC", "RUSH_YDS", "REC_YDS", "PASS_YDS")
-NBA_MODELS = (("v2", V2), ("v3-pregame", V3), ("v4 shadow", V4))
+NBA_MODELS = (("v2", V2), ("v3-pregame", V3), ("v4", V4))
 # Daily v2 calculates the two legs consecutively, but doesn't store a run ID.
 # Require the same forecast-input timestamp and near-simultaneous projections.
 COMBINATION_MAX_SKEW = timedelta(seconds=1)
@@ -300,8 +300,8 @@ def export_scorecard(root: Path, *, now=None, report_day=None) -> Path:
             lines.append(f"| {market} | {label} | {n} | {mae} | {bias} | {direction} |")
     lines.extend([
         "", "PA requires both graded legs from the same pre-tip revision.",
-        "", "### NBA matched · v3-pregame vs v4 shadow", "",
-        "Only exact graded v3 parents of v4 forecasts. Δ = v4 MAE − v3 MAE, before rounding.",
+        "", "### NBA matched · v3-pregame vs v4", "",
+        "v4 includes prior shadow runs. Only exact graded v3 parents of v4 forecasts. Δ = v4 MAE − v3 MAE, before rounding.",
         "",
         "| Prop | N | v3 MAE | v4 MAE | Δ MAE | v3 Bias | v4 Bias |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",

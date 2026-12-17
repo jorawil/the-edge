@@ -260,49 +260,33 @@ def _read_nba_minutes(root, day):
     }
 
 
-def _nba_v4_gaps(root, day, player_rows, pregame_map, lineups):
+def _nba_matched_v4(root, day, pregame_map, lineups):
     try:
         rows = _forecast_rows(
-            root, "opportunity_rate_v4_shadow.sqlite.gz", "nba", {MODEL_V4}, day,
-            day + timedelta(days=1),
+            root, "opportunity_rate_v4_shadow.sqlite.gz", "nba", {MODEL_V4},
+            day, day + timedelta(days=1),
         )
     except (OSError, EOFError, sqlite3.Error):
-        return ["v4 shadow archive unavailable."]
-    v4 = {(row.get("event_id"), str(row.get("player_id")), row.get("market")): row
-          for row in rows}
-    matches, gaps = 0, []
-    for event_id, starters in sorted(player_rows.items(), key=lambda entry: str(entry[0])):
-        for player in sorted(starters, key=lambda row: (-row["rank"], row["name"])):
-            if not player["is_starter"]:
-                continue
-            player_id = player["player_id"]
-            lineup = lineups.get((event_id, player_id), {})
-            changes = []
-            for market, limit in (("REB", 1.5), ("AST", 1.5), ("PRA", 2.5)):
-                key = event_id, player_id, market
-                source, shadow = pregame_map.get(key), v4.get(key)
-                if not source or not shadow:
-                    continue
-                parent_time = _parsed(source.get("projection_at"))
-                meta = _payload(shadow)
-                if parent_time is None or _parsed(meta.get("v3_projection_at")) != parent_time:
-                    continue
-                if source.get("snapshot_id") and meta.get("v3_snapshot_id") != source["snapshot_id"]:
-                    continue
-                current_capture = _parsed(lineup.get("captured_at_utc"))
-                if current_capture is not None and current_capture != _parsed(meta.get("lineup_captured_at")):
-                    continue
-                old, new = _number(source.get("projected_value")), _number(shadow.get("projected_value"))
-                if old is None or new is None:
-                    continue
-                matches += 1
-                if abs(new - old) + 1e-9 >= limit:
-                    changes.append(f"{market} {_fmt(old)}→{_fmt(new)} ({new-old:+.1f})")
-            if changes:
-                gaps.append(f"- {player['name']} ({player['team']}): " + " · ".join(changes))
-    if gaps:
-        return gaps
-    return ["No REB, AST, or PRA gaps at threshold."] if matches else ["No matching v4 pregame snapshots yet."]
+        return {}, True
+
+    matched = {}
+    for row in rows:
+        key = (row.get("event_id"), str(row.get("player_id")), row.get("market"))
+        if key[2] not in NBA_MARKETS or not (parent := pregame_map.get(key)):
+            continue
+        meta = _payload(row)
+        parent_time = _parsed(parent.get("projection_at"))
+        if parent_time is None or _parsed(meta.get("v3_projection_at")) != parent_time:
+            continue
+        if parent.get("snapshot_id") and meta.get("v3_snapshot_id") != parent["snapshot_id"]:
+            continue
+        capture = _parsed(lineups.get(key[:2], {}).get("captured_at_utc"))
+        if capture is not None and capture != _parsed(meta.get("lineup_captured_at")):
+            continue
+        value = _number(row.get("projected_value"))
+        if value is not None:
+            matched[key] = value
+    return matched, False
 
 
 def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
@@ -323,6 +307,8 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
         key = (row.get("event_id"), str(row.get("player_id")), row.get("market"))
         target = pregame_map if row.get("model_version") == MODEL_V3_PREGAME else morning_map
         target[key] = row
+
+    v4_map, v4_archive_error = _nba_matched_v4(root, day, pregame_map, lineups)
 
     events = {}
     for row in [*lines_by_game, *v2, *v3_rows]:
@@ -348,25 +334,18 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
             role = fallback_meta.get("pregame_expected_role") or fallback_meta.get("role")
         status = (lineup or {}).get("injury_status") or fallback_meta.get("pregame_availability_status") or "—"
         flip_meta = None
-        v2_values, v3_values, v3_sources = {}, {}, set()
+        v2_values, v4_values = {}, {}
         for market in NBA_MARKETS:
             key = (event_id, player_id, market)
             old = v2_map.get(key)
             v2_values[market] = _number(old.get("projected_value")) if old else None
-            v3_values[market] = None
-            for candidate, source in ((pregame_map.get(key), MODEL_V3_PREGAME),
-                                      (morning_map.get(key), MODEL_V3)):
-                value = _number(candidate.get("projected_value")) if candidate else None
-                if value is not None:
-                    v3_values[market] = value
-                    v3_sources.add(source)
-                    # Only a displayed pregame forecast can supply a flip.
-                    # Morning fallbacks and 3PM cannot overwrite that metadata.
-                    if flip_meta is None and source == MODEL_V3_PREGAME:
-                        meta = _payload(candidate).get("role_metadata") or {}
-                        if meta.get("is_role_flip"):
-                            flip_meta = meta
-                    break
+            v4_values[market] = v4_map.get(key)
+            # The pregame v3 parent still supplies the role-flip metadata.
+            candidate = pregame_map.get(key)
+            if flip_meta is None and candidate and _number(candidate.get("projected_value")) is not None:
+                meta = _payload(candidate).get("role_metadata") or {}
+                if meta.get("is_role_flip"):
+                    flip_meta = meta
         is_flip = flip_meta is not None
         if is_flip:
             old_role = flip_meta.get("historical_role") or "?"
@@ -405,29 +384,29 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
             tags.append("ROLE FLIP")
         player_rows[event_id].append({
             "name": name, "team": team, "tags": ", ".join(tags) or "—", "minute": minute,
-            "v2": v2_values, "v3": v3_values, "v3_sources": v3_sources,
-            "is_starter": is_starter, "player_id": player_id,
-            "rank": v3_values.get("PRA") or v2_values.get("PRA") or v3_values.get("PTS") or v2_values.get("PTS") or 0,
+            "v2": v2_values, "v4": v4_values,
+            "rank": v4_values.get("PRA") or v2_values.get("PRA") or v4_values.get("PTS") or v2_values.get("PTS") or 0,
         })
 
     displayed = {
         event_id: sorted(rows, key=lambda row: row["rank"], reverse=True)[:7]
         for event_id, rows in player_rows.items()
     }
-    sources = {source for rows in displayed.values() for row in rows for source in row["v3_sources"]}
-    if MODEL_V3_PREGAME in sources:
-        v3_mode = MODEL_V3_PREGAME
-        if MODEL_V3 in sources:
-            v3_mode += " (some values use morning v3)"
-    elif MODEL_V3 in sources:
-        v3_mode = "morning opportunity-rate-v3"
-    else:
-        v3_mode = "v3 unavailable"
+    has_v4 = any(
+        value is not None
+        for rows in displayed.values() for row in rows for value in row["v4"].values()
+    )
+    v4_status = "v2 comparison; — means no matching v4 forecast" if has_v4 else (
+        "v4 archive unavailable; v2 only" if v4_archive_error else
+        "no matching v4 pregame snapshots yet; v2 only"
+    )
+    if v4_refresh_failed:
+        v4_status += "; v4 refresh failed"
     lines = [
         f"# NBA cheat sheet — {day:%Y-%m-%d} ET",
         "",
         f"Generated: {generated_at.astimezone(EASTERN):%Y-%m-%d %I:%M %p ET}",
-        f"Player projections: {v3_mode} (v2 shown alongside)",
+        f"Player projections: {MODEL_V4} ({v4_status})",
         f"OUT exclusions: {out_count} · Role Flips: {', '.join(sorted(flips)) if flips else 'None'}",
         "",
         "## Fair game lines",
@@ -450,25 +429,21 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
         lines.extend(["", f"## {_game_label(game)}", ""])
         table_rows = []
         for row in displayed[event_id]:
-            vals = [f"{_fmt(row['v2'][market])}/{_fmt(row['v3'][market])}" for market in NBA_MARKETS]
-            vals.append(f"{_nba_pa(row['v2'])}/{_nba_pa(row['v3'])}")
+            vals = [f"{_fmt(row['v2'][market])}/{_fmt(row['v4'][market])}" for market in NBA_MARKETS]
+            vals.append(f"{_nba_pa(row['v2'])}/{_nba_pa(row['v4'])}")
             table_rows.append([row["name"], row["team"], row["tags"], _fmt(row["minute"]), *vals])
-        _table(lines, ["Player", "Team", "Tag", "Min", "PTS (v2/v3)", "REB (v2/v3)",
-                       "AST (v2/v3)", "PRA (v2/v3)", "PA (v2/v3)"], table_rows)
+        _table(lines, ["Player", "Team", "Tag", "Min", "PTS (v2/v4)", "REB (v2/v4)",
+                       "AST (v2/v4)", "PRA (v2/v4)", "PA (v2/v4)"], table_rows)
 
     gaps = []
     for rows in player_rows.values():
         for row in rows:
             for market, limit in (("PTS", 2.0), ("REB", 1.5), ("AST", 1.5)):
-                old, new = row["v2"].get(market), row["v3"].get(market)
+                old, new = row["v2"].get(market), row["v4"].get(market)
                 if old is not None and new is not None and abs(new - old) > limit:
-                    gaps.append(f"{row['name']} {market}: v2 {_fmt(old)} vs v3 {_fmt(new)} (Δ {new-old:+.1f})")
-    lines.extend(["", "## v2 vs v3 gaps", ""])
+                    gaps.append(f"{row['name']} {market}: v2 {_fmt(old)} vs v4 {_fmt(new)} (Δ {new-old:+.1f})")
+    lines.extend(["", "## v2 vs v4 gaps", ""])
     lines.extend(gaps or ["No PTS, REB, or AST gaps above threshold."])
-    lines.extend(["", "## v3 vs v4 gaps", ""])
-    if v4_refresh_failed:
-        lines.extend(["v4 refresh failed; showing saved matches only.", ""])
-    lines.extend(_nba_v4_gaps(root, day, player_rows, pregame_map, lineups))
     return "\n".join(lines).rstrip() + "\n"
 
 
