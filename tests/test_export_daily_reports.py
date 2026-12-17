@@ -183,13 +183,13 @@ def test_daily_markdown_uses_pregame_v3_excludes_out_and_lists_nfl(
     result = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
     nba = result["nba"].read_text()
     nfl = result["nfl"].read_text()
-    assert "opportunity-rate-v3-pregame (some values use morning v3)" in nba
-    assert "| PRA (v2/v3) | PA (v2/v3) |" in nba
-    assert "| 38/37 | 32.0/35.0 |" in nba
+    assert "opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)" in nba
+    assert "| PRA (v2/v4) | PA (v2/v4) |" in nba
+    assert "| 38/— | 32.0/— |" in nba
     assert "OUT exclusions: 1" in nba
-    assert "| Starter A | HOM | STARTER, QUESTIONABLE, ROLE FLIP | 30 | 27/31 |" in nba
+    assert "| Starter A | HOM | STARTER, QUESTIONABLE, ROLE FLIP | 30 | 27/— |" in nba
     assert "Out C" not in nba
-    assert "27/31" in nba
+    assert "27/—" in nba
     assert "Starter A (bench→starter)" in nba
     assert "| Fair spread | Total | Mkt | Δ |" in nba
     assert "| HOM -4 | 220 | -1.5 / 222.5 | +2.5 / -2.5 |" in nba
@@ -290,14 +290,14 @@ def test_nba_live_v3_header_pa_and_positive_spread(tmp_path, monkeypatch):
         return export_reports(tmp_path, now=now, league="nba")["nba"].read_text()
 
     report = render()
-    assert "Player projections: opportunity-rate-v3-pregame (v2 shown alongside)" in report
+    assert "Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)" in report
     assert "| ATL @ MIA | MIA +6.0 |" in report
     assert "| Player 1 | MIA | STARTER, QUESTIONABLE | 20 |" in report
-    assert "| —/— | —/24.3 |" in report
+    assert "| —/— | —/— |" in report
     live.clear()
     report = render()
-    assert "Player projections: morning opportunity-rate-v3 (v2 shown alongside)" in report
-    assert "| —/— | —/12.0 |" in report
+    assert "Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)" in report
+    assert "| —/— | —/— |" in report
 
 
 def test_partial_nba_capture_keeps_out_until_an_explicit_newer_update(tmp_path, monkeypatch):
@@ -349,6 +349,10 @@ def test_midday_base_reexport_preserves_saved_pregame_overlays(tmp_path, monkeyp
         model_version TEXT, projection_at TEXT, archived_at TEXT, payload_json TEXT
     );
     """
+    _write_archive(tmp_path, "forecasts/forecast_archive.sqlite.gz", forecast_schema,
+                   {"forecast_snapshots": [
+                       _forecast("nba1", "1", "Saved Starter", "HOM", "REB", 6, exporter.MODEL_V2, base_at),
+                   ]})
     v3_rows = [
         _forecast("nba1", "1", "Saved Starter", "HOM", "REB", 8, exporter.MODEL_V3_PREGAME, pregame_at),
         _forecast("nba1", "2", "Saved OUT", "AWY", "PTS", 19, exporter.MODEL_V3, base_at),
@@ -398,7 +402,7 @@ def test_midday_base_reexport_preserves_saved_pregame_overlays(tmp_path, monkeyp
     monkeypatch.setattr(exporter, "weather_for_games", lambda games: {})
     write_base(base_at)
     first = export_reports(tmp_path, now=datetime(2026, 12, 5, 17, tzinfo=timezone.utc))
-    assert "Saved Starter (HOM): REB 8→10 (+2.0)" in first["nba"].read_text()
+    assert "Saved Starter REB: v2 6 vs v4 10 (Δ +4.0)" in first["nba"].read_text()
 
     # A subsequent base workflow publishes a newer morning projection and game lines,
     # while the odds refresh is partial and supplies no quote for the NFL game.
@@ -414,9 +418,9 @@ def test_midday_base_reexport_preserves_saved_pregame_overlays(tmp_path, monkeyp
     second = export_reports(tmp_path, now=datetime(2026, 12, 5, 21, 42, tzinfo=timezone.utc))
     nba = second["nba"].read_text()
     assert "Generated: 2026-12-05 04:42 PM ET" in nba
-    assert "Player projections: opportunity-rate-v3-pregame (v2 shown alongside)" in nba
+    assert "Player projections: opportunity-rate-v4 (v2 comparison" in nba
     assert "OUT exclusions: 1" in nba and "Saved OUT" not in nba
-    assert "Saved Starter (HOM): REB 8→10 (+2.0)" in nba
+    assert "Saved Starter REB: v2 6 vs v4 10 (Δ +4.0)" in nba
     assert "-1.5 / 224.0 | +2.5 / -4.0" in nba
     nfl = second["nfl"].read_text()
     assert "OUT exclusions: 1 (game feed)" in nfl

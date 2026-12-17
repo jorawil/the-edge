@@ -97,7 +97,7 @@ def test_shadow_model_grouping_and_empty_archive(tmp_path):
     report = export_scorecard(tmp_path, now=NOW, report_day=date(2026, 12, 6)).read_text()
     assert "| AST | v2 | 0 | — | — | N/A (0) |" in report
     assert "| AST | v3-pregame | 1 | 2.00 | -2.00 | N/A (0) |" in report
-    assert "| AST | v4 shadow | 1 | 1.00 | -1.00 | N/A (0) |" in report
+    assert "| AST | v4 | 1 | 1.00 | -1.00 | N/A (0) |" in report
 
 
 def test_nba_pa_uses_coherent_revisions_and_matched_table_uses_exact_v3_parent(tmp_path):
@@ -146,8 +146,10 @@ def test_nba_pa_uses_coherent_revisions_and_matched_table_uses_exact_v3_parent(t
     report = export_scorecard(tmp_path, now=NOW).read_text()
     assert "| PA | v2 | 1 | 4.00 | +4.00 | N/A (0) |" in report
     assert "| PA | v3-pregame | 1 | 6.00 | -6.00 | N/A (0) |" in report
-    assert "| PA | v4 shadow | 1 | 0.00 | +0.00 | N/A (0) |" in report
+    assert "| PA | v4 | 1 | 0.00 | +0.00 | N/A (0) |" in report
     assert "Δ = v4 MAE − v3 MAE" in report
+    assert "NBA matched · v3-pregame vs v4" in report
+    assert "v4 includes prior shadow runs" in report
     assert "| PA | 1 | 1.00 | 0.00 | -1.00 | -1.00 | +0.00 |" in report
     assert "| PTS | 1 | 2.00 | 2.00 | +0.00 | +2.00 | -2.00 |" in report
     assert "| AST | 1 | 3.00 | 2.00 | -1.00 | -3.00 | +2.00 |" in report
