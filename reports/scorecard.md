@@ -38,6 +38,18 @@ v4 includes prior shadow runs. Only exact graded v3 parents of v4 forecasts. Δ 
 | AST | 1313 | 1.33 | 1.32 | -0.01 | -0.13 | -0.12 |
 | PTS | 1313 | 4.45 | 4.46 | +0.01 | -0.36 | -0.35 |
 
+### NBA matched · v4 vs v5 shadow
+
+Only exact graded v4 parents of v5 forecasts. Δ = v5 MAE − v4 MAE, before rounding.
+
+| Prop | N | v4 MAE | v5 MAE | Δ MAE | v4 Bias | v5 Bias |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PRA | 0 | — | — | — | — | — |
+| PA | 0 | — | — | — | — | — |
+| REB | 0 | — | — | — | — | — |
+| AST | 0 | — | — | — | — | — |
+| PTS | 0 | — | — | — | — | — |
+
 ## NFL · v2
 
 | Prop | N | MAE | Bias | Direction (N) |
@@ -51,7 +63,7 @@ RUSH+REC requires both graded yards from the same forecast; no combined market l
 
 ## Game Lines (ATS & O/U)
 
-Latest pregame ESPN line vs. latest pregame fair line. Win % excludes pushes; zero edge is no pick.
+Latest pregame ESPN line vs. latest pregame fair line. Win % excludes pushes; zero edge is no pick. NFL totals use archived pre-kickoff weather when available.
 
 | Market | All W-L-P · Win % | Abs Δ ≥2 W-L-P · Win % |
 | --- | ---: | ---: |
