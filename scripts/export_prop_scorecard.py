@@ -28,10 +28,12 @@ WINDOW_DAYS = 14
 V2 = "opportunity-rate-v2"
 V3 = "opportunity-rate-v3-pregame"
 V4 = "opportunity-rate-v4"
+V5 = "opportunity-rate-v5-shadow"
 ARCHIVES = (
     ("forecast_archive.sqlite.gz", V2),
     ("opportunity_rate_v3_shadow.sqlite.gz", V3),
     ("opportunity_rate_v4_shadow.sqlite.gz", V4),
+    ("opportunity_rate_v5_shadow.sqlite.gz", V5),
 )
 NBA_MARKETS = ("PRA", "PA", "REB", "AST", "PTS")
 NBA_ARCHIVED_MARKETS = frozenset(NBA_MARKETS) - {"PA"}
@@ -145,18 +147,18 @@ def _same_pa_revision(model, pts, ast):
     capture = _time(pts[3].get("lineup_captured_at"))
     return (
         capture is not None and capture == _time(ast[3].get("lineup_captured_at"))
-        and (model != V4 or pts[0][0] == ast[0][0])
+        and (model not in (V4, V5) or pts[0][0] == ast[0][0])
     )
 
 
-def _latest_pa_pair(model, entries, *, parents=None):
+def _latest_pa_pair(model, entries, *, parents=None, parent_model=V3):
     candidates = []
     for pts in entries.get("PTS", ()):
         for ast in entries.get("AST", ()):
             if not _same_pa_revision(model, pts, ast):
                 continue
             if parents is not None and not _same_pa_revision(
-                V3, parents[pts[1]["snapshot_id"]], parents[ast[1]["snapshot_id"]],
+                parent_model, parents[pts[1]["snapshot_id"]], parents[ast[1]["snapshot_id"]],
             ):
                 continue
             candidates.append((pts, ast))
@@ -169,9 +171,9 @@ def _combined(first, second):
     return Sample(first.projected + second.projected, first.actual + second.actual, None)
 
 
-def _matched_parent(child, v3_by_id):
-    parent_id = child[3].get("v3_snapshot_id")
-    parent = v3_by_id.get(parent_id) if isinstance(parent_id, str) else None
+def _matched_parent(child, parents_by_id, parent_key):
+    parent_id = child[3].get(parent_key)
+    parent = parents_by_id.get(parent_id) if isinstance(parent_id, str) else None
     if parent is None:
         return None
     if (not _same_player_game(parent[1], child[1]) or parent[1]["market"] != child[1]["market"]
@@ -183,7 +185,7 @@ def _matched_parent(child, v3_by_id):
 def _collect(root, first, end, as_of):
     selected = {}
     pa_revisions = defaultdict(lambda: defaultdict(list))
-    v3_by_id, v4_rows = {}, []
+    v3_by_id, v4_by_id, v4_rows, v5_rows = {}, {}, [], []
     for filename, archive_model in ARCHIVES:
         for row in _rows(root / "forecasts" / filename, first, end, as_of):
             model = row["model_version"].split(":")[0]
@@ -212,7 +214,10 @@ def _collect(root, first, end, as_of):
                 if model == V3:
                     v3_by_id[row["snapshot_id"]] = entry
                 elif model == V4:
+                    v4_by_id[row["snapshot_id"]] = entry
                     v4_rows.append(entry)
+                elif model == V5:
+                    v5_rows.append(entry)
 
     groups = defaultdict(list)
     for (sport, model, event_id, player_id, market), (_, row, sample, _) in selected.items():
@@ -226,9 +231,15 @@ def _collect(root, first, end, as_of):
         if pair := _latest_pa_pair(model, entries):
             groups[("nba", model, "PA")].append(_combined(pair[0][2], pair[1][2]))
 
+    return (groups,
+            _matched_samples(v4_rows, v3_by_id, "v3_snapshot_id", V3, V4),
+            _matched_samples(v5_rows, v4_by_id, "v4_snapshot_id", V4, V5))
+
+
+def _matched_samples(children, parents_by_id, parent_key, parent_model, child_model):
     joined, matched_pa, parents = {}, defaultdict(lambda: defaultdict(list)), {}
-    for child in v4_rows:
-        if (parent := _matched_parent(child, v3_by_id)) is None:
+    for child in children:
+        if (parent := _matched_parent(child, parents_by_id, parent_key)) is None:
             continue
         order, row, _, _ = child
         event, player, market = (row[key] for key in ("event_id", "player_id", "market"))
@@ -243,11 +254,11 @@ def _collect(root, first, end, as_of):
     for (_, _, market), (parent, child) in joined.items():
         matched[market].append((parent[2], child[2]))
     for entries in matched_pa.values():
-        if pair := _latest_pa_pair(V4, entries, parents=parents):
+        if pair := _latest_pa_pair(child_model, entries, parents=parents, parent_model=parent_model):
             pts, ast = pair
             pts_parent, ast_parent = (parents[leg[1]["snapshot_id"]] for leg in pair)
             matched["PA"].append((_combined(pts_parent[2], ast_parent[2]), _combined(pts[2], ast[2])))
-    return groups, matched
+    return matched
 
 
 def _metrics(samples):
@@ -285,7 +296,7 @@ def export_scorecard(root: Path, *, now=None, report_day=None) -> Path:
     first = datetime.combine(first_day, time.min, EASTERN)
     end = datetime.combine(end_day + timedelta(days=1), time.min, EASTERN)
     as_of = min(now, end)
-    groups, matched = _collect(root, first, end, as_of)
+    groups, matched, matched_v5 = _collect(root, first, end, as_of)
     lines = [
         "# Prop accuracy · 14 days", "",
         f"{first_day:%b %d, %Y} to {end_day:%b %d, %Y} ET · final results only", "",
@@ -307,6 +318,14 @@ def export_scorecard(root: Path, *, now=None, report_day=None) -> Path:
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ])
     lines.extend(_matched_line(market, matched[market]) for market in NBA_MARKETS)
+    lines.extend([
+        "", "### NBA matched · v4 vs v5 shadow", "",
+        "Only exact graded v4 parents of v5 forecasts. Δ = v5 MAE − v4 MAE, before rounding.",
+        "",
+        "| Prop | N | v4 MAE | v5 MAE | Δ MAE | v4 Bias | v5 Bias |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    lines.extend(_matched_line(market, matched_v5[market]) for market in NBA_MARKETS)
     lines.extend(["", "## NFL · v2", "", "| Prop | N | MAE | Bias | Direction (N) |",
                   "| --- | ---: | ---: | ---: | ---: |"])
     for market in NFL_MARKETS:

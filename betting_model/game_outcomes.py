@@ -92,6 +92,11 @@ def project_game(features: dict[str, Any], *, calibrator: dict[str, float] | Non
             rest_edge = max(-2, min(2, (home_rest - away_rest) * 0.25))
             home_score += rest_edge
             away_score -= rest_edge
+    if sport == "nba":
+        # Optional, pre-tip NBA injury overlay. Morning forecasts and historical
+        # calibration have no such feature and preserve their existing behavior.
+        home_score -= float(features.get("home_out_offense_penalty", 0.0))
+        away_score -= float(features.get("away_out_offense_penalty", 0.0))
     home_score += home_adv / 2.0
     away_score -= home_adv / 2.0
     # Bound pathological early-season projections without changing historical inputs.

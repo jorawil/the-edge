@@ -265,3 +265,33 @@ def test_game_line_deltas_and_settlement_do_not_guess_missing_lines():
     assert settle_game_line(-2, None) is None
     assert settle_game_line(-2, -1) == "W"
     assert settle_game_line(-2, 1) == "L"
+
+
+def test_v5_matches_exact_graded_v4_revisions_including_pa(tmp_path):
+    capture = (GAME - timedelta(hours=3)).isoformat()
+    v5 = "opportunity-rate-v5-shadow"
+    _archive(tmp_path, "opportunity_rate_v4_shadow.sqlite.gz", [
+        _snapshot("pts", version=V4, projected=18, capture=capture),
+        _snapshot("ast", version=V4, market="AST", projected=6, capture=capture),
+        _snapshot("later", version=V4, projected=99, capture=capture,
+                  projection=GAME - timedelta(hours=1)),
+    ], [_result("pts", 20), _result("ast", 8), _result("later", 20)])
+
+    def child(label, market, projected, parent, event="game"):
+        row = _snapshot(label, version=v5, market=market, projected=projected,
+                        event=event, capture=capture, projection=GAME - timedelta(minutes=90))
+        metadata = json.loads(row[-1])
+        metadata["v4_snapshot_id"] = parent
+        return (*row[:-1], json.dumps(metadata))
+
+    _archive(tmp_path, "opportunity_rate_v5_shadow.sqlite.gz", [
+        child("pts5", "PTS", 21, "pts"), child("ast5", "AST", 7, "ast"),
+        child("wrong", "PTS", 99, "pts", event="another-game"),
+    ], [_result("pts5", 20), _result("ast5", 8), _result("wrong", 20)])
+    report = export_scorecard(tmp_path, now=NOW).read_text()
+    prior, matched = report.split("### NBA matched · v4 vs v5 shadow")
+    assert "### NBA matched · v3-pregame vs v4" in prior
+    assert "| PTS | 1 | 2.00 | 1.00 | -1.00 | +2.00 | -1.00 |" in matched
+    assert "| AST | 1 | 2.00 | 1.00 | -1.00 | +2.00 | +1.00 |" in matched
+    assert "| PA | 1 | 4.00 | 0.00 | -4.00 | +4.00 | +0.00 |" in matched
+    assert "| REB | 0 | — | — | — | — | — |" in matched

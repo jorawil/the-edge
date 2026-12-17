@@ -19,10 +19,12 @@ from zoneinfo import ZoneInfo
 if __package__:
     from .collect_espn_game_lines import load_market_lines
     from .game_line_grading import game_line_deltas, matched_market_line
+    from .nba_context import context_from_rows, read_schedule_history, team_key
     from .nfl_stadium_weather import weather_for_games
 else:
     from collect_espn_game_lines import load_market_lines
     from game_line_grading import game_line_deltas, matched_market_line
+    from nba_context import context_from_rows, read_schedule_history, team_key
     from nfl_stadium_weather import weather_for_games
 
 EASTERN = ZoneInfo("America/New_York")
@@ -118,13 +120,17 @@ def _game_rows(root, sport, start_day, end_day):
 
 
 def _lineup_rows(root, day):
-    rows = _rows(root / "forecasts" / "nba_pregame_lineups.sqlite.gz", "snapshots")
+    return _select_lineup_rows(_rows(root / "forecasts" / "nba_pregame_lineups.sqlite.gz", "snapshots"), day)
+
+
+def _select_lineup_rows(rows, day, *, as_of=None):
     eligible = [
         row for row in rows if row.get("slate_date_et") == day.isoformat()
         and row.get("is_pregame") == 1 and row.get("source") in {"ESPN", "ESPN+NBA CDN"}
         and (_parsed(row.get("captured_at_utc")) is not None)
         and (_parsed(row.get("tipoff_utc")) is not None)
         and _parsed(row["captured_at_utc"]) < _parsed(row["tipoff_utc"])
+        and (as_of is None or _parsed(row["captured_at_utc"]) <= as_of)
     ]
     def team_key(row):
         return row.get("espn_event_id"), row.get("team_abbr")
@@ -289,6 +295,17 @@ def _nba_matched_v4(root, day, pregame_map, lineups):
     return matched, False
 
 
+def _nba_context_label(row, context):
+    flags = []
+    if context.get("b2b_teams"):
+        flags.append("B2B: " + "/".join(sorted(context["b2b_teams"])))
+    if context.get("blowout"):
+        flags.append("BLOWOUT")
+    if context.get("check_news"):
+        flags.append("⚠️ CHECK NEWS")
+    return " · ".join([_game_label(row), *flags])
+
+
 def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
     today_end = day + timedelta(days=1)
     v2 = _forecast_rows(root, "forecast_archive.sqlite.gz", "nba", {MODEL_V2}, day, today_end)
@@ -297,6 +314,9 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
         {MODEL_V3, MODEL_V3_PREGAME}, day, today_end,
     )
     lines_by_game = _game_rows(root, "nba", day, today_end)
+    market_lines = load_market_lines(root)
+    context = context_from_rows(lines_by_game, market_lines,
+                                read_schedule_history(root, generated_at), day, generated_at)
     lineups = _lineup_rows(root, day)
     minutes_by_player = _read_nba_minutes(root, day)
 
@@ -382,6 +402,11 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
             tags.append(status)
         if is_flip:
             tags.append("ROLE FLIP")
+        flags = context.get(str(event_id), {})
+        if team_key(team) in flags.get("b2b_teams", ()):
+            tags.append("B2B")
+        if flags.get("blowout"):
+            tags.append("BLOWOUT")
         player_rows[event_id].append({
             "name": name, "team": team, "tags": ", ".join(tags) or "—", "minute": minute,
             "v2": v2_values, "v4": v4_values,
@@ -413,10 +438,9 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
         "",
     ]
     if lines_by_game:
-        market_lines = load_market_lines(root)
         lines.extend([MARKET_LEGEND, ""])
         _table(lines, ["Game", "Fair spread", "Total", "Mkt", "Δ", "Forecast ET"], [
-            (_game_label(row), f"{row.get('home_team')} {_fmt_spread(row.get('fair_home_spread'))}",
+            (_nba_context_label(row, context.get(str(row.get("event_id")), {})), f"{row.get('home_team')} {_fmt_spread(row.get('fair_home_spread'))}",
              _fmt(row.get("projected_total")),
              *_market_cells(row, market_lines, "nba", generated_at),
              _fmt_timestamp(row.get("forecast_timestamp")))
