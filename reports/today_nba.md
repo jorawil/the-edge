@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-17 ET
 
-Generated: 2026-12-17 06:40 PM ET
+Generated: 2026-12-17 06:49 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 29 · Role Flips: Jayson Kent (bench→starter), Kentavious Caldwell-Pope (bench→starter), Santi Aldama (bench→starter), Sidy Cissoko (starter→bench), T.J. McConnell (bench→starter), Trevon Brazile (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
+OUT exclusions: 27 · Role Flips: Jayson Kent (bench→starter), Santi Aldama (bench→starter), Sidy Cissoko (starter→bench), T.J. McConnell (bench→starter), Trevon Brazile (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
 ## Fair game lines
 
@@ -10,9 +10,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| POR @ IND · B2B: IND | IND +1.2 | 223 | +1.5 / 227.5 | +0.3 / -4.5 | 5:53 PM |
-| DAL @ PHI · B2B: DAL · ⚠️ CHECK NEWS | PHI -3.9 | 220.5 | -8.5 / 224.5 | -4.6 / -4.0 | 5:53 PM |
-| ATL @ DEN | DEN -1.4 | 226.6 | -4.5 / 234.5 | -3.1 / -7.9 | 5:53 PM |
+| POR @ IND · B2B: IND | IND +1.2 | 223 | +1.5 / 227.5 | +0.3 / -4.5 | 6:49 PM |
+| DAL @ PHI · B2B: DAL · ⚠️ CHECK NEWS | PHI -3.9 | 220.5 | -8.5 / 225.5 | -4.6 / -5.0 | 6:49 PM |
+| ATL @ DEN | DEN -1.4 | 226.6 | -4.5 / 234.5 | -3.1 / -7.9 | 6:49 PM |
 
 ## POR @ IND
 
@@ -24,7 +24,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Donovan Clingan | POR | STARTER | 28.8 | 11.9/12 | 11.2/11.1 | 2.4/2.4 | 25.6/25.5 | 14.3/14.4 |
 | Ivica Zubac | IND | STARTER, B2B | 27 | 12.1/12 | 10.4/10.6 | 2.2/2.1 | 24.9/24.7 | 14.4/14.1 |
 | Kelly Oubre Jr. | IND | 24+ min, B2B | 30 | 16.4/16.1 | 4.4/4.4 | 1/1 | 21.8/21.4 | 17.4/17.0 |
-| T.J. McConnell | IND | STARTER, DAY_TO_DAY, ROLE FLIP, B2B | 23.4 | 8.8/11.5 | 2.4/3.5 | 5.7/5.9 | 16.8/21.1 | 14.4/17.3 |
+| T.J. McConnell | IND | STARTER, ROLE FLIP, B2B | 23.4 | 8.8/11.5 | 2.4/3.5 | 5.7/5.9 | 16.8/21.1 | 14.4/17.3 |
 
 ## DAL @ PHI
 
@@ -34,9 +34,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Joel Embiid | PHI | STARTER | 32.2 | 19.8/19.8 | 9.1/9.1 | 4.5/4.8 | 33.5/33.7 | 24.3/24.5 |
 | LeBron James | PHI | STARTER | 33.6 | 18.3/18.4 | 6.5/6.4 | 6.6/6.7 | 31.4/31.5 | 24.9/25.1 |
 | Tyrese Maxey | PHI | STARTER | 34.2 | 22.9/22.7 | 3.2/3.2 | 5.5/5.6 | 31.5/31.5 | 28.4/28.2 |
+| Jaylen Brown | PHI | STARTER | 29.4 | 19.8/19.1 | 5.1/5.2 | 2.9/3.1 | 27.9/27.5 | 22.7/22.2 |
 | Daniel Gafford | DAL | STARTER, B2B | 31.2 | 14.2/14.7 | 7.4/7.6 | 2.5/2.8 | 24.2/25 | 16.7/17.5 |
 | VJ Edgecombe | PHI | STARTER | 34 | 13.8/13.7 | 5.1/5.1 | 5.1/5.3 | 24/24.1 | 18.9/19.0 |
-| Santi Aldama | DAL | STARTER, ROLE FLIP, B2B | 23.5 | 8/10.7 | 3.5/4.7 | 1/1.7 | 12.5/17.1 | 9.0/12.5 |
 
 ## ATL @ DEN
 
