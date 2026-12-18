@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-17 ET
 
-Generated: 2026-12-17 06:49 PM ET
+Generated: 2026-12-17 07:14 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 27 · Role Flips: Jayson Kent (bench→starter), Santi Aldama (bench→starter), Sidy Cissoko (starter→bench), T.J. McConnell (bench→starter), Trevon Brazile (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 

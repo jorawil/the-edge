@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-17 ET
 
-Generated: 2026-12-17 06:40 PM ET
+Generated: 2026-12-17 07:14 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -12,9 +12,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| SF @ LAC | LAC +6.2 | 45.9 | +10.0 / 50.5 | +3.8 / -4.6 | 3:32 PM | Dome |
+| SF @ LAC | LAC +6.2 | 45.9 | +9.5 / 50.5 | +3.3 / -4.6 | 3:32 PM | Dome |
 | SEA @ PHI | PHI +5.0 | 43.3 | +11.5 / 38.5 | +6.5 / +4.8 | 3:32 PM | Clear |
-| CHI @ BUF | BUF -2.6 | 44.5 | -3.0 / 56.5 | -0.4 / -12.0 | 3:32 PM | ⚠️ WIND 28mph (-3.0) |
+| CHI @ BUF | BUF -2.6 | 43 | -3.0 / 56.5 | -0.4 / -13.5 | 3:32 PM | ⚠️ WIND 28mph / RAIN (-4.5) |
 | MIA @ GB | GB -7 | 41.4 | -13.5 / 42.5 | -6.5 / -1.1 | 3:32 PM | ⚠️ WIND 22mph (-3.0) |
 | IND @ TEN | TEN -0.5 | 44.9 | +1.5 / 48.5 | +2.0 / -3.6 | 3:32 PM | ⚠️ WIND 17mph (-1.5) |
 | CLE @ NYG | NYG -1.2 | 42 | -3.0 / 41.5 | -1.8 / +0.5 | 3:32 PM | ⚠️ WIND 18mph (-1.5) |
@@ -38,10 +38,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Keaton Mitchell | LAC | RB2 ⚠️ SCRIPT | — | 12.8 | 1.6 | 14 | 26.8 |
 | Ladd McConkey | LAC | REC | — | — | 3.7 | 49.5 | 49.5 |
 | David Njoku | LAC | REC | — | — | 3.6 | 31.8 | 31.8 |
-| Tre' Harris | LAC | REC (questionable) | — | — | 2.7 | 32.6 | 32.6 |
+| Quentin Johnston | LAC | REC | — | 4.5 | 2.5 | 39.4 | 43.9 |
 | Brock Purdy | SF | QB | 250.7 | 21 | — | — | — |
 | Christian McCaffrey | SF | RB1 | — | 65 | 4.3 | 39.3 | 104.3 |
 | Kaelon Black | SF | RB2 | — | 28.9 | 1 | 7.7 | 36.6 |
 | George Kittle | SF | REC | — | — | 4.9 | 61.1 | 61.1 |
-| Mike Evans | SF | REC (questionable) | — | — | 4.4 | 59.1 | 59.1 |
+| Mike Evans | SF | REC | — | — | 4.4 | 59.1 | 59.1 |
 | Keenan Allen | SF | REC | 8.3 | — | 4.4 | 42.1 | 42.1 |
