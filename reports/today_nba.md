@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-17 ET
 
-Generated: 2026-12-17 07:14 PM ET
+Generated: 2026-12-17 08:30 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 27 · Role Flips: Jayson Kent (bench→starter), Santi Aldama (bench→starter), Sidy Cissoko (starter→bench), T.J. McConnell (bench→starter), Trevon Brazile (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
@@ -12,7 +12,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- |
 | POR @ IND · B2B: IND | IND +1.2 | 223 | +1.5 / 227.5 | +0.3 / -4.5 | 6:49 PM |
 | DAL @ PHI · B2B: DAL · ⚠️ CHECK NEWS | PHI -3.9 | 220.5 | -8.5 / 225.5 | -4.6 / -5.0 | 6:49 PM |
-| ATL @ DEN | DEN -1.4 | 226.6 | -4.5 / 234.5 | -3.1 / -7.9 | 6:49 PM |
+| ATL @ DEN | DEN -1.4 | 226.6 | -4.5 / 233.5 | -3.1 / -6.9 | 6:49 PM |
 
 ## POR @ IND
 
