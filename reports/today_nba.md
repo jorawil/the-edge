@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-18 ET
 
-Generated: 2026-12-18 09:54 AM ET
+Generated: 2026-12-18 10:34 AM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 0 · Role Flips: None
 
@@ -10,8 +10,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| OKC @ CHA | CHA +0.9 | 219.6 | +4.5 / 211.5 | +3.6 / +8.1 | 6:19 AM |
-| NY @ WSH · ⚠️ CHECK NEWS | WSH +2.4 | 221.8 | +7.5 / 219.5 | +5.1 / +2.3 | 6:19 AM |
+| OKC @ CHA | CHA +0.9 | 219.6 | +4.5 / 212.5 | +3.6 / +7.1 | 6:19 AM |
+| NY @ WSH · ⚠️ CHECK NEWS | WSH +2.4 | 221.8 | +6.5 / 219.5 | +4.1 / +2.3 | 6:19 AM |
 | GS @ TOR | TOR -2.3 | 225.4 | -1.5 / 223.5 | +0.8 / +1.9 | 6:19 AM |
 | UTAH @ BOS · BLOWOUT | BOS -9.6 | 221.7 | -12.5 / 222.5 | -2.9 / -0.8 | 6:19 AM |
 | ORL @ BKN | BKN +0.6 | 224.1 | +4.5 / 214.5 | +3.9 / +9.6 | 6:19 AM |
@@ -20,7 +20,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | HOU @ MEM · ⚠️ CHECK NEWS | MEM -0.9 | 226.3 | +4.5 / 221.5 | +5.4 / +4.8 | 6:19 AM |
 | PHX @ MIL · ⚠️ CHECK NEWS | MIL +2.2 | 228.3 | +6.5 / 227.5 | +4.3 / +0.8 | 6:19 AM |
 | LAL @ MIN | MIN -3.2 | 226.4 | -2.5 / 225.5 | +0.7 / +0.9 | 6:19 AM |
-| SAC @ NO | NO -5.5 | 228.5 | -8.5 / 233.5 | -3.0 / -5.0 | 6:19 AM |
+| SAC @ NO | NO -5.5 | 228.5 | -8.5 / 232.5 | -3.0 / -4.0 | 6:19 AM |
 | CHI @ SA · BLOWOUT · ⚠️ CHECK NEWS | SA -7.6 | 227.4 | -12.5 / 223.5 | -4.9 / +3.9 | 6:19 AM |
 
 ## OKC @ CHA
