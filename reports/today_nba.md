@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-18 ET
 
-Generated: 2026-12-18 06:01 PM ET
+Generated: 2026-12-18 06:39 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 67 · Role Flips: Ace Bailey (starter→bench), Allen Graves (starter→bench), Buddy Hield (starter→bench), Caris LeVert (bench→starter), Christian Anderson (bench→starter), Herbert Jones (starter→bench), Isaiah Joe (starter→bench), Kobe Sanders (bench→starter), Max Strus (bench→starter), Peyton Watson (starter→bench), Precious Achiuwa (bench→starter), Svi Mykhailiuk (bench→starter), Tristan da Silva (bench→starter)
 
@@ -11,9 +11,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
 | OKC @ CHA | CHA +2.1 | 216 | +3.5 / 211.5 | +1.4 / +4.5 | 5:52 PM |
-| NY @ WSH · ⚠️ CHECK NEWS | WSH +1.9 | 221.3 | +8.5 / 219.5 | +6.6 / +1.8 | 5:52 PM |
-| GS @ TOR | TOR +1.5 | 219.2 | +2.5 / 226.5 | +1.0 / -7.3 | 5:52 PM |
-| UTAH @ BOS · BLOWOUT | BOS -9.9 | 220.1 | -12.5 / 223.5 | -2.6 / -3.4 | 5:52 PM |
+| NY @ WSH · ⚠️ CHECK NEWS | WSH +1.9 | 221.3 | +9.5 / 219.5 | +7.6 / +1.8 | 5:52 PM |
+| GS @ TOR | TOR +1.5 | 219.2 | +3.5 / 227.5 | +2.0 / -8.3 | 5:52 PM |
+| UTAH @ BOS · BLOWOUT | BOS -9.9 | 220.1 | -12.5 / 225.5 | -2.6 / -5.4 | 5:52 PM |
 | ORL @ BKN · ⚠️ CHECK NEWS | BKN -1.3 | 222.2 | +3.5 / 214.5 | +4.8 / +7.7 | 5:52 PM |
 | CLE @ DET · ⚠️ CHECK NEWS | DET -5.8 | 225.4 | -1.5 / 222.5 | +4.3 / +2.9 | 5:52 PM |
 | LAC @ MIA · BLOWOUT · ⚠️ CHECK NEWS | MIA -5.6 | 227.5 | -10.5 / 230.5 | -4.9 / -3.0 | 5:52 PM |
@@ -21,7 +21,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | PHX @ MIL | MIL +3.3 | 224.5 | +6.5 / 226.5 | +3.2 / -2.0 | 5:52 PM |
 | LAL @ MIN | MIN -2.3 | 225.4 | -2.5 / 225.5 | -0.2 / -0.1 | 5:52 PM |
 | SAC @ NO | NO -5.9 | 227 | -8.5 / 231.5 | -2.6 / -4.5 | 5:52 PM |
-| CHI @ SA · BLOWOUT · ⚠️ CHECK NEWS | SA -7 | 226.9 | -12.5 / 225.5 | -5.5 / +1.4 | 5:52 PM |
+| CHI @ SA · BLOWOUT · ⚠️ CHECK NEWS | SA -7 | 226.9 | -12.5 / 224.5 | -5.5 / +2.4 | 5:52 PM |
 
 ## OKC @ CHA
 
