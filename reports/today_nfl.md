@@ -1,10 +1,9 @@
 # NFL cheat sheet — 2026-12-18 ET
 
-Generated: 2026-12-18 08:57 AM ET
+Generated: 2026-12-18 12:20 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
-Same-day NFL exclusion snapshot not available.
 
 ## Fair game lines (today + next 6 days)
 
@@ -13,7 +12,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
 | SEA @ PHI | PHI +5.0 | 43.3 | +11.5 / 38.5 | +6.5 / +4.8 | 6:19 AM | Clear |
-| CHI @ BUF | BUF -2.6 | 44.5 | -3.0 / 56.5 | -0.4 / -12.0 | 6:19 AM | ⚠️ WIND 29mph (-3.0) |
+| CHI @ BUF | BUF -2.6 | 44.5 | -3.0 / 56.5 | -0.4 / -12.0 | 6:19 AM | ⚠️ WIND 31mph (-3.0) |
 | MIA @ GB | GB -7 | 41.4 | -13.5 / 42.5 | -6.5 / -1.1 | 6:19 AM | ⚠️ WIND 24mph (-3.0) |
 | IND @ TEN | TEN -0.5 | 44.9 | +1.5 / 48.5 | +2.0 / -3.6 | 6:19 AM | ⚠️ WIND 16mph (-1.5) |
 | CLE @ NYG | NYG -1.2 | 42 | -3.0 / 41.5 | -1.8 / +0.5 | 6:19 AM | ⚠️ WIND 18mph (-1.5) |
