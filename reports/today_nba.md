@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-19 ET
 
-Generated: 2026-12-19 05:21 PM ET
+Generated: 2026-12-19 05:48 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 26 · Role Flips: Collin Sexton (bench→starter), Jayson Kent (bench→starter), Rui Hachimura (starter→bench), Santi Aldama (bench→starter), Sidy Cissoko (starter→bench), Tristan da Silva (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
+OUT exclusions: 25 · Role Flips: Collin Sexton (bench→starter), Jayson Kent (bench→starter), Rui Hachimura (starter→bench), Santi Aldama (bench→starter), Sidy Cissoko (starter→bench), Tristan da Silva (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
 ## Fair game lines
 
@@ -10,10 +10,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| POR @ CHA · B2B: CHA · ⚠️ CHECK NEWS | CHA -0.7 | 218.7 | +4.5 / 213.5 | +5.2 / +5.2 | 4:59 PM |
-| ORL @ ATL · B2B: ORL | ATL -2.2 | 218.7 | -4.5 / 216.5 | -2.3 / +2.2 | 4:59 PM |
-| CHI @ DAL · B2B: CHI | DAL -3.6 | 225.4 | -6.5 / 226.5 | -2.9 / -1.1 | 4:59 PM |
-| LAL @ DEN · B2B: LAL · ⚠️ CHECK NEWS | DEN -1.5 | 224.9 | -7.5 / 231.5 | -6.0 / -6.6 | 4:59 PM |
+| POR @ CHA · B2B: CHA · ⚠️ CHECK NEWS | CHA -0.7 | 218.7 | +4.5 / 213.5 | +5.2 / +5.2 | 5:48 PM |
+| ORL @ ATL · B2B: ORL | ATL -2.2 | 218.7 | -4.5 / 217.5 | -2.3 / +1.2 | 5:48 PM |
+| CHI @ DAL · B2B: CHI | DAL -3.6 | 225.4 | -6.5 / 226.5 | -2.9 / -1.1 | 5:48 PM |
+| LAL @ DEN · B2B: LAL · ⚠️ CHECK NEWS | DEN -1.5 | 224.9 | -7.5 / 231.5 | -6.0 / -6.6 | 5:48 PM |
 
 ## POR @ CHA
 
@@ -22,10 +22,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Deni Avdija | POR | STARTER | 36 | 26/24.9 | 7.8/7.2 | 6.8/6.3 | 40.7/38.3 | 32.9/31.1 |
 | Coby White | CHA | STARTER, B2B | 31 | 22.2/21.2 | 3.4/3.5 | 5.1/4.6 | 30.6/29.3 | 27.3/25.8 |
 | Ja Morant | POR | STARTER | 34.8 | 23.1/19.8 | 3.7/3.4 | 8/5.7 | 34.7/28.9 | 31.1/25.5 |
-| Brandon Miller | CHA | STARTER, DAY_TO_DAY, B2B | 32.4 | 17.7/19.3 | 4.7/5.1 | 3.2/2.9 | 25.5/27.3 | 20.8/22.3 |
+| Brandon Miller | CHA | STARTER, B2B | 32.4 | 17.7/19.3 | 4.7/5.1 | 3.2/2.9 | 25.5/27.3 | 20.8/22.3 |
 | Naz Reid | CHA | STARTER, B2B | 34.6 | 16.6/16.4 | 8/8.5 | 2.6/2.3 | 27.3/27.1 | 19.3/18.7 |
+| Jrue Holiday | POR | 24+ min | 31.4 | 15.6/14.9 | 4.4/3.9 | 5/4.6 | 25/23.4 | 20.6/19.4 |
 | Donovan Clingan | POR | STARTER | 28.6 | 11.1/10.7 | 11/9.9 | 2.5/2.4 | 24.7/22.9 | 13.5/13.1 |
-| Moussa Diabate | CHA | STARTER, B2B | 29.6 | 9.3/10.2 | 9.4/10.5 | 1.9/2 | 20.7/22.6 | 11.2/12.2 |
 
 ## ORL @ ATL
 
