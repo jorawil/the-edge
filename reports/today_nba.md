@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-18 ET
 
-Generated: 2026-12-18 06:51 PM ET
+Generated: 2026-12-18 07:15 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 73 · Role Flips: Ace Bailey (starter→bench), Allen Graves (starter→bench), Buddy Hield (starter→bench), Caris LeVert (bench→starter), Christian Anderson (bench→starter), Dru Smith (bench→starter), Herbert Jones (starter→bench), Isaiah Joe (starter→bench), Kobe Sanders (bench→starter), Max Strus (bench→starter), Nikola Vucevic (bench→starter), Peyton Watson (starter→bench), Precious Achiuwa (bench→starter), Svi Mykhailiuk (bench→starter), Tristan da Silva (bench→starter), Will Riley (bench→starter)
 
@@ -15,12 +15,12 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | GS @ TOR | TOR +1.5 | 219.2 | +3.5 / 227.5 | +2.0 / -8.3 | 6:51 PM |
 | UTAH @ BOS · BLOWOUT · ⚠️ CHECK NEWS | BOS -8.3 | 218.5 | -12.5 / 225.5 | -4.2 / -7.0 | 6:51 PM |
 | ORL @ BKN · ⚠️ CHECK NEWS | BKN -1.2 | 219.6 | +3.5 / 214.5 | +4.7 / +5.1 | 6:51 PM |
-| CLE @ DET · ⚠️ CHECK NEWS | DET -5.8 | 225.4 | -1.5 / 222.5 | +4.3 / +2.9 | 6:51 PM |
-| LAC @ MIA · BLOWOUT · ⚠️ CHECK NEWS | MIA -4.2 | 226.1 | -10.5 / 230.5 | -6.3 / -4.4 | 6:51 PM |
-| HOU @ MEM · ⚠️ CHECK NEWS | MEM -0.6 | 225.9 | +5.5 / 222.5 | +6.1 / +3.4 | 6:51 PM |
-| PHX @ MIL | MIL +3.3 | 224.5 | +6.5 / 226.5 | +3.2 / -2.0 | 6:51 PM |
-| LAL @ MIN | MIN -2.3 | 225.4 | -2.5 / 225.5 | -0.2 / -0.1 | 6:51 PM |
-| SAC @ NO | NO -5.9 | 227 | -8.5 / 231.5 | -2.6 / -4.5 | 6:51 PM |
+| CLE @ DET · ⚠️ CHECK NEWS | DET -5.8 | 225.4 | -1.5 / 223.5 | +4.3 / +1.9 | 6:51 PM |
+| LAC @ MIA · ⚠️ CHECK NEWS | MIA -4.2 | 226.1 | -9.5 / 232.5 | -5.3 / -6.4 | 6:51 PM |
+| HOU @ MEM · ⚠️ CHECK NEWS | MEM -0.6 | 225.9 | +5.5 / 223.5 | +6.1 / +2.4 | 6:51 PM |
+| PHX @ MIL · ⚠️ CHECK NEWS | MIL +3.3 | 224.5 | +7.5 / 225.5 | +4.2 / -1.0 | 6:51 PM |
+| LAL @ MIN | MIN -2.3 | 225.4 | -1.5 / 226.5 | +0.8 / -1.1 | 6:51 PM |
+| SAC @ NO | NO -5.9 | 227 | -8.5 / 232.5 | -2.6 / -5.5 | 6:51 PM |
 | CHI @ SA · BLOWOUT · ⚠️ CHECK NEWS | SA -7 | 226.9 | -12.5 / 224.5 | -5.5 / +2.4 | 6:51 PM |
 
 ## OKC @ CHA
@@ -99,13 +99,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Giannis Antetokounmpo | MIA | STARTER, BLOWOUT | 32.2 | 26.7/26.7 | 13.3/14.3 | 5.4/5.4 | 45.4/46.5 | 32.0/32.1 |
-| Bam Adebayo | MIA | STARTER, BLOWOUT | 32.2 | 19.6/20 | 8.1/8.8 | 3.3/3.4 | 31.1/32.2 | 23.0/23.4 |
-| Brandon Ingram | LAC | STARTER, BLOWOUT | 34.6 | 20.1/19.8 | 5.7/5.8 | 4.3/4.9 | 30.1/30.6 | 24.4/24.7 |
-| Darius Garland | LAC | STARTER, BLOWOUT | 29.4 | 17.5/17.6 | 2.2/2.2 | 6.3/6.2 | 25.8/26.1 | 23.7/23.8 |
-| Brook Lopez | LAC | STARTER, BLOWOUT | 25.4 | 13.1/12.9 | 5.2/5.3 | 1.9/2 | 20.2/20.2 | 15.0/14.9 |
-| Klay Thompson | MIA | STARTER, BLOWOUT | 22.8 | 14/14 | 1.9/2.1 | 2.3/2.4 | 18.1/18.5 | 16.3/16.4 |
-| Pelle Larsson | MIA | STARTER, BLOWOUT | 25.4 | 10.2/10.3 | 2.9/3.1 | 3/3 | 16/16.4 | 13.1/13.3 |
+| Giannis Antetokounmpo | MIA | STARTER | 32.2 | 26.7/26.7 | 13.3/14.3 | 5.4/5.4 | 45.4/46.5 | 32.0/32.1 |
+| Bam Adebayo | MIA | STARTER | 32.2 | 19.6/20 | 8.1/8.8 | 3.3/3.4 | 31.1/32.2 | 23.0/23.4 |
+| Brandon Ingram | LAC | STARTER | 34.6 | 20.1/19.8 | 5.7/5.8 | 4.3/4.9 | 30.1/30.6 | 24.4/24.7 |
+| Darius Garland | LAC | STARTER | 29.4 | 17.5/17.6 | 2.2/2.2 | 6.3/6.2 | 25.8/26.1 | 23.7/23.8 |
+| Brook Lopez | LAC | STARTER | 25.4 | 13.1/12.9 | 5.2/5.3 | 1.9/2 | 20.2/20.2 | 15.0/14.9 |
+| Klay Thompson | MIA | STARTER | 22.8 | 14/14 | 1.9/2.1 | 2.3/2.4 | 18.1/18.5 | 16.3/16.4 |
+| Pelle Larsson | MIA | STARTER | 25.4 | 10.2/10.3 | 2.9/3.1 | 3/3 | 16/16.4 | 13.1/13.3 |
 
 ## HOU @ MEM
 
