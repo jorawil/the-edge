@@ -1,8 +1,8 @@
 # NFL cheat sheet — 2026-12-19 ET
 
-Generated: 2026-12-19 03:35 PM ET
+Generated: 2026-12-19 04:02 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 16 (game feed)
+OUT exclusions: 19 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
 
 ## Fair game lines (today + next 6 days)
@@ -11,7 +11,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| SEA @ PHI ⚠️ BACKUP QB | PHI +5.0 | 41.8 | +11.5 / 39.5 | +6.5 / +2.3 | 5:54 AM | ⚠️ WIND 16mph (-1.5) |
+| SEA @ PHI ⚠️ BACKUP QB | PHI +5.0 | 43.3 | +11.5 / 40.5 | +6.5 / +2.8 | 5:54 AM | Clear |
 | CHI @ BUF | BUF -2.6 | 44.5 | -3.0 / 56.5 | -0.4 / -12.0 | 5:54 AM | ⚠️ WIND 24mph (-3.0) |
 | MIA @ GB | GB -7 | 41.4 | -14.0 / 42.5 | -7.0 / -1.1 | 5:54 AM | ⚠️ WIND 26mph (-3.0) |
 | IND @ TEN | TEN -0.5 | 44.9 | +1.5 / 48.5 | +2.0 / -3.6 | 5:54 AM | ⚠️ WIND 19mph (-1.5) |
@@ -42,7 +42,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Makai Lemon | PHI | REC | — | — | 3.8 | 37.9 | 37.9 |
 | Zach Ertz | PHI | REC | — | — | 3.5 | 34.7 | 34.7 |
 | Sam Darnold | SEA | QB | 217 | 11.1 | — | — | — |
-| Zach Charbonnet | SEA | RB1 (questionable) | — | 81.1 | 1.8 | 16.8 | 97.9 |
+| Zach Charbonnet | SEA | RB1 | — | 81.1 | 1.8 | 16.8 | 97.9 |
 | Emanuel Wilson | SEA | RB2 | — | 74.1 | 1.2 | 12.2 | 86.4 |
 | Jaxon Smith-Njigba | SEA | REC | 8.3 | 6.6 | 7.1 | 106.3 | 113.0 |
 | AJ Barner | SEA | REC | — | 7.1 | 2.7 | 26.2 | 33.3 |
