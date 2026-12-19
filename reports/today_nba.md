@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-19 ET
 
-Generated: 2026-12-19 12:14 AM ET
+Generated: 2026-12-19 06:15 AM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 0 · Role Flips: None
 
@@ -10,10 +10,58 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| POR @ CHA · ⚠️ CHECK NEWS | CHA -0.7 | 218.7 | +4.5 / 210.5 | +5.2 / +8.2 | 6:19 AM |
-| ORL @ ATL | ATL -2.1 | 223.6 | -4.5 / 218.5 | -2.4 / +5.1 | 6:19 AM |
-| CHI @ DAL | DAL -3.5 | 228.7 | -6.5 / 228.5 | -3.0 / +0.2 | 6:19 AM |
-| LAL @ DEN · ⚠️ CHECK NEWS | DEN +1.9 | 229.4 | -3.5 / 231.5 | -5.4 / -2.1 | 6:19 AM |
+| POR @ CHA · B2B: CHA · ⚠️ CHECK NEWS | CHA -0.7 | 218.7 | +4.5 / 212.5 | +5.2 / +6.2 | 5:54 AM |
+| ORL @ ATL · B2B: ORL | ATL -3.8 | 222.2 | -4.5 / 218.5 | -0.7 / +3.7 | 5:54 AM |
+| CHI @ DAL · B2B: CHI | DAL -5.6 | 227.4 | -6.5 / 228.5 | -0.9 / -1.1 | 5:54 AM |
+| LAL @ DEN · B2B: LAL · ⚠️ CHECK NEWS | DEN +0.2 | 228.5 | -5.5 / 232.5 | -5.7 / -4.0 | 5:54 AM |
+
+## POR @ CHA
+
+| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Deni Avdija | POR | 24+ min | 36 | 26/— | 7.8/— | 6.8/— | 40.7/— | 32.9/— |
+| Ja Morant | POR | 24+ min | 34.8 | 23.1/— | 3.7/— | 8/— | 34.7/— | 31.1/— |
+| Coby White | CHA | 24+ min, B2B | 31 | 22.2/— | 3.4/— | 5.1/— | 30.6/— | 27.3/— |
+| Damian Lillard | POR | 24+ min | 32.4 | 21.9/— | 3.3/— | 4.4/— | 29.5/— | 26.3/— |
+| Naz Reid | CHA | 24+ min, B2B | 34.6 | 16.6/— | 8/— | 2.6/— | 27.3/— | 19.3/— |
+| Brandon Miller | CHA | 24+ min, B2B | 32.4 | 17.7/— | 4.7/— | 3.2/— | 25.5/— | 20.8/— |
+| Jrue Holiday | POR | 24+ min | 31.4 | 15.6/— | 4.4/— | 5/— | 25/— | 20.6/— |
+
+## ORL @ ATL
+
+| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Franz Wagner | ORL | 24+ min, B2B | 33.4 | 23.4/— | 6/— | 7.3/— | 36.8/— | 30.7/— |
+| Paolo Banchero | ORL | 24+ min, B2B | 32.2 | 20.8/— | 7.2/— | 5.5/— | 33.5/— | 26.3/— |
+| Jalen Johnson | ATL | 24+ min | 30.2 | 17.8/— | 7.7/— | 5.6/— | 31.2/— | 23.4/— |
+| Nickeil Alexander-Walker | ATL | 24+ min | 33 | 21.3/— | 3.5/— | 3/— | 27.7/— | 24.3/— |
+| Desmond Bane | ORL | 24+ min, B2B | 33.2 | 18.3/— | 3.5/— | 3/— | 24.8/— | 21.4/— |
+| Dyson Daniels | ATL | 24+ min | 33.2 | 9.1/— | 9.2/— | 6.2/— | 24.6/— | 15.3/— |
+| Onyeka Okongwu | ATL | 24+ min | 29.4 | 13.9/— | 7.7/— | 2.3/— | 24/— | 16.3/— |
+
+## CHI @ DAL
+
+| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cooper Flagg | DAL | 24+ min | 39.2 | 28/— | 7.7/— | 8.7/— | 44.4/— | 36.7/— |
+| Josh Giddey | CHI | 24+ min, B2B | 29.4 | 11.6/— | 6.8/— | 9.1/— | 27.6/— | 20.8/— |
+| Kyrie Irving | DAL | 24+ min | 30.2 | 19/— | 3.6/— | 4.9/— | 27.5/— | 23.9/— |
+| Norman Powell | CHI | 24+ min, B2B | 29.8 | 21.2/— | 2.7/— | 2.1/— | 26/— | 23.3/— |
+| Caleb Wilson | CHI | 24+ min, B2B | 26.8 | 16.4/— | 5.4/— | 1.7/— | 23.5/— | 18.1/— |
+| Daniel Gafford | DAL | 24+ min | 30 | 13.7/— | 7.2/— | 2.3/— | 23.3/— | 16.0/— |
+| Jalen Smith | CHI | 24+ min, B2B | 25.8 | 12.7/— | 7.3/— | 2.6/— | 22.6/— | 15.3/— |
+
+## LAL @ DEN
+
+| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Luka Doncic | LAL | 24+ min, B2B | 36.8 | 36.8/— | 6.6/— | 7.8/— | 51.2/— | 44.6/— |
+| Nikola Jokic | DEN | 24+ min | 34 | 23.4/— | 9.8/— | 8.2/— | 41.5/— | 31.6/— |
+| Austin Reaves | LAL | 24+ min, B2B | 37.4 | 26.6/— | 4.4/— | 5.1/— | 36/— | 31.7/— |
+| Jamal Murray | DEN | 24+ min | 34.4 | 25.6/— | 4.2/— | 5.1/— | 34.7/— | 30.6/— |
+| Walker Kessler | LAL | 24+ min, B2B | 33.2 | 12.5/— | 11.8/— | 2.5/— | 26.9/— | 15.0/— |
+| Quentin Grimes | LAL | 24+ min, B2B | 32.6 | 14.4/— | 3.3/— | 3.3/— | 20.9/— | 17.7/— |
+| Rui Hachimura | DEN | 24+ min | 27.6 | 13.2/— | 5.8/— | 1.5/— | 20.6/— | 14.8/— |
 
 ## v2 vs v4 gaps
 
