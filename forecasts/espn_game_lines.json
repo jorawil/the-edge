@@ -1532,7 +1532,7 @@
     },
     {
       "away_team": "CHI",
-      "captured_at_utc": "2026-12-20T00:02:00.777573+00:00",
+      "captured_at_utc": "2026-12-20T00:14:19.295223+00:00",
       "event_id": "401873126",
       "home_team": "BUF",
       "market_home_spread": -3.0,
@@ -1540,10 +1540,10 @@
       "provider": "DraftKings",
       "scheduled_start_utc": "2026-12-20T01:20:00+00:00",
       "sport": "nfl",
-      "spread_captured_at_utc": "2026-12-20T00:02:00.777573+00:00",
+      "spread_captured_at_utc": "2026-12-20T00:14:19.295223+00:00",
       "spread_provider": "DraftKings",
       "spread_source": "scoreboard",
-      "total_captured_at_utc": "2026-12-20T00:02:00.777573+00:00",
+      "total_captured_at_utc": "2026-12-20T00:14:19.295223+00:00",
       "total_provider": "DraftKings",
       "total_source": "scoreboard"
     },
