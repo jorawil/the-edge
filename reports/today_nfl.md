@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 05:41 PM ET
+Generated: 2026-12-20 06:22 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 118 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -170,7 +170,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Kedon Slovis | ARI | QB | 116.4 | — | — | — | — |
+| Kedon Slovis | ARI | QB (questionable) | 116.4 | — | — | — | — |
 | Tyler Allgeier | ARI | RB1 | — | 63.2 | 1.7 | 13.5 | 76.7 |
 | Bam Knight | ARI | RB2 | — | 30.4 | 2.1 | 17.5 | 47.8 |
 | Trey McBride | ARI | REC | — | — | 7.5 | 67.6 | 67.6 |
