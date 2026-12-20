@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 05:41 PM ET
+Generated: 2026-12-20 06:07 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 65 · Role Flips: Ace Bailey (starter→bench), Isaiah Joe (starter→bench), Kenrich Williams (bench→starter), Kobe Sanders (bench→starter), Max Strus (bench→starter), Ousmane Dieng (bench→starter), Precious Achiuwa (bench→starter), Svi Mykhailiuk (bench→starter), T.J. McConnell (bench→starter), Tolu Smith (bench→starter), Zuby Ejiofor (bench→starter)
+OUT exclusions: 68 · Role Flips: Ace Bailey (starter→bench), Isaiah Joe (starter→bench), Kenrich Williams (bench→starter), Kobe Sanders (bench→starter), Max Strus (bench→starter), Ousmane Dieng (bench→starter), Precious Achiuwa (bench→starter), Svi Mykhailiuk (bench→starter), T.J. McConnell (bench→starter), Tolu Smith (bench→starter), Zuby Ejiofor (bench→starter)
 
 ## Fair game lines
 
@@ -13,13 +13,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | WSH @ BKN | BKN -3.4 | 223.5 | -1.5 / 223.5 | +1.9 / 0.0 | 6:12 AM |
 | HOU @ TOR · ⚠️ CHECK NEWS | TOR +2.7 | 223.7 | +8.5 / 222.5 | +5.8 / +1.2 | 6:12 AM |
 | PHX @ MEM | MEM -5 | 224.2 | -5.5 / 220.5 | -0.5 / +3.7 | 6:12 AM |
-| UTAH @ CLE · ⚠️ CHECK NEWS | CLE -3.2 | 226.8 | -8.5 / 236.5 | -5.3 / -9.7 | 5:08 PM |
+| UTAH @ CLE · ⚠️ CHECK NEWS | CLE -3.2 | 226.8 | -8.5 / 237.5 | -5.3 / -10.7 | 5:08 PM |
 | SAC @ MIA · BLOWOUT · ⚠️ CHECK NEWS | MIA -9.8 | 225.8 | -14.5 / 232.5 | -4.7 / -6.7 | 5:08 PM |
-| OKC @ ATL · B2B: ATL | ATL -1.8 | 219.5 | +1.5 / 229.5 | +3.3 / -10.0 | 5:08 PM |
-| SA @ NO · BLOWOUT · ⚠️ CHECK NEWS | NO +4.1 | 226.7 | +10.5 / 225.5 | +6.4 / +1.2 | 5:08 PM |
-| DET @ BOS | BOS -5.6 | 218.8 | -9.5 / 214.5 | -3.9 / +4.3 | 5:08 PM |
-| GS @ MIL | MIL +4.8 | 225.7 | +3.5 / 232.5 | -1.3 / -6.8 | 5:08 PM |
-| IND @ LAC | LAC +1.4 | 223.7 | +4.5 / 225.5 | +3.1 / -1.8 | 5:08 PM |
+| OKC @ ATL · B2B: ATL | ATL -2 | 219.3 | +1.5 / 229.5 | +3.5 / -10.2 | 6:07 PM |
+| SA @ NO · BLOWOUT · ⚠️ CHECK NEWS | NO +4.6 | 226.1 | +10.5 / 225.5 | +5.9 / +0.6 | 6:07 PM |
+| DET @ BOS | BOS -5.6 | 218.8 | -9.5 / 214.5 | -3.9 / +4.3 | 6:07 PM |
+| GS @ MIL | MIL +4.8 | 225.7 | +3.5 / 232.5 | -1.3 / -6.8 | 6:07 PM |
+| IND @ LAC | LAC +1.4 | 223.7 | +4.5 / 225.5 | +3.1 / -1.8 | 6:07 PM |
 
 ## WSH @ BKN
 
@@ -61,25 +61,25 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Donovan Mitchell | CLE | STARTER | 34.2 | 26.5/27.1 | 4.2/4.1 | 5.1/5.3 | 35.7/36.6 | 31.6/32.4 |
-| James Harden | CLE | STARTER | 33.6 | 19.5/20.2 | 4.7/4.6 | 6.5/6.8 | 30.6/31.6 | 26.0/27.0 |
-| Keyonte George | UTAH | STARTER | 32.2 | 18.5/19.7 | 3.3/3.2 | 6.3/6.7 | 28/29.6 | 24.8/26.4 |
-| Evan Mobley | CLE | STARTER | 32 | 17/16.9 | 8.1/7.6 | 3.4/3.6 | 28.5/28 | 20.3/20.4 |
-| Jusuf Nurkic | UTAH | STARTER | 23.2 | 9.3/9.1 | 9.4/8.6 | 6.1/7.3 | 24.9/25.2 | 15.3/16.3 |
-| Lauri Markkanen | UTAH | STARTER | 28 | 18.5/17.3 | 5.9/5.4 | 1.7/2 | 26/24.6 | 20.1/19.2 |
-| Jarrett Allen | CLE | STARTER | 27.2 | 12.3/12.7 | 7.9/7.7 | 1.9/2.1 | 22.2/22.5 | 14.3/14.8 |
+| Donovan Mitchell | CLE | STARTER | 34.2 | 26.5/— | 4.2/— | 5.1/— | 35.7/— | 31.6/— |
+| James Harden | CLE | STARTER | 33.6 | 19.5/— | 4.7/— | 6.5/— | 30.6/— | 26.0/— |
+| Evan Mobley | CLE | STARTER | 32 | 17/— | 8.1/— | 3.4/— | 28.5/— | 20.3/— |
+| Keyonte George | UTAH | STARTER | 32.2 | 18.5/— | 3.3/— | 6.3/— | 28/— | 24.8/— |
+| Lauri Markkanen | UTAH | STARTER | 28 | 18.5/— | 5.9/— | 1.7/— | 26/— | 20.1/— |
+| Jusuf Nurkic | UTAH | STARTER | 23.2 | 9.3/— | 9.4/— | 6.1/— | 24.9/— | 15.3/— |
+| Jarrett Allen | CLE | STARTER | 27.2 | 12.3/— | 7.9/— | 1.9/— | 22.2/— | 14.3/— |
 
 ## SAC @ MIA
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Giannis Antetokounmpo | MIA | STARTER, BLOWOUT | 31.8 | 26.6/26.9 | 12.9/13.5 | 5.4/5.2 | 45/45.6 | 32.0/32.1 |
-| Darius Acuff Jr. | SAC | STARTER, BLOWOUT | 37.4 | 24.5/24.5 | 3.8/3.8 | 7.3/7.2 | 35.5/35.5 | 31.8/31.7 |
-| Bam Adebayo | MIA | STARTER, BLOWOUT | 32.6 | 19.8/20.3 | 8.2/8.6 | 3.4/3.3 | 31.4/32.2 | 23.2/23.6 |
-| Domantas Sabonis | SAC | STARTER, BLOWOUT | 27.2 | 12.2/12.4 | 10.9/11 | 3.6/3.6 | 26.8/27 | 15.8/16.0 |
-| Davion Mitchell | MIA | STARTER, BLOWOUT | 33.6 | 14.6/14.9 | 2.7/2.9 | 8.5/8.1 | 25.8/26 | 23.2/23.1 |
-| Zach LaVine | SAC | STARTER, BLOWOUT | 29.6 | 18.2/18.3 | 3.6/3.7 | 2.4/2.3 | 24.1/24.3 | 20.5/20.6 |
-| De'Andre Hunter | SAC | STARTER, BLOWOUT | 35.4 | 15.5/15.6 | 4.5/4.6 | 2.2/2.4 | 22.2/22.5 | 17.7/18.0 |
+| Giannis Antetokounmpo | MIA | STARTER, BLOWOUT | 31.8 | 26.6/— | 12.9/— | 5.4/— | 45/— | 32.0/— |
+| Darius Acuff Jr. | SAC | STARTER, BLOWOUT | 37.4 | 24.5/— | 3.8/— | 7.3/— | 35.5/— | 31.8/— |
+| Bam Adebayo | MIA | STARTER, BLOWOUT | 32.6 | 19.8/— | 8.2/— | 3.4/— | 31.4/— | 23.2/— |
+| Domantas Sabonis | SAC | STARTER, BLOWOUT | 27.2 | 12.2/— | 10.9/— | 3.6/— | 26.8/— | 15.8/— |
+| Davion Mitchell | MIA | STARTER, BLOWOUT | 33.6 | 14.6/— | 2.7/— | 8.5/— | 25.8/— | 23.2/— |
+| Zach LaVine | SAC | STARTER, BLOWOUT | 29.6 | 18.2/— | 3.6/— | 2.4/— | 24.1/— | 20.5/— |
+| De'Andre Hunter | SAC | STARTER, BLOWOUT | 35.4 | 15.5/— | 4.5/— | 2.2/— | 22.2/— | 17.7/— |
 
 ## OKC @ ATL
 
@@ -143,7 +143,6 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 ## v2 vs v4 gaps
 
-Svi Mykhailiuk PTS: v2 8.1 vs v4 10.5 (Δ +2.4)
 Zuby Ejiofor PTS: v2 7 vs v4 9.3 (Δ +2.3)
 Zuby Ejiofor REB: v2 4.5 vs v4 6.1 (Δ +1.6)
 Isaiah Joe PTS: v2 19.4 vs v4 14 (Δ -5.4)
