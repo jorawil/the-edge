@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 12:36 PM ET
+Generated: 2026-12-20 01:25 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 105 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -24,8 +24,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | DAL @ LAR | LAR -4.2 | 48 | -3.5 / 51.5 | +0.7 / -3.5 | 6:12 AM | Dome |
 | DET @ MIN | MIN -0.7 | 43.5 | -3.5 / 45.5 | -2.8 / -2.0 | 6:12 AM | Dome |
 | NE @ KC | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:12 AM | ⚠️ WIND 47mph (-3.0) |
-| HOU @ PHI | PHI +3.0 | 40.3 | +8.5 / 39.5 | +5.5 / +0.8 | 6:12 AM | ⚠️ WIND 25mph / RAIN (-4.5) |
-| GB @ CHI | CHI -4 | 43.6 | -4.5 / 49.5 | -0.5 / -5.9 | 6:12 AM | ⚠️ WIND 36mph (-3.0) |
+| HOU @ PHI | PHI +3.0 | 40.3 | +8.5 / 39.5 | +5.5 / +0.8 | 6:12 AM | ⚠️ WIND 28mph / RAIN (-4.5) |
+| GB @ CHI | CHI -4 | 43.6 | -4.5 / 49.5 | -0.5 / -5.9 | 6:12 AM | ⚠️ WIND 29mph (-3.0) |
 | BUF @ DEN | DEN +0.5 | 46.7 | +3.0 / 48.5 | +2.5 / -1.8 | 6:12 AM | Clear |
 | LAR @ SEA | SEA -3.5 | 42.2 | -4.5 / 41.5 | -1.0 / +0.7 | 6:12 AM | Clear |
 | CIN @ IND | IND +3.1 | 46 | +7.5 / 51.5 | +4.4 / -5.5 | 6:12 AM | Dome |
