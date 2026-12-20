@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 02:17 PM ET
+Generated: 2026-12-20 02:57 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
-OUT exclusions: 58 · Role Flips: None
+OUT exclusions: 65 · Role Flips: None
 
 ## Fair game lines
 
@@ -10,22 +10,22 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| WSH @ BKN | BKN -3.4 | 223.5 | -1.5 / 224.5 | +1.9 / -1.0 | 6:12 AM |
-| HOU @ TOR · ⚠️ CHECK NEWS | TOR +2.7 | 223.7 | +8.5 / 223.5 | +5.8 / +0.2 | 6:12 AM |
+| WSH @ BKN | BKN -3.4 | 223.5 | -1.5 / 223.5 | +1.9 / 0.0 | 6:12 AM |
+| HOU @ TOR · ⚠️ CHECK NEWS | TOR +2.7 | 223.7 | +8.5 / 222.5 | +5.8 / +1.2 | 6:12 AM |
 | PHX @ MEM | MEM -5 | 224.2 | -5.5 / 220.5 | -0.5 / +3.7 | 6:12 AM |
 | UTAH @ CLE · ⚠️ CHECK NEWS | CLE -2.8 | 227.3 | -7.5 / 237.5 | -4.7 / -10.2 | 6:12 AM |
 | SAC @ MIA · BLOWOUT · ⚠️ CHECK NEWS | MIA -9 | 226.6 | -13.5 / 232.5 | -4.5 / -5.9 | 6:12 AM |
-| OKC @ ATL · B2B: ATL | ATL -0.7 | 223.8 | +1.5 / 228.5 | +2.2 / -4.7 | 6:12 AM |
-| SA @ NO · BLOWOUT · ⚠️ CHECK NEWS | NO +4.8 | 227.4 | +10.5 / 225.5 | +5.7 / +1.9 | 6:12 AM |
+| OKC @ ATL · B2B: ATL | ATL -0.7 | 223.8 | +1.5 / 229.5 | +2.2 / -5.7 | 6:12 AM |
+| SA @ NO · BLOWOUT · ⚠️ CHECK NEWS | NO +4.8 | 227.4 | +10.5 / 224.5 | +5.7 / +2.9 | 6:12 AM |
 | DET @ BOS · ⚠️ CHECK NEWS | BOS -5.3 | 219.1 | -9.5 / 214.5 | -4.2 / +4.6 | 6:12 AM |
 | GS @ MIL | MIL +2.9 | 228.2 | +3.5 / 232.5 | +0.6 / -4.3 | 6:12 AM |
-| IND @ LAC | LAC +2.7 | 225.4 | +5.5 / 223.5 | +2.8 / +1.9 | 6:12 AM |
+| IND @ LAC | LAC +2.7 | 225.4 | +5.5 / 224.5 | +2.8 / +0.9 | 6:12 AM |
 
 ## WSH @ BKN
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Anthony Davis | WSH | STARTER, DAY_TO_DAY | 35.2 | 25.3/— | 11.5/— | 2.7/— | 39.6/— | 27.9/— |
+| Anthony Davis | WSH | STARTER | 35.2 | 25.3/— | 11.5/— | 2.7/— | 39.6/— | 27.9/— |
 | Julius Randle | BKN | STARTER | 36.2 | 25.2/— | 6.3/— | 4.4/— | 35.8/— | 29.5/— |
 | AJ Dybantsa | WSH | STARTER | 34.4 | 16.9/— | 7.6/— | 3.1/— | 27.6/— | 19.9/— |
 | Trae Young | WSH | STARTER | 33.4 | 16.5/— | 2.4/— | 8.7/— | 27.5/— | 25.2/— |
@@ -43,7 +43,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Immanuel Quickley | TOR | STARTER | 33.2 | 16.9/— | 4.1/— | 7.5/— | 28.5/— | 24.4/— |
 | Amen Thompson | HOU | STARTER | 32 | 17.3/— | 7/— | 3.1/— | 27.4/— | 20.4/— |
 | Jabari Smith Jr. | HOU | STARTER | 31 | 14/— | 6.4/— | 1.7/— | 22.2/— | 15.8/— |
-| Jakob Poeltl | TOR | STARTER, DAY_TO_DAY | 26 | 11.5/— | 7.1/— | 1.8/— | 20.5/— | 13.3/— |
+| Tari Eason | HOU | 24+ min | 25.8 | 11.7/— | 6.2/— | 2/— | 20/— | 13.7/— |
 
 ## PHX @ MEM
 
@@ -53,9 +53,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Cedric Coward | MEM | STARTER | 31.4 | 19.6/— | 8.1/— | 4/— | 31.8/— | 23.6/— |
 | Cam Spencer | MEM | STARTER | 32 | 18.5/— | 3.7/— | 7.1/— | 29.2/— | 25.6/— |
 | Miles Bridges | PHX | STARTER | 29.2 | 14.6/— | 6.6/— | 3/— | 24.2/— | 17.6/— |
-| Dillon Brooks | PHX | STARTER, DAY_TO_DAY | 27.8 | 16.7/— | 3.2/— | 2.1/— | 21.9/— | 18.8/— |
 | Khaman Maluach | PHX | STARTER | 24.6 | 10.3/— | 8.1/— | 0.9/— | 19.3/— | 11.1/— |
 | Zach Edey | MEM | STARTER | 22.6 | 10.3/— | 7.5/— | 0.8/— | 18.7/— | 11.1/— |
+| Dejounte Murray | PHX | STARTER | 21.6 | 9.4/— | 3.5/— | 3.8/— | 16.5/— | 13.1/— |
 
 ## UTAH @ CLE
 
@@ -77,7 +77,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Darius Acuff Jr. | SAC | STARTER, BLOWOUT | 37.4 | 24.5/— | 3.8/— | 7.3/— | 35.5/— | 31.8/— |
 | Bam Adebayo | MIA | STARTER, BLOWOUT | 32.6 | 19.8/— | 8.2/— | 3.4/— | 31.4/— | 23.2/— |
 | Domantas Sabonis | SAC | STARTER, BLOWOUT | 27.2 | 12.2/— | 10.9/— | 3.6/— | 26.8/— | 15.8/— |
-| Davion Mitchell | MIA | STARTER, DAY_TO_DAY, BLOWOUT | 33.6 | 14.6/— | 2.7/— | 8.5/— | 25.8/— | 23.2/— |
+| Davion Mitchell | MIA | STARTER, BLOWOUT | 33.6 | 14.6/— | 2.7/— | 8.5/— | 25.8/— | 23.2/— |
 | Zach LaVine | SAC | STARTER, BLOWOUT | 29.6 | 18.2/— | 3.6/— | 2.4/— | 24.1/— | 20.5/— |
 | De'Andre Hunter | SAC | STARTER, BLOWOUT | 35.4 | 15.5/— | 4.5/— | 2.2/— | 22.2/— | 17.7/— |
 
@@ -113,9 +113,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Paul George | BOS | STARTER | 30.4 | 18/— | 4.9/— | 4.2/— | 27.1/— | 22.1/— |
 | Ausar Thompson | DET | STARTER | 30 | 11.6/— | 8.6/— | 5.5/— | 25.7/— | 17.1/— |
 | Isaiah Joe | DET | 24+ min | 32.2 | 19.4/— | 3/— | 3.4/— | 25.7/— | 22.8/— |
-| Jalen Duren | DET | STARTER, DAY_TO_DAY | 21 | 16/— | 7.2/— | 2/— | 25.3/— | 18.1/— |
 | Derrick White | BOS | STARTER | 32.4 | 15.5/— | 3.6/— | 5.4/— | 24.4/— | 20.9/— |
 | Daniss Jenkins | DET | STARTER | 32.6 | 16.1/— | 3.3/— | 4.2/— | 23.5/— | 20.3/— |
+| Payton Pritchard | BOS | 24+ min | 30 | 13.8/— | 2.9/— | 4.6/— | 21.2/— | 18.4/— |
 
 ## GS @ MIL
 

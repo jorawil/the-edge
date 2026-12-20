@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 02:17 PM ET
+Generated: 2026-12-20 02:57 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 105 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -42,7 +42,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Matthew Golden | GB | REC | — | 8 | 4 | 60.3 | 68.3 |
 | Josh Jacobs | GB | REC | — | 49.3 | 2.8 | 21.8 | 71.1 |
 | Malik Willis | MIA | QB | 126.4 | 22.5 | — | — | — |
-| Jaylen Wright | MIA | RB1 (questionable) ⚠️ SCRIPT | — | 13.2 | 1.1 | 9.7 | 22.9 |
+| Jaylen Wright | MIA | RB1 ⚠️ SCRIPT | — | 13.2 | 1.1 | 9.7 | 22.9 |
 | Kaytron Allen | MIA | RB2 ⚠️ SCRIPT | — | 22 | 0.9 | 11.5 | 33.5 |
 | Caleb Douglas | MIA | REC | — | — | 3.6 | 53.3 | 53.3 |
 | Greg Dulcich | MIA | REC | — | — | 3 | 33.1 | 33.1 |
@@ -61,9 +61,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Cam Ward | TEN | QB | 199.3 | 22.9 | — | — | — |
 | Tony Pollard | TEN | RB1 | — | 79.6 | 2.3 | 15.3 | 95.0 |
 | Nicholas Singleton | TEN | RB2 | — | 8.4 | — | — | 8.4 |
-| Carnell Tate | TEN | REC (questionable) | — | — | 5.1 | 78 | 78.0 |
 | Gunnar Helm | TEN | REC | — | — | 2.9 | 24.7 | 24.7 |
 | K.J. Osborn | TEN | REC | — | — | 2.7 | 29.1 | 29.1 |
+| Xavier Restrepo | TEN | REC | — | — | 2.6 | 23.9 | 23.9 |
 
 ## CLE @ NYG
 
