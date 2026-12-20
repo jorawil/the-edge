@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 03:21 PM ET
+Generated: 2026-12-20 04:00 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 118 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -19,9 +19,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | ATL @ WSH ⚠️ BACKUP QB | WSH -4.5 | 43 | -5.5 / 43.5 | -1.0 / -0.5 | 6:12 AM | ⚠️ WIND 17mph (-1.5) |
 | CIN @ CAR | CAR +0.9 | 48.7 | +3.5 / 56.5 | +2.6 / -7.8 | 6:12 AM | Clear |
 | JAX @ HOU ⚠️ BACKUP QB | HOU +1.0 | 44.8 | -3.5 / 40.5 | -4.5 / +4.3 | 6:12 AM | Dome |
-| NYJ @ ARI ⚠️ BACKUP QB | ARI +1.0 | 45.7 | +4.5 / 43.5 | +3.5 / +2.2 | 6:12 AM | Dome |
+| NYJ @ ARI ⚠️ BACKUP QB | ARI +1.0 | 45.7 | +4.5 / 42.5 | +3.5 / +3.2 | 6:12 AM | Dome |
 | DEN @ LV | LV +2.6 | 46.9 | +6.5 / 44.5 | +3.9 / +2.4 | 6:12 AM | Dome |
-| DAL @ LAR | LAR -4.2 | 48 | -3.5 / 51.5 | +0.7 / -3.5 | 6:12 AM | Dome |
+| DAL @ LAR | LAR -4.2 | 48 | -4.5 / 51.5 | -0.3 / -3.5 | 6:12 AM | Dome |
 | DET @ MIN | MIN -0.7 | 43.5 | -3.5 / 45.5 | -2.8 / -2.0 | 6:12 AM | Dome |
 | NE @ KC | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:12 AM | ⚠️ WIND 42mph (-3.0) |
 | HOU @ PHI | PHI +3.0 | 40.3 | +8.5 / 39.5 | +5.5 / +0.8 | 6:12 AM | ⚠️ WIND 28mph / RAIN (-4.5) |
@@ -120,10 +120,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Andy Dalton | ATL | QB | 173 | 8.5 | — | — | — |
-| Bijan Robinson | ATL | RB1 | — | 74.5 | 3.8 | 37.8 | 112.3 |
+| Bijan Robinson | ATL | RB1 (questionable) | — | 74.5 | 3.8 | 37.8 | 112.3 |
 | Brian Robinson Jr. | ATL | RB2 | — | 37 | 1.2 | 9.7 | 46.7 |
 | Kyle Pitts Sr. | ATL | REC | — | — | 4 | 42.8 | 42.8 |
-| Bijan Robinson | ATL | REC | — | 74.5 | 3.8 | 37.8 | 112.3 |
+| Bijan Robinson | ATL | REC (questionable) | — | 74.5 | 3.8 | 37.8 | 112.3 |
 | Zachariah Branch | ATL | REC | — | — | 1.9 | 16.3 | 16.3 |
 | Jayden Daniels | WSH | QB | 178.1 | 34.2 | — | — | — |
 | Jacory Croskey-Merritt | WSH | RB1 | — | 63.8 | 1.1 | 10.6 | 74.3 |
@@ -143,11 +143,11 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Jalen Coker | CAR | REC | — | — | 3.9 | 51.3 | 51.3 |
 | Chuba Hubbard | CAR | REC | — | 124.3 | 2.7 | 22.5 | 146.7 |
 | Joe Burrow | CIN | QB | 272.2 | 15.5 | — | — | — |
-| Chase Brown | CIN | RB1 | — | 38.6 | 4.4 | 29.7 | 68.3 |
+| Chase Brown | CIN | RB1 (questionable) | — | 38.6 | 4.4 | 29.7 | 68.3 |
 | Samaje Perine | CIN | RB2 | — | 29.6 | 1.6 | 13.8 | 43.4 |
 | Ja'Marr Chase | CIN | REC | — | 5.5 | 6.9 | 87 | 92.6 |
 | Tee Higgins | CIN | REC | — | — | 4.9 | 74.2 | 74.2 |
-| Chase Brown | CIN | REC | — | 38.6 | 4.4 | 29.7 | 68.3 |
+| Chase Brown | CIN | REC (questionable) | — | 38.6 | 4.4 | 29.7 | 68.3 |
 
 ## JAX @ HOU
 
