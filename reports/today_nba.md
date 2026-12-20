@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 05:08 PM ET
+Generated: 2026-12-20 05:41 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 65 · Role Flips: Ace Bailey (starter→bench), Isaiah Joe (starter→bench), Kenrich Williams (bench→starter), Kobe Sanders (bench→starter), Max Strus (bench→starter), Ousmane Dieng (bench→starter), Precious Achiuwa (bench→starter), Svi Mykhailiuk (bench→starter), T.J. McConnell (bench→starter), Tolu Smith (bench→starter), Zuby Ejiofor (bench→starter)
 
@@ -13,13 +13,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | WSH @ BKN | BKN -3.4 | 223.5 | -1.5 / 223.5 | +1.9 / 0.0 | 6:12 AM |
 | HOU @ TOR · ⚠️ CHECK NEWS | TOR +2.7 | 223.7 | +8.5 / 222.5 | +5.8 / +1.2 | 6:12 AM |
 | PHX @ MEM | MEM -5 | 224.2 | -5.5 / 220.5 | -0.5 / +3.7 | 6:12 AM |
-| UTAH @ CLE · ⚠️ CHECK NEWS | CLE -3.2 | 226.8 | -8.5 / 237.5 | -5.3 / -10.7 | 5:08 PM |
-| SAC @ MIA · BLOWOUT · ⚠️ CHECK NEWS | MIA -9.8 | 225.8 | -14.5 / 233.5 | -4.7 / -7.7 | 5:08 PM |
+| UTAH @ CLE · ⚠️ CHECK NEWS | CLE -3.2 | 226.8 | -8.5 / 236.5 | -5.3 / -9.7 | 5:08 PM |
+| SAC @ MIA · BLOWOUT · ⚠️ CHECK NEWS | MIA -9.8 | 225.8 | -14.5 / 232.5 | -4.7 / -6.7 | 5:08 PM |
 | OKC @ ATL · B2B: ATL | ATL -1.8 | 219.5 | +1.5 / 229.5 | +3.3 / -10.0 | 5:08 PM |
-| SA @ NO · BLOWOUT · ⚠️ CHECK NEWS | NO +4.1 | 226.7 | +10.5 / 224.5 | +6.4 / +2.2 | 5:08 PM |
+| SA @ NO · BLOWOUT · ⚠️ CHECK NEWS | NO +4.1 | 226.7 | +10.5 / 225.5 | +6.4 / +1.2 | 5:08 PM |
 | DET @ BOS | BOS -5.6 | 218.8 | -9.5 / 214.5 | -3.9 / +4.3 | 5:08 PM |
 | GS @ MIL | MIL +4.8 | 225.7 | +3.5 / 232.5 | -1.3 / -6.8 | 5:08 PM |
-| IND @ LAC | LAC +1.4 | 223.7 | +4.5 / 224.5 | +3.1 / -0.8 | 5:08 PM |
+| IND @ LAC | LAC +1.4 | 223.7 | +4.5 / 225.5 | +3.1 / -1.8 | 5:08 PM |
 
 ## WSH @ BKN
 

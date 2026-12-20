@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 04:54 PM ET
+Generated: 2026-12-20 05:41 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 118 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -36,11 +36,11 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Jordan Love | GB | QB | 248.1 | 7.5 | — | — | — |
-| Josh Jacobs | GB | RB1 | — | 49.3 | 2.8 | 21.8 | 71.1 |
+| Josh Jacobs | GB | RB1 (questionable) | — | 49.3 | 2.8 | 21.8 | 71.1 |
 | Chris Brooks | GB | RB2 | — | 9.3 | 1.3 | 10.4 | 19.8 |
 | Christian Watson | GB | REC | — | 7 | 4.7 | 74.8 | 81.8 |
 | Matthew Golden | GB | REC | — | 8 | 4 | 60.3 | 68.3 |
-| Josh Jacobs | GB | REC | — | 49.3 | 2.8 | 21.8 | 71.1 |
+| Josh Jacobs | GB | REC (questionable) | — | 49.3 | 2.8 | 21.8 | 71.1 |
 | Malik Willis | MIA | QB | 126.4 | 22.5 | — | — | — |
 | Jaylen Wright | MIA | RB1 ⚠️ SCRIPT | — | 13.2 | 1.1 | 9.7 | 22.9 |
 | Kaytron Allen | MIA | RB2 ⚠️ SCRIPT | — | 22 | 0.9 | 11.5 | 33.5 |
