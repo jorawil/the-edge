@@ -1,0 +1,66 @@
+[
+ {
+  "sport": "nba",
+  "events_in_window": 14,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 4,
+  "already_covered": 0,
+  "added": 4,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401910149",
+    "name": "Washington Wizards at Brooklyn Nets",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910150",
+    "name": "Houston Rockets at Toronto Raptors",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910151",
+    "name": "Phoenix Suns at Memphis Grizzlies",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910152",
+    "name": "Utah Jazz at Cleveland Cavaliers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910153",
+    "name": "Sacramento Kings at Miami Heat",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910154",
+    "name": "Oklahoma City Thunder at Atlanta Hawks",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910155",
+    "name": "San Antonio Spurs at New Orleans Pelicans",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910156",
+    "name": "Detroit Pistons at Boston Celtics",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910157",
+    "name": "Golden State Warriors at Milwaukee Bucks",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910158",
+    "name": "Indiana Pacers at LA Clippers",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]

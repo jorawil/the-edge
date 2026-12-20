@@ -1,0 +1,76 @@
+[
+ {
+  "sport": "nfl",
+  "events_in_window": 14,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 2,
+  "already_covered": 0,
+  "added": 2,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401873133",
+    "name": "Miami Dolphins at Green Bay Packers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873131",
+    "name": "Indianapolis Colts at Tennessee Titans",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873130",
+    "name": "Cleveland Browns at New York Giants",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873128",
+    "name": "Baltimore Ravens at Pittsburgh Steelers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873134",
+    "name": "New Orleans Saints at Tampa Bay Buccaneers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873127",
+    "name": "Atlanta Falcons at Washington Commanders",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873129",
+    "name": "Cincinnati Bengals at Carolina Panthers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873132",
+    "name": "Jacksonville Jaguars at Houston Texans",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873135",
+    "name": "New York Jets at Arizona Cardinals",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873137",
+    "name": "Denver Broncos at Las Vegas Raiders",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873136",
+    "name": "Dallas Cowboys at Los Angeles Rams",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873138",
+    "name": "Detroit Lions at Minnesota Vikings",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
