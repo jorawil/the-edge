@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 06:22 PM ET
+Generated: 2026-12-20 06:59 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 68 · Role Flips: Ace Bailey (starter→bench), Isaiah Joe (starter→bench), Kenrich Williams (bench→starter), Kobe Sanders (bench→starter), Max Strus (bench→starter), Ousmane Dieng (bench→starter), Precious Achiuwa (bench→starter), Svi Mykhailiuk (bench→starter), T.J. McConnell (bench→starter), Tolu Smith (bench→starter), Zuby Ejiofor (bench→starter)
+OUT exclusions: 69 · Role Flips: Ace Bailey (starter→bench), Isaiah Joe (starter→bench), Kenrich Williams (bench→starter), Kobe Sanders (bench→starter), Max Strus (bench→starter), Mitchell Robinson (bench→starter), Ousmane Dieng (bench→starter), Precious Achiuwa (bench→starter), Svi Mykhailiuk (bench→starter), T.J. McConnell (bench→starter), Tolu Smith (bench→starter), Zuby Ejiofor (bench→starter)
 
 ## Fair game lines
 
@@ -15,11 +15,11 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | PHX @ MEM | MEM -5 | 224.2 | -5.5 / 220.5 | -0.5 / +3.7 | 6:12 AM |
 | UTAH @ CLE · ⚠️ CHECK NEWS | CLE -3.2 | 226.8 | -8.5 / 237.5 | -5.3 / -10.7 | 5:08 PM |
 | SAC @ MIA · BLOWOUT · ⚠️ CHECK NEWS | MIA -9.8 | 225.8 | -14.5 / 232.5 | -4.7 / -6.7 | 5:08 PM |
-| OKC @ ATL · B2B: ATL | ATL -2 | 219.3 | -1.5 / 229.5 | +0.5 / -10.2 | 6:07 PM |
-| SA @ NO · BLOWOUT · ⚠️ CHECK NEWS | NO +4.6 | 226.1 | +10.5 / 225.5 | +5.9 / +0.6 | 6:07 PM |
-| DET @ BOS | BOS -5.6 | 218.8 | -9.5 / 214.5 | -3.9 / +4.3 | 6:07 PM |
-| GS @ MIL | MIL +4.8 | 225.7 | +5.5 / 231.5 | +0.7 / -5.8 | 6:07 PM |
-| IND @ LAC | LAC +1.4 | 223.7 | +4.5 / 224.5 | +3.1 / -0.8 | 6:07 PM |
+| OKC @ ATL · B2B: ATL | ATL -2 | 219.3 | -1.5 / 228.5 | +0.5 / -9.2 | 6:59 PM |
+| SA @ NO · BLOWOUT · ⚠️ CHECK NEWS | NO +4.6 | 226.1 | +10.5 / 225.5 | +5.9 / +0.6 | 6:59 PM |
+| DET @ BOS · ⚠️ CHECK NEWS | BOS -4.5 | 217.8 | -8.5 / 213.5 | -4.0 / +4.3 | 6:59 PM |
+| GS @ MIL | MIL +4.8 | 225.7 | +5.5 / 231.5 | +0.7 / -5.8 | 6:59 PM |
+| IND @ LAC | LAC +1.4 | 223.7 | +4.5 / 224.5 | +3.1 / -0.8 | 6:59 PM |
 
 ## WSH @ BKN
 
@@ -114,8 +114,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Ausar Thompson | DET | STARTER | 30 | 11.6/10.9 | 8.6/8.5 | 5.5/5 | 25.7/24.5 | 17.1/15.9 |
 | Derrick White | BOS | STARTER | 32.4 | 15.5/14.8 | 3.6/3.8 | 5.4/4.9 | 24.4/23.5 | 20.9/19.7 |
 | Daniss Jenkins | DET | STARTER | 32.6 | 16.1/15 | 3.3/3.2 | 4.2/3.9 | 23.5/22 | 20.3/18.8 |
-| Neemias Queta | BOS | STARTER, DAY_TO_DAY | 23.2 | 10.5/10.1 | 7.5/7.9 | 2.5/2.4 | 20.6/20.3 | 13.0/12.4 |
 | Payton Pritchard | BOS | 24+ min | 30 | 13.8/13 | 2.9/3 | 4.6/4.2 | 21.2/20.3 | 18.4/17.3 |
+| John Collins | DET | STARTER | 27 | 14.2/13.2 | 5.3/5.3 | 1.1/1.2 | 20.6/19.6 | 15.3/14.4 |
 
 ## GS @ MIL
 
@@ -123,7 +123,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Stephen Curry | GS | STARTER, DAY_TO_DAY | 31 | 29.9/32.8 | 4.1/4.3 | 4.3/4.7 | 38.2/41.8 | 34.2/37.5 |
 | Yaxel Lendeborg | GS | STARTER | 32 | 17.5/18.6 | 7.3/7.6 | 4.2/4.6 | 29/30.8 | 21.7/23.2 |
-| Tyler Herro | MIL | STARTER | 31 | 19.9/20.2 | 3.7/3.6 | 4.5/4.9 | 28.1/28.7 | 24.4/25.1 |
+| Tyler Herro | MIL | STARTER, DAY_TO_DAY | 31 | 19.9/20.2 | 3.7/3.6 | 4.5/4.9 | 28.1/28.7 | 24.4/25.1 |
 | Brandin Podziemski | GS | STARTER | 33.6 | 17/18.3 | 4.9/5.2 | 3.5/3.9 | 25.4/27.4 | 20.5/22.2 |
 | Kel'el Ware | MIL | STARTER | 30.2 | 14.4/14.9 | 9.4/9.2 | 1.9/2.2 | 25.8/26.2 | 16.3/17.1 |
 | Brayden Burries | MIL | 24+ min | 28.2 | 14.5/14.9 | 6.2/6.1 | 3.5/3.9 | 24.3/24.8 | 18.0/18.8 |
