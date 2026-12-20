@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 01:25 PM ET
+Generated: 2026-12-20 02:17 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 105 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -19,7 +19,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | ATL @ WSH ⚠️ BACKUP QB | WSH -4.5 | 43 | -5.5 / 43.5 | -1.0 / -0.5 | 6:12 AM | ⚠️ WIND 17mph (-1.5) |
 | CIN @ CAR | CAR +0.9 | 48.7 | +3.5 / 56.5 | +2.6 / -7.8 | 6:12 AM | Clear |
 | JAX @ HOU ⚠️ BACKUP QB | HOU +1.0 | 44.8 | -3.5 / 40.5 | -4.5 / +4.3 | 6:12 AM | Dome |
-| NYJ @ ARI ⚠️ BACKUP QB | ARI +1.0 | 45.7 | +4.5 / 42.5 | +3.5 / +3.2 | 6:12 AM | Dome |
+| NYJ @ ARI ⚠️ BACKUP QB | ARI +1.0 | 45.7 | +4.5 / 43.5 | +3.5 / +2.2 | 6:12 AM | Dome |
 | DEN @ LV | LV +2.6 | 46.9 | +6.5 / 44.5 | +3.9 / +2.4 | 6:12 AM | Dome |
 | DAL @ LAR | LAR -4.2 | 48 | -3.5 / 51.5 | +0.7 / -3.5 | 6:12 AM | Dome |
 | DET @ MIN | MIN -0.7 | 43.5 | -3.5 / 45.5 | -2.8 / -2.0 | 6:12 AM | Dome |
@@ -42,7 +42,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Matthew Golden | GB | REC | — | 8 | 4 | 60.3 | 68.3 |
 | Josh Jacobs | GB | REC | — | 49.3 | 2.8 | 21.8 | 71.1 |
 | Malik Willis | MIA | QB | 126.4 | 22.5 | — | — | — |
-| Jaylen Wright | MIA | RB1 ⚠️ SCRIPT | — | 13.2 | 1.1 | 9.7 | 22.9 |
+| Jaylen Wright | MIA | RB1 (questionable) ⚠️ SCRIPT | — | 13.2 | 1.1 | 9.7 | 22.9 |
 | Kaytron Allen | MIA | RB2 ⚠️ SCRIPT | — | 22 | 0.9 | 11.5 | 33.5 |
 | Caleb Douglas | MIA | REC | — | — | 3.6 | 53.3 | 53.3 |
 | Greg Dulcich | MIA | REC | — | — | 3 | 33.1 | 33.1 |
@@ -61,7 +61,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Cam Ward | TEN | QB | 199.3 | 22.9 | — | — | — |
 | Tony Pollard | TEN | RB1 | — | 79.6 | 2.3 | 15.3 | 95.0 |
 | Nicholas Singleton | TEN | RB2 | — | 8.4 | — | — | 8.4 |
-| Carnell Tate | TEN | REC | — | — | 5.1 | 78 | 78.0 |
+| Carnell Tate | TEN | REC (questionable) | — | — | 5.1 | 78 | 78.0 |
 | Gunnar Helm | TEN | REC | — | — | 2.9 | 24.7 | 24.7 |
 | K.J. Osborn | TEN | REC | — | — | 2.7 | 29.1 | 29.1 |
 
@@ -122,9 +122,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Andy Dalton | ATL | QB | 173 | 8.5 | — | — | — |
 | Bijan Robinson | ATL | RB1 | — | 74.5 | 3.8 | 37.8 | 112.3 |
 | Brian Robinson Jr. | ATL | RB2 | — | 37 | 1.2 | 9.7 | 46.7 |
-| Drake London | ATL | REC | — | — | 5.4 | 79 | 79.0 |
 | Kyle Pitts Sr. | ATL | REC | — | — | 4 | 42.8 | 42.8 |
 | Bijan Robinson | ATL | REC | — | 74.5 | 3.8 | 37.8 | 112.3 |
+| Zachariah Branch | ATL | REC | — | — | 1.9 | 16.3 | 16.3 |
 | Jayden Daniels | WSH | QB | 178.1 | 34.2 | — | — | — |
 | Jacory Croskey-Merritt | WSH | RB1 | — | 63.8 | 1.1 | 10.6 | 74.3 |
 | Austin Ekeler | WSH | RB2 | — | 25.7 | 2.3 | 20.7 | 46.4 |
