@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-19 ET
 
-Generated: 2026-12-19 07:14 PM ET
+Generated: 2026-12-19 08:03 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 20 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -12,7 +12,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
 | SEA @ PHI ⚠️ BACKUP QB | PHI +5.0 | 43.3 | +11.5 / 40.5 | +6.5 / +2.8 | 5:54 AM | Clear |
-| CHI @ BUF | BUF -2.6 | 44.5 | -3.0 / 56.5 | -0.4 / -12.0 | 5:54 AM | ⚠️ WIND 25mph (-3.0) |
+| CHI @ BUF | BUF -2.6 | 44.5 | -3.0 / 56.5 | -0.4 / -12.0 | 5:54 AM | ⚠️ WIND 24mph (-3.0) |
 | MIA @ GB | GB -7 | 41.4 | -14.0 / 42.5 | -7.0 / -1.1 | 5:54 AM | ⚠️ WIND 26mph (-3.0) |
 | IND @ TEN | TEN -0.5 | 44.9 | +1.5 / 48.5 | +2.0 / -3.6 | 5:54 AM | ⚠️ WIND 19mph (-1.5) |
 | CLE @ NYG | NYG -1.2 | 40.5 | -3.0 / 41.5 | -1.8 / -1.0 | 5:54 AM | ⚠️ WIND 22mph (-3.0) |
@@ -35,14 +35,14 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Joe Milton III | PHI | QB | 129.1 | 24.6 | — | — | — |
-| Tank Bigsby | PHI | RB1 ⚠️ SCRIPT | — | 36.2 | 0.7 | 7.1 | 43.3 |
-| Will Shipley | PHI | RB2 ⚠️ SCRIPT | — | 24.8 | 1.1 | 9.6 | 34.4 |
+| Joe Milton III | PHI | QB (questionable) | 129.1 | 24.6 | — | — | — |
+| Saquon Barkley | PHI | RB1 (questionable) ⚠️ SCRIPT | — | 50 | 1.6 | 16.8 | 66.7 |
+| Will Shipley | PHI | RB2 (questionable) ⚠️ SCRIPT | — | 24.8 | 1.1 | 9.6 | 34.4 |
 | DeVonta Smith | PHI | REC | — | — | 5 | 66.6 | 66.6 |
 | Makai Lemon | PHI | REC | — | — | 3.8 | 37.9 | 37.9 |
 | Zach Ertz | PHI | REC | — | — | 3.5 | 34.7 | 34.7 |
 | Sam Darnold | SEA | QB | 217 | 11.1 | — | — | — |
-| Zach Charbonnet | SEA | RB1 | — | 81.1 | 1.8 | 16.8 | 97.9 |
+| Zach Charbonnet | SEA | RB1 (questionable) | — | 81.1 | 1.8 | 16.8 | 97.9 |
 | Emanuel Wilson | SEA | RB2 | — | 74.1 | 1.2 | 12.2 | 86.4 |
 | Jaxon Smith-Njigba | SEA | REC | 8.3 | 6.6 | 7.1 | 106.3 | 113.0 |
 | AJ Barner | SEA | REC | — | 7.1 | 2.7 | 26.2 | 33.3 |
