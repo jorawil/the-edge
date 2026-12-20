@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 08:56 AM ET
+Generated: 2026-12-20 09:16 AM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 0 · Role Flips: None
 
@@ -12,7 +12,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- |
 | WSH @ BKN | BKN -3.4 | 223.5 | -3.5 / 223.5 | -0.1 / 0.0 | 6:12 AM |
 | HOU @ TOR · ⚠️ CHECK NEWS | TOR +2.7 | 223.7 | +7.5 / 223.5 | +4.8 / +0.2 | 6:12 AM |
-| PHX @ MEM | MEM -5 | 224.2 | -4.5 / 220.5 | +0.5 / +3.7 | 6:12 AM |
+| PHX @ MEM | MEM -5 | 224.2 | -5.5 / 220.5 | -0.5 / +3.7 | 6:12 AM |
 | UTAH @ CLE · ⚠️ CHECK NEWS | CLE -2.8 | 227.3 | -7.5 / 236.5 | -4.7 / -9.2 | 6:12 AM |
 | SAC @ MIA · BLOWOUT · ⚠️ CHECK NEWS | MIA -9 | 226.6 | -13.5 / 232.5 | -4.5 / -5.9 | 6:12 AM |
 | OKC @ ATL · B2B: ATL | ATL -0.7 | 223.8 | +1.5 / 225.5 | +2.2 / -1.7 | 6:12 AM |
