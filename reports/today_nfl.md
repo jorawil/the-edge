@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 04:00 PM ET
+Generated: 2026-12-20 04:54 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 118 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -22,7 +22,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | NYJ @ ARI ⚠️ BACKUP QB | ARI +1.0 | 45.7 | +4.5 / 42.5 | +3.5 / +3.2 | 6:12 AM | Dome |
 | DEN @ LV | LV +2.6 | 46.9 | +6.5 / 44.5 | +3.9 / +2.4 | 6:12 AM | Dome |
 | DAL @ LAR | LAR -4.2 | 48 | -4.5 / 51.5 | -0.3 / -3.5 | 6:12 AM | Dome |
-| DET @ MIN | MIN -0.7 | 43.5 | -3.5 / 45.5 | -2.8 / -2.0 | 6:12 AM | Dome |
+| DET @ MIN | MIN -0.7 | 43.5 | -3.5 / 46.5 | -2.8 / -3.0 | 6:12 AM | Dome |
 | NE @ KC | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:12 AM | ⚠️ WIND 42mph (-3.0) |
 | HOU @ PHI | PHI +3.0 | 40.3 | +8.5 / 39.5 | +5.5 / +0.8 | 6:12 AM | ⚠️ WIND 28mph / RAIN (-4.5) |
 | GB @ CHI | CHI -4 | 43.6 | -4.5 / 49.5 | -0.5 / -5.9 | 6:12 AM | ⚠️ WIND 29mph (-3.0) |
@@ -61,9 +61,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Cam Ward | TEN | QB | 199.3 | 22.9 | — | — | — |
 | Tony Pollard | TEN | RB1 | — | 79.6 | 2.3 | 15.3 | 95.0 |
 | Nicholas Singleton | TEN | RB2 | — | 8.4 | — | — | 8.4 |
+| Carnell Tate | TEN | REC (questionable) | — | — | 5.1 | 78 | 78.0 |
 | Gunnar Helm | TEN | REC | — | — | 2.9 | 24.7 | 24.7 |
 | K.J. Osborn | TEN | REC | — | — | 2.7 | 29.1 | 29.1 |
-| Xavier Restrepo | TEN | REC | — | — | 2.6 | 23.9 | 23.9 |
 
 ## CLE @ NYG
 
@@ -122,9 +122,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Andy Dalton | ATL | QB | 173 | 8.5 | — | — | — |
 | Bijan Robinson | ATL | RB1 (questionable) | — | 74.5 | 3.8 | 37.8 | 112.3 |
 | Brian Robinson Jr. | ATL | RB2 | — | 37 | 1.2 | 9.7 | 46.7 |
+| Drake London | ATL | REC (questionable) | — | — | 5.4 | 79 | 79.0 |
 | Kyle Pitts Sr. | ATL | REC | — | — | 4 | 42.8 | 42.8 |
 | Bijan Robinson | ATL | REC (questionable) | — | 74.5 | 3.8 | 37.8 | 112.3 |
-| Zachariah Branch | ATL | REC | — | — | 1.9 | 16.3 | 16.3 |
 | Jayden Daniels | WSH | QB | 178.1 | 34.2 | — | — | — |
 | Jacory Croskey-Merritt | WSH | RB1 | — | 63.8 | 1.1 | 10.6 | 74.3 |
 | Austin Ekeler | WSH | RB2 | — | 25.7 | 2.3 | 20.7 | 46.4 |
