@@ -1,0 +1,401 @@
+{
+  "ok": true,
+  "sport": "nfl",
+  "method": "historical rolling mean; prediction uses only prior appearances",
+  "windows": [
+    5,
+    10,
+    20
+  ],
+  "minimum_history": 3,
+  "events_in_regular_season_data": 1296,
+  "player_market_actual_rows": 54212,
+  "prediction_rows": 140388,
+  "split_event_counts": {
+    "train": 784,
+    "validation": 255,
+    "test": 257
+  },
+  "exclusions": {
+    "excluded_invalid_stat": 1053
+  },
+  "metrics": [
+    {
+      "split": "test",
+      "market": "PASS_YDS",
+      "window_games": 5,
+      "n_player_game_predictions": 565,
+      "n_events": 257,
+      "mae": 72.06964601769911,
+      "rmse": 90.7965014957853,
+      "mean_signed_error": -0.9259882005899702
+    },
+    {
+      "split": "test",
+      "market": "PASS_YDS",
+      "window_games": 10,
+      "n_player_game_predictions": 565,
+      "n_events": 257,
+      "mae": 68.68883059418458,
+      "rmse": 86.95647487921535,
+      "mean_signed_error": -2.4958076977103527
+    },
+    {
+      "split": "test",
+      "market": "PASS_YDS",
+      "window_games": 20,
+      "n_player_game_predictions": 565,
+      "n_events": 257,
+      "mae": 69.01264810909582,
+      "rmse": 87.19967079712278,
+      "mean_signed_error": -1.1657390381247195
+    },
+    {
+      "split": "test",
+      "market": "REC",
+      "window_games": 5,
+      "n_player_game_predictions": 3821,
+      "n_events": 257,
+      "mae": 1.392310041001483,
+      "rmse": 1.8785307466597803,
+      "mean_signed_error": 0.011353921312047455
+    },
+    {
+      "split": "test",
+      "market": "REC",
+      "window_games": 10,
+      "n_player_game_predictions": 3821,
+      "n_events": 257,
+      "mae": 1.3644413911425164,
+      "rmse": 1.8303247779617748,
+      "mean_signed_error": -0.011242901592286568
+    },
+    {
+      "split": "test",
+      "market": "REC",
+      "window_games": 20,
+      "n_player_game_predictions": 3821,
+      "n_events": 257,
+      "mae": 1.3855629202171205,
+      "rmse": 1.8384868064516708,
+      "mean_signed_error": -0.07305371944637354
+    },
+    {
+      "split": "test",
+      "market": "REC_YDS",
+      "window_games": 5,
+      "n_player_game_predictions": 3763,
+      "n_events": 257,
+      "mae": 19.678129152272124,
+      "rmse": 27.387703123286332,
+      "mean_signed_error": 0.08750996545309596
+    },
+    {
+      "split": "test",
+      "market": "REC_YDS",
+      "window_games": 10,
+      "n_player_game_predictions": 3763,
+      "n_events": 257,
+      "mae": 19.059237078656427,
+      "rmse": 26.377729855028633,
+      "mean_signed_error": -0.08993826691807029
+    },
+    {
+      "split": "test",
+      "market": "REC_YDS",
+      "window_games": 20,
+      "n_player_game_predictions": 3763,
+      "n_events": 257,
+      "mae": 19.253833428469076,
+      "rmse": 26.390654705934082,
+      "mean_signed_error": -0.6549400477258824
+    },
+    {
+      "split": "test",
+      "market": "RUSH_YDS",
+      "window_games": 5,
+      "n_player_game_predictions": 1775,
+      "n_events": 257,
+      "mae": 18.823999999999998,
+      "rmse": 27.04930591040631,
+      "mean_signed_error": 0.08377464788732392
+    },
+    {
+      "split": "test",
+      "market": "RUSH_YDS",
+      "window_games": 10,
+      "n_player_game_predictions": 1775,
+      "n_events": 257,
+      "mae": 18.694164766376034,
+      "rmse": 26.721503670535075,
+      "mean_signed_error": -0.06164654594232059
+    },
+    {
+      "split": "test",
+      "market": "RUSH_YDS",
+      "window_games": 20,
+      "n_player_game_predictions": 1775,
+      "n_events": 257,
+      "mae": 18.66761847711052,
+      "rmse": 26.71887419368773,
+      "mean_signed_error": -0.21120869736231873
+    },
+    {
+      "split": "train",
+      "market": "PASS_YDS",
+      "window_games": 5,
+      "n_player_game_predictions": 1522,
+      "n_events": 728,
+      "mae": 67.24391151992992,
+      "rmse": 85.88278190049179,
+      "mean_signed_error": -2.506176084099869
+    },
+    {
+      "split": "train",
+      "market": "PASS_YDS",
+      "window_games": 10,
+      "n_player_game_predictions": 1522,
+      "n_events": 728,
+      "mae": 65.9332027094675,
+      "rmse": 84.13405551781997,
+      "mean_signed_error": -2.503820943620549
+    },
+    {
+      "split": "train",
+      "market": "PASS_YDS",
+      "window_games": 20,
+      "n_player_game_predictions": 1522,
+      "n_events": 728,
+      "mae": 66.04927292836754,
+      "rmse": 84.37817061617918,
+      "mean_signed_error": -3.0442601895149
+    },
+    {
+      "split": "train",
+      "market": "REC",
+      "window_games": 5,
+      "n_player_game_predictions": 10515,
+      "n_events": 736,
+      "mae": 1.4631859248692345,
+      "rmse": 1.9501802320817343,
+      "mean_signed_error": -0.024954826438421306
+    },
+    {
+      "split": "train",
+      "market": "REC",
+      "window_games": 10,
+      "n_player_game_predictions": 10515,
+      "n_events": 736,
+      "mae": 1.4389580267041038,
+      "rmse": 1.9098313122475021,
+      "mean_signed_error": -0.03080384031881892
+    },
+    {
+      "split": "train",
+      "market": "REC",
+      "window_games": 20,
+      "n_player_game_predictions": 10515,
+      "n_events": 736,
+      "mae": 1.4473494005402867,
+      "rmse": 1.9101634202657607,
+      "mean_signed_error": -0.04361237613014155
+    },
+    {
+      "split": "train",
+      "market": "REC_YDS",
+      "window_games": 5,
+      "n_player_game_predictions": 10348,
+      "n_events": 736,
+      "mae": 20.07890574668213,
+      "rmse": 27.721680727381177,
+      "mean_signed_error": -0.413720847828888
+    },
+    {
+      "split": "train",
+      "market": "REC_YDS",
+      "window_games": 10,
+      "n_player_game_predictions": 10348,
+      "n_events": 736,
+      "mae": 19.608150950110748,
+      "rmse": 26.827721303643564,
+      "mean_signed_error": -0.4882289193218841
+    },
+    {
+      "split": "train",
+      "market": "REC_YDS",
+      "window_games": 20,
+      "n_player_game_predictions": 10348,
+      "n_events": 736,
+      "mae": 19.58337168945026,
+      "rmse": 26.711514078596494,
+      "mean_signed_error": -0.664311250001471
+    },
+    {
+      "split": "train",
+      "market": "RUSH_YDS",
+      "window_games": 5,
+      "n_player_game_predictions": 4781,
+      "n_events": 736,
+      "mae": 19.43223523670083,
+      "rmse": 27.413732786683422,
+      "mean_signed_error": -0.44500801784842786
+    },
+    {
+      "split": "train",
+      "market": "RUSH_YDS",
+      "window_games": 10,
+      "n_player_game_predictions": 4781,
+      "n_events": 736,
+      "mae": 19.24002317373997,
+      "rmse": 27.096908777146588,
+      "mean_signed_error": -0.5828064461509348
+    },
+    {
+      "split": "train",
+      "market": "RUSH_YDS",
+      "window_games": 20,
+      "n_player_game_predictions": 4781,
+      "n_events": 736,
+      "mae": 19.43472008131819,
+      "rmse": 27.20585586811315,
+      "mean_signed_error": -0.646921860839495
+    },
+    {
+      "split": "validation",
+      "market": "PASS_YDS",
+      "window_games": 5,
+      "n_player_game_predictions": 560,
+      "n_events": 255,
+      "mae": 69.68461309523809,
+      "rmse": 88.65184687229618,
+      "mean_signed_error": -4.294077380952382
+    },
+    {
+      "split": "validation",
+      "market": "PASS_YDS",
+      "window_games": 10,
+      "n_player_game_predictions": 560,
+      "n_events": 255,
+      "mae": 67.9960473356009,
+      "rmse": 86.95403591512492,
+      "mean_signed_error": -4.635303287981859
+    },
+    {
+      "split": "validation",
+      "market": "PASS_YDS",
+      "window_games": 20,
+      "n_player_game_predictions": 560,
+      "n_events": 255,
+      "mae": 67.98300576477524,
+      "rmse": 85.89044185339331,
+      "mean_signed_error": -5.165949967944177
+    },
+    {
+      "split": "validation",
+      "market": "REC",
+      "window_games": 5,
+      "n_player_game_predictions": 3741,
+      "n_events": 255,
+      "mae": 1.4292034215450413,
+      "rmse": 1.9019192141777752,
+      "mean_signed_error": -0.07531408714247527
+    },
+    {
+      "split": "validation",
+      "market": "REC",
+      "window_games": 10,
+      "n_player_game_predictions": 3741,
+      "n_events": 255,
+      "mae": 1.4069321928183194,
+      "rmse": 1.8586130264392038,
+      "mean_signed_error": -0.10894782398391059
+    },
+    {
+      "split": "validation",
+      "market": "REC",
+      "window_games": 20,
+      "n_player_game_predictions": 3741,
+      "n_events": 255,
+      "mae": 1.4118776266389361,
+      "rmse": 1.8588152546392533,
+      "mean_signed_error": -0.11247403098731737
+    },
+    {
+      "split": "validation",
+      "market": "REC_YDS",
+      "window_games": 5,
+      "n_player_game_predictions": 3675,
+      "n_events": 255,
+      "mae": 19.518390022675735,
+      "rmse": 26.738314390824733,
+      "mean_signed_error": -0.5249024943310658
+    },
+    {
+      "split": "validation",
+      "market": "REC_YDS",
+      "window_games": 10,
+      "n_player_game_predictions": 3675,
+      "n_events": 255,
+      "mae": 19.105084980023754,
+      "rmse": 26.05825728760164,
+      "mean_signed_error": -1.0796205593348451
+    },
+    {
+      "split": "validation",
+      "market": "REC_YDS",
+      "window_games": 20,
+      "n_player_game_predictions": 3675,
+      "n_events": 255,
+      "mae": 18.962398598756913,
+      "rmse": 25.80141533163405,
+      "mean_signed_error": -1.3495593755761823
+    },
+    {
+      "split": "validation",
+      "market": "RUSH_YDS",
+      "window_games": 5,
+      "n_player_game_predictions": 1730,
+      "n_events": 255,
+      "mae": 18.65073217726397,
+      "rmse": 27.340694412721373,
+      "mean_signed_error": -0.33354527938342965
+    },
+    {
+      "split": "validation",
+      "market": "RUSH_YDS",
+      "window_games": 10,
+      "n_player_game_predictions": 1730,
+      "n_events": 255,
+      "mae": 18.577151344160015,
+      "rmse": 26.83031023250037,
+      "mean_signed_error": -0.4841304248096155
+    },
+    {
+      "split": "validation",
+      "market": "RUSH_YDS",
+      "window_games": 20,
+      "n_player_game_predictions": 1730,
+      "n_events": 255,
+      "mae": 18.79802346636484,
+      "rmse": 27.032563748891626,
+      "mean_signed_error": -1.135737570430389
+    }
+  ],
+  "minimum_test_events_for_descriptive_review": 30,
+  "evaluation_warnings": [],
+  "limitations": [
+    "This is a baseline benchmark, not a calibrated projection model.",
+    "No sportsbook odds, historical prices, edge, EV, profit, or ROI are evaluated.",
+    "No projection is generated for a player-market without enough prior appearances.",
+    "Only regular-season records with explicit season_type_id=2 and timezone-aware timestamps are used.",
+    "Players are joined by ESPN athlete ID; rows without IDs are excluded.",
+    "The train/validation/test split is chronological by event and keeps each event in one split.",
+    "Fixed windows are reported separately; no window is selected using the held-out test slice.",
+    "This does not account for injuries, minutes, role changes, opponents, rest, or lineup context."
+  ],
+  "metrics_definition": {
+    "mae": "mean absolute error in stat units; lower is better",
+    "rmse": "root mean squared error in stat units; lower is better",
+    "mean_signed_error": "actual minus projection; positive means underprojection"
+  }
+}
