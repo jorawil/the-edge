@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 11:34 AM ET
+Generated: 2026-12-20 12:34 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -12,13 +12,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| MIA @ GB | GB -7 | 41.4 | -13.5 / 44.5 | -6.5 / -3.1 | 6:12 AM | ⚠️ WIND 24mph (-3.0) |
-| IND @ TEN | TEN -0.5 | 44.9 | -1.5 / 46.5 | -1.0 / -1.6 | 6:12 AM | ⚠️ WIND 17mph (-1.5) |
-| CLE @ NYG ⚠️ BACKUP QB | NYG -1.2 | 42 | -2.5 / 40.5 | -1.3 / +1.5 | 6:12 AM | ⚠️ WIND 19mph (-1.5) |
+| MIA @ GB | GB -7 | 41.4 | -13.5 / 44.5 | -6.5 / -3.1 | 6:12 AM | ⚠️ WIND 20mph (-3.0) |
+| IND @ TEN | TEN -0.5 | 44.9 | -1.5 / 47.5 | -1.0 / -2.6 | 6:12 AM | ⚠️ WIND 17mph (-1.5) |
+| CLE @ NYG ⚠️ BACKUP QB | NYG -1.2 | 42 | -2.5 / 40.5 | -1.3 / +1.5 | 6:12 AM | ⚠️ WIND 20mph (-1.5) |
 | BAL @ PIT | PIT -5.1 | 41.3 | -2.5 / 39.5 | +2.6 / +1.8 | 6:12 AM | ⚠️ WIND 22mph (-3.0) |
 | NO @ TB ⚠️ BACKUP QB | TB -5.2 | 46 | -6.5 / 43.5 | -1.3 / +2.5 | 6:12 AM | Clear |
-| ATL @ WSH ⚠️ BACKUP QB | WSH -4.5 | 43 | -5.5 / 43.5 | -1.0 / -0.5 | 6:12 AM | ⚠️ WIND 16mph (-1.5) |
-| CIN @ CAR | CAR +0.9 | 47.2 | +3.0 / 56.5 | +2.1 / -9.3 | 6:12 AM | ⚠️ WIND 16mph (-1.5) |
+| ATL @ WSH ⚠️ BACKUP QB | WSH -4.5 | 43 | -5.5 / 43.5 | -1.0 / -0.5 | 6:12 AM | ⚠️ WIND 17mph (-1.5) |
+| CIN @ CAR | CAR +0.9 | 48.7 | +3.5 / 56.5 | +2.6 / -7.8 | 6:12 AM | Clear |
 | JAX @ HOU ⚠️ BACKUP QB | HOU +1.0 | 44.8 | -3.5 / 40.5 | -4.5 / +4.3 | 6:12 AM | Dome |
 | NYJ @ ARI ⚠️ BACKUP QB | ARI +1.0 | 45.7 | +4.5 / 42.5 | +3.5 / +3.2 | 6:12 AM | Dome |
 | DEN @ LV | LV +2.6 | 46.9 | +6.5 / 44.5 | +3.9 / +2.4 | 6:12 AM | Dome |
@@ -42,9 +42,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Christian Watson | GB | REC | — | 7 | 4.7 | 74.8 | 81.8 |
 | Matthew Golden | GB | REC | — | 8 | 4 | 60.3 | 68.3 |
 | Josh Jacobs | GB | REC | — | 49.3 | 2.8 | 21.8 | 71.1 |
-| Malik Willis | MIA | QB (questionable) | 126.4 | 22.5 | — | — | — |
-| Ollie Gordon II | MIA | RB1 (questionable) ⚠️ SCRIPT | — | 60 | 1.6 | 12.2 | 72.2 |
-| Jaylen Wright | MIA | RB2 ⚠️ SCRIPT | — | 13.2 | 1.1 | 9.7 | 22.9 |
+| Malik Willis | MIA | QB | 126.4 | 22.5 | — | — | — |
+| Jaylen Wright | MIA | RB1 ⚠️ SCRIPT | — | 13.2 | 1.1 | 9.7 | 22.9 |
+| Kaytron Allen | MIA | RB2 ⚠️ SCRIPT | — | 22 | 0.9 | 11.5 | 33.5 |
 | Caleb Douglas | MIA | REC | — | — | 3.6 | 53.3 | 53.3 |
 | Greg Dulcich | MIA | REC | — | — | 3 | 33.1 | 33.1 |
 | Chris Bell | MIA | REC | — | — | 2 | 23.3 | 23.3 |
@@ -75,7 +75,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Dylan Sampson | CLE | RB2 | — | 23.3 | 2.9 | 25.8 | 49.1 |
 | Harold Fannin Jr. | CLE | REC | — | 3.9 | 4.5 | 51.6 | 55.5 |
 | KC Concepcion | CLE | REC | — | 7.1 | 4.4 | 51.7 | 58.8 |
-| Denzel Boston | CLE | REC (questionable) | — | — | 3.2 | 45 | 45.0 |
+| Denzel Boston | CLE | REC | — | — | 3.2 | 45 | 45.0 |
 | J.J. McCarthy | NYG | QB | 188.3 | 22.3 | — | — | — |
 | Cam Skattebo | NYG | RB1 | — | 66.4 | 2.5 | 23.6 | 90.0 |
 | Tyrone Tracy Jr. | NYG | RB2 | — | 13.6 | 2.4 | 24.2 | 37.8 |
@@ -130,7 +130,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Jacory Croskey-Merritt | WSH | RB1 | — | 63.8 | 1.1 | 10.6 | 74.3 |
 | Austin Ekeler | WSH | RB2 | — | 25.7 | 2.3 | 20.7 | 46.4 |
 | Stefon Diggs | WSH | REC | — | 4.6 | 4.7 | 53.3 | 57.9 |
-| Antonio Williams | WSH | REC (questionable) | — | — | 3.7 | 42.2 | 42.2 |
+| Antonio Williams | WSH | REC | — | — | 3.7 | 42.2 | 42.2 |
 | Chig Okonkwo | WSH | REC | — | 4.7 | 3.5 | 34.4 | 39.1 |
 
 ## CIN @ CAR
@@ -142,10 +142,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Jonathon Brooks | CAR | RB2 | — | 19.6 | 1.5 | 20 | 39.6 |
 | Tetairoa McMillan | CAR | REC | — | — | 4.8 | 67.2 | 67.2 |
 | Jalen Coker | CAR | REC | — | — | 3.9 | 51.3 | 51.3 |
-| Darren Waller | CAR | REC (doubtful) | — | — | 2.8 | 33.9 | 33.9 |
+| Chuba Hubbard | CAR | REC | — | 124.3 | 2.7 | 22.5 | 146.7 |
 | Joe Burrow | CIN | QB | 272.2 | 15.5 | — | — | — |
 | Chase Brown | CIN | RB1 | — | 38.6 | 4.4 | 29.7 | 68.3 |
-| Samaje Perine | CIN | RB2 (questionable) | — | 29.6 | 1.6 | 13.8 | 43.4 |
+| Samaje Perine | CIN | RB2 | — | 29.6 | 1.6 | 13.8 | 43.4 |
 | Ja'Marr Chase | CIN | REC | — | 5.5 | 6.9 | 87 | 92.6 |
 | Tee Higgins | CIN | REC | — | — | 4.9 | 74.2 | 74.2 |
 | Chase Brown | CIN | REC | — | 38.6 | 4.4 | 29.7 | 68.3 |
