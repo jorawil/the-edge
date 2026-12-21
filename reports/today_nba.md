@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 09:41 PM ET
+Generated: 2026-12-20 10:00 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 69 · Role Flips: Ace Bailey (starter→bench), Isaiah Joe (starter→bench), Kenrich Williams (bench→starter), Kobe Sanders (bench→starter), Max Strus (bench→starter), Mitchell Robinson (bench→starter), Ousmane Dieng (bench→starter), Precious Achiuwa (bench→starter), Svi Mykhailiuk (bench→starter), T.J. McConnell (bench→starter), Tolu Smith (bench→starter), Zuby Ejiofor (bench→starter)
 
@@ -19,7 +19,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | SA @ NO · BLOWOUT · ⚠️ CHECK NEWS | NO +4.6 | 226.1 | +10.5 / 225.5 | +5.9 / +0.6 | 6:59 PM |
 | DET @ BOS · ⚠️ CHECK NEWS | BOS -4.5 | 217.8 | -8.5 / 213.5 | -4.0 / +4.3 | 6:59 PM |
 | GS @ MIL | MIL +4.8 | 225.7 | +7.5 / 231.5 | +2.7 / -5.8 | 6:59 PM |
-| IND @ LAC | LAC +1.4 | 223.7 | +4.5 / 225.5 | +3.1 / -1.8 | 6:59 PM |
+| IND @ LAC · ⚠️ CHECK NEWS | LAC +1.4 | 223.7 | +5.5 / 225.5 | +4.1 / -1.8 | 6:59 PM |
 
 ## Top Edges
 

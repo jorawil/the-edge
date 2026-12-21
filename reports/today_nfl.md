@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 08:44 PM ET
+Generated: 2026-12-20 10:00 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 121 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -23,13 +23,17 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | DEN @ LV | LV +2.6 | 46.9 | +6.5 / 44.5 | +3.9 / +2.4 | 6:12 AM | Dome |
 | DAL @ LAR | LAR -4.2 | 48 | -4.5 / 51.5 | -0.3 / -3.5 | 6:12 AM | Dome |
 | DET @ MIN | MIN -0.7 | 43.5 | -4.5 / 46.5 | -3.8 / -3.0 | 6:12 AM | Dome |
-| NE @ KC | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:12 AM | ⚠️ WIND 42mph (-3.0) |
-| HOU @ PHI | PHI +3.0 | 40.3 | +8.5 / 39.5 | +5.5 / +0.8 | 6:12 AM | ⚠️ WIND 26mph / RAIN (-4.5) |
-| GB @ CHI | CHI -4 | 43.6 | -4.5 / 49.5 | -0.5 / -5.9 | 6:12 AM | ⚠️ WIND 26mph (-3.0) |
-| BUF @ DEN | DEN +0.5 | 46.7 | +3.0 / 48.5 | +2.5 / -1.8 | 6:12 AM | Clear |
-| LAR @ SEA | SEA -3.5 | 42.2 | -4.5 / 41.5 | -1.0 / +0.7 | 6:12 AM | Clear |
-| CIN @ IND | IND +3.1 | 46 | +7.5 / 51.5 | +4.4 / -5.5 | 6:12 AM | Dome |
-| WSH @ MIN | MIN -4.1 | 41.7 | -6.5 / 43.5 | -2.4 / -1.8 | 6:12 AM | Dome |
+| NE @ KC | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 9:37 PM | ⚠️ WIND 43mph (-3.0) |
+| HOU @ PHI | PHI +2.9 | 39.8 | +8.5 / 39.5 | +5.6 / +0.3 | 9:37 PM | ⚠️ WIND 26mph / RAIN (-4.5) |
+| GB @ CHI | CHI -3.3 | 43.3 | -4.5 / 49.5 | -1.2 / -6.2 | 9:37 PM | ⚠️ WIND 26mph (-3.0) |
+| BUF @ DEN | DEN +0.4 | 47.1 | +3.0 / 48.5 | +2.6 / -1.4 | 9:37 PM | Clear |
+| LAR @ SEA | SEA -3.4 | 42.5 | -4.5 / 41.5 | -1.1 / +1.0 | 9:37 PM | Clear |
+| CIN @ IND | IND +2.6 | 46.1 | +7.5 / 51.5 | +4.9 / -5.4 | 9:37 PM | Dome |
+| WSH @ MIN | MIN -3.9 | 41.7 | -6.5 / 43.5 | -2.6 / -1.8 | 9:37 PM | Dome |
+
+## Top Edges
+
+No qualified pregame prop lines.
 
 ## MIA @ GB
 
@@ -233,3 +237,20 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Justin Jefferson | MIN | REC | 8.2 | 5.1 | 5.5 | 64.7 | 69.8 |
 | T.J. Hockenson | MIN | REC | — | — | 3.8 | 39 | 39.0 |
 | Jordan Addison | MIN | REC | — | 7.1 | 2.6 | 34.7 | 41.8 |
+
+## NE @ KC
+
+| Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Patrick Mahomes | KC | QB | 261 | 14.4 | 0.7 | — | — |
+| Kenneth Walker III | KC | RB1 | — | 68.2 | 2.7 | 23.3 | 91.4 |
+| Emmett Johnson | KC | RB2 | — | 62.8 | 2.8 | 34.7 | 97.4 |
+| Rashee Rice | KC | REC | — | 6.3 | 5.7 | 63.4 | 69.7 |
+| Travis Kelce | KC | REC | — | 3.9 | 4.1 | 49 | 52.9 |
+| Josh Downs | KC | REC | — | — | 3.7 | 41.6 | 41.6 |
+| Tommy DeVito | NE | QB (questionable) | 132.4 | 13.9 | — | — | — |
+| Rhamondre Stevenson | NE | RB1 ⚠️ SCRIPT | — | 54 | 2.8 | 25.4 | 79.4 |
+| Corey Kiner | NE | RB2 ⚠️ SCRIPT | — | 28.8 | 1.2 | 12 | 40.8 |
+| Mack Hollins | NE | REC | — | 8.9 | 3.6 | 43.8 | 52.7 |
+| Hunter Henry | NE | REC | — | — | 3.6 | 42.7 | 42.7 |
+| Romeo Doubs | NE | REC | — | — | 3.1 | 43.2 | 43.2 |
