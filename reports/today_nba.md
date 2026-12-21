@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-21 ET
 
-Generated: 2026-12-21 12:51 AM ET
+Generated: 2026-12-21 07:00 AM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 0 · Role Flips: None
 
@@ -10,16 +10,16 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| PHI @ CHA | CHA -1 | 219.9 | +1.5 / 213.5 | +2.5 / +6.4 | 9:37 PM |
-| NY @ CLE · B2B: CLE | CLE +0.8 | 224.8 | -2.5 / 219.5 | -3.3 / +5.3 | 9:37 PM |
-| SAC @ ORL · B2B: SAC · BLOWOUT | ORL -8.2 | 222.2 | -10.5 / 218.5 | -2.3 / +3.7 | 9:37 PM |
-| POR @ BKN · B2B: BKN · ⚠️ CHECK NEWS | BKN +1.6 | 225.3 | +6.5 / 221.5 | +4.9 / +3.8 | 9:37 PM |
-| CHI @ MIA · B2B: MIA | MIA -5.4 | 232.1 | -7.5 / 234.5 | -2.1 / -2.4 | 9:37 PM |
-| PHX @ MIN · B2B: PHX | MIN -6 | 225.7 | -9.5 / 221.5 | -3.5 / +4.2 | 9:37 PM |
-| MEM @ NO · B2B: MEM | NO +2.1 | 228.6 | +3.5 / 227.5 | +1.4 / +1.1 | 9:37 PM |
-| MIL @ SA · BLOWOUT · ⚠️ CHECK NEWS | SA -11.3 | 226.1 | -15.5 / 226.5 | -4.2 / -0.4 | 9:37 PM |
-| IND @ LAL · BLOWOUT · ⚠️ CHECK NEWS | LAL -2.9 | 227.7 | -10.5 / 228.5 | -7.6 / -0.8 | 9:37 PM |
-| DEN @ LAC · ⚠️ CHECK NEWS | LAC +0.0 | 227 | +8.5 / 228.5 | +8.5 / -1.5 | 9:37 PM |
+| PHI @ CHA | CHA -1 | 219.9 | +2.5 / 212.5 | +3.5 / +7.4 | 6:33 AM |
+| NY @ CLE · B2B: CLE | CLE +0.9 | 224.8 | -2.5 / 219.5 | -3.4 / +5.3 | 6:33 AM |
+| SAC @ ORL · B2B: SAC · BLOWOUT | ORL -8.2 | 222.2 | -11.5 / 217.5 | -3.3 / +4.7 | 6:33 AM |
+| POR @ BKN · B2B: BKN · ⚠️ CHECK NEWS | BKN +1.6 | 225.3 | +6.5 / 221.5 | +4.9 / +3.8 | 6:33 AM |
+| CHI @ MIA · B2B: MIA | MIA -5.4 | 232.1 | -7.5 / 235.5 | -2.1 / -3.4 | 6:33 AM |
+| PHX @ MIN · B2B: PHX | MIN -6 | 225.7 | -9.5 / 221.5 | -3.5 / +4.2 | 6:33 AM |
+| MEM @ NO · B2B: MEM/NO | NO +4.4 | 227.2 | +4.5 / 229.5 | +0.1 / -2.3 | 6:33 AM |
+| MIL @ SA · B2B: MIL/SA · BLOWOUT | SA -11.3 | 223.5 | -14.5 / 223.5 | -3.2 / 0.0 | 6:33 AM |
+| IND @ LAL · B2B: IND · ⚠️ CHECK NEWS | LAL -5.4 | 227.1 | -9.5 / 228.5 | -4.1 / -1.4 | 6:33 AM |
+| DEN @ LAC · B2B: LAC · ⚠️ CHECK NEWS | LAC +2.0 | 226.3 | +8.5 / 230.5 | +6.5 / -4.2 | 6:33 AM |
 
 ## Top Edges
 
@@ -101,37 +101,37 @@ No qualified pregame prop lines.
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Zion Williamson | NO | 24+ min | 36 | 25.2/— | 6.4/— | 3.4/— | 35.1/— | 28.6/— |
+| Zion Williamson | NO | 24+ min, B2B | 36.2 | 24.7/— | 6.1/— | 3.4/— | 34.2/— | 28.1/— |
 | Cedric Coward | MEM | 24+ min, B2B | 31.8 | 21.1/— | 8.1/— | 4/— | 33.2/— | 25.0/— |
 | Cam Spencer | MEM | 24+ min, B2B | 31.8 | 18/— | 3.8/— | 7/— | 28.7/— | 25.0/— |
-| Michael Porter Jr. | NO | 24+ min | 34.2 | 20/— | 6.6/— | 1.9/— | 28.5/— | 21.9/— |
 | Ty Jerome | MEM | 24+ min, B2B | 27.2 | 20.3/— | 3.2/— | 4.5/— | 27.9/— | 24.8/— |
 | Cameron Boozer | MEM | 24+ min, B2B | 27.6 | 14.8/— | 8.1/— | 4.8/— | 27.8/— | 19.6/— |
-| Jeremiah Fears | NO | 24+ min | 28 | 13.5/— | 4.1/— | 5.1/— | 22.7/— | 18.6/— |
+| Michael Porter Jr. | NO | 24+ min, B2B | 31.8 | 18.5/— | 6.5/— | 1.9/— | 26.8/— | 20.4/— |
+| Jeremiah Fears | NO | 24+ min, B2B | 30.6 | 13.9/— | 4.3/— | 5.4/— | 23.6/— | 19.3/— |
 
 ## MIL @ SA
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Victor Wembanyama | SA | 24+ min, BLOWOUT | 34 | 35.1/— | 13.3/— | 3.2/— | 51.8/— | 38.4/— |
-| Stephon Castle | SA | 24+ min, BLOWOUT | 35.2 | 20.2/— | 5.6/— | 8.2/— | 34/— | 28.4/— |
-| Tyler Herro | MIL | 24+ min, BLOWOUT | 31 | 19.9/— | 3.7/— | 4.5/— | 28.1/— | 24.4/— |
-| Dylan Harper | SA | 24+ min, BLOWOUT | 28 | 17.2/— | 4.4/— | 4.4/— | 26/— | 21.6/— |
-| Kel'el Ware | MIL | 24+ min, BLOWOUT | 30.2 | 14.4/— | 9.4/— | 1.9/— | 25.8/— | 16.3/— |
-| Brayden Burries | MIL | 24+ min, BLOWOUT | 28.2 | 14.5/— | 6.2/— | 3.5/— | 24.3/— | 18.0/— |
-| Jaime Jaquez Jr. | MIL | 24+ min, BLOWOUT | 28.8 | 14.9/— | 4.7/— | 3.2/— | 22.8/— | 18.2/— |
+| Victor Wembanyama | SA | 24+ min, B2B, BLOWOUT | 33.2 | 33.7/— | 12.7/— | 3.1/— | 49.6/— | 36.8/— |
+| Stephon Castle | SA | 24+ min, B2B, BLOWOUT | 34.4 | 19.6/— | 5.3/— | 8.1/— | 32.9/— | 27.7/— |
+| Tyler Herro | MIL | 24+ min, B2B, BLOWOUT | 31 | 19.9/— | 3.7/— | 4.5/— | 28.1/— | 24.4/— |
+| Kel'el Ware | MIL | 24+ min, B2B, BLOWOUT | 31 | 15.3/— | 9.6/— | 1.9/— | 26.9/— | 17.2/— |
+| Dylan Harper | SA | 24+ min, B2B, BLOWOUT | 27.6 | 16.9/— | 4.3/— | 4.3/— | 25.5/— | 21.2/— |
+| Brayden Burries | MIL | 24+ min, B2B, BLOWOUT | 29.6 | 14.6/— | 6.4/— | 3.7/— | 24.6/— | 18.3/— |
+| Jaime Jaquez Jr. | MIL | 24+ min, B2B, BLOWOUT | 28.8 | 14.9/— | 4.7/— | 3.2/— | 22.8/— | 18.2/— |
 
 ## IND @ LAL
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Luka Doncic | LAL | 24+ min, BLOWOUT | 36.8 | 36.8/— | 6.6/— | 7.8/— | 51.2/— | 44.6/— |
-| Austin Reaves | LAL | 24+ min, BLOWOUT | 36.8 | 26.2/— | 4.4/— | 5/— | 35.5/— | 31.2/— |
-| Pascal Siakam | IND | 24+ min, BLOWOUT | 28.4 | 19.8/— | 4.2/— | 3/— | 27/— | 22.9/— |
-| Ivica Zubac | IND | 24+ min, BLOWOUT | 28.8 | 13.2/— | 10.9/— | 2.4/— | 26.7/— | 15.6/— |
-| Walker Kessler | LAL | 24+ min, BLOWOUT | 33.6 | 12.4/— | 11.8/— | 2.4/— | 26.7/— | 14.8/— |
-| Quentin Grimes | LAL | 24+ min, BLOWOUT | 35.8 | 16.8/— | 3.5/— | 3.8/— | 24.1/— | 20.6/— |
-| Andrew Nembhard | IND | 24+ min, BLOWOUT | 31.8 | 12.4/— | 2.6/— | 7.5/— | 22.4/— | 19.9/— |
+| Luka Doncic | LAL | 24+ min | 36.8 | 36.8/— | 6.6/— | 7.8/— | 51.2/— | 44.6/— |
+| Austin Reaves | LAL | 24+ min | 36.8 | 26.2/— | 4.4/— | 5/— | 35.5/— | 31.2/— |
+| Pascal Siakam | IND | 24+ min, B2B | 30.6 | 21.7/— | 4.5/— | 3.2/— | 29.3/— | 24.9/— |
+| Ivica Zubac | IND | 24+ min, B2B | 29.8 | 13.9/— | 11.5/— | 2.3/— | 27.9/— | 16.2/— |
+| Walker Kessler | LAL | 24+ min | 33.6 | 12.4/— | 11.8/— | 2.4/— | 26.7/— | 14.8/— |
+| Quentin Grimes | LAL | 24+ min | 35.8 | 16.8/— | 3.5/— | 3.8/— | 24.1/— | 20.6/— |
+| Andrew Nembhard | IND | 24+ min, B2B | 33 | 13.1/— | 2.8/— | 7.6/— | 23.3/— | 20.6/— |
 
 ## DEN @ LAC
 
@@ -139,11 +139,11 @@ No qualified pregame prop lines.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Nikola Jokic | DEN | 24+ min | 34.4 | 23.3/— | 9.7/— | 8.2/— | 41.3/— | 31.5/— |
 | Jamal Murray | DEN | 24+ min | 36 | 26.2/— | 4.3/— | 5.5/— | 35.9/— | 31.7/— |
-| Darius Garland | LAC | 24+ min | 30.8 | 18.5/— | 2.4/— | 6.6/— | 27.4/— | 25.2/— |
-| Brandon Ingram | LAC | 24+ min | 29.6 | 17.3/— | 5.1/— | 3.9/— | 26.2/— | 21.2/— |
+| Darius Garland | LAC | 24+ min, B2B | 31.8 | 19.2/— | 2.4/— | 7.1/— | 28.6/— | 26.3/— |
+| Brandon Ingram | LAC | 24+ min, B2B | 28.2 | 17.1/— | 4.8/— | 3.7/— | 25.6/— | 20.8/— |
 | Rui Hachimura | DEN | 24+ min | 27.8 | 13.4/— | 5.9/— | 1.5/— | 20.9/— | 15.0/— |
 | Christian Braun | DEN | 24+ min | 31.4 | 11.8/— | 4.5/— | 2.7/— | 19/— | 14.5/— |
-| Jordan Miller | LAC | 24+ min | 26 | 11.8/— | 3.1/— | 3.2/— | 18/— | 15.0/— |
+| Jordan Miller | LAC | 24+ min, B2B | 26 | 11.8/— | 3.1/— | 3.2/— | 18/— | 15.0/— |
 
 ## v2 vs v4 gaps
 
