@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-21 ET
 
-Generated: 2026-12-21 06:02 PM ET
+Generated: 2026-12-21 06:43 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 64 · Role Flips: AJ Green (bench→starter), Adem Bona (bench→starter), Anthony Black (bench→starter), Derrick Jones Jr. (starter→bench), Egor Demin (bench→starter), Grant Nelson (bench→starter), Jordan Goodwin (bench→starter), Jordan Poole (bench→starter), Jose Alvarado (bench→starter), Keaton Wagler (bench→starter), Luke Kornet (bench→starter), Max Strus (bench→starter), Nate Ament (bench→starter), Nic Claxton (bench→starter), Ousmane Dieng (bench→starter), T.J. McConnell (bench→starter)
 
@@ -11,8 +11,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
 | PHI @ CHA · ⚠️ CHECK NEWS | CHA -3.6 | 217.3 | +1.5 / 213.5 | +5.1 / +3.8 | 5:04 PM |
-| NY @ CLE · B2B: CLE | CLE -3.5 | 220.4 | -1.5 / 218.5 | +2.0 / +1.9 | 5:04 PM |
-| SAC @ ORL · B2B: SAC · BLOWOUT · ⚠️ CHECK NEWS | ORL -7 | 220.3 | -11.5 / 216.5 | -4.5 / +3.8 | 5:04 PM |
+| NY @ CLE · B2B: CLE | CLE -3.5 | 220.4 | -2.5 / 219.5 | +1.0 / +0.9 | 5:04 PM |
+| SAC @ ORL · B2B: SAC · BLOWOUT · ⚠️ CHECK NEWS | ORL -7 | 220.3 | -11.5 / 218.5 | -4.5 / +1.8 | 5:04 PM |
 | POR @ BKN · B2B: BKN | BKN +6.6 | 220.3 | +9.5 / 221.5 | +2.9 / -1.2 | 5:04 PM |
 | CHI @ MIA · B2B: MIA | MIA -6.2 | 231.3 | -7.5 / 235.5 | -1.3 / -4.2 | 5:04 PM |
 | PHX @ MIN · B2B: PHX | MIN -6.7 | 220.7 | -8.5 / 220.5 | -1.8 / +0.2 | 5:04 PM |
