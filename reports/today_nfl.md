@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 06:22 PM ET
+Generated: 2026-12-20 07:06 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 118 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -24,8 +24,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | DAL @ LAR | LAR -4.2 | 48 | -4.5 / 51.5 | -0.3 / -3.5 | 6:12 AM | Dome |
 | DET @ MIN | MIN -0.7 | 43.5 | -3.5 / 46.5 | -2.8 / -3.0 | 6:12 AM | Dome |
 | NE @ KC | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:12 AM | ⚠️ WIND 42mph (-3.0) |
-| HOU @ PHI | PHI +3.0 | 40.3 | +8.5 / 39.5 | +5.5 / +0.8 | 6:12 AM | ⚠️ WIND 28mph / RAIN (-4.5) |
-| GB @ CHI | CHI -4 | 43.6 | -4.5 / 49.5 | -0.5 / -5.9 | 6:12 AM | ⚠️ WIND 29mph (-3.0) |
+| HOU @ PHI | PHI +3.0 | 40.3 | +8.5 / 39.5 | +5.5 / +0.8 | 6:12 AM | ⚠️ WIND 26mph / RAIN (-4.5) |
+| GB @ CHI | CHI -4 | 43.6 | -4.5 / 49.5 | -0.5 / -5.9 | 6:12 AM | ⚠️ WIND 26mph (-3.0) |
 | BUF @ DEN | DEN +0.5 | 46.7 | +3.0 / 48.5 | +2.5 / -1.8 | 6:12 AM | Clear |
 | LAR @ SEA | SEA -3.5 | 42.2 | -4.5 / 41.5 | -1.0 / +0.7 | 6:12 AM | Clear |
 | CIN @ IND | IND +3.1 | 46 | +7.5 / 51.5 | +4.4 / -5.5 | 6:12 AM | Dome |
@@ -170,7 +170,6 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Kedon Slovis | ARI | QB (questionable) | 116.4 | — | — | — | — |
 | Tyler Allgeier | ARI | RB1 | — | 63.2 | 1.7 | 13.5 | 76.7 |
 | Bam Knight | ARI | RB2 | — | 30.4 | 2.1 | 17.5 | 47.8 |
 | Trey McBride | ARI | REC | — | — | 7.5 | 67.6 | 67.6 |
@@ -231,5 +230,5 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Jordan Mason | MIN | RB1 | — | 51.5 | 1.2 | 9.2 | 60.8 |
 | Aaron Jones Sr. | MIN | RB2 | — | 42 | 2.3 | 17.6 | 59.6 |
 | Justin Jefferson | MIN | REC | 8.2 | 5.1 | 5.5 | 64.7 | 69.8 |
-| T.J. Hockenson | MIN | REC (questionable) | — | — | 3.8 | 39 | 39.0 |
+| T.J. Hockenson | MIN | REC | — | — | 3.8 | 39 | 39.0 |
 | Jordan Addison | MIN | REC | — | 7.1 | 2.6 | 34.7 | 41.8 |
