@@ -1,8 +1,8 @@
 # NFL cheat sheet — 2026-12-20 ET
 
-Generated: 2026-12-20 07:06 PM ET
+Generated: 2026-12-20 07:35 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 118 (game feed)
+OUT exclusions: 121 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
 
 ## Fair game lines (today + next 6 days)
@@ -22,7 +22,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | NYJ @ ARI ⚠️ BACKUP QB | ARI +1.0 | 45.7 | +4.5 / 42.5 | +3.5 / +3.2 | 6:12 AM | Dome |
 | DEN @ LV | LV +2.6 | 46.9 | +6.5 / 44.5 | +3.9 / +2.4 | 6:12 AM | Dome |
 | DAL @ LAR | LAR -4.2 | 48 | -4.5 / 51.5 | -0.3 / -3.5 | 6:12 AM | Dome |
-| DET @ MIN | MIN -0.7 | 43.5 | -3.5 / 46.5 | -2.8 / -3.0 | 6:12 AM | Dome |
+| DET @ MIN | MIN -0.7 | 43.5 | -4.5 / 46.5 | -3.8 / -3.0 | 6:12 AM | Dome |
 | NE @ KC | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:12 AM | ⚠️ WIND 42mph (-3.0) |
 | HOU @ PHI | PHI +3.0 | 40.3 | +8.5 / 39.5 | +5.5 / +0.8 | 6:12 AM | ⚠️ WIND 26mph / RAIN (-4.5) |
 | GB @ CHI | CHI -4 | 43.6 | -4.5 / 49.5 | -0.5 / -5.9 | 6:12 AM | ⚠️ WIND 26mph (-3.0) |
@@ -170,6 +170,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kedon Slovis | ARI | QB (questionable) | 116.4 | — | — | — | — |
 | Tyler Allgeier | ARI | RB1 | — | 63.2 | 1.7 | 13.5 | 76.7 |
 | Bam Knight | ARI | RB2 | — | 30.4 | 2.1 | 17.5 | 47.8 |
 | Trey McBride | ARI | REC | — | — | 7.5 | 67.6 | 67.6 |
