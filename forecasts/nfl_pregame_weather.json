@@ -136,7 +136,7 @@
   },
   "401873139": {
     "away_team": "NE",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "KC",
     "scheduled_start_utc": "2026-12-22T01:15:00Z",
     "source": "Open-Meteo",
@@ -145,7 +145,7 @@
   },
   "401873140": {
     "away_team": "HOU",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "PHI",
     "scheduled_start_utc": "2026-12-25T01:15:00Z",
     "source": "Open-Meteo",
@@ -154,7 +154,7 @@
   },
   "401873141": {
     "away_team": "GB",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "CHI",
     "scheduled_start_utc": "2026-12-25T18:00:00Z",
     "source": "Open-Meteo",
@@ -163,7 +163,7 @@
   },
   "401873142": {
     "away_team": "BUF",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "DEN",
     "scheduled_start_utc": "2026-12-25T21:30:00Z",
     "source": "Open-Meteo",
@@ -172,7 +172,7 @@
   },
   "401873143": {
     "away_team": "LAR",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "SEA",
     "scheduled_start_utc": "2026-12-26T01:15:00Z",
     "source": "Open-Meteo",
@@ -181,7 +181,7 @@
   },
   "401873144": {
     "away_team": "CAR",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "PIT",
     "scheduled_start_utc": "2026-12-27T18:00:00Z",
     "source": "Open-Meteo",
@@ -190,7 +190,7 @@
   },
   "401873145": {
     "away_team": "CIN",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "IND",
     "scheduled_start_utc": "2026-12-26T21:30:00Z",
     "source": "Open-Meteo",
@@ -199,7 +199,7 @@
   },
   "401873146": {
     "away_team": "TB",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "ATL",
     "scheduled_start_utc": "2026-12-27T18:00:00Z",
     "source": "Open-Meteo",
@@ -208,7 +208,7 @@
   },
   "401873147": {
     "away_team": "WSH",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "MIN",
     "scheduled_start_utc": "2026-12-27T01:00:00Z",
     "source": "Open-Meteo",
@@ -217,7 +217,7 @@
   },
   "401873148": {
     "away_team": "ARI",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "NO",
     "scheduled_start_utc": "2026-12-27T18:00:00Z",
     "source": "Open-Meteo",
@@ -226,7 +226,7 @@
   },
   "401873149": {
     "away_team": "CLE",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "BAL",
     "scheduled_start_utc": "2026-12-27T18:00:00Z",
     "source": "Open-Meteo",
@@ -235,7 +235,7 @@
   },
   "401873150": {
     "away_team": "LAC",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "MIA",
     "scheduled_start_utc": "2026-12-27T18:00:00Z",
     "source": "Open-Meteo",
@@ -244,7 +244,7 @@
   },
   "401873151": {
     "away_team": "NE",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "NYJ",
     "scheduled_start_utc": "2026-12-27T18:00:00Z",
     "source": "Open-Meteo",
@@ -253,7 +253,7 @@
   },
   "401873152": {
     "away_team": "TEN",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "LV",
     "scheduled_start_utc": "2026-12-27T21:05:00Z",
     "source": "Open-Meteo",
@@ -262,7 +262,7 @@
   },
   "401873153": {
     "away_team": "SF",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "KC",
     "scheduled_start_utc": "2026-12-27T21:25:00Z",
     "source": "Open-Meteo",
@@ -271,7 +271,7 @@
   },
   "401873154": {
     "away_team": "JAX",
-    "captured_at_utc": "2026-12-21T20:51:36.400523+00:00",
+    "captured_at_utc": "2026-12-21T21:30:16.981626+00:00",
     "home_team": "DAL",
     "scheduled_start_utc": "2026-12-28T01:20:00Z",
     "source": "Open-Meteo",
