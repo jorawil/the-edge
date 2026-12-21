@@ -58,6 +58,7 @@ jobs:
       - name: Collect NFL exclusions and publish only the NFL report
         env:
           DRY_RUN: ${{ inputs.dry_run }}
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
           RUN_ID: ${{ github.run_id }}
         shell: bash
         run: |
@@ -76,6 +77,7 @@ jobs:
           # shellcheck disable=SC1091
           source scripts/report_market_inputs.sh
           capture_report_markets "$markets" "$slate_date" nfl
+          capture_report_props "$markets" "$slate_date" nfl
           git -C "$history" config user.name 'github-actions[bot]'
           git -C "$history" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3 4; do
@@ -95,6 +97,10 @@ jobs:
                 fi
               else
                 echo "::warning::Could not export NFL report; saving the available inputs independently."
+              fi
+              merge_report_props "$history" "$markets"
+              if [ -s "$history/$PROPLINE_ARCHIVE" ]; then
+                paths+=("$PROPLINE_ARCHIVE")
               fi
               if [ -s "$history/$MARKET_ARCHIVE" ]; then
                 paths+=("$MARKET_ARCHIVE")

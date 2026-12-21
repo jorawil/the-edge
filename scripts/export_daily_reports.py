@@ -18,12 +18,16 @@ from zoneinfo import ZoneInfo
 
 if __package__:
     from .collect_espn_game_lines import load_market_lines
+    from .collect_propline_props import load_props
+    from .prop_report_edges import top_edges
     from .game_line_grading import game_line_deltas, matched_market_line
     from .nba_context import context_from_rows, read_schedule_history, team_key
     from .nfl_stadium_weather import weather_observations_for_games
     from .nfl_weather_archive import capture_weather, load_weather, weather_adjusted_game
 else:
     from collect_espn_game_lines import load_market_lines
+    from collect_propline_props import load_props
+    from prop_report_edges import top_edges
     from game_line_grading import game_line_deltas, matched_market_line
     from nba_context import context_from_rows, read_schedule_history, team_key
     from nfl_stadium_weather import weather_observations_for_games
@@ -237,6 +241,28 @@ def _table(lines, headers, rows):
         lines.append("| " + " | ".join(_cell(value) for value in row) + " |")
 
 
+def _sum_prop(values, first, second):
+    first, second = _number(values.get(first)), _number(values.get(second))
+    return round(first + second, 9) if first is not None and second is not None else None
+
+
+def _prop_game_spread(game, market_lines, league, as_of):
+    market = matched_market_line(
+        game, market_lines.get((league, str(game.get("event_id")))), as_of=as_of,
+    ) or {}
+    return market.get("market_home_spread")
+
+
+def _top_prop_table(lines, root, league, players, as_of):
+    rows = top_edges(league, players, load_props(root), as_of)
+    lines.extend(["", "## Top Edges", ""])
+    if rows:
+        lines.extend(["Edge = cushion ÷ threshold, not win probability.", ""])
+        _table(lines, ["Player", "Team", "Prop", "Side", "Mkt (Book)", "Edge", "Cushion", "Flags"], rows)
+    else:
+        lines.append("No qualified pregame prop lines.")
+
+
 def _game_label(row):
     away = row.get("away_team") or row.get("away") or "Away"
     home = row.get("home_team") or row.get("home") or "Home"
@@ -353,6 +379,7 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
     out_count = sum(1 for row in lineups.values() if row.get("injury_status") == "OUT")
     flips = set()
     player_rows = defaultdict(list)
+    prop_players = []
     for (event_id, player_id), markets in by_player.items():
         lineup = lineups.get((event_id, player_id))
         if lineup and lineup.get("injury_status") == "OUT":
@@ -397,8 +424,6 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
         if minute is None:
             minute = minutes_by_player.get(player_id)
         is_starter = str(role or "").lower() == "starter"
-        if not is_starter and (minute is None or minute < 24):
-            continue
         name = (lineup or {}).get("player_name") or next(
             (row.get("player_name") for row in markets.values() if row.get("player_name")), player_id
         )
@@ -419,6 +444,17 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
             tags.append("B2B")
         if flags.get("blowout"):
             tags.append("BLOWOUT")
+        game = events.get(event_id, {})
+        start = game.get("scheduled_start_utc") or game.get("event_start")
+        if status not in {"OUT", "INACTIVE", "IR"}:
+            values = {**v4_values, "PA": _sum_prop(v4_values, "PTS", "AST")}
+            prop_players.append({
+                "event_id": event_id, "player_id": player_id, "start_at": start,
+                "name": name, "team": team, "values": values, "flags": tags,
+                "spread": _prop_game_spread(game, market_lines, "nba", generated_at),
+            })
+        if not is_starter and (minute is None or minute < 24):
+            continue
         player_rows[event_id].append({
             "name": name, "team": team, "tags": ", ".join(tags) or "—", "minute": minute,
             "v2": v2_values, "v4": v4_values,
@@ -460,6 +496,7 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
         ])
     else:
         lines.append("No games scheduled.")
+    _top_prop_table(lines, root, "nba", prop_players, generated_at)
     for event_id in sorted(displayed, key=lambda eid: _event_sort(events.get(eid, {}))):
         game = events.get(event_id, {})
         lines.extend(["", f"## {_game_label(game)}", ""])
@@ -679,6 +716,7 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
         "## Fair game lines (today + next 6 days)",
         "",
     ]
+    prop_players = []
     if games:
         market_lines = load_market_lines(root)
         lines.extend([MARKET_LEGEND, ""])
@@ -686,11 +724,26 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
         for game in sorted(games, key=_event_sort):
             event = game.get("event_id")
             label = _game_label(game)
-            if _backup_qb(
+            backup_qb = _backup_qb(
                 game, players_by_event.get(event, {}), depth, exclusions, excluded_positions,
                 same_day=_event_day(game) == day,
-            ):
+            )
+            if backup_qb:
                 label += " ⚠️ BACKUP QB"
+            if _event_day(game) == day:
+                spread = _prop_game_spread(game, market_lines, "nfl", generated_at)
+                for (team, player_id), player in players_by_event.get(event, {}).items():
+                    _, _, status = depth.get(team, {}).get(player_id, ("", 0, ""))
+                    if (status in NFL_UNAVAILABLE
+                            or player_id in exclusions.get((str(event), team), set())):
+                        continue
+                    prop_players.append({
+                        "name": player["name"], "team": team, "event_id": event,
+                        "player_id": player_id, "start_at": game.get("scheduled_start_utc"),
+                        "values": {**player, "RUSH+REC": _sum_prop(player, "RUSH_YDS", "REC_YDS")},
+                        "flags": [status] + (["⚠️ BACKUP QB"] if backup_qb else []),
+                        "spread": spread,
+                    })
             adjusted, weather_tag = weather_adjusted_game(game, weather, generated_at)
             fair_rows.append((
                 label, f"{game.get('home_team')} {_fmt_spread(game.get('fair_home_spread'))}",
@@ -700,6 +753,7 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
         _table(lines, ["Game", "Fair spread", "Total", "Mkt", "Δ", "Forecast ET", "Weather"], fair_rows)
     else:
         lines.append("No games scheduled.")
+    _top_prop_table(lines, root, "nfl", prop_players, generated_at)
     if not games:
         return "\n".join(lines).rstrip() + "\n"
 

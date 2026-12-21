@@ -308,3 +308,39 @@ def test_v5_matches_exact_graded_v4_revisions_including_pa(tmp_path):
     assert "| AST | 1 | 2.00 | 1.00 | -1.00 | +2.00 | +1.00 |" in matched
     assert "| PA | 1 | 4.00 | 0.00 | -4.00 | +4.00 | +0.00 |" in matched
     assert "| REB | 0 | — | — | — | — | — |" in matched
+
+
+def test_propline_direction_combo_and_cushion(tmp_path, monkeypatch):
+    import scripts.export_prop_scorecard as scorecard
+
+    _archive(tmp_path, "opportunity_rate_v4_shadow.sqlite.gz", [
+        _snapshot("pts", version=V4, projected=10, capture=NOW.isoformat()),
+        _snapshot("ast", version=V4, market="AST", projected=5, capture=NOW.isoformat()),
+        _snapshot("reb", version=V4, market="REB", projected=3.8),
+        _snapshot("push", version=V4, market="REB", player="q", projected=2),
+    ], [_result("pts", 11), _result("ast", 4), _result("reb", 3), _result("push", 3)])
+
+    def quote(market, line, **fields):
+        return dict({
+            "league": "nba", "event_id": "game", "player_id": "p", "market": market,
+            "line": line, "start_at": GAME.isoformat(), "book": "fanduel",
+            "captured_at": (GAME - timedelta(minutes=10)).isoformat(),
+        }, **fields)
+
+    monkeypatch.setattr(scorecard, "load_props", lambda root: [
+        quote("PA", 13),
+        quote("PA", 16, captured_at=GAME.isoformat()),  # post-tip is never eligible
+        quote("PA", 16, event_id="different"),
+        quote("PA", 16, start_at=(GAME + timedelta(hours=1)).isoformat()),
+        quote("PA", 16, book="draftkings"),
+        quote("REB", 4.5),
+        quote("REB", 3, player_id="q"),
+        quote("AST", 5),  # projection ties are not picks
+    ])
+    report = export_scorecard(tmp_path, now=NOW).read_text()
+    assert "| PA | v4 | 1 | 0.00 | +0.00 | 100% (1) |" in report
+    assert "| REB | v4 | 2 | 0.90 | +0.10 | 100% (1) |" in report
+    assert "| AST | v4 | 1 | 1.00 | -1.00 | N/A (0) |" in report
+    assert "| All | Under | 1-0-1 | 100% |" in report
+    assert "| Qualified | Under | 1-0-1 | 100% |" in report
+    assert "| Qualified | Over | 1-0-0 | 100% |" in report
