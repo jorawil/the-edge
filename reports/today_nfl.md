@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-21 ET
 
-Generated: 2026-12-21 01:19 PM ET
+Generated: 2026-12-21 02:20 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -13,18 +13,18 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
 | NE @ KC ⚠️ BACKUP QB | KC -4.7 | 40.2 | -10.5 / 36.5 | -5.8 / +3.7 | 6:33 AM | ⚠️ WIND 46mph (-3.0) |
-| HOU @ PHI | PHI +2.9 | 39.8 | +7.0 / 36.5 | +4.1 / +3.3 | 6:33 AM | ⚠️ WIND 30mph / RAIN (-4.5) |
-| GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 48.5 | -0.2 / -5.2 | 6:33 AM | ⚠️ WIND 26mph (-3.0) |
+| HOU @ PHI | PHI +2.9 | 39.8 | +7.0 / 36.5 | +4.1 / +3.3 | 6:33 AM | ⚠️ WIND 29mph / RAIN (-4.5) |
+| GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 48.5 | -0.2 / -5.2 | 6:33 AM | ⚠️ WIND 27mph (-3.0) |
 | BUF @ DEN | DEN +0.4 | 47.1 | +3.0 / 51.5 | +2.6 / -4.4 | 6:33 AM | Clear |
-| LAR @ SEA | SEA -3.4 | 38 | -4.5 / 40.5 | -1.1 / -2.5 | 6:33 AM | ⚠️ WIND 26mph / RAIN (-4.5) |
+| LAR @ SEA | SEA -3.4 | 41 | -4.5 / 40.5 | -1.1 / +0.5 | 6:33 AM | ⚠️ RAIN (-1.5) |
 | CIN @ IND | IND +2.6 | 46.1 | +7.5 / 53.5 | +4.9 / -7.4 | 6:33 AM | Dome |
 | WSH @ MIN | MIN -3.7 | 42 | -6.5 / 42.5 | -2.8 / -0.5 | 6:33 AM | Dome |
 | TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 42.5 | +1.8 / +2.0 | 6:33 AM | Dome |
-| LAC @ MIA | MIA -0.7 | 40.3 | +4.5 / 41.5 | +5.2 / -1.2 | 6:33 AM | ⚠️ WIND 23mph (-3.0) |
+| LAC @ MIA | MIA -0.7 | 41.8 | +4.5 / 41.5 | +5.2 / +0.3 | 6:33 AM | ⚠️ WIND 18mph (-1.5) |
 | ARI @ NO | NO -5.3 | 47.3 | -6.0 / 44.5 | -0.7 / +2.8 | 6:33 AM | Dome |
-| NE @ NYJ | NYJ -0.4 | 42.9 | -3.0 / 40.5 | -2.6 / +2.4 | 6:33 AM | ⚠️ WIND 20mph (-1.5) |
-| CAR @ PIT | PIT -1.9 | 42.8 | +1.5 / 43.5 | +3.4 / -0.7 | 6:33 AM | ⚠️ WIND 21mph (-3.0) |
-| CLE @ BAL | BAL -0 | 40.8 | -2.5 / 40.5 | -2.5 / +0.3 | 6:33 AM | ⚠️ WIND 21mph (-3.0) |
+| NE @ NYJ | NYJ -0.4 | 42.9 | -3.0 / 40.5 | -2.6 / +2.4 | 6:33 AM | ⚠️ WIND 19mph (-1.5) |
+| CAR @ PIT | PIT -1.9 | 45.8 | +1.5 / 43.5 | +3.4 / +2.3 | 6:33 AM | Clear |
+| CLE @ BAL | BAL -0 | 42.3 | -2.5 / 40.5 | -2.5 / +1.8 | 6:33 AM | ⚠️ WIND 19mph (-1.5) |
 | TEN @ LV | LV -2.2 | 48.5 | -2.5 / 51.5 | -0.3 / -3.0 | 6:33 AM | Dome |
 | SF @ KC | KC -0.7 | 45.1 | +3.0 / 47.5 | +3.7 / -2.4 | 6:33 AM | Clear |
 | JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 53.5 | +0.4 / -4.9 | 6:33 AM | Dome |
