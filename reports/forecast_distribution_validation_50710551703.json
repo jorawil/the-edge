@@ -1,0 +1,1884 @@
+{
+  "ok": true,
+  "archive": "historical-data/forecasts/forecast_archive.sqlite",
+  "groups": [
+    {
+      "sport": "nba",
+      "market": "3PM",
+      "model_version": "rolling-mean-v1:nba:3PM:w20:walk-forward-selection-2026-11-22",
+      "n_total": 1026,
+      "n_events_total": 48,
+      "n_train": 608,
+      "n_train_events": 28,
+      "n_validation": 212,
+      "n_validation_events": 10,
+      "n_test": 206,
+      "n_test_events": 10,
+      "fit_residual_mean": -0.07673763714785388,
+      "fit_residual_rmse": 1.2481388600457504,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8443396226415094,
+              "mean_interval_width": 3.1956857034965767,
+              "mean_interval_score": 4.6617237433465295,
+              "residual_lower": -1.6745804888961422,
+              "residual_upper": 1.5211052146004345,
+              "n": 212
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9056603773584906,
+              "mean_interval_width": 4.101618195721659,
+              "mean_interval_score": 5.870598800840711,
+              "residual_lower": -2.1275467350086834,
+              "residual_upper": 1.9740714607129755,
+              "n": 212
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.883495145631068,
+              "mean_interval_width": 3.1956857034965767,
+              "mean_interval_score": 3.974897915051969,
+              "residual_lower": -1.6745804888961422,
+              "residual_upper": 1.5211052146004345,
+              "n": 206
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9563106796116505,
+              "mean_interval_width": 4.101618195721659,
+              "mean_interval_score": 4.9287498225566475,
+              "residual_lower": -2.1275467350086834,
+              "residual_upper": 1.9740714607129755,
+              "n": 206
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8443396226415094,
+              "mean_interval_width": 3.2650000000000032,
+              "mean_interval_score": 4.638499142367067,
+              "residual_lower": -1.6,
+              "residual_upper": 1.6650000000000034,
+              "n": 212
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9056603773584906,
+              "mean_interval_width": 4.032499999999999,
+              "mean_interval_score": 5.731556603773584,
+              "residual_lower": -1.85,
+              "residual_upper": 2.182499999999999,
+              "n": 212
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.883495145631068,
+              "mean_interval_width": 3.2650000000000032,
+              "mean_interval_score": 4.023009708737866,
+              "residual_lower": -1.6,
+              "residual_upper": 1.6650000000000034,
+              "n": 206
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9368932038834952,
+              "mean_interval_width": 4.032499999999999,
+              "mean_interval_score": 4.922791262135921,
+              "residual_lower": -1.85,
+              "residual_upper": 2.182499999999999,
+              "n": 206
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nba",
+      "market": "3PM",
+      "model_version": "rolling-mean-v1:nba:3PM:w20:walk-forward-separate-window-selection-2026-11-23",
+      "n_total": 3684,
+      "n_events_total": 172,
+      "n_train": 2169,
+      "n_train_events": 102,
+      "n_validation": 615,
+      "n_validation_events": 28,
+      "n_test": 900,
+      "n_test_events": 42,
+      "fit_residual_mean": -0.03210810215684343,
+      "fit_residual_rmse": 1.2314744887786695,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8260162601626017,
+              "mean_interval_width": 3.156050703117227,
+              "mean_interval_score": 4.73206811708012,
+              "residual_lower": -1.610133453715457,
+              "residual_upper": 1.54591724940177,
+              "n": 615
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8878048780487805,
+              "mean_interval_width": 4.050747223471321,
+              "mean_interval_score": 5.979077149535454,
+              "residual_lower": -2.057481713892504,
+              "residual_upper": 1.993265509578817,
+              "n": 615
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8622222222222222,
+              "mean_interval_width": 3.156050703117227,
+              "mean_interval_score": 4.22837493081729,
+              "residual_lower": -1.610133453715457,
+              "residual_upper": 1.54591724940177,
+              "n": 900
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9244444444444444,
+              "mean_interval_width": 4.050747223471321,
+              "mean_interval_score": 5.281424691907353,
+              "residual_lower": -2.057481713892504,
+              "residual_upper": 1.993265509578817,
+              "n": 900
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8178861788617886,
+              "mean_interval_width": 3.0,
+              "mean_interval_score": 4.663414634146341,
+              "residual_lower": -1.4,
+              "residual_upper": 1.6,
+              "n": 615
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8894308943089431,
+              "mean_interval_width": 4.0,
+              "mean_interval_score": 5.792383397518186,
+              "residual_lower": -1.7,
+              "residual_upper": 2.3,
+              "n": 615
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8455555555555555,
+              "mean_interval_width": 3.0,
+              "mean_interval_score": 4.152777777777778,
+              "residual_lower": -1.4,
+              "residual_upper": 1.6,
+              "n": 900
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9222222222222223,
+              "mean_interval_width": 4.0,
+              "mean_interval_score": 5.126666666666667,
+              "residual_lower": -1.7,
+              "residual_upper": 2.3,
+              "n": 900
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nba",
+      "market": "AST",
+      "model_version": "opportunity-rate-v2:nba:AST:o5:e20:k0:walk-forward-separate-window-selection-2026-11-23",
+      "n_total": 3684,
+      "n_events_total": 172,
+      "n_train": 2169,
+      "n_train_events": 102,
+      "n_validation": 615,
+      "n_validation_events": 28,
+      "n_test": 900,
+      "n_test_events": 42,
+      "fit_residual_mean": -0.08715187895679416,
+      "fit_residual_rmse": 1.8048111512198424,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8357723577235773,
+              "mean_interval_width": 4.6215861200082715,
+              "mean_interval_score": 6.75632918649583,
+              "residual_lower": -2.3979449389609298,
+              "residual_upper": 2.2236411810473418,
+              "n": 615
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8861788617886179,
+              "mean_interval_width": 5.93174156713215,
+              "mean_interval_score": 8.424812708149753,
+              "residual_lower": -3.053022662522869,
+              "residual_upper": 2.878718904609281,
+              "n": 615
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8388888888888889,
+              "mean_interval_width": 4.6215861200082715,
+              "mean_interval_score": 6.392870195246235,
+              "residual_lower": -2.3979449389609298,
+              "residual_upper": 2.2236411810473418,
+              "n": 900
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.91,
+              "mean_interval_width": 5.93174156713215,
+              "mean_interval_score": 7.828751824165673,
+              "residual_lower": -3.053022662522869,
+              "residual_upper": 2.878718904609281,
+              "n": 900
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7821138211382114,
+              "mean_interval_width": 4.066846557000316,
+              "mean_interval_score": 6.707308257316348,
+              "residual_lower": -2.0162583217061987,
+              "residual_upper": 2.050588235294118,
+              "n": 615
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8845528455284553,
+              "mean_interval_width": 5.686786324961748,
+              "mean_interval_score": 8.321759317713063,
+              "residual_lower": -2.6174974977921694,
+              "residual_upper": 3.0692888271695784,
+              "n": 615
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8022222222222222,
+              "mean_interval_width": 4.066846557000316,
+              "mean_interval_score": 6.301771068988724,
+              "residual_lower": -2.0162583217061987,
+              "residual_upper": 2.050588235294118,
+              "n": 900
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8988888888888888,
+              "mean_interval_width": 5.686786324961748,
+              "mean_interval_score": 7.678353707514066,
+              "residual_lower": -2.6174974977921694,
+              "residual_upper": 3.0692888271695784,
+              "n": 900
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nba",
+      "market": "AST",
+      "model_version": "rolling-mean-v1:nba:AST:w20:walk-forward-selection-2026-11-22",
+      "n_total": 1026,
+      "n_events_total": 48,
+      "n_train": 608,
+      "n_train_events": 28,
+      "n_validation": 212,
+      "n_validation_events": 10,
+      "n_test": 206,
+      "n_test_events": 10,
+      "fit_residual_mean": -0.057374042178366856,
+      "fit_residual_rmse": 1.7555864202337947,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7971698113207547,
+              "mean_interval_width": 4.501048501860562,
+              "mean_interval_score": 7.015182949527052,
+              "residual_lower": -2.307898293108648,
+              "residual_upper": 2.193150208751914,
+              "n": 212
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8915094339622641,
+              "mean_interval_width": 5.77703320913479,
+              "mean_interval_score": 8.806058566956827,
+              "residual_lower": -2.9458906467457617,
+              "residual_upper": 2.831142562389028,
+              "n": 212
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8349514563106796,
+              "mean_interval_width": 4.501048501860562,
+              "mean_interval_score": 6.57018239279476,
+              "residual_lower": -2.307898293108648,
+              "residual_upper": 2.193150208751914,
+              "n": 206
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9223300970873787,
+              "mean_interval_width": 5.77703320913479,
+              "mean_interval_score": 8.513318095243692,
+              "residual_lower": -2.9458906467457617,
+              "residual_upper": 2.831142562389028,
+              "n": 206
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.75,
+              "mean_interval_width": 3.9376470588235293,
+              "mean_interval_score": 7.034838010675969,
+              "residual_lower": -1.8876470588235297,
+              "residual_upper": 2.05,
+              "n": 212
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8679245283018868,
+              "mean_interval_width": 5.15,
+              "mean_interval_score": 8.949191374663073,
+              "residual_lower": -2.4000000000000004,
+              "residual_upper": 2.75,
+              "n": 212
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8009708737864077,
+              "mean_interval_width": 3.9376470588235293,
+              "mean_interval_score": 6.54068912669284,
+              "residual_lower": -1.8876470588235297,
+              "residual_upper": 2.05,
+              "n": 206
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8980582524271845,
+              "mean_interval_width": 5.15,
+              "mean_interval_score": 8.457692307692309,
+              "residual_lower": -2.4000000000000004,
+              "residual_upper": 2.75,
+              "n": 206
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nba",
+      "market": "PRA",
+      "model_version": "opportunity-rate-v1:nba:PRA:w10:k10:walk-forward-selection-2026-11-22",
+      "n_total": 1026,
+      "n_events_total": 48,
+      "n_train": 608,
+      "n_train_events": 28,
+      "n_validation": 212,
+      "n_validation_events": 10,
+      "n_test": 206,
+      "n_test_events": 10,
+      "fit_residual_mean": -0.1826550572878791,
+      "fit_residual_rmse": 7.254425008299186,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7971698113207547,
+              "mean_interval_width": 18.603249724599287,
+              "mean_interval_score": 27.231875802050045,
+              "residual_lower": -9.484279919587523,
+              "residual_upper": 9.118969805011764,
+              "n": 212
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8915094339622641,
+              "mean_interval_width": 23.87701252550668,
+              "mean_interval_score": 33.63865750514605,
+              "residual_lower": -12.12116132004122,
+              "residual_upper": 11.75585120546546,
+              "n": 212
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8155339805825242,
+              "mean_interval_width": 18.603249724599287,
+              "mean_interval_score": 25.23814648776006,
+              "residual_lower": -9.484279919587523,
+              "residual_upper": 9.118969805011764,
+              "n": 206
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9077669902912622,
+              "mean_interval_width": 23.87701252550668,
+              "mean_interval_score": 29.437579210765712,
+              "residual_lower": -12.12116132004122,
+              "residual_upper": 11.75585120546546,
+              "n": 206
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7594339622641509,
+              "mean_interval_width": 17.465352875252847,
+              "mean_interval_score": 27.253089242275404,
+              "residual_lower": -8.726754143932352,
+              "residual_upper": 8.738598731320495,
+              "n": 212
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8726415094339622,
+              "mean_interval_width": 22.62386036502808,
+              "mean_interval_score": 33.06045969842482,
+              "residual_lower": -10.63972368077993,
+              "residual_upper": 11.984136684248147,
+              "n": 212
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7912621359223301,
+              "mean_interval_width": 17.465352875252847,
+              "mean_interval_score": 25.257481020707157,
+              "residual_lower": -8.726754143932352,
+              "residual_upper": 8.738598731320495,
+              "n": 206
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8592233009708737,
+              "mean_interval_width": 22.62386036502808,
+              "mean_interval_score": 30.179746145312038,
+              "residual_lower": -10.63972368077993,
+              "residual_upper": 11.984136684248147,
+              "n": 206
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nba",
+      "market": "PRA",
+      "model_version": "opportunity-rate-v2:nba:PRA:o5:e20:k5:walk-forward-separate-window-selection-2026-11-23",
+      "n_total": 3684,
+      "n_events_total": 172,
+      "n_train": 2169,
+      "n_train_events": 102,
+      "n_validation": 615,
+      "n_validation_events": 28,
+      "n_test": 900,
+      "n_test_events": 42,
+      "fit_residual_mean": -0.5610217552385659,
+      "fit_residual_rmse": 7.485855367172877,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7983739837398374,
+              "mean_interval_width": 19.137472269652434,
+              "mean_interval_score": 27.232282751776406,
+              "residual_lower": -10.129757890064782,
+              "residual_upper": 9.007714379587652,
+              "n": 615
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8926829268292683,
+              "mean_interval_width": 24.562679738949235,
+              "mean_interval_score": 32.611199712070665,
+              "residual_lower": -12.842361624713183,
+              "residual_upper": 11.720318114236052,
+              "n": 615
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8177777777777778,
+              "mean_interval_width": 19.137472269652434,
+              "mean_interval_score": 26.08365349821639,
+              "residual_lower": -10.129757890064782,
+              "residual_upper": 9.007714379587652,
+              "n": 900
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9022222222222223,
+              "mean_interval_width": 24.562679738949235,
+              "mean_interval_score": 31.119927513636252,
+              "residual_lower": -12.842361624713183,
+              "residual_upper": 11.720318114236052,
+              "n": 900
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7983739837398374,
+              "mean_interval_width": 18.650925873299286,
+              "mean_interval_score": 27.120563555919016,
+              "residual_lower": -9.3812740674819,
+              "residual_upper": 9.269651805817386,
+              "n": 615
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8878048780487805,
+              "mean_interval_width": 24.70569866404017,
+              "mean_interval_score": 32.389984280409585,
+              "residual_lower": -11.565387061873,
+              "residual_upper": 13.14031160216717,
+              "n": 615
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7988888888888889,
+              "mean_interval_width": 18.650925873299286,
+              "mean_interval_score": 26.049477936213957,
+              "residual_lower": -9.3812740674819,
+              "residual_upper": 9.269651805817386,
+              "n": 900
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9033333333333333,
+              "mean_interval_width": 24.70569866404017,
+              "mean_interval_score": 30.9141472817206,
+              "residual_lower": -11.565387061873,
+              "residual_upper": 13.14031160216717,
+              "n": 900
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nba",
+      "market": "PTS",
+      "model_version": "opportunity-rate-v1:nba:PTS:w10:k20:walk-forward-selection-2026-11-22",
+      "n_total": 1026,
+      "n_events_total": 48,
+      "n_train": 608,
+      "n_train_events": 28,
+      "n_validation": 212,
+      "n_validation_events": 10,
+      "n_test": 206,
+      "n_test_events": 10,
+      "fit_residual_mean": -0.22753009713386893,
+      "fit_residual_rmse": 5.544202917570425,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8254716981132075,
+              "mean_interval_width": 14.210082839511776,
+              "mean_interval_score": 19.806104604275603,
+              "residual_lower": -7.3325715168897565,
+              "residual_upper": 6.877511322622019,
+              "n": 212
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9198113207547169,
+              "mean_interval_width": 18.23844387246264,
+              "mean_interval_score": 24.526148861394862,
+              "residual_lower": -9.346752033365188,
+              "residual_upper": 8.89169183909745,
+              "n": 212
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8155339805825242,
+              "mean_interval_width": 14.210082839511776,
+              "mean_interval_score": 19.691327278411897,
+              "residual_lower": -7.3325715168897565,
+              "residual_upper": 6.877511322622019,
+              "n": 206
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9077669902912622,
+              "mean_interval_width": 18.23844387246264,
+              "mean_interval_score": 23.446705192023867,
+              "residual_lower": -9.346752033365188,
+              "residual_upper": 8.89169183909745,
+              "n": 206
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7830188679245284,
+              "mean_interval_width": 13.85451731754687,
+              "mean_interval_score": 19.565514534468612,
+              "residual_lower": -6.658632226635708,
+              "residual_upper": 7.195885090911162,
+              "n": 212
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9339622641509434,
+              "mean_interval_width": 18.102851105004984,
+              "mean_interval_score": 23.613293168101887,
+              "residual_lower": -8.343086353582907,
+              "residual_upper": 9.759764751422077,
+              "n": 212
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7766990291262136,
+              "mean_interval_width": 13.85451731754687,
+              "mean_interval_score": 19.763034797026155,
+              "residual_lower": -6.658632226635708,
+              "residual_upper": 7.195885090911162,
+              "n": 206
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.883495145631068,
+              "mean_interval_width": 18.102851105004984,
+              "mean_interval_score": 23.305466476389206,
+              "residual_lower": -8.343086353582907,
+              "residual_upper": 9.759764751422077,
+              "n": 206
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nba",
+      "market": "PTS",
+      "model_version": "opportunity-rate-v2:nba:PTS:o5:e20:k5:walk-forward-separate-window-selection-2026-11-23",
+      "n_total": 3684,
+      "n_events_total": 172,
+      "n_train": 2169,
+      "n_train_events": 102,
+      "n_validation": 615,
+      "n_validation_events": 28,
+      "n_test": 900,
+      "n_test_events": 42,
+      "fit_residual_mean": -0.40544409634984396,
+      "fit_residual_rmse": 5.807399978359251,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7967479674796748,
+              "mean_interval_width": 14.852069122473845,
+              "mean_interval_score": 22.072967365032778,
+              "residual_lower": -7.831478657586766,
+              "residual_upper": 7.0205904648870785,
+              "n": 615
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8829268292682927,
+              "mean_interval_width": 19.062424346111793,
+              "mean_interval_score": 26.941365139017957,
+              "residual_lower": -9.936656269405741,
+              "residual_upper": 9.125768076706052,
+              "n": 615
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.83,
+              "mean_interval_width": 14.852069122473845,
+              "mean_interval_score": 19.94147426424351,
+              "residual_lower": -7.831478657586766,
+              "residual_upper": 7.0205904648870785,
+              "n": 900
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9144444444444444,
+              "mean_interval_width": 19.062424346111793,
+              "mean_interval_score": 24.027801928715135,
+              "residual_lower": -9.936656269405741,
+              "residual_upper": 9.125768076706052,
+              "n": 900
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7837398373983739,
+              "mean_interval_width": 14.177118454317604,
+              "mean_interval_score": 21.918844169136843,
+              "residual_lower": -7.081053455695688,
+              "residual_upper": 7.096064998621917,
+              "n": 615
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8894308943089431,
+              "mean_interval_width": 18.995863189368368,
+              "mean_interval_score": 26.28632708398362,
+              "residual_lower": -8.916604408084332,
+              "residual_upper": 10.079258781284036,
+              "n": 615
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.81,
+              "mean_interval_width": 14.177118454317604,
+              "mean_interval_score": 19.78525498183008,
+              "residual_lower": -7.081053455695688,
+              "residual_upper": 7.096064998621917,
+              "n": 900
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.92,
+              "mean_interval_width": 18.995863189368368,
+              "mean_interval_score": 23.870040401464664,
+              "residual_lower": -8.916604408084332,
+              "residual_upper": 10.079258781284036,
+              "n": 900
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nba",
+      "market": "REB",
+      "model_version": "opportunity-rate-v1:nba:REB:w20:k20:walk-forward-selection-2026-11-22",
+      "n_total": 1026,
+      "n_events_total": 48,
+      "n_train": 608,
+      "n_train_events": 28,
+      "n_validation": 212,
+      "n_validation_events": 10,
+      "n_test": 206,
+      "n_test_events": 10,
+      "fit_residual_mean": -0.01780748254716241,
+      "fit_residual_rmse": 2.539866537264058,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8160377358490566,
+              "mean_interval_width": 6.515139918666225,
+              "mean_interval_score": 8.741251088395671,
+              "residual_lower": -3.2753774418802752,
+              "residual_upper": 3.23976247678595,
+              "n": 212
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9198113207547169,
+              "mean_interval_width": 8.362091556386545,
+              "mean_interval_score": 10.609640437520232,
+              "residual_lower": -4.198853260740435,
+              "residual_upper": 4.16323829564611,
+              "n": 212
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.883495145631068,
+              "mean_interval_width": 6.515139918666225,
+              "mean_interval_score": 8.09379180872663,
+              "residual_lower": -3.2753774418802752,
+              "residual_upper": 3.23976247678595,
+              "n": 206
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9466019417475728,
+              "mean_interval_width": 8.362091556386545,
+              "mean_interval_score": 10.023811808314239,
+              "residual_lower": -4.198853260740435,
+              "residual_upper": 4.16323829564611,
+              "n": 206
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7735849056603774,
+              "mean_interval_width": 5.883865989498187,
+              "mean_interval_score": 8.701599393355151,
+              "residual_lower": -2.7862244698238854,
+              "residual_upper": 3.097641519674301,
+              "n": 212
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9056603773584906,
+              "mean_interval_width": 8.318700216922863,
+              "mean_interval_score": 10.276983607831207,
+              "residual_lower": -3.566647379249276,
+              "residual_upper": 4.752052837673588,
+              "n": 212
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8349514563106796,
+              "mean_interval_width": 5.883865989498187,
+              "mean_interval_score": 7.856124552597886,
+              "residual_lower": -2.7862244698238854,
+              "residual_upper": 3.097641519674301,
+              "n": 206
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9320388349514563,
+              "mean_interval_width": 8.318700216922863,
+              "mean_interval_score": 9.751071292936638,
+              "residual_lower": -3.566647379249276,
+              "residual_upper": 4.752052837673588,
+              "n": 206
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nba",
+      "market": "REB",
+      "model_version": "opportunity-rate-v2:nba:REB:o5:e20:k20:walk-forward-separate-window-selection-2026-11-23",
+      "n_total": 3684,
+      "n_events_total": 172,
+      "n_train": 2169,
+      "n_train_events": 102,
+      "n_validation": 615,
+      "n_validation_events": 28,
+      "n_test": 900,
+      "n_test_events": 42,
+      "fit_residual_mean": -0.06433761041690125,
+      "fit_residual_rmse": 2.4474529361893183,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8292682926829268,
+              "mean_interval_width": 6.272352522404684,
+              "mean_interval_score": 8.684637172319023,
+              "residual_lower": -3.200513871619243,
+              "residual_upper": 3.0718386507854407,
+              "n": 615
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9073170731707317,
+              "mean_interval_width": 8.050477306866124,
+              "mean_interval_score": 10.647038451461258,
+              "residual_lower": -4.089576263849963,
+              "residual_upper": 3.960901043016161,
+              "n": 615
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8222222222222222,
+              "mean_interval_width": 6.272352522404684,
+              "mean_interval_score": 8.701036628004276,
+              "residual_lower": -3.200513871619243,
+              "residual_upper": 3.0718386507854407,
+              "n": 900
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9033333333333333,
+              "mean_interval_width": 8.050477306866124,
+              "mean_interval_score": 10.59646543262495,
+              "residual_lower": -4.089576263849963,
+              "residual_upper": 3.960901043016161,
+              "n": 900
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8097560975609757,
+              "mean_interval_width": 5.889912471046072,
+              "mean_interval_score": 8.633572714093258,
+              "residual_lower": -2.8428634696336013,
+              "residual_upper": 3.0470490014124705,
+              "n": 615
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8991869918699187,
+              "mean_interval_width": 7.907394283982605,
+              "mean_interval_score": 10.555571829499595,
+              "residual_lower": -3.549005495741309,
+              "residual_upper": 4.358388788241296,
+              "n": 615
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7922222222222223,
+              "mean_interval_width": 5.889912471046072,
+              "mean_interval_score": 8.647821889618632,
+              "residual_lower": -2.8428634696336013,
+              "residual_upper": 3.0470490014124705,
+              "n": 900
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9022222222222223,
+              "mean_interval_width": 7.907394283982605,
+              "mean_interval_score": 10.511553492315063,
+              "residual_lower": -3.549005495741309,
+              "residual_upper": 4.358388788241296,
+              "n": 900
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nfl",
+      "market": "PASS_YDS",
+      "model_version": "opportunity-rate-v1:nfl:PASS_YDS:w20:k20:walk-forward-selection-2026-11-22",
+      "n_total": 32,
+      "n_events_total": 16,
+      "n_train": 12,
+      "n_train_events": 6,
+      "n_validation": 14,
+      "n_validation_events": 7,
+      "n_test": 6,
+      "n_test_events": 3,
+      "fit_residual_mean": 0.6691118957261821,
+      "fit_residual_rmse": 103.48326578759394,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8571428571428571,
+              "mean_interval_width": 277.02655986565094,
+              "mean_interval_score": 349.23663485736023,
+              "residual_lower": -137.84416803709928,
+              "residual_upper": 139.18239182855166,
+              "n": 14
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8571428571428571,
+              "mean_interval_width": 355.5597402460096,
+              "mean_interval_score": 387.7896325432015,
+              "residual_lower": -177.1107582272786,
+              "residual_upper": 178.448982018731,
+              "n": 14
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8333333333333334,
+              "mean_interval_width": 277.02655986565094,
+              "mean_interval_score": 305.1412745617571,
+              "residual_lower": -137.84416803709928,
+              "residual_upper": 139.18239182855166,
+              "n": 6
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 1.0,
+              "mean_interval_width": 355.5597402460096,
+              "mean_interval_score": 355.5597402460096,
+              "residual_lower": -177.1107582272786,
+              "residual_upper": 178.448982018731,
+              "n": 6
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7857142857142857,
+              "mean_interval_width": 234.9821490419164,
+              "mean_interval_score": 325.0068299632624,
+              "residual_lower": -128.8051164404025,
+              "residual_upper": 106.17703260151389,
+              "n": 14
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8571428571428571,
+              "mean_interval_width": 304.93124099892816,
+              "mean_interval_score": 431.7108784922965,
+              "residual_lower": -144.01834740861688,
+              "residual_upper": 160.91289359031128,
+              "n": 14
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8333333333333334,
+              "mean_interval_width": 234.9821490419164,
+              "mean_interval_score": 278.1619497325172,
+              "residual_lower": -128.8051164404025,
+              "residual_upper": 106.17703260151389,
+              "n": 6
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8333333333333334,
+              "mean_interval_width": 304.93124099892816,
+              "mean_interval_score": 340.58007248608175,
+              "residual_lower": -144.01834740861688,
+              "residual_upper": 160.91289359031128,
+              "n": 6
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nfl",
+      "market": "PASS_YDS",
+      "model_version": "opportunity-rate-v2:nfl:PASS_YDS:o20:e20:k20:walk-forward-separate-window-selection-2026-11-23",
+      "n_total": 135,
+      "n_events_total": 60,
+      "n_train": 68,
+      "n_train_events": 31,
+      "n_validation": 32,
+      "n_validation_events": 14,
+      "n_test": 35,
+      "n_test_events": 15,
+      "fit_residual_mean": -7.5747731153306725,
+      "fit_residual_rmse": 101.12149075838705,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.90625,
+              "mean_interval_width": 260.37826051654145,
+              "mean_interval_score": 290.26742952416197,
+              "residual_lower": -137.7639033736014,
+              "residual_upper": 122.61435714294005,
+              "n": 32
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.96875,
+              "mean_interval_width": 334.19187936300284,
+              "mean_interval_score": 341.1760166562937,
+              "residual_lower": -174.6707127968321,
+              "residual_upper": 159.52116656617073,
+              "n": 32
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8857142857142857,
+              "mean_interval_width": 260.37826051654145,
+              "mean_interval_score": 291.7938879425055,
+              "residual_lower": -137.7639033736014,
+              "residual_upper": 122.61435714294005,
+              "n": 35
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9714285714285714,
+              "mean_interval_width": 334.19187936300284,
+              "mean_interval_score": 349.69332124128255,
+              "residual_lower": -174.6707127968321,
+              "residual_upper": 159.52116656617073,
+              "n": 35
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.875,
+              "mean_interval_width": 263.12748158019986,
+              "mean_interval_score": 305.0481019127521,
+              "residual_lower": -165.26559778120716,
+              "residual_upper": 97.86188379899266,
+              "n": 32
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.96875,
+              "mean_interval_width": 336.6811567488355,
+              "mean_interval_score": 349.10787148523207,
+              "residual_lower": -198.41091652068184,
+              "residual_upper": 138.2702402281537,
+              "n": 32
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8571428571428571,
+              "mean_interval_width": 263.12748158019986,
+              "mean_interval_score": 302.2330629717516,
+              "residual_lower": -165.26559778120716,
+              "residual_upper": 97.86188379899266,
+              "n": 35
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9428571428571428,
+              "mean_interval_width": 336.6811567488355,
+              "mean_interval_score": 345.0212881319554,
+              "residual_lower": -198.41091652068184,
+              "residual_upper": 138.2702402281537,
+              "n": 35
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nfl",
+      "market": "REC",
+      "model_version": "opportunity-rate-v1:nfl:REC:w20:k20:walk-forward-selection-2026-11-22",
+      "n_total": 235,
+      "n_events_total": 16,
+      "n_train": 91,
+      "n_train_events": 6,
+      "n_validation": 107,
+      "n_validation_events": 7,
+      "n_test": 37,
+      "n_test_events": 3,
+      "fit_residual_mean": -0.24223879020009173,
+      "fit_residual_rmse": 2.0385606583200535,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8785046728971962,
+              "mean_interval_width": 5.216763525604353,
+              "mean_interval_score": 6.789636966387634,
+              "residual_lower": -2.850620553002268,
+              "residual_upper": 2.366142972602085,
+              "n": 107
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9158878504672897,
+              "mean_interval_width": 6.695643497101125,
+              "mean_interval_score": 8.279938194289146,
+              "residual_lower": -3.590060538750654,
+              "residual_upper": 3.105582958350471,
+              "n": 107
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8648648648648649,
+              "mean_interval_width": 5.216763525604353,
+              "mean_interval_score": 5.408710606162478,
+              "residual_lower": -2.850620553002268,
+              "residual_upper": 2.366142972602085,
+              "n": 37
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 1.0,
+              "mean_interval_width": 6.695643497101125,
+              "mean_interval_score": 6.695643497101125,
+              "residual_lower": -3.590060538750654,
+              "residual_upper": 3.105582958350471,
+              "n": 37
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8785046728971962,
+              "mean_interval_width": 5.216936549449148,
+              "mean_interval_score": 6.721793779208264,
+              "residual_lower": -2.705377304331186,
+              "residual_upper": 2.5115592451179616,
+              "n": 107
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9532710280373832,
+              "mean_interval_width": 6.6325428639961235,
+              "mean_interval_score": 8.14136883885455,
+              "residual_lower": -3.1483445763840896,
+              "residual_upper": 3.4841982876120343,
+              "n": 107
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.918918918918919,
+              "mean_interval_width": 5.216936549449148,
+              "mean_interval_score": 5.417837328392833,
+              "residual_lower": -2.705377304331186,
+              "residual_upper": 2.5115592451179616,
+              "n": 37
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 1.0,
+              "mean_interval_width": 6.6325428639961235,
+              "mean_interval_score": 6.6325428639961235,
+              "residual_lower": -3.1483445763840896,
+              "residual_upper": 3.4841982876120343,
+              "n": 37
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nfl",
+      "market": "REC",
+      "model_version": "opportunity-rate-v2:nfl:REC:o20:e20:k20:walk-forward-separate-window-selection-2026-11-23",
+      "n_total": 908,
+      "n_events_total": 60,
+      "n_train": 462,
+      "n_train_events": 31,
+      "n_validation": 220,
+      "n_validation_events": 14,
+      "n_test": 226,
+      "n_test_events": 15,
+      "fit_residual_mean": -0.18513540178343765,
+      "fit_residual_rmse": 1.8242312233458033,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8636363636363636,
+              "mean_interval_width": 4.656593955486632,
+              "mean_interval_score": 6.215404596735219,
+              "residual_lower": -2.5134323795267535,
+              "residual_upper": 2.1431615759598786,
+              "n": 220
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9181818181818182,
+              "mean_interval_width": 5.976673637527484,
+              "mean_interval_score": 7.727953506086546,
+              "residual_lower": -3.1734722205471795,
+              "residual_upper": 2.8032014169803046,
+              "n": 220
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8362831858407079,
+              "mean_interval_width": 4.656593955486632,
+              "mean_interval_score": 6.485695600346981,
+              "residual_lower": -2.5134323795267535,
+              "residual_upper": 2.1431615759598786,
+              "n": 226
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8982300884955752,
+              "mean_interval_width": 5.976673637527484,
+              "mean_interval_score": 7.925709183019302,
+              "residual_lower": -3.1734722205471795,
+              "residual_upper": 2.8032014169803046,
+              "n": 226
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8181818181818182,
+              "mean_interval_width": 3.957795942072954,
+              "mean_interval_score": 6.096231078159431,
+              "residual_lower": -2.177889159288774,
+              "residual_upper": 1.7799067827841795,
+              "n": 220
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9136363636363637,
+              "mean_interval_width": 5.629175749192938,
+              "mean_interval_score": 7.4274716760101445,
+              "residual_lower": -2.7878722376311114,
+              "residual_upper": 2.8413035115618266,
+              "n": 220
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7699115044247787,
+              "mean_interval_width": 3.957795942072954,
+              "mean_interval_score": 6.5023033979652505,
+              "residual_lower": -2.177889159288774,
+              "residual_upper": 1.7799067827841795,
+              "n": 226
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8938053097345132,
+              "mean_interval_width": 5.629175749192938,
+              "mean_interval_score": 7.7798750638492695,
+              "residual_lower": -2.7878722376311114,
+              "residual_upper": 2.8413035115618266,
+              "n": 226
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nfl",
+      "market": "REC_YDS",
+      "model_version": "opportunity-rate-v1:nfl:REC_YDS:w20:k20:walk-forward-selection-2026-11-22",
+      "n_total": 231,
+      "n_events_total": 16,
+      "n_train": 89,
+      "n_train_events": 6,
+      "n_validation": 105,
+      "n_validation_events": 7,
+      "n_test": 37,
+      "n_test_events": 3,
+      "fit_residual_mean": -1.6413538233440617,
+      "fit_residual_rmse": 30.465411805289886,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.9142857142857143,
+              "mean_interval_width": 78.41435755970517,
+              "mean_interval_score": 95.37815968706836,
+              "residual_lower": -40.848532603196645,
+              "residual_upper": 37.56582495650852,
+              "n": 105
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9714285714285714,
+              "mean_interval_width": 100.64373834410637,
+              "mean_interval_score": 123.08233528765805,
+              "residual_lower": -51.963222995397246,
+              "residual_upper": 48.68051534870912,
+              "n": 105
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.9459459459459459,
+              "mean_interval_width": 78.41435755970517,
+              "mean_interval_score": 81.1132357599526,
+              "residual_lower": -40.848532603196645,
+              "residual_upper": 37.56582495650852,
+              "n": 37
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 1.0,
+              "mean_interval_width": 100.64373834410637,
+              "mean_interval_score": 100.64373834410637,
+              "residual_lower": -51.963222995397246,
+              "residual_upper": 48.68051534870912,
+              "n": 37
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8380952380952381,
+              "mean_interval_width": 62.974466464077665,
+              "mean_interval_score": 87.58950262035503,
+              "residual_lower": -31.494945491637278,
+              "residual_upper": 31.47952097244039,
+              "n": 105
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9714285714285714,
+              "mean_interval_width": 91.7859375611047,
+              "mean_interval_score": 114.65132459792706,
+              "residual_lower": -36.488269419064956,
+              "residual_upper": 55.29766814203974,
+              "n": 105
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8378378378378378,
+              "mean_interval_width": 62.974466464077665,
+              "mean_interval_score": 71.0035941175546,
+              "residual_lower": -31.494945491637278,
+              "residual_upper": 31.47952097244039,
+              "n": 37
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 1.0,
+              "mean_interval_width": 91.7859375611047,
+              "mean_interval_score": 91.7859375611047,
+              "residual_lower": -36.488269419064956,
+              "residual_upper": 55.29766814203974,
+              "n": 37
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nfl",
+      "market": "REC_YDS",
+      "model_version": "opportunity-rate-v2:nfl:REC_YDS:o20:e20:k20:walk-forward-separate-window-selection-2026-11-23",
+      "n_total": 899,
+      "n_events_total": 60,
+      "n_train": 456,
+      "n_train_events": 31,
+      "n_validation": 219,
+      "n_validation_events": 14,
+      "n_test": 224,
+      "n_test_events": 15,
+      "fit_residual_mean": 0.5811173656251841,
+      "fit_residual_rmse": 28.14453216391714,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.867579908675799,
+              "mean_interval_width": 72.20117134100165,
+              "mean_interval_score": 88.94410341631996,
+              "residual_lower": -35.519468304875645,
+              "residual_upper": 36.68170303612601,
+              "n": 219
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.958904109589041,
+              "mean_interval_width": 92.66920016591263,
+              "mean_interval_score": 108.26752148094985,
+              "residual_lower": -45.75348271733113,
+              "residual_upper": 46.915717448581496,
+              "n": 219
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8616071428571429,
+              "mean_interval_width": 72.20117134100165,
+              "mean_interval_score": 93.96093195329365,
+              "residual_lower": -35.519468304875645,
+              "residual_upper": 36.68170303612601,
+              "n": 224
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9464285714285714,
+              "mean_interval_width": 92.66920016591263,
+              "mean_interval_score": 115.8423619073051,
+              "residual_lower": -45.75348271733113,
+              "residual_upper": 46.915717448581496,
+              "n": 224
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.821917808219178,
+              "mean_interval_width": 57.451964338347814,
+              "mean_interval_score": 83.93729676922975,
+              "residual_lower": -25.411056953116855,
+              "residual_upper": 32.04090738523096,
+              "n": 219
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9178082191780822,
+              "mean_interval_width": 81.33517292752097,
+              "mean_interval_score": 102.76315971066043,
+              "residual_lower": -32.719293217435094,
+              "residual_upper": 48.61587971008587,
+              "n": 219
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.7455357142857143,
+              "mean_interval_width": 57.451964338347814,
+              "mean_interval_score": 92.66161106232596,
+              "residual_lower": -25.411056953116855,
+              "residual_upper": 32.04090738523096,
+              "n": 224
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8973214285714286,
+              "mean_interval_width": 81.33517292752097,
+              "mean_interval_score": 112.20855014796159,
+              "residual_lower": -32.719293217435094,
+              "residual_upper": 48.61587971008587,
+              "n": 224
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nfl",
+      "market": "RUSH_YDS",
+      "model_version": "opportunity-rate-v1:nfl:RUSH_YDS:w5:k20:walk-forward-selection-2026-11-22",
+      "n_total": 108,
+      "n_events_total": 16,
+      "n_train": 40,
+      "n_train_events": 6,
+      "n_validation": 46,
+      "n_validation_events": 7,
+      "n_test": 22,
+      "n_test_events": 3,
+      "fit_residual_mean": 3.3292974950413536,
+      "fit_residual_rmse": 29.321648020546352,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8695652173913043,
+              "mean_interval_width": 75.6196097892013,
+              "mean_interval_score": 101.94841330854165,
+              "residual_lower": -34.4805073995593,
+              "residual_upper": 41.139102389642005,
+              "n": 46
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9130434782608695,
+              "mean_interval_width": 97.05671841426505,
+              "mean_interval_score": 129.63190614246432,
+              "residual_lower": -45.19906171209117,
+              "residual_upper": 51.85765670217388,
+              "n": 46
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.9090909090909091,
+              "mean_interval_width": 75.6196097892013,
+              "mean_interval_score": 79.01285699569527,
+              "residual_lower": -34.4805073995593,
+              "residual_upper": 41.139102389642005,
+              "n": 22
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 1.0,
+              "mean_interval_width": 97.05671841426505,
+              "mean_interval_score": 97.05671841426505,
+              "residual_lower": -45.19906171209117,
+              "residual_upper": 51.85765670217388,
+              "n": 22
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8043478260869565,
+              "mean_interval_width": 52.86825226961898,
+              "mean_interval_score": 98.10395400190274,
+              "residual_lower": -23.23479276755595,
+              "residual_upper": 29.63345950206303,
+              "n": 46
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.8695652173913043,
+              "mean_interval_width": 72.43472842903486,
+              "mean_interval_score": 132.3560831838782,
+              "residual_lower": -34.6760606361448,
+              "residual_upper": 37.75866779289007,
+              "n": 46
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8181818181818182,
+              "mean_interval_width": 52.86825226961898,
+              "mean_interval_score": 69.4175183028335,
+              "residual_lower": -23.23479276755595,
+              "residual_upper": 29.63345950206303,
+              "n": 22
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9090909090909091,
+              "mean_interval_width": 72.43472842903486,
+              "mean_interval_score": 78.86567150277644,
+              "residual_lower": -34.6760606361448,
+              "residual_upper": 37.75866779289007,
+              "n": 22
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    },
+    {
+      "sport": "nfl",
+      "market": "RUSH_YDS",
+      "model_version": "opportunity-rate-v2:nfl:RUSH_YDS:o5:e5:k20:walk-forward-separate-window-selection-2026-11-23",
+      "n_total": 402,
+      "n_events_total": 60,
+      "n_train": 205,
+      "n_train_events": 31,
+      "n_validation": 92,
+      "n_validation_events": 14,
+      "n_test": 105,
+      "n_test_events": 15,
+      "fit_residual_mean": 1.5356937606712389,
+      "fit_residual_rmse": 28.766175332705497,
+      "minimum_sample_gate_passed": false,
+      "candidates": {
+        "normal": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8478260869565217,
+              "mean_interval_width": 73.80576698761641,
+              "mean_interval_score": 101.20285570565042,
+              "residual_lower": -35.36718973313697,
+              "residual_upper": 38.43857725447944,
+              "n": 92
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9239130434782609,
+              "mean_interval_width": 94.72867638215307,
+              "mean_interval_score": 125.61077250875208,
+              "residual_lower": -45.8286444304053,
+              "residual_upper": 48.90003195174777,
+              "n": 92
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.9142857142857143,
+              "mean_interval_width": 73.80576698761641,
+              "mean_interval_score": 86.76085844243498,
+              "residual_lower": -35.36718973313697,
+              "residual_upper": 38.43857725447944,
+              "n": 105
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9428571428571428,
+              "mean_interval_width": 94.72867638215307,
+              "mean_interval_score": 106.38898862744773,
+              "residual_lower": -45.8286444304053,
+              "residual_upper": 48.90003195174777,
+              "n": 105
+            }
+          }
+        },
+        "empirical": {
+          "validation": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.782608695652174,
+              "mean_interval_width": 64.54649508271844,
+              "mean_interval_score": 99.04946716135515,
+              "residual_lower": -27.0711273657835,
+              "residual_upper": 37.47536771693494,
+              "n": 92
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9130434782608695,
+              "mean_interval_width": 88.45555270181812,
+              "mean_interval_score": 123.47275634702778,
+              "residual_lower": -39.052497219095486,
+              "residual_upper": 49.403055482722635,
+              "n": 92
+            }
+          },
+          "test": {
+            "80": {
+              "target_coverage": 0.8,
+              "observed_coverage": 0.8571428571428571,
+              "mean_interval_width": 64.54649508271844,
+              "mean_interval_score": 81.48829687264111,
+              "residual_lower": -27.0711273657835,
+              "residual_upper": 37.47536771693494,
+              "n": 105
+            },
+            "90": {
+              "target_coverage": 0.9,
+              "observed_coverage": 0.9523809523809523,
+              "mean_interval_width": 88.45555270181812,
+              "mean_interval_score": 100.93331310922453,
+              "residual_lower": -39.052497219095486,
+              "residual_upper": 49.403055482722635,
+              "n": 105
+            }
+          }
+        }
+      },
+      "promotion_status": "NOT_PROMOTED",
+      "reason": "need at least 30 fit rows and 30 validation rows across 30 events"
+    }
+  ],
+  "scored_forecasts": 26500,
+  "distribution_registry_changed": false,
+  "sigma_defaults_changed": false,
+  "qualified_promotions": 0,
+  "probability_calibration_claim": false,
+  "method": "60/20/20 chronological event split; residual intervals fit on train only; validation compares candidates; test is untouched; no automatic promotion"
+}

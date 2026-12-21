@@ -1,0 +1,91 @@
+[
+ {
+  "sport": "nba",
+  "events_in_window": 20,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 5,
+  "already_covered": 0,
+  "added": 5,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401910154",
+    "name": "Oklahoma City Thunder at Atlanta Hawks",
+    "reason": "not final (In Progress)"
+   },
+   {
+    "id": "401910155",
+    "name": "San Antonio Spurs at New Orleans Pelicans",
+    "reason": "not final (In Progress)"
+   },
+   {
+    "id": "401910156",
+    "name": "Detroit Pistons at Boston Celtics",
+    "reason": "not final (In Progress)"
+   },
+   {
+    "id": "401910157",
+    "name": "Golden State Warriors at Milwaukee Bucks",
+    "reason": "not final (In Progress)"
+   },
+   {
+    "id": "401910158",
+    "name": "Indiana Pacers at LA Clippers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910159",
+    "name": "Philadelphia 76ers at Charlotte Hornets",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910160",
+    "name": "New York Knicks at Cleveland Cavaliers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910161",
+    "name": "Sacramento Kings at Orlando Magic",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910162",
+    "name": "Portland Trail Blazers at Brooklyn Nets",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910163",
+    "name": "Chicago Bulls at Miami Heat",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910164",
+    "name": "Phoenix Suns at Minnesota Timberwolves",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910165",
+    "name": "Memphis Grizzlies at New Orleans Pelicans",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910166",
+    "name": "Milwaukee Bucks at San Antonio Spurs",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910167",
+    "name": "Indiana Pacers at Los Angeles Lakers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910168",
+    "name": "Denver Nuggets at LA Clippers",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
