@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-21 ET
 
-Generated: 2026-12-21 12:40 PM ET
+Generated: 2026-12-21 01:19 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 0 · Role Flips: None
 
@@ -12,12 +12,12 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- |
 | PHI @ CHA | CHA -1 | 219.9 | +1.5 / 214.5 | +2.5 / +5.4 | 6:33 AM |
 | NY @ CLE · B2B: CLE | CLE +0.9 | 224.8 | -1.5 / 219.5 | -2.4 / +5.3 | 6:33 AM |
-| SAC @ ORL · B2B: SAC · BLOWOUT | ORL -8.2 | 222.2 | -11.5 / 215.5 | -3.3 / +6.7 | 6:33 AM |
+| SAC @ ORL · B2B: SAC · BLOWOUT · ⚠️ CHECK NEWS | ORL -8.2 | 222.2 | -12.5 / 216.5 | -4.3 / +5.7 | 6:33 AM |
 | POR @ BKN · B2B: BKN · ⚠️ CHECK NEWS | BKN +1.6 | 225.3 | +7.5 / 220.5 | +5.9 / +4.8 | 6:33 AM |
 | CHI @ MIA · B2B: MIA | MIA -5.4 | 232.1 | -7.5 / 235.5 | -2.1 / -3.4 | 6:33 AM |
 | PHX @ MIN · B2B: PHX | MIN -6 | 225.7 | -8.5 / 221.5 | -2.5 / +4.2 | 6:33 AM |
 | MEM @ NO · B2B: MEM/NO | NO +4.4 | 227.2 | +4.5 / 226.5 | +0.1 / +0.7 | 6:33 AM |
-| MIL @ SA · B2B: MIL/SA · BLOWOUT · ⚠️ CHECK NEWS | SA -11.3 | 223.5 | -15.5 / 223.5 | -4.2 / 0.0 | 6:33 AM |
+| MIL @ SA · B2B: MIL/SA | SA -11.3 | 223.5 | -8.5 / 222.5 | +2.8 / +1.0 | 6:33 AM |
 | IND @ LAL · B2B: IND · ⚠️ CHECK NEWS | LAL -5.4 | 227.1 | -9.5 / 230.5 | -4.1 / -3.4 | 6:33 AM |
 | DEN @ LAC · B2B: LAC · ⚠️ CHECK NEWS | LAC +2.0 | 226.3 | +9.5 / 231.5 | +7.5 / -5.2 | 6:33 AM |
 
@@ -113,13 +113,13 @@ No qualified pregame prop lines.
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Victor Wembanyama | SA | 24+ min, B2B, BLOWOUT | 33.2 | 33.7/— | 12.7/— | 3.1/— | 49.6/— | 36.8/— |
-| Stephon Castle | SA | 24+ min, B2B, BLOWOUT | 34.4 | 19.6/— | 5.3/— | 8.1/— | 32.9/— | 27.7/— |
-| Tyler Herro | MIL | 24+ min, B2B, BLOWOUT | 31 | 19.9/— | 3.7/— | 4.5/— | 28.1/— | 24.4/— |
-| Kel'el Ware | MIL | 24+ min, B2B, BLOWOUT | 31 | 15.3/— | 9.6/— | 1.9/— | 26.9/— | 17.2/— |
-| Dylan Harper | SA | 24+ min, B2B, BLOWOUT | 27.6 | 16.9/— | 4.3/— | 4.3/— | 25.5/— | 21.2/— |
-| Brayden Burries | MIL | 24+ min, B2B, BLOWOUT | 29.6 | 14.6/— | 6.4/— | 3.7/— | 24.6/— | 18.3/— |
-| Jaime Jaquez Jr. | MIL | 24+ min, B2B, BLOWOUT | 28.8 | 14.9/— | 4.7/— | 3.2/— | 22.8/— | 18.2/— |
+| Victor Wembanyama | SA | 24+ min, B2B | 33.2 | 33.7/— | 12.7/— | 3.1/— | 49.6/— | 36.8/— |
+| Stephon Castle | SA | 24+ min, B2B | 34.4 | 19.6/— | 5.3/— | 8.1/— | 32.9/— | 27.7/— |
+| Tyler Herro | MIL | 24+ min, B2B | 31 | 19.9/— | 3.7/— | 4.5/— | 28.1/— | 24.4/— |
+| Kel'el Ware | MIL | 24+ min, B2B | 31 | 15.3/— | 9.6/— | 1.9/— | 26.9/— | 17.2/— |
+| Dylan Harper | SA | 24+ min, B2B | 27.6 | 16.9/— | 4.3/— | 4.3/— | 25.5/— | 21.2/— |
+| Brayden Burries | MIL | 24+ min, B2B | 29.6 | 14.6/— | 6.4/— | 3.7/— | 24.6/— | 18.3/— |
+| Jaime Jaquez Jr. | MIL | 24+ min, B2B | 28.8 | 14.9/— | 4.7/— | 3.2/— | 22.8/— | 18.2/— |
 
 ## IND @ LAL
 
