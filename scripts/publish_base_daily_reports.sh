@@ -10,6 +10,7 @@ trap 'rm -rf "$scratch"' EXIT
 # shellcheck source=scripts/report_market_inputs.sh
 source scripts/report_market_inputs.sh
 capture_report_markets "$scratch" "$day"
+capture_report_props "$scratch" "$day" nba nfl
 v3=forecasts/opportunity_rate_v3_shadow.sqlite.gz
 db="$scratch/v3.sqlite"
 
@@ -40,6 +41,10 @@ for attempt in 1 2 3 4; do
       echo "::warning::Morning v3 refresh failed; retained archive will be used for reports."
     fi
     merge_report_markets "$history" "$scratch"
+    merge_report_props "$history" "$scratch"
+    if [ -s "$history/$PROPLINE_ARCHIVE" ]; then
+      paths+=("$PROPLINE_ARCHIVE")
+    fi
     if [ -s "$history/$MARKET_ARCHIVE" ]; then
       paths+=("$MARKET_ARCHIVE")
     fi

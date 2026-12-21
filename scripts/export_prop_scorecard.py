@@ -8,6 +8,7 @@ import math
 import shutil
 import sqlite3
 import tempfile
+import unicodedata
 from collections import defaultdict
 from contextlib import closing
 from dataclasses import dataclass
@@ -17,9 +18,11 @@ from zoneinfo import ZoneInfo
 
 if __package__:
     from .collect_espn_game_lines import load_market_lines
+    from .collect_propline_props import load_props
     from .game_line_grading import game_line_scorecard
 else:
     from collect_espn_game_lines import load_market_lines
+    from collect_propline_props import load_props
     from game_line_grading import game_line_scorecard
 
 
@@ -95,9 +98,7 @@ def _rows(path, first, end, as_of):
         with closing(sqlite3.connect(sqlite_path.as_uri() + "?mode=ro", uri=True)) as conn:
             conn.row_factory = sqlite3.Row
             yield from conn.execute("""
-                SELECT s.snapshot_id,s.sport,s.event_id,s.event_start,s.player_id,s.team,
-                       s.market,s.model_version,s.projected_value,s.projection_at,
-                       s.projection_input_at,s.archived_at,s.payload_json,r.actual_stat
+                SELECT s.*,r.actual_stat
                 FROM forecast_snapshots s
                 JOIN forecast_results r ON r.snapshot_id=s.snapshot_id
                 WHERE julianday(s.event_start) >= julianday(:first)
@@ -182,7 +183,44 @@ def _matched_parent(child, parents_by_id, parent_key):
     return parent
 
 
+def _name(value):
+    plain = unicodedata.normalize("NFKD", str(value or "")).casefold()
+    return "".join(c for c in plain if c.isascii() and c.isalnum())
+
+
+def _prop_lines(rows, as_of, identities):
+    """Pick one unambiguous pre-tip quote per game/player/market across models."""
+    latest = {}
+    for quote in rows:
+        start, captured = (_time(quote.get(field)) for field in ("start_at", "captured_at"))
+        line = _number(quote.get("line"))
+        book = quote.get("book")
+        identity = tuple(str(quote.get(field) or "") for field in (
+            "league", "event_id", "player_id", "market"))
+        if not identity[2]:
+            candidates = identities.get((*identity[:2], start, _name(quote.get("player"))), set())
+            if len(candidates) == 1:
+                identity = (*identity[:2], next(iter(candidates)), identity[3])
+        if (not all(identity) or not book or start is None or captured is None
+                or not captured < start or captured > as_of or line is None or line < 0):
+            continue
+        key = (*identity, start)
+        rank = {"fanduel": 2, "draftkings": 1}.get(book, 0)
+        order = (rank, captured, book)
+        if key not in latest or order > latest[key][0]:
+            latest[key] = (order, line)
+    return {key: value[1] for key, value in latest.items()}
+
+
+def _with_prop_line(sample, row, market, prop_lines):
+    key = (*(str(row[field]) for field in ("sport", "event_id", "player_id")),
+           market, _time(row["event_start"]))
+    line = prop_lines.get(key)
+    return Sample(sample.projected, sample.actual, line) if line is not None else sample
+
+
 def _collect(root, first, end, as_of):
+    identities = defaultdict(set)
     selected = {}
     pa_revisions = defaultdict(lambda: defaultdict(list))
     v3_by_id, v4_by_id, v4_rows, v5_rows = {}, {}, [], []
@@ -199,6 +237,9 @@ def _collect(root, first, end, as_of):
                 "event_start", "projection_at", "archived_at"))
             if not all((start, projection, archive_time)) or max(projection, archive_time) >= start:
                 continue
+            player_name = row["player_name"] if "player_name" in row.keys() else None
+            if player_name and row["player_id"]:
+                identities[(sport, str(row["event_id"]), start, _name(player_name))].add(str(row["player_id"]))
             projected, actual = (_number(row[key]) for key in ("projected_value", "actual_stat"))
             if projected is None or actual is None:
                 continue
@@ -219,17 +260,20 @@ def _collect(root, first, end, as_of):
                 elif model == V5:
                     v5_rows.append(entry)
 
+    prop_lines = _prop_lines(load_props(root), as_of, identities)
     groups = defaultdict(list)
     for (sport, model, event_id, player_id, market), (_, row, sample, _) in selected.items():
-        groups[(sport, model, market)].append(sample)
+        groups[(sport, model, market)].append(_with_prop_line(sample, row, market, prop_lines))
         if sport == "nfl" and market == "RUSH_YDS":
             receiving = selected.get((sport, model, event_id, player_id, "REC_YDS"))
             if receiving is not None and _same_v2_revision(row, receiving[1]):
                 rec = receiving[2]
-                groups[(sport, model, "RUSH+REC")].append(_combined(sample, rec))
+                groups[(sport, model, "RUSH+REC")].append(
+                    _with_prop_line(_combined(sample, rec), row, "RUSH+REC", prop_lines))
     for (model, _, _), entries in pa_revisions.items():
         if pair := _latest_pa_pair(model, entries):
-            groups[("nba", model, "PA")].append(_combined(pair[0][2], pair[1][2]))
+            groups[("nba", model, "PA")].append(
+                _with_prop_line(_combined(pair[0][2], pair[1][2]), pair[0][1], "PA", prop_lines))
 
     return (groups,
             _matched_samples(v4_rows, v3_by_id, "v3_snapshot_id", V3, V4),
@@ -274,6 +318,35 @@ def _metrics(samples):
     bias = math.fsum(errors) / n
     direction = f"{sum(decisions) / len(decisions):.0%} ({len(decisions)})" if decisions else "N/A (0)"
     return n, f"{math.fsum(map(abs, errors)) / n:.2f}", f"{bias:+.2f}", direction
+
+
+CUSHION_MARKETS = {"PRA": 2.0, "PA": 2.0, "REB": 0.7, "AST": 0.7}
+
+
+def _cushion_table(groups):
+    counts = defaultdict(lambda: [0, 0, 0])
+    for market, threshold in CUSHION_MARKETS.items():
+        for sample in groups[("nba", V4, market)]:
+            if sample.line is None or sample.projected == sample.line:
+                continue
+            gap = sample.projected - sample.line
+            side = "Over" if gap > 0 else "Under"
+            actual_gap = sample.actual - sample.line
+            result = 2 if actual_gap == 0 else int((actual_gap > 0) != (gap > 0))
+            counts[("All", side)][result] += 1
+            if round(abs(gap), 9) >= threshold:
+                counts[("Qualified", side)][result] += 1
+    lines = [
+        "", "### Prop Direction by Cushion", "",
+        "NBA v4 · PRA/PA/REB/AST only. Qualified: ≥2.0 PRA/PA or ≥0.7 REB/AST.", "",
+        "| Bucket | Side | W-L-P | Win % |", "| --- | --- | ---: | ---: |",
+    ]
+    for bucket in ("All", "Qualified"):
+        for side in ("Over", "Under"):
+            wins, losses, pushes = counts[(bucket, side)]
+            rate = f"{wins / (wins + losses):.0%}" if wins + losses else "N/A"
+            lines.append(f"| {bucket} | {side} | {wins}-{losses}-{pushes} | {rate} |")
+    return lines
 
 
 def _matched_line(market, pairs):
@@ -332,6 +405,7 @@ def export_scorecard(root: Path, *, now=None, report_day=None) -> Path:
         n, mae, bias, direction = _metrics(groups[("nfl", V2, market)])
         lines.append(f"| {market} | {n} | {mae} | {bias} | {direction} |")
     lines.extend(["", "RUSH+REC requires both graded yards from the same forecast; no combined market line is inferred."])
+    lines.extend(_cushion_table(groups))
     lines.extend(game_line_scorecard(root, load_market_lines(root), first, end, as_of))
     path = root / "reports" / "scorecard.md"
     path.parent.mkdir(parents=True, exist_ok=True)

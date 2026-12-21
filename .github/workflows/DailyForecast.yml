@@ -14,6 +14,8 @@ on:
       - "scripts/nfl_weather_archive.py"
       - "scripts/publish_base_daily_reports.sh"
       - "scripts/report_market_inputs.sh"
+      - "scripts/collect_propline_props.py"
+      - "scripts/prop_report_edges.py"
       - "scripts/grade_game_outcomes.py"
       - "betting_model/forecast_validation.py"
       - "betting_model/forecast_archive.py"
@@ -185,6 +187,7 @@ jobs:
       - name: Refresh ESPN odds, NBA v3 shadow, and both mobile reports
         env:
           DAYS_AHEAD: ${{ inputs.days || '1' }}
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
         shell: bash
         run: bash scripts/publish_base_daily_reports.sh historical-data "$DAYS_AHEAD"
 

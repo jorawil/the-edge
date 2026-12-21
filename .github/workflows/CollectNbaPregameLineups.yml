@@ -142,5 +142,6 @@ jobs:
       - name: Publish paired NBA v3 and v4 snapshots and mobile report
         env:
           SLATE_DATE: ${{ inputs.date }}
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
         shell: bash
         run: bash scripts/publish_nba_pregame.sh historical-data "$SLATE_DATE"

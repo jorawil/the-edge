@@ -24,6 +24,7 @@ capture_id="${GITHUB_RUN_ID:-local}/${GITHUB_RUN_ATTEMPT:-1}"
 # shellcheck disable=SC1091
 source scripts/report_market_inputs.sh
 capture_report_markets "$scratch/markets" "$slate_date" nba
+capture_report_props "$scratch/markets" "$slate_date" nba
 git -C "$history" config user.name "github-actions[bot]"
 git -C "$history" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -77,6 +78,10 @@ for attempt in 1 2 3 4; do
     fi
 
     merge_report_markets "$history" "$scratch/markets"
+    merge_report_props "$history" "$scratch/markets"
+    if [ -s "$history/$PROPLINE_ARCHIVE" ]; then
+      changed_paths+=("$PROPLINE_ARCHIVE")
+    fi
     if [ -s "$history/$MARKET_ARCHIVE" ]; then
       changed_paths+=("$MARKET_ARCHIVE")
     fi
