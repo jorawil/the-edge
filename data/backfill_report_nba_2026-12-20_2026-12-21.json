@@ -6,36 +6,11 @@
    2
   ],
   "skipped_season_type": [],
-  "final": 5,
-  "already_covered": 0,
+  "final": 10,
+  "already_covered": 5,
   "added": 5,
   "repaired": 0,
   "missing": [
-   {
-    "id": "401910154",
-    "name": "Oklahoma City Thunder at Atlanta Hawks",
-    "reason": "not final (In Progress)"
-   },
-   {
-    "id": "401910155",
-    "name": "San Antonio Spurs at New Orleans Pelicans",
-    "reason": "not final (In Progress)"
-   },
-   {
-    "id": "401910156",
-    "name": "Detroit Pistons at Boston Celtics",
-    "reason": "not final (In Progress)"
-   },
-   {
-    "id": "401910157",
-    "name": "Golden State Warriors at Milwaukee Bucks",
-    "reason": "not final (In Progress)"
-   },
-   {
-    "id": "401910158",
-    "name": "Indiana Pacers at LA Clippers",
-    "reason": "not final (Scheduled)"
-   },
    {
     "id": "401910159",
     "name": "Philadelphia 76ers at Charlotte Hornets",
