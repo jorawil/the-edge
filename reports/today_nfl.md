@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-21 ET
 
-Generated: 2026-12-21 09:19 AM ET
+Generated: 2026-12-21 09:59 AM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -12,7 +12,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| NE @ KC ⚠️ BACKUP QB | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:33 AM | ⚠️ WIND 41mph (-3.0) |
+| NE @ KC ⚠️ BACKUP QB | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:33 AM | ⚠️ WIND 46mph (-3.0) |
 | HOU @ PHI | PHI +2.9 | 39.8 | +7.0 / 36.5 | +4.1 / +3.3 | 6:33 AM | ⚠️ WIND 30mph / RAIN (-4.5) |
 | GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 48.5 | -0.2 / -5.2 | 6:33 AM | ⚠️ WIND 26mph (-3.0) |
 | BUF @ DEN | DEN +0.4 | 47.1 | +3.0 / 51.5 | +2.6 / -4.4 | 6:33 AM | Clear |
