@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-22 ET
 
-Generated: 2026-12-22 05:46 PM ET
+Generated: 2026-12-22 06:03 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 28 · Role Flips: Brandon Williams (bench→starter), Isaiah Joe (starter→bench), Jamal Shead (bench→starter), Jaylin Williams (bench→starter), Kenrich Williams (bench→starter), Morez Johnson Jr. (bench→starter), Paul Reed (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench)
+OUT exclusions: 29 · Role Flips: Brandon Williams (bench→starter), Collin Murray-Boyles (bench→starter), Isaiah Joe (starter→bench), Jamal Shead (bench→starter), Jaylin Williams (bench→starter), Kenrich Williams (bench→starter), Morez Johnson Jr. (bench→starter), Paul Reed (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench)
 
 ## Fair game lines
 
@@ -10,9 +10,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| TOR @ WSH | WSH -0 | 222.6 | -1.5 / 221.5 | -1.5 / +1.1 | 5:46 PM |
-| DET @ OKC | OKC +0.1 | 219.9 | -1.5 / 218.5 | -1.6 / +1.4 | 5:46 PM |
-| DAL @ GS | GS +3.2 | 220.5 | +2.5 / 221.5 | -0.7 / -1.0 | 5:46 PM |
+| TOR @ WSH | WSH -1.4 | 221.2 | -1.5 / 221.5 | -0.1 / -0.3 | 6:03 PM |
+| DET @ OKC | OKC +0.1 | 219.9 | -1.5 / 218.5 | -1.6 / +1.4 | 6:03 PM |
+| DAL @ GS | GS +3.2 | 220.5 | +3.5 / 221.5 | +0.3 / -1.0 | 6:03 PM |
 
 ## Top Edges
 
@@ -20,16 +20,16 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| RJ Barrett | TOR | PRA | Under | 34.5 (FD) -122 | 2.4× | -4.8 | — |
-| Collin Murray-Boyles | TOR | PRA | Under | 23.5 (FD) -108 | 2.0× | -4.0 | — |
-| RJ Barrett | TOR | PA | Under | 27.5 (FD) -122 | 2.0× | -3.9 | — |
-| Nikola Topic | OKC | PRA | Under | 11.5 (DK) -101 | 1.9× | -3.7 | — |
+| RJ Barrett | TOR | PRA | Under | 34.5 (FD) -113 | 2.4× | -4.8 | — |
+| Collin Murray-Boyles | TOR | PRA | Under | 25.5 (FD) -122 | 2.2× | -4.4 | ROLE FLIP |
+| RJ Barrett | TOR | PA | Under | 27.5 (FD) -112 | 2.0× | -3.9 | — |
+| Nikola Topic | OKC | PRA | Under | 11.5 (DK) -102 | 1.9× | -3.7 | — |
 | Shai Gilgeous-Alexander | OKC | PA | Under | 37.5 (FD) -122 | 1.8× | -3.6 | — |
-| Aday Mara | OKC | REB | Over | 8.5 (FD) +106 | 1.8× | +1.3 | — |
-| Nikola Topic | OKC | PA | Under | 9.5 (DK) -111 | 1.7× | -3.4 | — |
-| John Collins | DET | PRA | Over | 19.5 (FD) -125 | 1.6× | +3.3 | DAY_TO_DAY |
+| Aday Mara | OKC | REB | Over | 8.5 (FD) +100 | 1.8× | +1.3 | — |
+| Nikola Topic | OKC | PA | Under | 9.5 (DK) -112 | 1.7× | -3.4 | — |
+| John Collins | DET | PRA | Over | 19.5 (FD) -128 | 1.6× | +3.3 | DAY_TO_DAY |
 | Yaxel Lendeborg | GS | PA | Under | 25.5 (FD) -118 | 1.6× | -3.3 | — |
-| Brandon Williams | GS | PA | Over | 15.5 (DK) -108 | 1.6× | +3.2 | ROLE FLIP |
+| Brandon Williams | GS | PA | Over | 15.5 (DK) -110 | 1.6× | +3.2 | ROLE FLIP |
 
 ## TOR @ WSH
 
@@ -41,7 +41,7 @@ Edge = cushion ÷ threshold, not win probability.
 | AJ Dybantsa | WSH | STARTER | 34.8 | 17/16.8 | 7.7/7.5 | 3.3/3 | 28/27.3 | 20.2/19.8 |
 | Trae Young | WSH | STARTER | 34.2 | 16.8/16.7 | 2.5/2.4 | 8.9/7.9 | 28/27.2 | 25.7/24.7 |
 | Kyshawn George | WSH | STARTER | 32 | 15.4/15.2 | 4.9/4.8 | 3.7/3.3 | 23.9/23.3 | 19.1/18.5 |
-| Jakob Poeltl | TOR | STARTER, DAY_TO_DAY | 26 | 11.5/11.9 | 7.1/7.5 | 1.8/2 | 20.5/21.5 | 13.3/14.0 |
+| Collin Murray-Boyles | TOR | STARTER, ROLE FLIP | 26.4 | 11.2/12.5 | 5.2/6 | 2/2.5 | 18.4/21.1 | 13.2/15.1 |
 
 ## DET @ OKC
 
