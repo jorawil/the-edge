@@ -1,0 +1,31 @@
+[
+ {
+  "sport": "nba",
+  "events_in_window": 13,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 10,
+  "already_covered": 0,
+  "added": 10,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401910169",
+    "name": "Toronto Raptors at Washington Wizards",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910170",
+    "name": "Detroit Pistons at Oklahoma City Thunder",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910171",
+    "name": "Dallas Mavericks at Golden State Warriors",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
