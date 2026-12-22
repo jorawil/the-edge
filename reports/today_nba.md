@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-22 ET
 
-Generated: 2026-12-22 09:58 AM ET
+Generated: 2026-12-22 03:51 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 0 · Role Flips: None
 
@@ -12,7 +12,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | --- | --- | --- | --- | --- | --- |
 | TOR @ WSH | WSH +1.6 | 224.2 | -1.5 / 221.5 | -3.1 / +2.7 | 6:25 AM |
 | DET @ OKC | OKC -1.7 | 222.2 | -1.5 / 218.5 | +0.2 / +3.7 | 6:25 AM |
-| DAL @ GS | GS +0.2 | 225.9 | -3.5 / 227.5 | -3.7 / -1.6 | 6:25 AM |
+| DAL @ GS | GS +0.2 | 225.9 | +2.5 / 221.5 | +2.3 / +4.4 | 6:25 AM |
 
 ## Top Edges
 
