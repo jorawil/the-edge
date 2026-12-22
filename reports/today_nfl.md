@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-21 ET
 
-Generated: 2026-12-21 07:26 PM ET
+Generated: 2026-12-21 07:38 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 10 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -11,7 +11,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| NE @ KC ⚠️ BACKUP QB | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:33 AM | ⚠️ WIND 42mph (-3.0) |
+| NE @ KC ⚠️ BACKUP QB | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:33 AM | ⚠️ WIND 40mph (-3.0) |
 | HOU @ PHI | PHI +2.9 | 39.8 | +7.0 / 36.5 | +4.1 / +3.3 | 6:33 AM | ⚠️ WIND 29mph / RAIN (-4.5) |
 | GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 48.5 | -0.2 / -5.2 | 6:33 AM | ⚠️ WIND 27mph (-3.0) |
 | BUF @ DEN | DEN +0.4 | 47.1 | +3.0 / 51.5 | +2.6 / -4.4 | 6:33 AM | Clear |
@@ -34,16 +34,16 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Emmett Johnson | KC | RUSH+REC | Over | 29.5 (FD) -111 | 11.3× | +67.9 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
-| Emmett Johnson | KC | RUSH_YDS | Over | 11.5 (FD) -113 | 8.5× | +51.3 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
+| Emmett Johnson | KC | RUSH+REC | Over | 37.5 (FD) -111 | 10.0× | +59.9 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
+| Emmett Johnson | KC | RUSH_YDS | Over | 16.5 (FD) -113 | 7.7× | +46.3 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
 | Rashee Rice | KC | REC_YDS | Over | 34.5 (FD) -113 | 4.8× | +28.9 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
-| Emmett Johnson | KC | REC_YDS | Over | 13.5 (FD) -113 | 3.5× | +21.2 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
 | Kenneth Walker III | KC | RUSH_YDS | Under | 87.5 (FD) -113 | 3.2× | -19.3 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
+| Emmett Johnson | KC | REC_YDS | Over | 15.5 (FD) -113 | 3.2× | +19.2 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
 | Xavier Worthy | KC | REC_YDS | Over | 14.5 (FD) -113 | 3.1× | +18.5 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
-| Kenneth Walker III | KC | RUSH+REC | Under | 108.5 (FD) -113 | 2.8× | -17.1 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
+| Romeo Doubs | NE | REC_YDS | Over | 26.5 (FD) -113 | 2.8× | +16.7 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
 | Mack Hollins | NE | REC_YDS | Over | 27.5 (FD) -113 | 2.7× | +16.3 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
-| Hunter Henry | NE | REC_YDS | Over | 26.5 (FD) -113 | 2.7× | +16.2 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
-| Romeo Doubs | NE | REC_YDS | Over | 27.5 (FD) -113 | 2.6× | +15.7 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
+| Kenneth Walker III | KC | RUSH+REC | Under | 107.5 (FD) -113 | 2.7× | -16.1 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
+| Hunter Henry | NE | REC_YDS | Over | 27.5 (FD) -113 | 2.5× | +15.2 | ⚠️ BLOWOUT, ⚠️ BACKUP QB |
 
 ## NE @ KC
 

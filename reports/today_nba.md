@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-21 ET
 
-Generated: 2026-12-21 06:43 PM ET
+Generated: 2026-12-21 07:38 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 64 · Role Flips: AJ Green (bench→starter), Adem Bona (bench→starter), Anthony Black (bench→starter), Derrick Jones Jr. (starter→bench), Egor Demin (bench→starter), Grant Nelson (bench→starter), Jordan Goodwin (bench→starter), Jordan Poole (bench→starter), Jose Alvarado (bench→starter), Keaton Wagler (bench→starter), Luke Kornet (bench→starter), Max Strus (bench→starter), Nate Ament (bench→starter), Nic Claxton (bench→starter), Ousmane Dieng (bench→starter), T.J. McConnell (bench→starter)
 
@@ -16,10 +16,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | POR @ BKN · B2B: BKN | BKN +6.6 | 220.3 | +9.5 / 221.5 | +2.9 / -1.2 | 5:04 PM |
 | CHI @ MIA · B2B: MIA | MIA -6.2 | 231.3 | -7.5 / 235.5 | -1.3 / -4.2 | 5:04 PM |
 | PHX @ MIN · B2B: PHX | MIN -6.7 | 220.7 | -8.5 / 220.5 | -1.8 / +0.2 | 5:04 PM |
-| MEM @ NO · B2B: MEM/NO | NO +4.4 | 227.1 | +4.5 / 228.5 | +0.1 / -1.4 | 5:04 PM |
-| MIL @ SA · B2B: MIL/SA · BLOWOUT | SA -8.6 | 216.3 | -11.5 / 223.5 | -2.9 / -7.2 | 5:04 PM |
-| IND @ LAL · B2B: IND | LAL -5.6 | 225.9 | -9.5 / 230.5 | -3.9 / -4.6 | 5:04 PM |
-| DEN @ LAC · B2B: LAC · BLOWOUT · ⚠️ CHECK NEWS | LAC +3.9 | 222.7 | +11.5 / 230.5 | +7.6 / -7.8 | 5:04 PM |
+| MEM @ NO · B2B: MEM/NO | NO +4.4 | 227.1 | +3.5 / 230.5 | -0.9 / -3.4 | 5:04 PM |
+| MIL @ SA · B2B: MIL/SA · BLOWOUT | SA -8.6 | 216.3 | -12.5 / 223.5 | -3.9 / -7.2 | 5:04 PM |
+| IND @ LAL · B2B: IND | LAL -5.6 | 225.9 | -9.5 / 232.5 | -3.9 / -6.6 | 5:04 PM |
+| DEN @ LAC · B2B: LAC · BLOWOUT · ⚠️ CHECK NEWS | LAC +3.9 | 222.7 | +11.5 / 229.5 | +7.6 / -6.8 | 5:04 PM |
 
 ## Top Edges
 
@@ -68,7 +68,7 @@ No qualified pregame prop lines.
 | Deni Avdija | POR | STARTER | 36.2 | 25.3/— | 8.3/— | 7/— | 40.7/— | 32.4/— |
 | Ja Morant | POR | STARTER | 36 | 23.9/— | 3.7/— | 7.9/— | 35.4/— | 31.8/— |
 | Julius Randle | BKN | STARTER, B2B | 35.4 | 24/— | 6.3/— | 4.4/— | 34.8/— | 28.4/— |
-| Jrue Holiday | POR | 24+ min, DAY_TO_DAY | 31.8 | 15/— | 4.7/— | 5.2/— | 24.8/— | 20.2/— |
+| Jrue Holiday | POR | 24+ min | 31.8 | 15/— | 4.7/— | 5.2/— | 24.8/— | 20.2/— |
 | Donovan Clingan | POR | STARTER | 29.2 | 10.6/— | 11.1/— | 2.5/— | 24.3/— | 13.1/— |
 | Toumani Camara | POR | STARTER | 36 | 14/— | 5.1/— | 1.8/— | 20.9/— | 15.8/— |
 | Scoot Henderson | POR | 24+ min | 25.2 | 12.9/— | 2.8/— | 2.3/— | 18/— | 15.2/— |
@@ -94,8 +94,8 @@ No qualified pregame prop lines.
 | Jaden McDaniels | MIN | STARTER | 37.2 | 18.9/— | 7.4/— | 4.4/— | 30.8/— | 23.4/— |
 | Ayo Dosunmu | MIN | STARTER | 37.6 | 21.1/— | 4.2/— | 3.6/— | 28.9/— | 24.7/— |
 | Miles Bridges | PHX | STARTER, B2B | 31.8 | 16.1/— | 6.8/— | 2.9/— | 25.8/— | 18.9/— |
+| Terrence Shannon Jr. | MIN | 24+ min | 29.8 | 16.4/— | 3.7/— | 3.8/— | 23.9/— | 20.2/— |
 | Jonathan Kuminga | MIN | STARTER | 32.6 | 15.3/— | 5.5/— | 2.6/— | 23.3/— | 17.8/— |
-| Rudy Gobert | MIN | STARTER | 33 | 10.2/— | 10/— | 2.5/— | 22.8/— | 12.6/— |
 
 ## MEM @ NO
 
