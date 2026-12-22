@@ -34,3 +34,35 @@ def test_grading_and_diagnostic_markdown(tmp_path):
  md=diag.render_markdown(diag.build_report(db));assert "NBA" in md and "Favorite bucket" in md and "Latest upcoming slate" in md
 def test_player_prop_archive_untouched(tmp_path):
  p=tmp_path/"forecast_archive.sqlite.gz";p.write_bytes(b"untouched");seed(tmp_path/"g.sqlite","g2","2026-11-02T18:00:00Z");assert p.read_bytes()==b"untouched"
+
+
+def test_calibrator_skips_only_unused_intermediate_fits(monkeypatch):
+    from datetime import date, datetime, timedelta, timezone
+    from betting_model.game_features import build_game_features
+    from betting_model.game_outcomes import fit_win_calibrator, project_game
+    from scripts import generate_game_outcomes as generate
+
+    # >50 decisions exercise the actual logistic fit, not the default scale.
+    origin = date(2025, 1, 1)
+    games = [
+        {"id": str(i), "date_utc": (origin + timedelta(days=i)).isoformat() + "T18:00:00Z",
+         "home": "A" if i % 2 else "B",
+         "scores": {"A": 95 + (i * 7) % 36, "B": 96 + (i * 13) % 31}}
+        for i in range(92)
+    ]
+    for sport in ("nba", "nfl"):
+        start = datetime(2025, 3, 30, tzinfo=timezone.utc)
+        prior = []
+        for row in build_game_features(games, sport):
+            if datetime.fromisoformat(row["scheduled_start_utc"].replace("Z", "+00:00")) >= start:
+                continue
+            legacy = project_game(row, calibrator=fit_win_calibrator(prior, sport))
+            prior.append({"projected_margin": legacy["projected_margin"], "home_win": row["actual_margin"] > 0})
+        expected = fit_win_calibrator(prior, sport)
+        calls = []
+        def fit(rows, league):
+            calls.append(len(rows))
+            return fit_win_calibrator(rows, league)
+        monkeypatch.setattr(generate, "fit_win_calibrator", fit)
+        assert generate.calibrator(games, sport, start) == expected
+        assert calls == [len(prior)]

@@ -122,9 +122,10 @@ jobs:
     needs: collect
     # Markets and previously saved pregame inputs are useful even when the lineup feed fails.
     if: "!cancelled() && github.ref == 'refs/heads/main' && inputs.dry_run != true"
-    continue-on-error: true
+    # The collector stays independent. Give the pre-tip publisher and
+    # bounded push retries room; failures of the actual publish stay visible.
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     permissions:
       contents: write
     steps:
