@@ -2,26 +2,35 @@ name: Collect NFL Pregame Lineups
 
 on:
   schedule:
-    # Sunday 11:47 and 14:47 ET: UTC 16:47/19:47 EST, 15:47/18:47 EDT.
-    - cron: '47 11,14 * * 0'
+    # All times ET. Early sweeps just after the 90-minute list deadline
+    # mitigate GitHub queue delays; primary sweeps target 60–75 min pre-kick.
+    # Sunday 1:00, 4:05 and 4:25 p.m.
+    - cron: '37,47 11 * * 0'
       timezone: America/New_York
-    # Sun/Mon/Thu prime time: first sweep just after the 90-minute list deadline,
-    # then another if GitHub or the feed is delayed. All times are ET.
-    - cron: '57 18 * * 0,1,4'
+    - cron: '47,57 14 * * 0'
       timezone: America/New_York
-    - cron: '17 19 * * 0,1,4'
+    - cron: '17 15 * * 0'
       timezone: America/New_York
-    # December/January Friday and Saturday slates: 1:00 and 4:30 p.m. kickoffs.
-    - cron: '47 11 * 1,12 5,6'
+    # Sun 8:20, Mon/Thu 8:15 p.m.: early + primary.
+    - cron: '57 18 * * 0'
       timezone: America/New_York
-    - cron: '7 15 * 1,12 5,6'
+    - cron: '47 18 * * 1,4'
       timezone: America/New_York
-    # Saturday 5:00 p.m. games need a sweep after their 3:30 p.m. list deadline.
-    - cron: '37 15 * 1,12 6'
+    - cron: '7 19 * * 0,1,4'
       timezone: America/New_York
-    - cron: '57 18 * 1,12 5,6'
+    # Holiday Friday/Saturday 1:00, 4:30 (and occasional 5:00 Saturday).
+    - cron: '37,47 11 * 1,12 5,6'
       timezone: America/New_York
-    - cron: '17 19 * 1,12 5,6'
+    - cron: '7,17 15 * 1,12 5,6'
+      timezone: America/New_York
+    - cron: '37,47 15 * 1,12 6'
+      timezone: America/New_York
+    # Saturday 8:00 p.m. and Friday 8:15 p.m. prime-time windows.
+    - cron: '37,47 18 * 1,12 6'
+      timezone: America/New_York
+    - cron: '47 18 * 1,12 5'
+      timezone: America/New_York
+    - cron: '7 19 * 1,12 5,6'
       timezone: America/New_York
   workflow_dispatch:
     inputs:
@@ -41,7 +50,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main' || inputs.dry_run == true
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -55,7 +64,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Collect NFL exclusions and publish only the NFL report
+      - name: Install NFL forecast dependencies
+        if: inputs.dry_run != true
+        continue-on-error: true
+        run: python -m pip install requests numpy
+      - name: Collect NFL exclusions and refresh NFL player forecasts and report
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
@@ -74,6 +87,8 @@ jobs:
           fi
           markets="$(mktemp -d)"
           trap 'rm -rf "$markets"' EXIT
+          forecast=forecasts/forecast_archive.sqlite.gz
+          tmpdb="$markets/nfl_forecast.sqlite"
           # shellcheck disable=SC1091
           source scripts/report_market_inputs.sh
           capture_report_markets "$markets" "$slate_date" nfl
@@ -89,7 +104,26 @@ jobs:
                 echo "::warning::NFL inactives unavailable; using saved same-day exclusions."
               fi
               merge_report_markets "$history" "$markets"
+              merge_report_props "$history" "$markets"
               paths=()
+              # Reforecast only the still-pregame NFL slate against the winning
+              # checkout. No grading or NBA model runs here. The compressed
+              # archive changes only after successful generation.
+              rm -f "$tmpdb" "$tmpdb-wal" "$tmpdb-shm" "$markets/forecast.gz"
+              if [ -s "$history/$forecast" ] && gzip -dc "$history/$forecast" > "$tmpdb"; then
+                if python -m scripts.generate_pregame_forecasts --sport nfl --days 1 \
+                    --nfl-slate-date "$slate_date" --data-root "$history/data" --archive "$tmpdb" \
+                    --nfl-inactives "$history/$snapshot" --out "$markets/nfl_forecast.json" > /dev/null; then
+                  archived="$(python -c 'import json,sys; print(sum(r["forecasts_archived"] for r in json.load(open(sys.argv[1]))["results"]))' "$markets/nfl_forecast.json")"
+                  echo "NFL pregame forecasts archived: $archived" | tee -a "$GITHUB_STEP_SUMMARY"
+                  if [ "$archived" -gt 0 ] && gzip -n -6 -c "$tmpdb" > "$markets/forecast.gz"; then
+                    mv "$markets/forecast.gz" "$history/$forecast"
+                    paths+=("$forecast")
+                  fi
+                else
+                  echo "::warning::NFL player refresh failed; using saved forecasts."
+                fi
+              fi
               if python scripts/export_daily_reports.py --root "$history" --date "$slate_date" --league nfl --archive-nfl-weather; then
                 paths+=("$report")
                 if [ -s "$history/$NFL_WEATHER_ARCHIVE" ]; then
@@ -98,7 +132,6 @@ jobs:
               else
                 echo "::warning::Could not export NFL report; saving the available inputs independently."
               fi
-              merge_report_props "$history" "$markets"
               if [ -s "$history/$PROPLINE_ARCHIVE" ]; then
                 paths+=("$PROPLINE_ARCHIVE")
               fi

@@ -21,6 +21,8 @@ on:
       - "betting_model/forecast_archive.py"
       - "betting_model/features.py"
       - "betting_model/projection_engine.py"
+      - "betting_model/nfl_projection_context.py"
+      - "scripts/merge_forecast_archives.py"
       - "betting_model/game_features.py"
       - "betting_model/game_outcomes.py"
       - "betting_model/game_outcomes_archive.py"
@@ -144,9 +146,25 @@ jobs:
               fi
               git fetch origin historical-data
               if ! git rebase FETCH_HEAD; then
-                git rebase --abort
-                echo "::error::Could not reconcile the daily forecast archive with historical-data."
-                exit 1
+                # The NFL pregame writer now also appends to this archive.
+                # Merge the immutable SQLite rows only for this one binary
+                # conflict; all other conflicts still fail safely.
+                archive=forecasts/forecast_archive.sqlite.gz
+                conflict="$(git diff --name-only --diff-filter=U)"
+                scratch="$(mktemp -d)"
+                if [ "$conflict" = "$archive" ] &&
+                    git show ":2:$archive" > "$scratch/upstream.gz" &&
+                    git show ":3:$archive" > "$scratch/incoming.gz" &&
+                    python "$GITHUB_WORKSPACE/scripts/merge_forecast_archives.py" \
+                      "$scratch/upstream.gz" "$scratch/incoming.gz" "$archive" &&
+                    git add -f -- "$archive" && GIT_EDITOR=true git rebase --continue; then
+                  rm -rf "$scratch"
+                else
+                  rm -rf "$scratch"
+                  git rebase --abort
+                  echo "::error::Could not reconcile the daily forecast archive with historical-data."
+                  exit 1
+                fi
               fi
               sleep "$((attempt * 2))"
             done

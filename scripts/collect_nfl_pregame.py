@@ -104,10 +104,20 @@ def _status(value):
 def _is_out(row):
     primary = _mapping(row.get("type"))
     fantasy = _mapping(_mapping(row.get("details")).get("fantasyStatus"))
-    return any(_status(value) in OUT_STATUSES for value in (
+    official = {_status(value) for value in (
         row.get("status"), primary.get("name"), primary.get("description"),
-        primary.get("abbreviation"), fantasy.get("description"),
-        fantasy.get("abbreviation"), fantasy.get("displayDescription"),
+        primary.get("abbreviation"),
+    )}
+    if official & OUT_STATUSES:
+        return True
+    # A stale fantasy indicator must not overrule an explicit current
+    # questionable/active designation. Explicit game inactives still win.
+    if official & {"ACTIVE", "AVAILABLE", "A", "QUESTIONABLE", "Q",
+                   "DOUBTFUL", "D", "PROBABLE", "P", "DAY TO DAY"}:
+        return False
+    return any(_status(value) in OUT_STATUSES for value in (
+        fantasy.get("description"), fantasy.get("abbreviation"),
+        fantasy.get("displayDescription"),
     ))
 
 

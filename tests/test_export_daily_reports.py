@@ -526,14 +526,14 @@ def test_lineup_only_publish_retains_exact_older_pair_but_withholds_stale_edges(
     monkeypatch.setattr(exporter, "_game_rows", lambda *args: games)
     monkeypatch.setattr(exporter, "load_props", lambda root: [
         {"league": "nba", "event_id": event, "player_id": pid, "market": "AST",
-         "line": 4.5, "book": "fanduel", "captured_at": new, "start_at": start}
+         "line": 7.5 if event == "h" else 6.0, "book": "fanduel", "captured_at": new, "start_at": start}
         for event, pid in [("g", "1"), ("g", "2"), ("h", "3")]
     ])
     now = datetime(2026, 12, 5, 20, tzinfo=timezone.utc)
     report = export_reports(tmp_path, now=now, league="nba")["nba"].read_text()
     edges = report.split("## Top Edges")[1].split("## AWY")[0]
     assert "Retained Starter" not in edges
-    assert "| Fresh Starter | HOM | AST | Over | 4.5 (FD) | 6.4× | +4.5 | v4 STALE |" in edges
+    assert "| Fresh Starter | HOM | AST | Over | 7.5 (FD) | 2.1× | +1.5 | v4 STALE |" in edges
     assert "Newly Out" not in report
     assert "OUT exclusions: 1" in report
     assert "v4 STALE: retained pregame projection(s) from 12:06 PM ET" in report
@@ -550,3 +550,79 @@ def test_lineup_only_publish_retains_exact_older_pair_but_withholds_stale_edges(
     assert "v4 STALE" not in report and "Retained Starter" in report.split("## Top Edges")[1].split("## AWY")[0]
     tomorrow = export_reports(tmp_path, now=datetime(2026, 12, 6, 20, tzinfo=timezone.utc), league="nba")["nba"].read_text()
     assert "Retained Starter" not in tomorrow
+
+
+def test_nfl_depth_slots_keep_questionable_wr_until_explicit_out(tmp_path, monkeypatch):
+    day = "2026-12-21"
+    start = "2026-12-22T01:15:00Z"
+    now = datetime(2026, 12, 21, 23, tzinfo=timezone.utc)
+    game = dict(sport="nfl", event_id="mnf", away_team="KC", home_team="NE",
+                scheduled_start_utc=start, fair_home_spread=10, projected_total=37)
+    rows = [
+        dict(event_id="mnf", player_id=pid, player_name=name, team="NE", market="REC_YDS",
+             projected_value=yards, model_version=exporter.MODEL_V2, event_start=start)
+        for pid, name, yards in [
+            ("1", "Hollins", 44), ("2", "Henry", 43), ("3", "Doubs", 43),
+            ("4", "DeMario Douglas", 36), ("5", "Fourth Wideout", 30), ("6", "Second TE", 15),
+        ]
+    ]
+    chart = {"1": ("WR", 0, ""), "2": ("TE", 0, ""), "3": ("WR", 0, ""),
+             "4": ("WR", 0, "questionable"), "5": ("WR", 1, ""), "6": ("TE", 1, "")}
+    monkeypatch.setattr(exporter, "_game_rows", lambda *args, **kwargs: [game])
+    monkeypatch.setattr(exporter, "_forecast_rows", lambda *args, **kwargs: rows)
+    monkeypatch.setattr(exporter, "_nfl_depth_chart", lambda team: chart if team == "NE" else {})
+    def render():
+        return export_reports(tmp_path, now=now, league="nfl")["nfl"].read_text()
+    report = render()
+    assert "| DeMario Douglas | NE | REC (questionable) |" in report
+    assert "| Fourth Wideout | NE | REC |" in report
+    assert "| Second TE | NE | REC |" in report
+    chart["4"] = ("WR", 0, "")
+    assert "| DeMario Douglas | NE | REC |" in render()
+    # A confirmed game inactive excludes him even if the depth feed says active.
+    path = tmp_path / "forecasts" / "nfl_pregame_inactives.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({"slate_date_et": day, "events": {"mnf": {"NE": ["4"]}}}))
+    assert "DeMario Douglas" not in render()
+
+
+def test_nfl_report_does_not_mix_old_receiver_rows_and_holds_edges_on_qb_change(tmp_path, monkeypatch):
+    start = "2026-12-22T01:15:00Z"
+    old, stamp = "2026-12-21T17:00:00Z", "2026-12-21T23:00:00Z"
+    now = datetime(2026, 12, 21, 23, 30, tzinfo=timezone.utc)
+    game = dict(sport="nfl", event_id="mnf", away_team="KC", home_team="NE",
+                scheduled_start_utc=start, fair_home_spread=10, projected_total=37)
+    def row(pid, name, market, value, revision=None):
+        return dict(event_id="mnf", player_id=pid, player_name=name, team="NE", market=market,
+                    projected_value=value, model_version=exporter.MODEL_V2, event_start=start,
+                    projection_at=revision or old,
+                    payload_json=json.dumps({"nfl_team_revision": revision,
+                        "nfl_active_qb_id": "1", "nfl_qb_projection_available": True} if revision else {}))
+    rows = [row("1", "Primary QB", "PASS_YDS", 220),
+            row("2", "Backup QB", "PASS_YDS", 130, stamp),
+            row("3", "Receiver", "REC_YDS", 40, stamp),
+            row("4", "Obsolete Receiver", "REC_YDS", 80)]
+    chart = {"1": ("QB", 0, "out"), "2": ("QB", 1, "questionable"),
+             "3": ("WR", 0, "questionable"), "4": ("WR", 1, "")}
+    monkeypatch.setattr(exporter, "_game_rows", lambda *args, **kwargs: [game])
+    monkeypatch.setattr(exporter, "_forecast_rows", lambda *args, **kwargs: rows)
+    monkeypatch.setattr(exporter, "_nfl_depth_chart", lambda team: chart if team == "NE" else {})
+    monkeypatch.setattr(exporter, "load_props", lambda *args: [{
+        "league": "nfl", "event_id": "mnf", "player_id": "3", "market": "REC_YDS",
+        "line": 30.5, "book": "fanduel", "captured_at": old, "start_at": start,
+    }])
+    report = export_reports(tmp_path, now=now, league="nfl")["nfl"].read_text()
+    assert "⚠️ BACKUP QB" in report
+    assert "Obsolete Receiver" not in report
+    assert "Receiving/combined Top Edges withheld pending verified QB refresh: NE" in report
+    assert "| Receiver | NE | REC (questionable) |" in report
+    assert "| Receiver | NE | REC_YDS |" not in report
+    for r in rows:
+        meta = json.loads(r["payload_json"])
+        if meta:
+            meta["nfl_active_qb_id"] = "2"
+            r["payload_json"] = json.dumps(meta)
+    report = export_reports(tmp_path, now=now, league="nfl")["nfl"].read_text()
+    assert "pending verified QB refresh" not in report
+    assert "| Receiver | NE | REC_YDS | Over |" in report
+    assert "QUESTIONABLE" in report

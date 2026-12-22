@@ -13,6 +13,12 @@ THRESHOLDS = {
 }
 BOOK_ORDER = {book: index for index, book in enumerate(BOOKS)}
 BOOK_LABEL = {"fanduel": "FD", "draftkings": "DK"}
+OUTLIER_RATIO = Decimal("0.40")
+OUTLIER_FLOORS = {
+    "nba": {"PRA": Decimal("4.0"), "PA": Decimal("4.0"),
+            "REB": Decimal("2.5"), "AST": Decimal("2.5")},
+    "nfl": {market: Decimal("15") for market in THRESHOLDS["nfl"]},
+}
 
 
 def _time(value):
@@ -31,8 +37,8 @@ def _decimal(value):
         return None
 
 
-def top_edges(league, players, quotes, as_of):
-    """Prefer one book quote per player/market; never turn a line gap into win odds."""
+def screen_edges(league, players, quotes, as_of):
+    """Return ranked edges and quarantined candidates using the same archived quote."""
     by_id = defaultdict(list)
     by_name = defaultdict(list)
     for player in players:
@@ -61,13 +67,13 @@ def top_edges(league, players, quotes, as_of):
         line = _decimal(quote.get("line"))
         projection = _decimal(player["values"].get(market))
         book = str(quote.get("book") or "").lower()
-        if line is None or projection is None or book not in BOOK_ORDER:
+        if line is None or line <= 0 or projection is None or book not in BOOK_ORDER:
             continue
         key = event, str(player["player_id"]), market
         priority = (BOOK_ORDER[book], -captured.timestamp(), book)
         if key not in selected or priority < selected[key][0]:
             selected[key] = priority, player, quote, projection, line
-    edges = []
+    edges, outliers = [], []
     for (_, _, market), ((_, _, book), player, quote, projection, line) in selected.items():
         gap = round(projection - line, 9)
         threshold = Decimal(THRESHOLDS[league][market])
@@ -77,13 +83,19 @@ def top_edges(league, players, quotes, as_of):
         price = quote.get("over_price" if gap > 0 else "under_price")
         label = BOOK_LABEL.get(book, f"{book} fallback")
         market_cell = f"{line:g} ({label})"
+        if abs(gap) >= OUTLIER_FLOORS[league][market] and abs(gap) > line * OUTLIER_RATIO:
+            outliers.append((abs(gap) / line, (
+                player["name"], player["team"], market, f"{projection:g}", market_cell,
+                f"{gap:+.1f}",
+            )))
+            continue
         if price is not None:
             odds = _decimal(price)
             if odds is not None and odds == odds.to_integral_value():
                 market_cell += f" {int(odds):+d}"
         spread = _decimal(player.get("spread"))
         flags = [f for f in player.get("flags", ()) if f in {
-            "B2B", "DAY_TO_DAY", "ROLE FLIP", "⚠️ BACKUP QB", "v4 STALE",
+            "B2B", "DAY_TO_DAY", "QUESTIONABLE", "DOUBTFUL", "ROLE FLIP", "⚠️ BACKUP QB", "v4 STALE",
         }]
         if spread is not None and abs(spread) >= Decimal("9.5"):
             flags.insert(0, "⚠️ BLOWOUT")
@@ -92,4 +104,10 @@ def top_edges(league, players, quotes, as_of):
                                 market_cell, f"{strength:.1f}×", f"{gap:+.1f}",
                                 ", ".join(flags) or "—")))
     edges.sort(key=lambda item: (-item[0], item[1][0].casefold(), item[1][1], item[1][2]))
-    return [row for _, row in edges[:10]]
+    outliers.sort(key=lambda item: (-item[0], item[1][0].casefold(), item[1][1], item[1][2]))
+    return [row for _, row in edges[:10]], [row for _, row in outliers]
+
+
+def top_edges(league, players, quotes, as_of):
+    """Keep existing list-returning API for eligible rows only."""
+    return screen_edges(league, players, quotes, as_of)[0]

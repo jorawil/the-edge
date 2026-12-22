@@ -15,10 +15,17 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from betting_model.features import build_history_index
 from betting_model.forecast_archive import archive_forecasts, archive_stats
 from betting_model.projection_engine import project_nba, project_nfl, project_rolling_mean
+from betting_model.nfl_projection_context import (
+    RB_MARKETS, UNAVAILABLE, active_depth, recent_rb_opportunity, recent_offensive_appearances,
+    reconcile_receiving_yards, status_key, starting_qb_id,
+)
+
+EASTERN = ZoneInfo("America/New_York")
 
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports"
 SPORT_PATHS = {"nba": "basketball/nba", "nfl": "football/nfl"}
@@ -189,6 +196,35 @@ def _load_games(sport: str, root: Path) -> tuple[dict[str, Any], str | None]:
     return games, updated
 
 
+def nfl_depth_chart(team):
+    # Use the same verified ESPN depth order as the phone report. Both
+    # python -m scripts... and python scripts/... entrypoints are supported.
+    try:
+        from scripts.export_daily_reports import _nfl_depth_chart
+    except ModuleNotFoundError as exc:
+        if exc.name != "scripts":
+            raise
+        from export_daily_reports import _nfl_depth_chart
+    return _nfl_depth_chart(team)
+
+
+def _saved_nfl_exclusions(path, event, team, now):
+    start = _aware_time(event["event_start"])
+    if (start is None or now >= start
+            or start.astimezone(EASTERN).date() != now.astimezone(EASTERN).date()):
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(data, dict) or data.get("slate_date_et") != start.astimezone(EASTERN).date().isoformat():
+        return set()
+    events = data.get("events")
+    teams = events.get(event["event_id"]) if isinstance(events, dict) else None
+    ids = teams.get(team) if isinstance(teams, dict) else None
+    return {str(pid) for pid in ids} if isinstance(ids, list) else set()
+
+
 def generate(
     sport: str,
     *,
@@ -196,6 +232,8 @@ def generate(
     archive_path: Path,
     days: int = 7,
     start_day: date | None = None,
+    nfl_inactives: Path | None = None,
+    nfl_slate_date: date | None = None,
 ) -> dict[str, Any]:
     if sport not in SPORT_PATHS:
         raise ValueError(f"unsupported sport: {sport}")
@@ -203,7 +241,16 @@ def generate(
         raise ValueError("days must be between 1 and 14")
     games, data_updated = _load_games(sport, data_root)
     first_day = start_day or datetime.now(timezone.utc).date()
-    events, errors = upcoming_events(sport, start_day=first_day, days=days)
+    if sport == "nfl" and nfl_slate_date is not None:
+        # The ET slate can straddle UTC midnight. Filter explicitly after
+        # fetching both dates so no next-day forecast is regenerated.
+        events, errors = upcoming_events(sport, start_day=nfl_slate_date, days=2)
+        events = [event for event in events if (start := _aware_time(event["event_start"])) is not None
+                  and start.astimezone(EASTERN).date() == nfl_slate_date]
+    else:
+        events, errors = upcoming_events(sport, start_day=first_day, days=days)
+    inactive_path = nfl_inactives or Path(data_root).parent / "forecasts" / "nfl_pregame_inactives.json"
+    depth_cache = {}
     roster_cache: dict[str, list[dict[str, Any]]] = {}
     counts = Counter()
     by_market = Counter()
@@ -218,6 +265,7 @@ def generate(
         data_updated_source=f"historical-data/data/{sport}/games.json updated",
     )
 
+    appearances = recent_offensive_appearances(games, history_cutoff_text) if sport == "nfl" else {}
     for event in events:
         event_start = event["event_start"]
         if data_updated and _aware_time(data_updated) and _aware_time(data_updated) > _aware_time(event_start):
@@ -235,7 +283,24 @@ def generate(
                 except Exception as exc:
                     roster_cache[team_id] = []
                     errors.append(f"roster {sport} team {team_id}: {exc}")
+            team_start_index = len(snapshots_to_archive)
+            depth = {}
+            excluded = set()
+            if sport == "nfl":
+                if team not in depth_cache:
+                    depth_cache[team] = nfl_depth_chart(team)
+                chart = depth_cache[team]
+                excluded = _saved_nfl_exclusions(inactive_path, event, team, _utc_now())
+                excluded |= {pid for pid, (_, _, status) in chart.items()
+                             if status_key(status) in UNAVAILABLE}
+                excluded |= {player["player_id"] for player in roster_cache[team_id]
+                             if status_key(player.get("roster_status")) in UNAVAILABLE}
+                depth = active_depth(chart, excluded)
+                context_at = _utc_now().isoformat()
             for player in roster_cache[team_id]:
+                if player["player_id"] in excluded:
+                    continue
+                role = depth.get(player["player_id"], (player.get("position"), None, ""))[0]
                 for market, (method, opportunity_window, efficiency_window, shrinkage) in MARKET_SELECTIONS[sport].items():
                     history_all = history_index["histories"].get(
                         (player["player_id"], market), []
@@ -280,6 +345,15 @@ def generate(
                     if not result.get("ok"):
                         counts[result.get("reason") or "projection_failed"] += 1
                         continue
+                    if sport == "nfl" and role in {"RB", "HB", "FB"} and market in RB_MARKETS:
+                        recent = recent_rb_opportunity(
+                            market, opportunity_history,
+                            appearances.get((player["player_id"], team), []),
+                        )
+                        if recent is not None:
+                            result["projected_opportunity"] = recent
+                            result["projected_value"] = recent * result["projected_efficiency"]
+                            result["warnings"].append("NFL RB opportunity weighted 90% to last two appearances")
                     # API/roster work and projection calculation can cross
                     # kickoff. Timestamp only after the calculation and never
                     # archive a snapshot if the event has started in the meantime.
@@ -291,7 +365,9 @@ def generate(
                     projection_at = projection_time.isoformat()
                     warnings = list(result.get("warnings") or [])
                     warnings.extend([
-                        "injuries, confirmed starters, teammate availability, opponent, and game script are not adjusted",
+                        ("NFL availability and depth applied where verified; opponent and game script not adjusted"
+                         if sport == "nfl" else
+                         "injuries, confirmed starters, teammate availability, opponent, and game script are not adjusted"),
                         "point forecast only; no calibrated probability distribution or betting recommendation",
                     ])
                     snapshot = {
@@ -319,12 +395,33 @@ def generate(
                         "calibrated": result.get("calibrated") is True,
                         "model_version": model_version,
                         "projection_at": projection_at,
-                        "projection_input_at": history_result["projection_input_at"],
-                        "projection_input_source": history_result.get("projection_input_source"),
+                        "projection_input_at": (context_at if sport == "nfl" else history_result["projection_input_at"]),
+                        "projection_input_source": (f"{history_result.get('projection_input_source')}; current NFL depth/availability check"
+                                                    if sport == "nfl" else history_result.get("projection_input_source")),
                         "source": source,
                         "warnings": warnings,
                     }
                     snapshots_to_archive.append(snapshot)
+            if sport == "nfl":
+                team_rows = snapshots_to_archive[team_start_index:]
+                qb_id = starting_qb_id(depth)
+                qb_available = any(r["player_id"] == qb_id and r["market"] == "PASS_YDS"
+                                   and r["projected_value"] > 0 for r in team_rows)
+                repaired = reconcile_receiving_yards(team_rows, depth)
+                # Archive one coherent timestamp for all team rows after the
+                # reconciliation so RUSH+REC and grading use the same revision.
+                revised_at = _utc_now()
+                start = _aware_time(event_start)
+                if start is None or revised_at >= start:
+                    counts["event_started_during_projection"] += len(team_rows)
+                    del snapshots_to_archive[team_start_index:]
+                else:
+                    for row in team_rows:
+                        row["projection_at"] = revised_at.isoformat()
+                        row["nfl_team_revision"] = revised_at.isoformat()
+                        row["nfl_active_qb_id"] = qb_id
+                        row["nfl_qb_projection_available"] = qb_available
+                        row["nfl_receiving_scaled"] = repaired
 
     batch = archive_forecasts(snapshots_to_archive, archive_path)
     for snapshot, saved in zip(snapshots_to_archive, batch["results"]):
@@ -413,6 +510,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--days", type=int, default=7)
     parser.add_argument("--start-date", type=date.fromisoformat)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--nfl-inactives", type=Path)
+    parser.add_argument("--nfl-slate-date", type=date.fromisoformat)
     args = parser.parse_args(argv)
     sports = ("nba", "nfl") if args.sport == "both" else (args.sport,)
     results = []
@@ -420,6 +519,7 @@ def main(argv: list[str] | None = None) -> int:
         results.append(generate(
             sport, data_root=args.data_root, archive_path=args.archive,
             days=args.days, start_day=args.start_date,
+            nfl_inactives=args.nfl_inactives, nfl_slate_date=args.nfl_slate_date,
         ))
     report = {"ok": all(row.get("ok") for row in results), "results": results}
     rendered = json.dumps(report, indent=2)

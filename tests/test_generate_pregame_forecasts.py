@@ -218,3 +218,69 @@ def test_generate_does_not_archive_if_kickoff_passes_during_projection(tmp_path,
     assert report["forecasts_archived"] == 0
     assert report["skipped"]["event_started_during_projection"] == 5
     assert report["archive_summary"]["snapshots"] == 0
+
+
+def test_nfl_generator_archives_reconciled_backup_qb_and_role_recency(tmp_path, monkeypatch):
+    from zoneinfo import ZoneInfo
+
+    now = datetime.now(timezone.utc)
+    day = now.astimezone(ZoneInfo("America/New_York")).date()
+    # Force the fixture's event into the same ET slate as its as-of timestamp,
+    # including when CI runs late in the ET day. Production archive clock
+    # remains real and forecast must be strictly pre-start.
+    start = now + timedelta(minutes=5)
+    if start.astimezone(ZoneInfo("America/New_York")).date() != day:
+        day = start.astimezone(ZoneInfo("America/New_York")).date()
+
+    def row(pid, category, stats):
+        return {"athlete_id": pid, "team": "KC", "category": category, "dnp": False, "stats": stats}
+
+    games = {}
+    for index, carries in enumerate((22, 23, 17, 1, 1)):
+        players = [row("starter", "passing", {"passingYards": 280, "completions/passingAttempts": "20/30"}),
+                   row("backup", "passing", {"passingYards": 130, "completions/passingAttempts": "12/20"}),
+                   row("lead", "rushing", {"rushingYards": 70, "rushingAttempts": 15}),
+                   row("reserve", "rushing", {"rushingYards": -2 if index == 3 else carries*4,
+                                               "rushingAttempts": carries})]
+        for pid in ("receiver1", "receiver2", "receiver3"):
+            players.append(row(pid, "receiving", {"receivingYards": 65, "receivingTargets": 6, "receptions": 4}))
+        games[str(index)] = {"date_utc": (now - timedelta(days=5-index)).isoformat(),
+                             "season_type_id": 2, "players": players}
+    data = tmp_path / "data" / "nfl" / "games.json"
+    data.parent.mkdir(parents=True)
+    data.write_text(json.dumps({"games": games, "updated": (now - timedelta(minutes=1)).isoformat()}))
+    event = {"event_id": "future-nfl", "event_start": start.isoformat(),
+             "home_team_id": "100", "away_team_id": "200", "home_team": "KC", "away_team": "NE"}
+    monkeypatch.setattr(_MODULE, "upcoming_events", lambda *args, **kwargs: ([event], []))
+    roles = {"starter": ("QB", 0, "OUT"), "backup": ("QB", 1, "Questionable"),
+             "lead": ("RB", 0, ""), "reserve": ("RB", 1, ""),
+             "receiver1": ("WR", 0, ""), "receiver2": ("WR", 1, "Questionable"),
+             "receiver3": ("TE", 0, "")}
+    monkeypatch.setattr(_MODULE, "nfl_depth_chart", lambda team: roles if team == "KC" else {})
+    monkeypatch.setattr(_MODULE, "team_roster", lambda sport, team_id: [
+        {"player_id": pid, "position": role, "player_name": pid, "roster_status": "Active"}
+        for pid, (role, _, _) in roles.items()] if team_id == "100" else [])
+    archive = tmp_path / "forecasts.sqlite"
+    report = _MODULE.generate("nfl", data_root=tmp_path / "data", archive_path=archive,
+                              nfl_slate_date=day)
+    assert report["forecasts_archived"] > 0
+    saved = pending_forecasts(archive)
+    values = {(r["player_id"], r["market"]): r["projected_value"] for r in saved}
+    assert ("starter", "PASS_YDS") not in values
+    assert values["reserve", "RUSH_YDS"] < values["lead", "RUSH_YDS"]
+    assert ("receiver2", "REC_YDS") in values  # questionable is not excluded
+    assert sum(value for (pid, market), value in values.items() if market == "REC_YDS") == pytest.approx(
+        values["backup", "PASS_YDS"])
+    assert len({r["projection_at"] for r in saved}) == 1
+    assert all(r["model_version"].startswith("opportunity-rate-v2:nfl:") for r in saved)
+    # A same-day explicit exclusion overrides a questionable depth status.
+    if day == now.astimezone(ZoneInfo("America/New_York")).date():
+        inactive = tmp_path / "forecasts" / "nfl_pregame_inactives.json"
+        inactive.parent.mkdir()
+        inactive.write_text(json.dumps({"slate_date_et": day.isoformat(), "events": {
+            event["event_id"]: {"KC": ["receiver2"]}
+        }}))
+        second = _MODULE.generate("nfl", data_root=tmp_path / "data", archive_path=archive,
+                                  nfl_slate_date=day)
+        assert all(r["player_id"] != "receiver2" for r in second["forecasts"])
+        assert len(pending_forecasts(archive)) > len(saved)  # immutable prior revision retained

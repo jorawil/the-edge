@@ -56,7 +56,7 @@ def test_parse_summary_excludes_only_explicit_statuses_dedupes_and_uses_latest()
             _injury(10, "OUT"),
             _injury(20, "IR"),
             _injury(30, "Questionable"),
-            _injury(40, "Probable", details={"fantasyStatus": {"abbreviation": "INACTIVE"}}),
+            _injury(40, "Questionable", details={"fantasyStatus": {"abbreviation": "INACTIVE"}}),
             _injury(50, "Questionable", type={"name": "INJURY_STATUS_INACTIVE"}),
             _injury(60, "OUT", stamp="2026-12-06T15:00Z"),
             _injury(60, "Active"),
@@ -70,7 +70,7 @@ def test_parse_summary_excludes_only_explicit_statuses_dedupes_and_uses_latest()
          "athletes": [{"id": 100, "position": {"abbreviation": "RB"}}]},
     ])
     exclusions, roles = collector.parse_summary(payload, game, PREGAME)
-    assert exclusions == {"CLE": ["10", "20", "40", "50"], "CIN": ["100"]}
+    assert exclusions == {"CLE": ["10", "20", "50"], "CIN": ["100"]}
     assert roles == {"CLE": dict.fromkeys(exclusions["CLE"], "QB"), "CIN": {"100": "RB"}}
 
 
