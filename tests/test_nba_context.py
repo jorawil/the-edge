@@ -45,7 +45,7 @@ def test_report_prints_game_flags_and_team_specific_player_tags(tmp_path, monkey
         for team in ("GS", "BOS")
     ]
     monkeypatch.setattr(report, "_forecast_rows",
-                        lambda root, archive, *args: players if archive == "forecast_archive.sqlite.gz" else [])
+                        lambda root, archive, *args, **kwargs: players if archive == "forecast_archive.sqlite.gz" else [])
     monkeypatch.setattr(report, "_game_rows", lambda *a: [fair])
     monkeypatch.setattr(report, "load_market_lines", lambda *a: {("nba", "g"): quote})
     monkeypatch.setattr(report, "read_schedule_history", lambda *a: history)

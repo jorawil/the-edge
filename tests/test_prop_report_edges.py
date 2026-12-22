@@ -66,10 +66,10 @@ def test_nba_renderer_uses_matched_v4_after_fair_lines(tmp_path, monkeypatch):
     odds = {("nba", "one"): {**games[0], "market_home_spread": -9.5,
                              "captured_at_utc": "2026-12-20T19:00:00Z"}}
     monkeypatch.setattr(export, "_forecast_rows",
-                        lambda root, archive, *rest: forecasts if archive == "forecast_archive.sqlite.gz" else [])
+                        lambda root, archive, *rest, **kwargs: forecasts if archive == "forecast_archive.sqlite.gz" else [])
     monkeypatch.setattr(export, "_game_rows", lambda *args: games)
     monkeypatch.setattr(export, "_read_nba_minutes", lambda *args: {"99": 30})
-    monkeypatch.setattr(export, "_nba_matched_v4", lambda *args: ({("one", "99", "AST"): 6.2}, False))
+    monkeypatch.setattr(export, "_nba_matched_v4", lambda *args: ({("one", "99", "AST"): 6.2}, {}, {}, False))
     monkeypatch.setattr(export, "load_market_lines", lambda *args: odds)
     monkeypatch.setattr(export, "load_props", lambda *args: [
         quote("AST", 5.5), quote("PTS", 5.5),

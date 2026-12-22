@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 from scripts import export_daily_reports as exporter
 
 
-def test_promoted_v4_requires_current_parent_and_lineup(tmp_path, monkeypatch):
+def test_promoted_v4_requires_exact_parent_and_verified_lineup(tmp_path, monkeypatch):
     stamp = "2026-12-05T19:00:00Z"
     captured = "2026-12-05T18:55:00Z"
     players = [
@@ -17,13 +17,16 @@ def test_promoted_v4_requires_current_parent_and_lineup(tmp_path, monkeypatch):
         ("7", "Old Lineup Capture", "starter", "ACTIVE", stamp),
     ]
     row_map = {exporter.MODEL_V3_PREGAME: [], exporter.MODEL_V3: [], exporter.MODEL_V4: [], exporter.MODEL_V2: []}
-    lineups = {}
+    lineups = []
     for pid, name, role, status, parent in players:
-        lineups[("game", pid)] = {"expected_role": role, "injury_status": status, "captured_at_utc": captured}
+        lineups.append({"espn_event_id": "game", "espn_athlete_id": pid, "team_abbr": "ATL",
+                        "slate_date_et": "2026-12-05", "source": "ESPN", "is_pregame": 1,
+                        "tipoff_utc": "2026-12-05T23:00:00Z",
+                        "expected_role": role, "injury_status": status, "captured_at_utc": captured})
         for market, old, new in (("PTS", 20, 22), ("REB", 8, 9.5), ("AST", 6, 7.5), ("PRA", 35, 39)):
             old_version = exporter.MODEL_V3 if pid == "5" else exporter.MODEL_V3_PREGAME
             common = {"event_id": "game", "player_id": pid, "player_name": name, "team": "ATL",
-                      "market": market, "projection_at": stamp, "projected_opportunity": 31}
+                      "market": market, "event_start": "2026-12-05T23:00:00Z", "projection_at": stamp, "projected_opportunity": 31}
             row_map[exporter.MODEL_V2].append({
                 **common, "model_version": exporter.MODEL_V2, "projected_value": old if market != "REB" else 7,
             })
@@ -36,10 +39,10 @@ def test_promoted_v4_requires_current_parent_and_lineup(tmp_path, monkeypatch):
                                             "v3_snapshot_id": f"{pid}-{market}" if pid != "6" else "wrong"}),
             })
     monkeypatch.setattr(exporter, "_forecast_rows",
-                        lambda root, archive, sport, versions, day, end: [
+                        lambda root, archive, sport, versions, day, end, **kwargs: [
                             row for version in versions for row in row_map.get(version, [])
                         ])
-    monkeypatch.setattr(exporter, "_lineup_rows", lambda root, day: lineups)
+    monkeypatch.setattr(exporter, "_lineup_history", lambda *args: lineups)
     monkeypatch.setattr(exporter, "_game_rows", lambda *args: [])
     now = datetime(2026, 12, 5, 21, tzinfo=timezone.utc)
     report = exporter._nba_report(tmp_path, date(2026, 12, 5), now)
@@ -62,7 +65,7 @@ def test_promoted_v4_requires_current_parent_and_lineup(tmp_path, monkeypatch):
 
 
 def test_bad_v4_archive_does_not_break_existing_report(tmp_path, monkeypatch):
-    def rows(root, archive, *args):
+    def rows(root, archive, *args, **kwargs):
         if archive == "opportunity_rate_v4_shadow.sqlite.gz":
             raise OSError("not a valid archive")
         return []

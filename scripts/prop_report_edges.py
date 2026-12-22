@@ -83,7 +83,7 @@ def top_edges(league, players, quotes, as_of):
                 market_cell += f" {int(odds):+d}"
         spread = _decimal(player.get("spread"))
         flags = [f for f in player.get("flags", ()) if f in {
-            "B2B", "DAY_TO_DAY", "ROLE FLIP", "⚠️ BACKUP QB",
+            "B2B", "DAY_TO_DAY", "ROLE FLIP", "⚠️ BACKUP QB", "v4 STALE",
         }]
         if spread is not None and abs(spread) >= Decimal("9.5"):
             flags.insert(0, "⚠️ BLOWOUT")
