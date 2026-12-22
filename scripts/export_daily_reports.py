@@ -101,7 +101,7 @@ def _latest(rows, keys, timestamp_keys):
     return [item[1] for item in selected.values()]
 
 
-def _forecast_rows(root, archive_name, sport, versions, start_day, end_day):
+def _forecast_rows(root, archive_name, sport, versions, start_day, end_day, *, keep_revisions=False):
     rows = _rows(root / "forecasts" / archive_name, "forecast_snapshots")
     selected = [
         row for row in rows
@@ -111,6 +111,8 @@ def _forecast_rows(root, archive_name, sport, versions, start_day, end_day):
         and (day := _event_day(row)) is not None
         and start_day <= day < end_day
     ]
+    if keep_revisions:
+        return selected
     return _latest(selected, ("event_id", "player_id", "market", "model_version"),
                    ("projection_at", "archived_at"))
 
@@ -135,12 +137,14 @@ def _game_rows(root, sport, start_day, end_day, *, pregame_as_of=None):
     return _latest(selected, ("sport", "event_id"), ("forecast_timestamp",))
 
 
-def _lineup_rows(root, day):
-    return _select_lineup_rows(_rows(root / "forecasts" / "nba_pregame_lineups.sqlite.gz", "snapshots"), day)
+def _lineup_history(root, day, as_of):
+    return _eligible_lineup_rows(
+        _rows(root / "forecasts" / "nba_pregame_lineups.sqlite.gz", "snapshots"), day, as_of=as_of,
+    )
 
 
-def _select_lineup_rows(rows, day, *, as_of=None):
-    eligible = [
+def _eligible_lineup_rows(rows, day, *, as_of=None):
+    return [
         row for row in rows if row.get("slate_date_et") == day.isoformat()
         and row.get("is_pregame") == 1 and row.get("source") in {"ESPN", "ESPN+NBA CDN"}
         and (_parsed(row.get("captured_at_utc")) is not None)
@@ -148,6 +152,10 @@ def _select_lineup_rows(rows, day, *, as_of=None):
         and _parsed(row["captured_at_utc"]) < _parsed(row["tipoff_utc"])
         and (as_of is None or _parsed(row["captured_at_utc"]) <= as_of)
     ]
+
+
+def _select_lineup_rows(rows, day, *, as_of=None):
+    eligible = _eligible_lineup_rows(rows, day, as_of=as_of)
     def team_key(row):
         return row.get("espn_event_id"), row.get("team_abbr")
 
@@ -304,33 +312,115 @@ def _read_nba_minutes(root, day):
     }
 
 
-def _nba_matched_v4(root, day, pregame_map, lineups):
+def _nba_matched_v4(root, day, pregame_rows, lineups, history, as_of):
+    """Choose the newest exact pre-tip pair per player, not the newest lineup alone.
+
+    Every retained child must have its real v3 parent and source lineup row.
+    Older coherent revisions are labeled; if roles or availability changed,
+    the affected game's Top Edges are withheld until the next coherent pair.
+    """
     try:
         rows = _forecast_rows(
             root, "opportunity_rate_v4_shadow.sqlite.gz", "nba", {MODEL_V4},
-            day, day + timedelta(days=1),
+            day, day + timedelta(days=1), keep_revisions=True,
         )
     except (OSError, EOFError, sqlite3.Error):
-        return {}, True
+        return {}, {}, {}, True
 
-    matched = {}
-    for row in rows:
-        key = (row.get("event_id"), str(row.get("player_id")), row.get("market"))
-        if key[2] not in NBA_MARKETS or not (parent := pregame_map.get(key)):
+    def key(row):
+        return row.get("event_id"), str(row.get("player_id")), row.get("market")
+
+    # Use the real snapshot ID where present; legacy rows can match exact time.
+    parents = defaultdict(list)
+    for parent in pregame_rows:
+        parents[(key(parent), _parsed(parent.get("projection_at")))].append(parent)
+    lineup_by_capture = {
+        (row.get("espn_event_id"), str(row.get("espn_athlete_id")),
+         _parsed(row.get("captured_at_utc"))): row for row in history
+    }
+    candidates = defaultdict(dict)
+    for child in rows:
+        k = key(child)
+        meta = _payload(child)
+        start = _parsed(child.get("event_start"))
+        projected_at = _parsed(child.get("projection_at"))
+        parent_at = _parsed(meta.get("v3_projection_at"))
+        capture = _parsed(meta.get("lineup_captured_at"))
+        if (k[2] not in NBA_MARKETS or not all((start, projected_at, parent_at, capture))
+                or not capture <= parent_at <= projected_at < start
+                or projected_at > as_of or start.astimezone(EASTERN).date() != day
+                or (child.get("archived_at") and
+                    (not (archived := _parsed(child["archived_at"])) or archived >= start or archived > as_of))):
             continue
-        meta = _payload(row)
-        parent_time = _parsed(parent.get("projection_at"))
-        if parent_time is None or _parsed(meta.get("v3_projection_at")) != parent_time:
+        potential = [
+            p for p in parents.get((k, parent_at), [])
+            if (not p.get("snapshot_id") or meta.get("v3_snapshot_id") == p["snapshot_id"])
+            and _parsed(p.get("event_start")) == start
+            and p.get("team") == child.get("team")
+            and (not p.get("archived_at") or
+                 ((parent_archived := _parsed(p["archived_at"])) is not None
+                  and parent_archived < start and parent_archived <= as_of))
+            and (not _payload(p).get("lineup_captured_at")
+                 or _parsed(_payload(p)["lineup_captured_at"]) == capture)
+        ]
+        if len(potential) != 1:
             continue
-        if parent.get("snapshot_id") and meta.get("v3_snapshot_id") != parent["snapshot_id"]:
+        source = lineup_by_capture.get((*k[:2], capture))
+        if (source is None or source.get("injury_status") == "OUT"
+                or source.get("expected_role") == "out"
+                or source.get("team_abbr") != child.get("team")
+                or _parsed(source.get("tipoff_utc")) != start):
             continue
-        capture = _parsed(lineups.get(key[:2], {}).get("captured_at_utc"))
-        if capture is not None and capture != _parsed(meta.get("lineup_captured_at")):
-            continue
-        value = _number(row.get("projected_value"))
+        value = _number(child.get("projected_value"))
         if value is not None:
-            matched[key] = value
-    return matched, False
+            # v4 writes a shared projection timestamp for its event batch.
+            # Do not create synthetic PA/PRA from different revisions.
+            candidates[k[:2], capture, projected_at][k] = (value, potential[0])
+
+    latest = {}
+    for (player, capture, projected_at), markets in candidates.items():
+        stamp = (capture, projected_at)
+        if player not in latest or stamp > latest[player][0]:
+            latest[player] = stamp, markets
+
+    latest_capture = {}
+    for (event, _), row in lineups.items():
+        capture = _parsed(row.get("captured_at_utc"))
+        if capture is not None and (event not in latest_capture or capture > latest_capture[event]):
+            latest_capture[event] = capture
+
+    # Compare the full selected matchup, not just the player with a quote.
+    # New/missing members, injuries, or starter/bench changes all matter.
+    def signature(event, selected):
+        return {
+            pid: (row.get("team_abbr"), row.get("injury_status"), row.get("expected_role"))
+            for (eid, pid), row in selected.items() if eid == event
+        }
+
+    baseline_cache = {}
+    def material_change(event, capture):
+        if (event, capture) not in baseline_cache:
+            before = _select_lineup_rows(
+                [r for r in history if r.get("espn_event_id") == event], day, as_of=capture,
+            )
+            baseline_cache[event, capture] = signature(event, before) != signature(event, lineups)
+        return baseline_cache[event, capture]
+
+    values, matched_parents, stale_events = {}, {}, {}
+    for (event, pid), ((capture, projected_at), markets) in latest.items():
+        # A newly OUT player is removed by the current lineup independently.
+        if lineups.get((event, pid), {}).get("injury_status") == "OUT":
+            continue
+        newer = latest_capture.get(event)
+        if newer is not None and capture < newer:
+            prior = stale_events.get(event)
+            changed = material_change(event, capture)
+            stale_events[event] = (min(projected_at, prior[0]) if prior else projected_at,
+                                   newer, changed or bool(prior and prior[2]))
+        for k, (value, parent) in markets.items():
+            values[k] = value
+            matched_parents[k] = parent
+    return values, matched_parents, stale_events, False
 
 
 def _nba_context_label(row, context):
@@ -347,15 +437,18 @@ def _nba_context_label(row, context):
 def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
     today_end = day + timedelta(days=1)
     v2 = _forecast_rows(root, "forecast_archive.sqlite.gz", "nba", {MODEL_V2}, day, today_end)
-    v3_rows = _forecast_rows(
+    v3_history = _forecast_rows(
         root, "opportunity_rate_v3_shadow.sqlite.gz", "nba",
-        {MODEL_V3, MODEL_V3_PREGAME}, day, today_end,
+        {MODEL_V3, MODEL_V3_PREGAME}, day, today_end, keep_revisions=True,
     )
+    v3_rows = _latest(v3_history, ("event_id", "player_id", "market", "model_version"),
+                      ("projection_at", "archived_at"))
     lines_by_game = _game_rows(root, "nba", day, today_end)
     market_lines = load_market_lines(root)
     context = context_from_rows(lines_by_game, market_lines,
                                 read_schedule_history(root, generated_at), day, generated_at)
-    lineups = _lineup_rows(root, day)
+    lineup_history = _lineup_history(root, day, generated_at)
+    lineups = _select_lineup_rows(lineup_history, day, as_of=generated_at)
     minutes_by_player = _read_nba_minutes(root, day)
 
     v2_map, morning_map, pregame_map = {}, {}, {}
@@ -366,7 +459,13 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
         target = pregame_map if row.get("model_version") == MODEL_V3_PREGAME else morning_map
         target[key] = row
 
-    v4_map, v4_archive_error = _nba_matched_v4(root, day, pregame_map, lineups)
+    v4_map, matched_parents, stale_events, v4_archive_error = _nba_matched_v4(
+        root, day, [r for r in v3_history if r.get("model_version") == MODEL_V3_PREGAME],
+        lineups, lineup_history, generated_at,
+    )
+    # Display the minutes/role-flip metadata belonging to the retained model,
+    # while current availability and expected role still come from lineups.
+    pregame_map.update(matched_parents)
 
     events = {}
     for row in [*lines_by_game, *v2, *v3_rows]:
@@ -446,7 +545,9 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
             tags.append("BLOWOUT")
         game = events.get(event_id, {})
         start = game.get("scheduled_start_utc") or game.get("event_start")
-        if status not in {"OUT", "INACTIVE", "IR"}:
+        if event_id in stale_events and any(v is not None for v in v4_values.values()):
+            tags.append("v4 STALE")
+        if not stale_events.get(event_id, (None, None, False))[2] and status not in {"OUT", "INACTIVE", "IR"}:
             values = {**v4_values, "PA": _sum_prop(v4_values, "PTS", "AST")}
             prop_players.append({
                 "event_id": event_id, "player_id": player_id, "start_at": start,
@@ -473,6 +574,8 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
         "v4 archive unavailable; v2 only" if v4_archive_error else
         "no matching v4 pregame snapshots yet; v2 only"
     )
+    if stale_events:
+        v4_status += "; retained older v4 shown as STALE"
     if v4_refresh_failed:
         v4_status += "; v4 refresh failed"
     lines = [
@@ -497,9 +600,19 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
     else:
         lines.append("No games scheduled.")
     _top_prop_table(lines, root, "nba", prop_players, generated_at)
+    if stale_events:
+        lines.extend(["", "STALE edges use an older matched v4; withheld when roles or availability changed."])
     for event_id in sorted(displayed, key=lambda eid: _event_sort(events.get(eid, {}))):
         game = events.get(event_id, {})
         lines.extend(["", f"## {_game_label(game)}", ""])
+        if event_id in stale_events:
+            forecast_at, newer, changed = stale_events[event_id]
+            lines.extend([
+                f"⚠️ v4 STALE: retained pregame projection(s) from "
+                f"{_fmt_timestamp(forecast_at)} ET or later; newer lineup "
+                f"{_fmt_timestamp(newer)} ET. Latest OUT exclusions applied. "
+                + ("Top Edges withheld (lineup changed)." if changed else "Latest roles/status unchanged."), "",
+            ])
         table_rows = []
         for row in displayed[event_id]:
             vals = [f"{_fmt(row['v2'][market])}/{_fmt(row['v4'][market])}" for market in NBA_MARKETS]

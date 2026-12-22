@@ -289,11 +289,15 @@ def test_nba_live_v3_header_pa_and_positive_spread(tmp_path, monkeypatch):
                forecast("AST", 2, exporter.MODEL_V3)]
     old = [forecast("PTS", 19, exporter.MODEL_V2)]
     monkeypatch.setattr(exporter, "_forecast_rows",
-                        lambda root, name, *args: old if name == "forecast_archive.sqlite.gz" else morning + live)
+                        lambda root, name, *args, **kwargs: old if name == "forecast_archive.sqlite.gz" else morning + live)
     monkeypatch.setattr(exporter, "_game_rows", lambda *args: [game])
-    monkeypatch.setattr(exporter, "_lineup_rows", lambda *args: {
-        ("g", "1"): {"expected_role": "unknown", "injury_status": "QUESTIONABLE"},
-    })
+    monkeypatch.setattr(exporter, "_lineup_history", lambda *args: [{
+        "espn_event_id": "g", "espn_athlete_id": "1", "team_abbr": "MIA",
+        "slate_date_et": "2026-12-05", "is_pregame": 1, "source": "ESPN",
+        "captured_at_utc": "2026-12-05T22:00:00Z",
+        "tipoff_utc": "2026-12-05T23:00:00Z",
+        "expected_role": "unknown", "injury_status": "QUESTIONABLE",
+    }])
     now = datetime(2026, 12, 5, 23, tzinfo=timezone.utc)
 
     def render():
@@ -324,7 +328,7 @@ def test_partial_nba_capture_keeps_out_until_an_explicit_newer_update(tmp_path, 
     lineup_rows.extend([lineup("17", "HOM", "a", "ACTIVE"), lineup("17", "AWY", "b", "OUT"),
                         lineup("18", "HOM", "a", "ACTIVE")])
     monkeypatch.setattr(exporter, "_rows", lambda path, table: lineup_rows if table == "snapshots" else [])
-    monkeypatch.setattr(exporter, "_forecast_rows", lambda root, name, *args: (
+    monkeypatch.setattr(exporter, "_forecast_rows", lambda root, name, *args, **kwargs: (
         [forecast] if name == "forecast_archive.sqlite.gz" else []
     ))
     now = datetime(2026, 12, 5, 21, tzinfo=timezone.utc)
@@ -456,3 +460,93 @@ def test_nfl_rb_tags_use_depth_order_and_ignore_unknown_rank():
     eligible = {"backup": ("RB", 2, ""), "starter": ("RB", 0, ""),
                 "unknown": ("RB", None, ""), "qb": ("QB", 0, "")}
     assert exporter._nfl_rb_tags(eligible) == {"starter": "RB1", "backup": "RB2"}
+
+
+def test_lineup_only_publish_retains_exact_older_pair_but_withholds_stale_edges(tmp_path, monkeypatch):
+    # Regression: a lineup-only commit wins, then the ESPN writer renders
+    # before the matching v3/v4 publisher can push. An old pair survives, but
+    # isn't silently reclassified as current.
+    day = "2026-12-05"
+    start = day + "T23:00:00Z"
+    old, new = day + "T17:00:00Z", day + "T19:00:00Z"
+    v3_at, v4_at = day + "T17:05:00Z", day + "T17:06:00Z"
+    schema = """
+    CREATE TABLE forecast_snapshots (
+        sport TEXT, event_id TEXT, event_start TEXT, player_id TEXT, player_name TEXT,
+        team TEXT, market TEXT, projected_value REAL, projected_opportunity REAL,
+        model_version TEXT, projection_at TEXT, archived_at TEXT, payload_json TEXT
+    );
+    """
+    lineups = []
+    v2, v3, v4 = [], [], []
+    def capture(event, pid, name, stamp, status="ACTIVE", role="starter"):
+        lineups.append((stamp, day, event, start, "HOM", pid, name, status, role, "ESPN", 1))
+
+    def pair(event, pid, name, cap, parent_at, child_at, value):
+        v3.append(_forecast(event, pid, name, "HOM", "AST", value - 1,
+                             exporter.MODEL_V3_PREGAME, parent_at,
+                             payload={"lineup_captured_at": cap}))
+        v4.append(_forecast(event, pid, name, "HOM", "AST", value,
+                             exporter.MODEL_V4, child_at,
+                             payload={"lineup_captured_at": cap, "v3_projection_at": parent_at}))
+
+    for event, pid, name in [("g", "1", "Retained Starter"), ("g", "2", "Newly Out"),
+                             ("h", "3", "Fresh Starter")]:
+        v2.append(_forecast(event, pid, name, "HOM", "AST", 4, exporter.MODEL_V2, day + "T15:00:00Z"))
+        capture(event, pid, name, old)
+        pair(event, pid, name, old, v3_at, v4_at, 8)
+    capture("g", "1", "Retained Starter", new)
+    capture("g", "2", "Newly Out", new, "OUT", "out")
+    capture("h", "3", "Fresh Starter", new)
+    pair("h", "3", "Fresh Starter", new, day + "T19:05:00Z", day + "T19:06:00Z", 9)
+    # Fresh v3 by itself must not discard the older exact v4 parent.
+    v3.append(_forecast("g", "1", "Retained Starter", "HOM", "AST", 2,
+                         exporter.MODEL_V3_PREGAME, day + "T19:05:00Z",
+                         payload={"lineup_captured_at": new}))
+    # A future capture cannot be treated as available for this render.
+    # A timestamp-only update retains the edge but explicitly labels it stale.
+    capture("h", "3", "Fresh Starter", day + "T19:30:00Z")
+    capture("h", "3", "Fresh Starter", day + "T22:00:00Z", "OUT", "out")
+    for name, rows in [("forecast_archive", v2), ("opportunity_rate_v3_shadow", v3),
+                       ("opportunity_rate_v4_shadow", v4)]:
+        _write_archive(tmp_path, "forecasts/" + name + ".sqlite.gz", schema,
+                       {"forecast_snapshots": rows})
+    _write_archive(tmp_path, "forecasts/nba_pregame_lineups.sqlite.gz", """
+    CREATE TABLE snapshots (
+        captured_at_utc TEXT, slate_date_et TEXT, espn_event_id TEXT, tipoff_utc TEXT,
+        team_abbr TEXT, espn_athlete_id TEXT, player_name TEXT, injury_status TEXT,
+        expected_role TEXT, source TEXT, is_pregame INTEGER
+    );
+    """, {"snapshots": lineups})
+    games = [
+        {"sport": "nba", "event_id": event, "away_team": away, "home_team": "HOM",
+         "scheduled_start_utc": start, "fair_home_spread": -3, "projected_total": 220}
+        for event, away in [("g", "AWY"), ("h", "AW2")]
+    ]
+    monkeypatch.setattr(exporter, "_game_rows", lambda *args: games)
+    monkeypatch.setattr(exporter, "load_props", lambda root: [
+        {"league": "nba", "event_id": event, "player_id": pid, "market": "AST",
+         "line": 4.5, "book": "fanduel", "captured_at": new, "start_at": start}
+        for event, pid in [("g", "1"), ("g", "2"), ("h", "3")]
+    ])
+    now = datetime(2026, 12, 5, 20, tzinfo=timezone.utc)
+    report = export_reports(tmp_path, now=now, league="nba")["nba"].read_text()
+    edges = report.split("## Top Edges")[1].split("## AWY")[0]
+    assert "Retained Starter" not in edges
+    assert "| Fresh Starter | HOM | AST | Over | 4.5 (FD) | 6.4× | +4.5 | v4 STALE |" in edges
+    assert "Newly Out" not in report
+    assert "OUT exclusions: 1" in report
+    assert "v4 STALE: retained pregame projection(s) from 12:06 PM ET" in report
+    assert "| Retained Starter | HOM | STARTER, v4 STALE | — | —/— | —/— | 4/8 |" in report
+    assert "| Fresh Starter | HOM | STARTER, v4 STALE | — | —/— | —/— | 4/9 |" in report
+    # Same-day new exact pair clears stale behavior; next-day report never
+    # reuses either older snapshot.
+    pair("g", "1", "Retained Starter", new, day + "T19:07:00Z", day + "T19:08:00Z", 7)
+    pair("h", "3", "Fresh Starter", day + "T19:30:00Z", day + "T19:35:00Z", day + "T19:36:00Z", 9)
+    for name, rows in [("opportunity_rate_v3_shadow", v3), ("opportunity_rate_v4_shadow", v4)]:
+        _write_archive(tmp_path, "forecasts/" + name + ".sqlite.gz", schema,
+                       {"forecast_snapshots": rows})
+    report = export_reports(tmp_path, now=now, league="nba")["nba"].read_text()
+    assert "v4 STALE" not in report and "Retained Starter" in report.split("## Top Edges")[1].split("## AWY")[0]
+    tomorrow = export_reports(tmp_path, now=datetime(2026, 12, 6, 20, tzinfo=timezone.utc), league="nba")["nba"].read_text()
+    assert "Retained Starter" not in tomorrow
