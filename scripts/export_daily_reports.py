@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 if __package__:
     from .collect_espn_game_lines import load_market_lines
     from .collect_propline_props import load_props
-    from .prop_report_edges import top_edges
+    from .prop_report_edges import screen_edges
     from .game_line_grading import game_line_deltas, matched_market_line
     from .nba_context import context_from_rows, read_schedule_history, team_key
     from .nfl_stadium_weather import weather_observations_for_games
@@ -27,7 +27,7 @@ if __package__:
 else:
     from collect_espn_game_lines import load_market_lines
     from collect_propline_props import load_props
-    from prop_report_edges import top_edges
+    from prop_report_edges import screen_edges
     from game_line_grading import game_line_deltas, matched_market_line
     from nba_context import context_from_rows, read_schedule_history, team_key
     from nfl_stadium_weather import weather_observations_for_games
@@ -262,13 +262,18 @@ def _prop_game_spread(game, market_lines, league, as_of):
 
 
 def _top_prop_table(lines, root, league, players, as_of):
-    rows = top_edges(league, players, load_props(root), as_of)
+    rows, outliers = screen_edges(league, players, load_props(root), as_of)
     lines.extend(["", "## Top Edges", ""])
     if rows:
         lines.extend(["Edge = cushion ÷ threshold, not win probability.", ""])
         _table(lines, ["Player", "Team", "Prop", "Side", "Mkt (Book)", "Edge", "Cushion", "Flags"], rows)
     else:
         lines.append("No qualified pregame prop lines.")
+    if outliers:
+        lines.extend(["", f"⚠️ Quarantined Outliers ({len(outliers)}): >40% market gap — verify role.", ""])
+        _table(lines, ["Player", "Team", "Prop", "Proj", "Mkt (Book)", "Cushion"], outliers[:5])
+        if len(outliers) > 5:
+            lines.append(f"… {len(outliers) - 5} more quarantined.")
 
 
 def _game_label(row):
@@ -643,7 +648,7 @@ def _fmt_timestamp(value):
 
 
 NFL_DEPTH_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams"
-NFL_UNAVAILABLE = {"out", "inactive", "injured reserve", "ir", "suspended",
+NFL_UNAVAILABLE = {"o", "out", "i r", "inactive", "injured reserve", "ir", "suspended",
                    "physically unable to perform", "pup", "non football injury", "nfi"}
 
 
@@ -803,6 +808,23 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
     for row in forecasts:
         by_event[row.get("event_id")][(str(row.get("player_id")), row.get("market"))] = row
     exclusions, excluded_positions, has_inactives = _nfl_inactives(root, day)
+    original_players = {event: _nfl_players(rows) for event, rows in by_event.items()}
+    team_revisions = {}
+    for row in forecasts:
+        meta = _payload(row)
+        revision = _parsed(meta.get("nfl_team_revision"))
+        if revision is None or revision > generated_at:
+            continue
+        key = row.get("event_id"), row.get("team")
+        if key not in team_revisions or revision > team_revisions[key][0]:
+            team_revisions[key] = (revision, meta)
+    # Do not mix stale individual snapshots into a newly reconciled team
+    # forecast. Historical unmarked v2 remains readable for earlier slates.
+    for event, rows in by_event.items():
+        for key, row in list(rows.items()):
+            team_revision = team_revisions.get((event, row.get("team")))
+            if team_revision and _parsed(_payload(row).get("nfl_team_revision")) != team_revision[0]:
+                del rows[key]
     players_by_event = {event: _nfl_players(rows) for event, rows in by_event.items()}
     # A historical date override cannot be verified with a current depth chart.
     team_codes = sorted({
@@ -830,6 +852,7 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
         "",
     ]
     prop_players = []
+    receiver_holds = set()
     if games:
         market_lines = load_market_lines(root)
         lines.extend([MARKET_LEGEND, ""])
@@ -838,7 +861,7 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
             event = game.get("event_id")
             label = _game_label(game)
             backup_qb = _backup_qb(
-                game, players_by_event.get(event, {}), depth, exclusions, excluded_positions,
+                game, original_players.get(event, {}), depth, exclusions, excluded_positions,
                 same_day=_event_day(game) == day,
             )
             if backup_qb:
@@ -846,15 +869,34 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
             if _event_day(game) == day:
                 spread = _prop_game_spread(game, market_lines, "nfl", generated_at)
                 for (team, player_id), player in players_by_event.get(event, {}).items():
-                    _, _, status = depth.get(team, {}).get(player_id, ("", 0, ""))
-                    if (status in NFL_UNAVAILABLE
-                            or player_id in exclusions.get((str(event), team), set())):
+                    chart = depth.get(team, {})
+                    role, _, status = chart.get(player_id, ("", 0, ""))
+                    ruled_out = exclusions.get((str(event), team), set())
+                    if (status in NFL_UNAVAILABLE or player_id in ruled_out
+                            or role not in {"QB", "WR", "TE", "RB", "FB"}):
                         continue
+                    qbs = sorted((rank, pid) for pid, (r, rank, st) in chart.items()
+                                 if r == "QB" and isinstance(rank, int) and rank >= 0
+                                 and st not in NFL_UNAVAILABLE and pid not in ruled_out)
+                    current_qb = qbs[0][1] if qbs else None
+                    values = {**player, "RUSH+REC": _sum_prop(player, "RUSH_YDS", "REC_YDS")}
+                    if role != "QB" or player_id != current_qb:
+                        values.pop("PASS_YDS", None)
+                    revision = team_revisions.get((event, team))
+                    # If the verified QB changed since the last batch, don't
+                    # expose receiver edges calculated for the former QB.
+                    if revision:
+                        metadata = revision[1]
+                        if (current_qb is None or current_qb != metadata.get("nfl_active_qb_id")
+                                or metadata.get("nfl_qb_projection_available") is not True):
+                            values.pop("REC_YDS", None)
+                            values.pop("RUSH+REC", None)
+                            receiver_holds.add(team)
                     prop_players.append({
                         "name": player["name"], "team": team, "event_id": event,
                         "player_id": player_id, "start_at": game.get("scheduled_start_utc"),
-                        "values": {**player, "RUSH+REC": _sum_prop(player, "RUSH_YDS", "REC_YDS")},
-                        "flags": [status] + (["⚠️ BACKUP QB"] if backup_qb else []),
+                        "values": values,
+                        "flags": [status.upper().replace(" ", "_")] + (["⚠️ BACKUP QB"] if backup_qb else []),
                         "spread": spread,
                     })
             adjusted, weather_tag = weather_adjusted_game(game, weather, generated_at)
@@ -867,6 +909,9 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
     else:
         lines.append("No games scheduled.")
     _top_prop_table(lines, root, "nfl", prop_players, generated_at)
+    if receiver_holds:
+        lines.extend(["", "Receiving/combined Top Edges withheld pending verified QB refresh: "
+                      + ", ".join(sorted(receiver_holds)) + "."])
     if not games:
         return "\n".join(lines).rstrip() + "\n"
 
@@ -893,8 +938,18 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
             qb = players.get((team, qb_id))
             if qb and qb.get("PASS_YDS") is not None:
                 chosen.append(("QB", qb, eligible[qb_id][2], False))
-            rbs, catchers = [], []
+            rbs, catchers, depth_receivers = [], [], []
             rb_tags = _nfl_rb_tags(eligible)
+            # ESPN may split WRs across LWR/RWR/SWR groups. Cover the
+            # highest active depth slots rather than ranking away a slot
+            # receiver simply because his projected volume is smaller.
+            required_receivers = set()
+            for role, limit in (("WR", 4), ("TE", 2)):
+                ranked = sorted(
+                    (pid for pid in eligible if eligible[pid][0] == role),
+                    key=lambda pid: eligible[pid][1] if isinstance(eligible[pid][1], int) and eligible[pid][1] >= 0 else 999,
+                )
+                required_receivers.update(ranked[:limit])
             for player_id, (role, _, status) in eligible.items():
                 player = players.get((team, player_id))
                 if not player:
@@ -906,12 +961,18 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
                 if role in {"WR", "TE", "RB", "FB"} and any(
                     player.get(market) is not None for market in ("REC_YDS", "REC")
                 ):
-                    catchers.append(("REC", player, status, role == "RB" and script_team == team))
+                    candidate = ("REC", player, status, role == "RB" and script_team == team)
+                    if player_id in required_receivers:
+                        depth_receivers.append(candidate)
+                    # Preserve the existing receiving leaders, including RBs.
+                    catchers.append(candidate)
             chosen.extend(sorted(rbs, key=lambda row: (row[0] == "RB", row[0], -row[1]["RUSH_YDS"]))[:2])
-            chosen.extend(sorted(
+            receiving_leaders = sorted(
                 catchers, key=lambda row: (row[1].get("REC") or 0, row[1].get("REC_YDS") or 0),
                 reverse=True,
-            )[:3])
+            )[:3]
+            chosen.extend(receiving_leaders)
+            chosen.extend(row for row in depth_receivers if row not in receiving_leaders)
         lines.extend(["", f"## {_game_label(game)}", ""])
         missing = [team for team in teams if not depth.get(team)] if players else []
         if missing:

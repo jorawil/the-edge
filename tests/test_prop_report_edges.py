@@ -77,3 +77,52 @@ def test_nba_renderer_uses_matched_v4_after_fair_lines(tmp_path, monkeypatch):
     report = export._nba_report(tmp_path, NOW.date(), NOW)
     assert report.index("## Fair game lines") < report.index("## Top Edges") < report.index("## B @ A")
     assert "| Éric Example | A | AST | Over | 5.5 (FD) | 1.0× | +0.7 | ⚠️ BLOWOUT |" in report
+
+
+def test_market_gap_quarantines_backup_rb_without_hiding_other_qualified_props():
+    from scripts.prop_report_edges import screen_edges
+
+    backup = player(values={"RUSH+REC": 97.4, "RUSH_YDS": 68.5, "REC_YDS": 27.5,
+                            "PASS_YDS": 300})
+    edges, outliers = screen_edges("nfl", [backup], [
+        quote("RUSH+REC", 29.5, league="nfl"),
+        quote("RUSH_YDS", 11.5, league="nfl"),
+        quote("REC_YDS", 14.0, league="nfl"),
+        quote("PASS_YDS", 150, league="nfl"),
+    ], NOW)
+    assert [row[2] for row in edges] == ["REC_YDS"]  # absolute gap below 15
+    assert [row[2] for row in outliers] == ["RUSH_YDS", "RUSH+REC"]
+    assert outliers[1][3:] == ("97.4", "29.5 (FD)", "+67.9")
+
+
+def test_outlier_floor_and_strict_ratio_with_preferred_book_for_both_directions():
+    from scripts.prop_report_edges import screen_edges
+
+    p = player(values={"REB": 5, "AST": 7, "PRA": 14, "PA": 6})
+    edges, outliers = screen_edges("nba", [p], [
+        quote("REB", 2.5),  # exactly 2.5 absolute, > 40%
+        quote("AST", 5),    # exactly 40%, < 2.5 absolute
+        quote("PRA", 10),   # exactly 40%, exactly 4.0 absolute
+        quote("PA", 11),    # under by 5, >40%
+        quote("REB", 4, book="draftkings"),  # do not dodge quarantine via alternate book
+    ], NOW)
+    assert {row[2] for row in edges} == {"AST", "PRA"}
+    assert {row[2] for row in outliers} == {"REB", "PA"}
+    assert next(row for row in outliers if row[2] == "REB")[4] == "2.5 (FD)"
+    assert next(row for row in outliers if row[2] == "PA")[-1] == "-5.0"
+
+
+def test_quarantine_note_is_capped_and_does_not_hide_when_no_edges(tmp_path, monkeypatch):
+    from scripts import export_daily_reports as export
+
+    players = [player(player_id=str(i), name=f"Quarantined {i}", values={"AST": 9})
+               for i in range(7)]
+    monkeypatch.setattr(export, "load_props", lambda *args: [
+        quote("AST", 2.5, player_id=str(i)) for i in range(7)
+    ])
+    lines = []
+    export._top_prop_table(lines, tmp_path, "nba", players, NOW)
+    assert "No qualified pregame prop lines." in lines
+    assert "⚠️ Quarantined Outliers (7): >40% market gap — verify role." in lines
+    assert len([line for line in lines if line.startswith("| Quarantined ")]) == 5
+    assert "… 2 more quarantined." in lines
