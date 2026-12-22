@@ -19,6 +19,8 @@ lineups="$scratch/lineups.sqlite"
 fair="$scratch/fair.sqlite"
 v5="$scratch/v5.sqlite"
 summary="$scratch/v3-summary.md"
+paired_summary="$scratch/paired-summary.md"
+cached_inputs=""
 capture_id="${GITHUB_RUN_ID:-local}/${GITHUB_RUN_ATTEMPT:-1}"
 
 # shellcheck disable=SC1091
@@ -45,38 +47,69 @@ save_archive() {
   fi
 }
 
+stage() {
+  printf '[%s] NBA pregame attempt %s · %s (%ss elapsed)\n' \
+    "$(date -u +%FT%TZ)" "$attempt" "$*" "$SECONDS"
+}
+
 for attempt in 1 2 3 4; do
+  stage "fetch historical-data"
   if git -C "$history" fetch origin historical-data; then
     git -C "$history" reset --hard FETCH_HEAD
-    restore_archive "$v3_path" "$v3"
-    v4_readable=true
-    if ! restore_archive "$v4_path" "$v4"; then
-      v4_readable=false
-    fi
-    restore_archive "$lineup_path" "$lineups"
     changed_paths=()
     v4_ready=false
     report_args=(--root "$history" --date "$slate_date" --league nba)
-    if python -m scripts.run_opportunity_rate_v3_pregame_shadow \
-        --archive "$v3" --lineups "$lineups" --data-root "$history/data" \
-        --capture-id "$capture_id" --date "$slate_date" > "$summary"; then
-      save_archive "$v3_path" "$v3"
-      if [ -s "$v3" ] && [ -s "$lineups" ]; then
-        if [ "$v4_readable" = true ] && python -m scripts.run_opportunity_rate_v4_shadow \
-            --archive "$v4" --lineups "$lineups" --data-root "$history/data" \
-            --v3-archive "$v3" --date "$slate_date" --skip-grade >> "$summary"; then
-          save_archive "$v4_path" "$v4"
-          v4_ready=true
-        else
-          report_args+=(--v4-refresh-failed)
-          echo "::warning::NBA v4 failed; keeping the saved v4 archive and publishing valid v3 inputs."
-          printf '\nNBA v4 failed; the report shows saved v4 matches only.\n' >> "$summary"
-        fi
-      fi
-    else
-      echo "::warning::NBA v3 pregame failed; not generating v4 from an unverified parent."
-    fi
+    restore_archive "$lineup_path" "$lineups"
 
+    # A rejected push caused by an independent ESPN odds/report commit
+    # does not change the exact v3/v4 model inputs. Re-use the locally
+    # generated pre-tip pair ONLY when all relevant git blobs are identical.
+    # Changed lineups, history, parent archive, or graded child archive force
+    # an entirely new calculation from the winning branch.
+    input_key="$(git -C "$history" ls-tree HEAD -- data/nba/games.json "$lineup_path" "$v3_path" "$v4_path")"
+    if [ -n "$cached_inputs" ] && [ "$cached_inputs" = "$input_key" ] &&
+        [ -s "$v3" ] && [ -s "$v4" ]; then
+      stage "reuse exact v3/v4 pair; model input blobs unchanged"
+      save_archive "$v3_path" "$v3"
+      save_archive "$v4_path" "$v4"
+      v4_ready=true
+    else
+      cached_inputs=""
+      stage "restore v3/v4 archives"
+      restore_archive "$v3_path" "$v3"
+      v4_readable=true
+      if ! restore_archive "$v4_path" "$v4"; then
+        v4_readable=false
+      fi
+      stage "generate v3"
+      if python -m scripts.run_opportunity_rate_v3_pregame_shadow \
+          --archive "$v3" --lineups "$lineups" --data-root "$history/data" \
+          --capture-id "$capture_id" --date "$slate_date" > "$paired_summary"; then
+        save_archive "$v3_path" "$v3"
+        stage "v3 complete"
+        if [ -s "$v3" ] && [ -s "$lineups" ]; then
+          stage "generate v4"
+          if [ "$v4_readable" = true ] && python -m scripts.run_opportunity_rate_v4_shadow \
+              --archive "$v4" --lineups "$lineups" --data-root "$history/data" \
+              --v3-archive "$v3" --date "$slate_date" --skip-grade >> "$paired_summary"; then
+            save_archive "$v4_path" "$v4"
+            v4_ready=true
+            cached_inputs="$input_key"
+            stage "v4 complete"
+          else
+            report_args+=(--v4-refresh-failed)
+            echo "::warning::NBA v4 failed; keeping the saved v4 archive and publishing valid v3 inputs."
+            printf '\nNBA v4 failed; the report shows saved v4 matches only.\n' >> "$paired_summary"
+          fi
+        fi
+      else
+        report_args+=(--v4-refresh-failed)
+        echo "::warning::NBA v3 pregame failed; not generating v4 from an unverified parent."
+      fi
+    fi
+    cp "$paired_summary" "$summary"
+
+    stage "merge fresh market snapshots"
     merge_report_markets "$history" "$scratch/markets"
     merge_report_props "$history" "$scratch/markets"
     if [ -s "$history/$PROPLINE_ARCHIVE" ]; then
@@ -86,7 +119,8 @@ for attempt in 1 2 3 4; do
       changed_paths+=("$MARKET_ARCHIVE")
     fi
     if [ -s "$lineups" ]; then
-      if restore_archive "$fair_path" "$fair" && python -m scripts.refresh_nba_fair_lines \
+      stage "refresh fair lines (bounded)"
+      if restore_archive "$fair_path" "$fair" && timeout 300s python -m scripts.refresh_nba_fair_lines \
           --archive "$fair" --lineups "$lineups" --data-root "$history/data" \
           --date "$slate_date" >> "$summary"; then
         save_archive "$fair_path" "$fair"
@@ -95,7 +129,8 @@ for attempt in 1 2 3 4; do
       fi
     fi
     if [ "$v4_ready" = true ] && [ -s "$v4" ]; then
-      if restore_archive "$v5_path" "$v5" && python -m scripts.run_opportunity_rate_v5_shadow \
+      stage "generate optional v5 (bounded)"
+      if restore_archive "$v5_path" "$v5" && timeout 180s python -m scripts.run_opportunity_rate_v5_shadow \
           --archive "$v5" --v4-archive "$v4" --lineups "$lineups" --data-root "$history/data" \
           --context-root "$history" --date "$slate_date" --skip-grade >> "$summary"; then
         save_archive "$v5_path" "$v5"
@@ -103,6 +138,7 @@ for attempt in 1 2 3 4; do
         echo "::warning::NBA v5 shadow failed; primary v4 publication continues."
       fi
     fi
+    stage "render NBA report"
     if python -m scripts.export_daily_reports "${report_args[@]}"; then
       changed_paths+=("$report_path")
     else
@@ -117,7 +153,9 @@ for attempt in 1 2 3 4; do
       exit 0
     fi
     git -C "$history" commit --only -m "Refresh paired NBA pregame archives and mobile report (${GITHUB_RUN_ID:-manual})" -- "${changed_paths[@]}"
+    stage "push paired archives and report"
     if git -C "$history" push origin HEAD:historical-data; then
+      stage "publish complete"
       tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}" < "$summary"
       exit 0
     fi

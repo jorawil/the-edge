@@ -32,7 +32,11 @@ def calibrator(games,sport,start):
   try:t=datetime.fromisoformat(str(f.get("scheduled_start_utc") or f["date"]).replace("Z","+00:00"))
   except ValueError:continue
   if t.tzinfo is None or t>=start:continue
-  p=project_game(f,calibrator=fit_win_calibrator(prior,sport));prior.append({"projected_margin":p["projected_margin"],"home_win":f["actual_margin"]>0})
+  # Calibration affects win probability, not the rounded projected margin.
+  # The training set only stores margins and outcomes. Fitting a logistic
+  # model for every historical game throws away all of those intermediate
+  # fits and makes every pregame refresh unnecessarily expensive.
+  p=project_game(f);prior.append({"projected_margin":p["projected_margin"],"home_win":f["actual_margin"]>0})
  return fit_win_calibrator(prior,sport)
 def generate(data_root,archive,run_id="local",days_ahead=7,now=None,fetcher=get):
  now=now or datetime.now(timezone.utc)
