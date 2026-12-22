@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-21 ET
 
-Generated: 2026-12-21 08:47 PM ET
+Generated: 2026-12-21 09:43 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 64 · Role Flips: AJ Green (bench→starter), Adem Bona (bench→starter), Anthony Black (bench→starter), Derrick Jones Jr. (starter→bench), Egor Demin (bench→starter), Grant Nelson (bench→starter), Jordan Goodwin (bench→starter), Jordan Poole (bench→starter), Jose Alvarado (bench→starter), Keaton Wagler (bench→starter), Luke Kornet (bench→starter), Max Strus (bench→starter), Nate Ament (bench→starter), Nic Claxton (bench→starter), Ousmane Dieng (bench→starter), T.J. McConnell (bench→starter)
 
@@ -18,7 +18,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | PHX @ MIN · B2B: PHX | MIN -6.7 | 220.7 | -8.5 / 220.5 | -1.8 / +0.2 | 5:04 PM |
 | MEM @ NO · B2B: MEM/NO | NO +4.4 | 227.1 | +3.5 / 230.5 | -0.9 / -3.4 | 5:04 PM |
 | MIL @ SA · B2B: MIL/SA · BLOWOUT | SA -8.6 | 216.3 | -12.5 / 223.5 | -3.9 / -7.2 | 5:04 PM |
-| IND @ LAL · B2B: IND | LAL -5.6 | 225.9 | -9.5 / 232.5 | -3.9 / -6.6 | 5:04 PM |
+| IND @ LAL · B2B: IND · BLOWOUT · ⚠️ CHECK NEWS | LAL -5.6 | 225.9 | -10.5 / 232.5 | -4.9 / -6.6 | 5:04 PM |
 | DEN @ LAC · B2B: LAC · BLOWOUT · ⚠️ CHECK NEWS | LAC +3.9 | 222.7 | +10.5 / 228.5 | +6.6 / -5.8 | 5:04 PM |
 
 ## Top Edges
@@ -125,13 +125,13 @@ No qualified pregame prop lines.
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Luka Doncic | LAL | STARTER | 36.8 | 36.8/— | 6.6/— | 7.8/— | 51.2/— | 44.6/— |
-| Austin Reaves | LAL | STARTER | 36.8 | 26.2/— | 4.4/— | 5/— | 35.5/— | 31.2/— |
-| Pascal Siakam | IND | STARTER, B2B | 30.6 | 21.7/— | 4.5/— | 3.2/— | 29.3/— | 24.9/— |
-| Ivica Zubac | IND | STARTER, B2B | 29.8 | 13.9/— | 11.5/— | 2.3/— | 27.9/— | 16.2/— |
-| Walker Kessler | LAL | STARTER | 33.6 | 12.4/— | 11.8/— | 2.4/— | 26.7/— | 14.8/— |
-| Quentin Grimes | LAL | 24+ min | 35.8 | 16.8/— | 3.5/— | 3.8/— | 24.1/— | 20.6/— |
-| Andrew Nembhard | IND | STARTER, B2B | 33 | 13.1/— | 2.8/— | 7.6/— | 23.3/— | 20.6/— |
+| Luka Doncic | LAL | STARTER, BLOWOUT | 36.8 | 36.8/— | 6.6/— | 7.8/— | 51.2/— | 44.6/— |
+| Austin Reaves | LAL | STARTER, BLOWOUT | 36.8 | 26.2/— | 4.4/— | 5/— | 35.5/— | 31.2/— |
+| Pascal Siakam | IND | STARTER, B2B, BLOWOUT | 30.6 | 21.7/— | 4.5/— | 3.2/— | 29.3/— | 24.9/— |
+| Ivica Zubac | IND | STARTER, B2B, BLOWOUT | 29.8 | 13.9/— | 11.5/— | 2.3/— | 27.9/— | 16.2/— |
+| Walker Kessler | LAL | STARTER, BLOWOUT | 33.6 | 12.4/— | 11.8/— | 2.4/— | 26.7/— | 14.8/— |
+| Quentin Grimes | LAL | 24+ min, BLOWOUT | 35.8 | 16.8/— | 3.5/— | 3.8/— | 24.1/— | 20.6/— |
+| Andrew Nembhard | IND | STARTER, B2B, BLOWOUT | 33 | 13.1/— | 2.8/— | 7.6/— | 23.3/— | 20.6/— |
 
 ## DEN @ LAC
 
