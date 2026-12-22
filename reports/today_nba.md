@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-21 ET
 
-Generated: 2026-12-21 07:38 PM ET
+Generated: 2026-12-21 08:47 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 64 · Role Flips: AJ Green (bench→starter), Adem Bona (bench→starter), Anthony Black (bench→starter), Derrick Jones Jr. (starter→bench), Egor Demin (bench→starter), Grant Nelson (bench→starter), Jordan Goodwin (bench→starter), Jordan Poole (bench→starter), Jose Alvarado (bench→starter), Keaton Wagler (bench→starter), Luke Kornet (bench→starter), Max Strus (bench→starter), Nate Ament (bench→starter), Nic Claxton (bench→starter), Ousmane Dieng (bench→starter), T.J. McConnell (bench→starter)
 
@@ -19,7 +19,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | MEM @ NO · B2B: MEM/NO | NO +4.4 | 227.1 | +3.5 / 230.5 | -0.9 / -3.4 | 5:04 PM |
 | MIL @ SA · B2B: MIL/SA · BLOWOUT | SA -8.6 | 216.3 | -12.5 / 223.5 | -3.9 / -7.2 | 5:04 PM |
 | IND @ LAL · B2B: IND | LAL -5.6 | 225.9 | -9.5 / 232.5 | -3.9 / -6.6 | 5:04 PM |
-| DEN @ LAC · B2B: LAC · BLOWOUT · ⚠️ CHECK NEWS | LAC +3.9 | 222.7 | +11.5 / 229.5 | +7.6 / -6.8 | 5:04 PM |
+| DEN @ LAC · B2B: LAC · BLOWOUT · ⚠️ CHECK NEWS | LAC +3.9 | 222.7 | +10.5 / 228.5 | +6.6 / -5.8 | 5:04 PM |
 
 ## Top Edges
 
