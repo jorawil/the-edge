@@ -1,10 +1,9 @@
 # NFL cheat sheet — 2026-12-21 ET
 
-Generated: 2026-12-21 06:44 PM ET
+Generated: 2026-12-21 07:26 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 0 (game feed)
+OUT exclusions: 10 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
-Same-day NFL exclusion snapshot not available.
 
 ## Fair game lines (today + next 6 days)
 
@@ -12,7 +11,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| NE @ KC ⚠️ BACKUP QB | KC -4.7 | 40.2 | -10.5 / 36.5 | -5.8 / +3.7 | 6:33 AM | ⚠️ WIND 42mph (-3.0) |
+| NE @ KC ⚠️ BACKUP QB | KC -4.7 | 40.2 | -10.5 / 37.5 | -5.8 / +2.7 | 6:33 AM | ⚠️ WIND 42mph (-3.0) |
 | HOU @ PHI | PHI +2.9 | 39.8 | +7.0 / 36.5 | +4.1 / +3.3 | 6:33 AM | ⚠️ WIND 29mph / RAIN (-4.5) |
 | GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 48.5 | -0.2 / -5.2 | 6:33 AM | ⚠️ WIND 27mph (-3.0) |
 | BUF @ DEN | DEN +0.4 | 47.1 | +3.0 / 51.5 | +2.6 / -4.4 | 6:33 AM | Clear |
@@ -56,7 +55,7 @@ Edge = cushion ÷ threshold, not win probability.
 | Rashee Rice | KC | REC | — | 6.3 | 5.7 | 63.4 | 69.7 |
 | Travis Kelce | KC | REC | — | 3.9 | 4.1 | 49 | 52.9 |
 | Josh Downs | KC | REC | — | — | 3.7 | 41.6 | 41.6 |
-| Tommy DeVito | NE | QB (questionable) | 132.4 | 13.9 | — | — | — |
+| Tommy DeVito | NE | QB | 132.4 | 13.9 | — | — | — |
 | Rhamondre Stevenson | NE | RB1 ⚠️ SCRIPT | — | 54 | 2.8 | 25.4 | 79.4 |
 | Corey Kiner | NE | RB2 ⚠️ SCRIPT | — | 28.8 | 1.2 | 12 | 40.8 |
 | Mack Hollins | NE | REC | — | 8.9 | 3.6 | 43.8 | 52.7 |
