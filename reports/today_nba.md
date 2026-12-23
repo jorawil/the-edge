@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-22 ET
 
-Generated: 2026-12-22 07:03 PM ET
+Generated: 2026-12-22 08:00 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast; retained older v4 shown as STALE)
 OUT exclusions: 30 · Role Flips: Brandon Williams (bench→starter), Collin Murray-Boyles (bench→starter), Isaiah Joe (starter→bench), Jamal Shead (bench→starter), Kenrich Williams (bench→starter), Morez Johnson Jr. (bench→starter), Paul Reed (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench)
 
@@ -20,16 +20,16 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Paul Reed | DET | REB | Over | 5.5 (FD) -113 | 1.9× | +1.3 | ROLE FLIP |
-| Nikola Topic | OKC | PRA | Under | 11.5 (DK) -110 | 1.9× | -3.7 | — |
-| Shai Gilgeous-Alexander | OKC | PA | Under | 37.5 (FD) -108 | 1.8× | -3.6 | — |
-| Aday Mara | OKC | REB | Over | 8.5 (FD) -106 | 1.7× | +1.2 | — |
-| Nikola Topic | OKC | PA | Under | 9.5 (DK) -121 | 1.7× | -3.4 | — |
-| John Collins | DET | PRA | Over | 19.5 (FD) -125 | 1.6× | +3.3 | DAY_TO_DAY |
 | Yaxel Lendeborg | GS | PA | Under | 25.5 (FD) -118 | 1.6× | -3.3 | — |
 | Caleb Martin | DAL | AST | Over | 2.5 (FD) -174 | 1.5× | +1.1 | — |
-| John Collins | DET | PA | Over | 13.5 (FD) -122 | 1.5× | +3.1 | DAY_TO_DAY |
-| Shai Gilgeous-Alexander | OKC | PRA | Under | 41.5 (FD) -104 | 1.5× | -3.1 | — |
+| Yaxel Lendeborg | GS | PRA | Under | 32.5 (FD) -111 | 1.5× | -2.9 | — |
+| Cooper Flagg | DAL | AST | Over | 8.5 (FD) -106 | 1.3× | +0.9 | — |
+| Daniel Gafford | DAL | AST | Over | 1.5 (FD) -114 | 1.2× | +0.9 | — |
+| Daniel Gafford | DAL | PA | Over | 12.5 (FD) -102 | 1.2× | +2.3 | — |
+| Charles Bassey | GS | REB | Under | 8.5 (FD) +102 | 1.1× | -0.8 | DAY_TO_DAY |
+| Brandin Podziemski | GS | AST | Under | 4.5 (FD) +108 | 1.1× | -0.8 | — |
+| Brandon Williams | GS | PA | Over | 16.5 (DK) -124 | 1.1× | +2.2 | ROLE FLIP |
+| Morez Johnson Jr. | DAL | AST | Over | 1.5 (FD) -205 | 1.1× | +0.8 | ROLE FLIP |
 
 STALE edges use an older matched v4; withheld when roles or availability changed.
 
