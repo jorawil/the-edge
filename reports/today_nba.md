@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-22 ET
 
-Generated: 2026-12-22 06:03 PM ET
-Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 29 · Role Flips: Brandon Williams (bench→starter), Collin Murray-Boyles (bench→starter), Isaiah Joe (starter→bench), Jamal Shead (bench→starter), Jaylin Williams (bench→starter), Kenrich Williams (bench→starter), Morez Johnson Jr. (bench→starter), Paul Reed (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench)
+Generated: 2026-12-22 07:03 PM ET
+Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast; retained older v4 shown as STALE)
+OUT exclusions: 30 · Role Flips: Brandon Williams (bench→starter), Collin Murray-Boyles (bench→starter), Isaiah Joe (starter→bench), Jamal Shead (bench→starter), Kenrich Williams (bench→starter), Morez Johnson Jr. (bench→starter), Paul Reed (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench)
 
 ## Fair game lines
 
@@ -10,9 +10,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| TOR @ WSH | WSH -1.4 | 221.2 | -1.5 / 221.5 | -0.1 / -0.3 | 6:03 PM |
-| DET @ OKC | OKC +0.1 | 219.9 | -1.5 / 218.5 | -1.6 / +1.4 | 6:03 PM |
-| DAL @ GS | GS +3.2 | 220.5 | +3.5 / 221.5 | +0.3 / -1.0 | 6:03 PM |
+| TOR @ WSH | WSH -1.4 | 221.2 | +1.5 / 221.5 | +2.9 / -0.3 | 6:03 PM |
+| DET @ OKC | OKC +0.3 | 219.7 | -1.5 / 217.5 | -1.8 / +2.2 | 7:03 PM |
+| DAL @ GS | GS +3.2 | 220.5 | +3.5 / 221.5 | +0.3 / -1.0 | 7:03 PM |
 
 ## Top Edges
 
@@ -20,28 +20,32 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| RJ Barrett | TOR | PRA | Under | 34.5 (FD) -113 | 2.4× | -4.8 | — |
-| Collin Murray-Boyles | TOR | PRA | Under | 25.5 (FD) -122 | 2.2× | -4.4 | ROLE FLIP |
-| RJ Barrett | TOR | PA | Under | 27.5 (FD) -112 | 2.0× | -3.9 | — |
-| Nikola Topic | OKC | PRA | Under | 11.5 (DK) -102 | 1.9× | -3.7 | — |
-| Shai Gilgeous-Alexander | OKC | PA | Under | 37.5 (FD) -122 | 1.8× | -3.6 | — |
-| Aday Mara | OKC | REB | Over | 8.5 (FD) +100 | 1.8× | +1.3 | — |
-| Nikola Topic | OKC | PA | Under | 9.5 (DK) -112 | 1.7× | -3.4 | — |
-| John Collins | DET | PRA | Over | 19.5 (FD) -128 | 1.6× | +3.3 | DAY_TO_DAY |
+| Paul Reed | DET | REB | Over | 5.5 (FD) -113 | 1.9× | +1.3 | ROLE FLIP |
+| Nikola Topic | OKC | PRA | Under | 11.5 (DK) -110 | 1.9× | -3.7 | — |
+| Shai Gilgeous-Alexander | OKC | PA | Under | 37.5 (FD) -108 | 1.8× | -3.6 | — |
+| Aday Mara | OKC | REB | Over | 8.5 (FD) -106 | 1.7× | +1.2 | — |
+| Nikola Topic | OKC | PA | Under | 9.5 (DK) -121 | 1.7× | -3.4 | — |
+| John Collins | DET | PRA | Over | 19.5 (FD) -125 | 1.6× | +3.3 | DAY_TO_DAY |
 | Yaxel Lendeborg | GS | PA | Under | 25.5 (FD) -118 | 1.6× | -3.3 | — |
-| Brandon Williams | GS | PA | Over | 15.5 (DK) -110 | 1.6× | +3.2 | ROLE FLIP |
+| Caleb Martin | DAL | AST | Over | 2.5 (FD) -174 | 1.5× | +1.1 | — |
+| John Collins | DET | PA | Over | 13.5 (FD) -122 | 1.5× | +3.1 | DAY_TO_DAY |
+| Shai Gilgeous-Alexander | OKC | PRA | Under | 41.5 (FD) -104 | 1.5× | -3.1 | — |
+
+STALE edges use an older matched v4; withheld when roles or availability changed.
 
 ## TOR @ WSH
 
+⚠️ v4 STALE: retained pregame projection(s) from 6:03 PM ET or later; newer lineup 6:47 PM ET. Latest OUT exclusions applied. Top Edges withheld (lineup changed).
+
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Anthony Davis | WSH | STARTER | 34.2 | 24.8/24.1 | 11.4/11.2 | 2.6/2.5 | 38.8/37.7 | 27.3/26.6 |
-| RJ Barrett | TOR | STARTER | 32 | 19.3/19.2 | 5.7/6.1 | 3.9/4.4 | 29/29.7 | 23.3/23.6 |
-| Immanuel Quickley | TOR | STARTER | 32 | 16.5/16.9 | 3.8/4 | 7.3/7.9 | 27.5/28.9 | 23.8/24.8 |
-| AJ Dybantsa | WSH | STARTER | 34.8 | 17/16.8 | 7.7/7.5 | 3.3/3 | 28/27.3 | 20.2/19.8 |
-| Trae Young | WSH | STARTER | 34.2 | 16.8/16.7 | 2.5/2.4 | 8.9/7.9 | 28/27.2 | 25.7/24.7 |
-| Kyshawn George | WSH | STARTER | 32 | 15.4/15.2 | 4.9/4.8 | 3.7/3.3 | 23.9/23.3 | 19.1/18.5 |
-| Collin Murray-Boyles | TOR | STARTER, ROLE FLIP | 26.4 | 11.2/12.5 | 5.2/6 | 2/2.5 | 18.4/21.1 | 13.2/15.1 |
+| Anthony Davis | WSH | STARTER, v4 STALE | 34.2 | 24.8/24.1 | 11.4/11.2 | 2.6/2.5 | 38.8/37.7 | 27.3/26.6 |
+| RJ Barrett | TOR | STARTER, v4 STALE | 32 | 19.3/19.2 | 5.7/6.1 | 3.9/4.4 | 29/29.7 | 23.3/23.6 |
+| Immanuel Quickley | TOR | STARTER, v4 STALE | 32 | 16.5/16.9 | 3.8/4 | 7.3/7.9 | 27.5/28.9 | 23.8/24.8 |
+| AJ Dybantsa | WSH | STARTER, v4 STALE | 34.8 | 17/16.8 | 7.7/7.5 | 3.3/3 | 28/27.3 | 20.2/19.8 |
+| Trae Young | WSH | STARTER, v4 STALE | 34.2 | 16.8/16.7 | 2.5/2.4 | 8.9/7.9 | 28/27.2 | 25.7/24.7 |
+| Kyshawn George | WSH | STARTER, v4 STALE | 32 | 15.4/15.2 | 4.9/4.8 | 3.7/3.3 | 23.9/23.3 | 19.1/18.5 |
+| Collin Murray-Boyles | TOR | STARTER, ROLE FLIP, v4 STALE | 26.4 | 11.2/12.5 | 5.2/6 | 2/2.5 | 18.4/21.1 | 13.2/15.1 |
 
 ## DET @ OKC
 
@@ -50,7 +54,7 @@ Edge = cushion ÷ threshold, not win probability.
 | Shai Gilgeous-Alexander | OKC | STARTER | 34.4 | 31.4/28.8 | 4.3/4.6 | 5.6/5 | 41.1/38.4 | 36.9/33.9 |
 | Ausar Thompson | DET | STARTER | 30.2 | 11.8/12.1 | 8.3/8.7 | 5.8/5.8 | 25.9/26.7 | 17.5/17.9 |
 | Daniss Jenkins | DET | STARTER | 33.2 | 17/17.3 | 3.3/3.4 | 4.2/4.4 | 24.4/25 | 21.2/21.6 |
-| Aday Mara | OKC | 24+ min | 28 | 13.3/12.5 | 9.2/9.8 | 2.3/2.1 | 25/24.4 | 15.6/14.6 |
+| Aday Mara | OKC | STARTER | 28 | 13.3/12.6 | 9.2/9.7 | 2.3/2.2 | 25/24.5 | 15.6/14.8 |
 | Isaiah Hartenstein | OKC | STARTER | 29 | 8/7.7 | 12/12.5 | 4.2/3.7 | 24.3/24 | 12.2/11.4 |
 | John Collins | DET | STARTER, DAY_TO_DAY | 28.2 | 14.7/15 | 6/6.3 | 1.3/1.6 | 22/22.8 | 16.0/16.6 |
 | Jared McCain | OKC | STARTER | 30.8 | 17.8/16.7 | 2.9/3 | 1.7/1.7 | 22.3/21.3 | 19.4/18.4 |
@@ -72,7 +76,6 @@ Edge = cushion ÷ threshold, not win probability.
 Jamal Shead PTS: v2 8.4 vs v4 10.4 (Δ +2.0)
 Jamal Shead AST: v2 6 vs v4 7.6 (Δ +1.6)
 Shai Gilgeous-Alexander PTS: v2 31.4 vs v4 28.8 (Δ -2.5)
-Jaylin Williams REB: v2 4.2 vs v4 5.8 (Δ +1.6)
 Isaiah Joe PTS: v2 17.4 vs v4 14.4 (Δ -3.0)
 Brandon Williams PTS: v2 11.2 vs v4 15.9 (Δ +4.7)
 Walter Clayton Jr. PTS: v2 6.1 vs v4 10.3 (Δ +4.2)
