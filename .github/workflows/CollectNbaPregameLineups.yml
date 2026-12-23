@@ -13,6 +13,11 @@ on:
       timezone: America/New_York
     - cron: '17 14 * * 0,6'
       timezone: America/New_York
+    # Christmas Day matinees: 10:47 AM / 1:17 PM ET, 73 minutes before noon / 2:30 tips.
+    - cron: '47 10 25 12 *'
+      timezone: America/New_York
+    - cron: '17 13 25 12 *'
+      timezone: America/New_York
   workflow_dispatch:
     inputs:
       date:
