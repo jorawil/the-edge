@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-23 ET
 
-Generated: 2026-12-23 07:20 PM ET
+Generated: 2026-12-23 08:52 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 95 · Role Flips: AJ Green (bench→starter), Ace Bailey (starter→bench), Adem Bona (bench→starter), Derrick Jones Jr. (starter→bench), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jordan Goodwin (bench→starter), Jrue Holiday (bench→starter), Kris Murray (starter→bench), Max Strus (bench→starter), Nate Ament (bench→starter), Nic Claxton (bench→starter), Nikola Vucevic (bench→starter), Paul Reed (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Tari Eason (bench→starter), Trendon Watford (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
+OUT exclusions: 97 · Role Flips: AJ Green (bench→starter), Ace Bailey (starter→bench), Adem Bona (bench→starter), Derrick Jones Jr. (starter→bench), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jordan Goodwin (bench→starter), Jrue Holiday (bench→starter), Kris Murray (starter→bench), Max Strus (bench→starter), Nate Ament (bench→starter), Nic Claxton (bench→starter), Nikola Vucevic (bench→starter), Paul Reed (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Tari Eason (bench→starter), Trendon Watford (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
 ## Fair game lines
 
@@ -21,10 +21,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | TOR @ MEM · B2B: TOR | MEM -7.3 | 221.7 | -7.5 / 218.5 | -0.2 / +3.2 | 5:02 PM |
 | MIN @ MIL · BLOWOUT · ⚠️ CHECK NEWS | MIL +7.0 | 226 | +11.5 / 227.5 | +4.5 / -1.5 | 5:02 PM |
 | OKC @ NO · B2B: OKC | NO +1.1 | 222.8 | +2.5 / 226.5 | +1.4 / -3.7 | 5:02 PM |
-| IND @ PHX | PHX +0.9 | 224.8 | -1.5 / 224.5 | -2.4 / +0.3 | 5:02 PM |
-| DEN @ LAL | LAL -5.2 | 228.4 | -3.5 / 233.5 | +1.7 / -5.1 | 5:02 PM |
-| DAL @ SAC · B2B: DAL | SAC +3.8 | 224 | +7.5 / 226.5 | +3.7 / -2.5 | 5:02 PM |
-| GS @ LAC · B2B: GS | LAC +1.4 | 222.3 | +4.5 / 228.5 | +3.1 / -6.2 | 5:02 PM |
+| IND @ PHX | PHX +0.8 | 224.8 | -1.5 / 224.5 | -2.3 / +0.3 | 8:52 PM |
+| DEN @ LAL | LAL -5.2 | 228.4 | -3.5 / 233.5 | +1.7 / -5.1 | 8:52 PM |
+| DAL @ SAC · B2B: DAL | SAC +3.8 | 224 | +7.5 / 226.5 | +3.7 / -2.5 | 8:52 PM |
+| GS @ LAC · B2B: GS | LAC +1.4 | 222.3 | +4.5 / 228.5 | +3.1 / -6.2 | 8:52 PM |
 
 ## Top Edges
 
@@ -32,24 +32,22 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Jaylen Brown | PHI | PRA | Under | 33.5 (FD) -118 | 4.8× | -9.6 | — |
-| Jaylen Brown | PHI | PA | Under | 27.5 (FD) -114 | 3.9× | -7.7 | — |
-| Aday Mara | OKC | REB | Over | 7.5 (fanatics fallback) -140 | 3.7× | +2.6 | B2B |
-| Derik Queen | NO | PRA | Under | 24.5 (FD) -115 | 3.2× | -6.3 | — |
-| Dejounte Murray | PHX | PRA | Under | 25.5 (FD) -128 | 2.9× | -5.9 | — |
-| Collin Murray-Boyles | TOR | PRA | Under | 25.5 (FD) -111 | 2.9× | -5.8 | B2B |
-| Isaiah Hartenstein | OKC | REB | Over | 11.5 (FD) +106 | 2.8× | +2.0 | B2B |
-| Saddiq Bey | NO | PRA | Under | 21.5 (FD) -125 | 2.8× | -5.6 | — |
-| Tyrese Maxey | PHI | PRA | Under | 34.5 (FD) -106 | 2.7× | -5.5 | — |
-| Jaden McDaniels | MIN | REB | Over | 5.5 (FD) -142 | 2.6× | +1.8 | ⚠️ BLOWOUT |
+| Dejounte Murray | PHX | PA | Under | 20.5 (FD) -125 | 2.4× | -4.9 | — |
+| Dejounte Murray | PHX | PRA | Under | 24.5 (FD) -104 | 2.4× | -4.9 | — |
+| Nikola Jokic | DEN | PRA | Under | 43.5 (FD) -122 | 2.2× | -4.3 | — |
+| Cooper Flagg | DAL | REB | Over | 6.5 (FD) -148 | 2.1× | +1.5 | B2B |
+| Austin Reaves | LAL | PRA | Over | 33.5 (FD) -120 | 2.0× | +3.9 | — |
+| Jake LaRavia | LAL | AST | Over | 1.5 (DK) -141 | 1.8× | +1.3 | — |
+| Walker Kessler | LAL | AST | Over | 1.5 (DK) -163 | 1.8× | +1.3 | — |
+| Nikola Jokic | DEN | REB | Under | 10.5 (FD) -125 | 1.8× | -1.2 | — |
+| Caleb Martin | DAL | AST | Over | 2.5 (FD) -172 | 1.7× | +1.2 | B2B |
+| Domantas Sabonis | SAC | AST | Under | 4.5 (FD) -154 | 1.6× | -1.2 | — |
 
-⚠️ Quarantined Outliers (4): >40% market gap — verify role.
+⚠️ Quarantined Outliers (2): >40% market gap — verify role.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion |
 | --- | --- | --- | --- | --- | --- |
-| Baylor Scheierman | BOS | REB | 6.469795315060317 | 3.5 (FD) | +3.0 |
 | Quentin Grimes | LAL | PA | 19.121605263 | 11.5 (FD) | +7.6 |
-| Baylor Scheierman | BOS | PRA | 18.935550777598475 | 11.5 (FD) | +7.4 |
 | Quentin Grimes | LAL | PRA | 22.490955455357074 | 14.5 (FD) | +8.0 |
 
 ## DET @ ATL
@@ -190,8 +188,8 @@ Edge = cushion ÷ threshold, not win probability.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Devin Booker | PHX | STARTER | 36.2 | 27.1/27.9 | 3.4/3.4 | 5.3/5.2 | 35.7/36.5 | 32.4/33.1 |
 | Pascal Siakam | IND | STARTER | 32.2 | 22.7/22.3 | 4.7/4.6 | 3.3/3.3 | 30.7/30.1 | 26.0/25.6 |
-| Miles Bridges | PHX | STARTER, DAY_TO_DAY | 33.6 | 17.5/18.1 | 7/6.9 | 3/3 | 27.6/27.9 | 20.6/21.1 |
-| Ivica Zubac | IND | STARTER, DAY_TO_DAY | 28.4 | 13.5/13.5 | 11.1/11 | 2.1/2.1 | 26.8/26.5 | 15.5/15.6 |
+| Miles Bridges | PHX | STARTER | 33.6 | 17.5/18.1 | 7/6.9 | 3/3 | 27.6/27.9 | 20.6/21.1 |
+| Ivica Zubac | IND | STARTER | 28.4 | 13.5/13.5 | 11.1/11 | 2.1/2.1 | 26.8/26.5 | 15.5/15.6 |
 | Andrew Nembhard | IND | STARTER | 34.8 | 13.1/12.9 | 2.9/2.9 | 7.9/7.7 | 23.8/23.6 | 21.0/20.6 |
 | Aaron Nesmith | IND | STARTER | 30.8 | 13.4/13.8 | 4/4 | 2.6/2.7 | 20/20.4 | 16.0/16.5 |
 | Dejounte Murray | PHX | STARTER | 26.6 | 11.6/12.1 | 4.3/4 | 4.1/3.6 | 20/19.6 | 15.8/15.6 |
