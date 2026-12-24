@@ -1,0 +1,15 @@
+[
+ {
+  "sport": "nba",
+  "events_in_window": 15,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 15,
+  "already_covered": 0,
+  "added": 15,
+  "repaired": 0,
+  "missing": []
+ }
+]
