@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-23 ET
 
-Generated: 2026-12-23 09:48 PM ET
-Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 97 · Role Flips: AJ Green (bench→starter), Ace Bailey (starter→bench), Adem Bona (bench→starter), Derrick Jones Jr. (starter→bench), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jordan Goodwin (bench→starter), Jrue Holiday (bench→starter), Kris Murray (starter→bench), Max Strus (bench→starter), Nate Ament (bench→starter), Nic Claxton (bench→starter), Nikola Vucevic (bench→starter), Paul Reed (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Tari Eason (bench→starter), Trendon Watford (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
+Generated: 2026-12-23 10:34 PM ET
+Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast; retained older v4 shown as STALE)
+OUT exclusions: 96 · Role Flips: AJ Green (bench→starter), Ace Bailey (starter→bench), Adem Bona (bench→starter), Derrick Jones Jr. (starter→bench), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jordan Goodwin (bench→starter), Jrue Holiday (bench→starter), Kris Murray (starter→bench), Max Strus (bench→starter), Nate Ament (bench→starter), Nic Claxton (bench→starter), Nikola Vucevic (bench→starter), Paul Reed (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Tari Eason (bench→starter), Trendon Watford (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
 ## Fair game lines
 
@@ -24,31 +24,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | IND @ PHX | PHX +0.8 | 224.8 | -1.5 / 224.5 | -2.3 / +0.3 | 8:52 PM |
 | DEN @ LAL | LAL -5.2 | 228.4 | -3.5 / 232.5 | +1.7 / -4.1 | 9:48 PM |
 | DAL @ SAC · B2B: DAL | SAC +3.8 | 224 | +7.5 / 227.5 | +3.7 / -3.5 | 9:48 PM |
-| GS @ LAC · B2B: GS | LAC +1.4 | 222.3 | +4.5 / 228.5 | +3.1 / -6.2 | 9:48 PM |
+| GS @ LAC · B2B: GS · ⚠️ CHECK NEWS | LAC +1.4 | 222.3 | +5.5 / 229.5 | +4.1 / -7.2 | 9:48 PM |
 
 ## Top Edges
 
-Edge = cushion ÷ threshold, not win probability.
+No qualified pregame prop lines.
 
-| Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Cooper Flagg | DAL | REB | Over | 6.5 (FD) -142 | 2.1× | +1.5 | B2B |
-| Jake LaRavia | LAL | PRA | Over | 13.5 (FD) -128 | 2.0× | +4.0 | — |
-| Austin Reaves | LAL | PRA | Over | 33.5 (FD) -115 | 2.0× | +3.9 | — |
-| Jake LaRavia | LAL | AST | Over | 1.5 (DK) -136 | 1.8× | +1.3 | — |
-| Walker Kessler | LAL | AST | Over | 1.5 (DK) -158 | 1.8× | +1.3 | — |
-| Nikola Jokic | DEN | REB | Under | 10.5 (FD) -122 | 1.8× | -1.2 | — |
-| Caleb Martin | DAL | AST | Over | 2.5 (FD) -178 | 1.7× | +1.2 | B2B |
-| Nikola Jokic | DEN | PRA | Under | 42.5 (FD) -104 | 1.7× | -3.3 | — |
-| Domantas Sabonis | SAC | AST | Under | 4.5 (FD) -136 | 1.6× | -1.2 | — |
-| Luka Doncic | LAL | PA | Over | 42.5 (FD) -112 | 1.6× | +3.3 | — |
-
-⚠️ Quarantined Outliers (2): >40% market gap — verify role.
-
-| Player | Team | Prop | Proj | Mkt (Book) | Cushion |
-| --- | --- | --- | --- | --- | --- |
-| Quentin Grimes | LAL | PA | 19.121605263 | 11.5 (FD) | +7.6 |
-| Quentin Grimes | LAL | PRA | 22.490955455357074 | 14.5 (FD) | +8.0 |
+STALE edges use an older matched v4; withheld when roles or availability changed.
 
 ## DET @ ATL
 
@@ -220,15 +202,17 @@ Edge = cushion ÷ threshold, not win probability.
 
 ## GS @ LAC
 
+⚠️ v4 STALE: retained pregame projection(s) from 9:48 PM ET or later; newer lineup 10:16 PM ET. Latest OUT exclusions applied. Top Edges withheld (lineup changed).
+
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Stephen Curry | GS | STARTER, DAY_TO_DAY, B2B | 31 | 30/31.6 | 4.1/4.4 | 4.4/4.8 | 38.5/40.7 | 34.5/36.3 |
-| Yaxel Lendeborg | GS | STARTER, B2B | 31.6 | 17.3/17.8 | 7/7.5 | 4/4.4 | 28.4/29.8 | 21.4/22.2 |
-| Darius Garland | LAC | STARTER | 31.8 | 19.2/19.5 | 2.4/2.3 | 7.1/7.7 | 28.6/29.6 | 26.3/27.2 |
-| Brandin Podziemski | GS | STARTER, B2B | 33 | 17.4/18.1 | 4.8/5.3 | 3.9/4.3 | 26/27.6 | 21.3/22.3 |
-| Brandon Ingram | LAC | STARTER | 26 | 15.6/15 | 4.3/4.1 | 3.3/3.8 | 23.2/23 | 18.9/18.8 |
-| Charles Bassey | GS | STARTER, DAY_TO_DAY, B2B | 23.4 | 11.7/12 | 8.2/8.9 | 1.6/1.9 | 21.6/22.7 | 13.3/13.8 |
-| Gui Santos | GS | STARTER, B2B | 25 | 10.8/11.4 | 4.3/4.6 | 2.8/3 | 18/19 | 13.6/14.4 |
+| Stephen Curry | GS | STARTER, B2B, v4 STALE | 31 | 30/31.6 | 4.1/4.4 | 4.4/4.8 | 38.5/40.7 | 34.5/36.3 |
+| Yaxel Lendeborg | GS | STARTER, B2B, v4 STALE | 31.6 | 17.3/17.8 | 7/7.5 | 4/4.4 | 28.4/29.8 | 21.4/22.2 |
+| Darius Garland | LAC | STARTER, v4 STALE | 31.8 | 19.2/19.5 | 2.4/2.3 | 7.1/7.7 | 28.6/29.6 | 26.3/27.2 |
+| Brandin Podziemski | GS | STARTER, B2B, v4 STALE | 33 | 17.4/18.1 | 4.8/5.3 | 3.9/4.3 | 26/27.6 | 21.3/22.3 |
+| Brandon Ingram | LAC | STARTER, v4 STALE | 26 | 15.6/15 | 4.3/4.1 | 3.3/3.8 | 23.2/23 | 18.9/18.8 |
+| Gui Santos | GS | STARTER, B2B, v4 STALE | 25 | 10.8/11.4 | 4.3/4.6 | 2.8/3 | 18/19 | 13.6/14.4 |
+| Brook Lopez | LAC | STARTER, v4 STALE | 23 | 12.2/12.3 | 4.6/4.3 | 1.9/2.1 | 18.7/18.7 | 14.1/14.4 |
 
 ## v2 vs v4 gaps
 
