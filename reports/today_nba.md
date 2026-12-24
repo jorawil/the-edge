@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-23 ET
 
-Generated: 2026-12-23 05:02 PM ET
+Generated: 2026-12-23 07:20 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 95 · Role Flips: AJ Green (bench→starter), Ace Bailey (starter→bench), Adem Bona (bench→starter), Derrick Jones Jr. (starter→bench), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jordan Goodwin (bench→starter), Jrue Holiday (bench→starter), Kris Murray (starter→bench), Max Strus (bench→starter), Nate Ament (bench→starter), Nic Claxton (bench→starter), Nikola Vucevic (bench→starter), Paul Reed (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Tari Eason (bench→starter), Trendon Watford (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
@@ -13,17 +13,17 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | DET @ ATL · B2B: DET | ATL -2.6 | 220.9 | -2.5 / 219.5 | +0.1 / +1.4 | 5:02 PM |
 | CHA @ ORL | ORL -4.1 | 215.5 | -3.5 / 208.5 | +0.6 / +7.0 | 5:02 PM |
 | CLE @ WSH · B2B: WSH · ⚠️ CHECK NEWS | WSH +1.0 | 226.3 | +9.5 / 225.5 | +8.5 / +0.8 | 5:02 PM |
-| POR @ BOS · BLOWOUT | BOS -9.8 | 219 | -10.5 / 215.5 | -0.7 / +3.5 | 5:02 PM |
-| SA @ BKN · BLOWOUT · ⚠️ CHECK NEWS | BKN +4.0 | 223.8 | +11.5 / 215.5 | +7.5 / +8.3 | 5:02 PM |
+| POR @ BOS · BLOWOUT | BOS -9.8 | 219 | -10.5 / 216.5 | -0.7 / +2.5 | 5:02 PM |
+| SA @ BKN · BLOWOUT · ⚠️ CHECK NEWS | BKN +4.0 | 223.8 | +11.5 / 216.5 | +7.5 / +7.3 | 5:02 PM |
 | CHI @ MIA | MIA -6.3 | 231.9 | -8.5 / 235.5 | -2.2 / -3.6 | 5:02 PM |
-| UTAH @ NY | NY -3.4 | 221.5 | -6.5 / 224.5 | -3.1 / -3.0 | 5:02 PM |
-| HOU @ PHI | PHI +7.8 | 219.8 | +5.5 / 224.5 | -2.3 / -4.7 | 5:02 PM |
-| TOR @ MEM · B2B: TOR | MEM -7.3 | 221.7 | -6.5 / 218.5 | +0.8 / +3.2 | 5:02 PM |
+| UTAH @ NY · ⚠️ CHECK NEWS | NY -3.4 | 221.5 | -8.5 / 226.5 | -5.1 / -5.0 | 5:02 PM |
+| HOU @ PHI | PHI +7.8 | 219.8 | +6.5 / 224.5 | -1.3 / -4.7 | 5:02 PM |
+| TOR @ MEM · B2B: TOR | MEM -7.3 | 221.7 | -7.5 / 218.5 | -0.2 / +3.2 | 5:02 PM |
 | MIN @ MIL · BLOWOUT · ⚠️ CHECK NEWS | MIL +7.0 | 226 | +11.5 / 227.5 | +4.5 / -1.5 | 5:02 PM |
 | OKC @ NO · B2B: OKC | NO +1.1 | 222.8 | +2.5 / 226.5 | +1.4 / -3.7 | 5:02 PM |
-| IND @ PHX | PHX +0.9 | 224.8 | -1.5 / 223.5 | -2.4 / +1.3 | 5:02 PM |
-| DEN @ LAL | LAL -5.2 | 228.4 | -3.5 / 234.5 | +1.7 / -6.1 | 5:02 PM |
-| DAL @ SAC · B2B: DAL | SAC +3.8 | 224 | +6.5 / 227.5 | +2.7 / -3.5 | 5:02 PM |
+| IND @ PHX | PHX +0.9 | 224.8 | -1.5 / 224.5 | -2.4 / +0.3 | 5:02 PM |
+| DEN @ LAL | LAL -5.2 | 228.4 | -3.5 / 233.5 | +1.7 / -5.1 | 5:02 PM |
+| DAL @ SAC · B2B: DAL | SAC +3.8 | 224 | +7.5 / 226.5 | +3.7 / -2.5 | 5:02 PM |
 | GS @ LAC · B2B: GS | LAC +1.4 | 222.3 | +4.5 / 228.5 | +3.1 / -6.2 | 5:02 PM |
 
 ## Top Edges
@@ -43,12 +43,11 @@ Edge = cushion ÷ threshold, not win probability.
 | Tyrese Maxey | PHI | PRA | Under | 34.5 (FD) -106 | 2.7× | -5.5 | — |
 | Jaden McDaniels | MIN | REB | Over | 5.5 (FD) -142 | 2.6× | +1.8 | ⚠️ BLOWOUT |
 
-⚠️ Quarantined Outliers (5): >40% market gap — verify role.
+⚠️ Quarantined Outliers (4): >40% market gap — verify role.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion |
 | --- | --- | --- | --- | --- | --- |
 | Baylor Scheierman | BOS | REB | 6.469795315060317 | 3.5 (FD) | +3.0 |
-| Zuby Ejiofor | ATL | REB | 6.036682541392274 | 3.5 (FD) | +2.5 |
 | Quentin Grimes | LAL | PA | 19.121605263 | 11.5 (FD) | +7.6 |
 | Baylor Scheierman | BOS | PRA | 18.935550777598475 | 11.5 (FD) | +7.4 |
 | Quentin Grimes | LAL | PRA | 22.490955455357074 | 14.5 (FD) | +8.0 |
