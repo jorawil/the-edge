@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-24 ET
 
-Generated: 2026-12-24 02:36 PM ET
+Generated: 2026-12-24 02:58 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -13,9 +13,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
 | HOU @ PHI | PHI +2.9 | 39.8 | +6.5 / 35.5 | +3.6 / +4.3 | 12:39 PM | ⚠️ WIND 30mph / RAIN (-4.5) |
-| GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 48.5 | -0.2 / -5.2 | 12:39 PM | ⚠️ WIND 30mph (-3.0) |
+| GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 48.5 | -0.2 / -5.2 | 12:39 PM | ⚠️ WIND 28mph (-3.0) |
 | BUF @ DEN | DEN +0.4 | 44.1 | +3.0 / 52.5 | +2.6 / -8.4 | 12:39 PM | ⚠️ WIND 22mph (-3.0) |
-| LAR @ SEA | SEA -3.4 | 41 | -3.5 / 38.5 | -0.1 / +2.5 | 12:39 PM | ⚠️ WIND 16mph (-1.5) |
+| LAR @ SEA | SEA -3.4 | 39.5 | -3.5 / 38.5 | -0.1 / +1.0 | 12:39 PM | ⚠️ WIND 23mph (-3.0) |
 | CIN @ IND | IND +2.6 | 46.1 | +7.5 / 53.5 | +4.9 / -7.4 | 12:39 PM | Dome |
 | WSH @ MIN | MIN -3.7 | 42 | -7.0 / 42.5 | -3.3 / -0.5 | 12:39 PM | Dome |
 | TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 42.5 | +1.8 / +2.0 | 12:39 PM | Dome |

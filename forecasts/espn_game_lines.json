@@ -2416,7 +2416,7 @@
     },
     {
       "away_team": "HOU",
-      "captured_at_utc": "2026-12-24T19:36:08.933071+00:00",
+      "captured_at_utc": "2026-12-24T19:58:39.854575+00:00",
       "event_id": "401873140",
       "home_team": "PHI",
       "market_home_spread": 6.5,
@@ -2424,10 +2424,10 @@
       "provider": "DraftKings",
       "scheduled_start_utc": "2026-12-25T01:15:00+00:00",
       "sport": "nfl",
-      "spread_captured_at_utc": "2026-12-24T19:36:08.933071+00:00",
+      "spread_captured_at_utc": "2026-12-24T19:58:39.854575+00:00",
       "spread_provider": "DraftKings",
       "spread_source": "scoreboard",
-      "total_captured_at_utc": "2026-12-24T19:36:08.933071+00:00",
+      "total_captured_at_utc": "2026-12-24T19:58:39.854575+00:00",
       "total_provider": "DraftKings",
       "total_source": "scoreboard"
     },
