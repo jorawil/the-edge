@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-25 ET
 
-Generated: 2026-12-25 04:27 PM ET
+Generated: 2026-12-25 06:10 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 24 · Role Flips: Collin Sexton (bench→starter), Zyon Pullin (bench→starter)
 
@@ -13,8 +13,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | SA @ NY | NY +2.4 | 217.6 | +5.5 / 212.5 | +3.1 / +5.1 | 12:39 PM |
 | MIA @ BOS | BOS -5.9 | 223.8 | -6.5 / 226.5 | -0.6 / -2.7 | 12:53 PM |
 | PHI @ LAL | LAL -4.7 | 218.7 | -1.5 / 218.5 | +3.2 / +0.2 | 4:27 PM |
-| OKC @ MIN | MIN -1.1 | 220.5 | -4.5 / 223.5 | -3.4 / -3.0 | 4:27 PM |
-| DEN @ GS · ⚠️ CHECK NEWS | GS -3.2 | 225.7 | +4.5 / 235.5 | +7.7 / -9.8 | 4:27 PM |
+| OKC @ MIN | MIN -1.1 | 220.5 | -4.5 / 223.5 | -3.4 / -3.0 | 6:10 PM |
+| DEN @ GS · ⚠️ CHECK NEWS | GS -3.2 | 225.7 | +4.5 / 235.5 | +7.7 / -9.8 | 6:10 PM |
 
 ## Top Edges
 
