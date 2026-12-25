@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-24 ET
 
-Generated: 2026-12-24 02:58 PM ET
+Generated: 2026-12-24 07:14 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -21,11 +21,11 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 42.5 | +1.8 / +2.0 | 12:39 PM | Dome |
 | LAC @ MIA | MIA -0.7 | 43.3 | +4.5 / 42.5 | +5.2 / +0.8 | 12:39 PM | Clear |
 | ARI @ NO | NO -5.3 | 47.3 | -6.5 / 44.5 | -1.2 / +2.8 | 12:39 PM | Dome |
-| NE @ NYJ | NYJ -0.3 | 41.4 | -3.0 / 41.5 | -2.7 / -0.1 | 12:39 PM | ⚠️ WIND 18mph / RAIN (-3.0) |
+| NE @ NYJ | NYJ -0.3 | 42.9 | -3.0 / 41.5 | -2.7 / +1.4 | 12:39 PM | ⚠️ RAIN (-1.5) |
 | CAR @ PIT | PIT -1.9 | 44.3 | +3.0 / 42.5 | +4.9 / +1.8 | 12:39 PM | ⚠️ RAIN (-1.5) |
-| CLE @ BAL | BAL -0 | 40.8 | -3.0 / 41.5 | -3.0 / -0.7 | 12:39 PM | ⚠️ WIND 23mph (-3.0) |
+| CLE @ BAL | BAL -0 | 39.3 | -3.0 / 41.5 | -3.0 / -2.2 | 12:39 PM | ⚠️ WIND 29mph / RAIN (-4.5) |
 | TEN @ LV | LV -2.2 | 48.5 | -3.0 / 51.5 | -0.8 / -3.0 | 12:39 PM | Dome |
-| SF @ KC | KC -0.4 | 42.2 | +3.0 / 47.5 | +3.4 / -5.3 | 12:39 PM | ⚠️ WIND 23mph (-3.0) |
+| SF @ KC | KC -0.4 | 45.2 | +3.0 / 47.5 | +3.4 / -2.3 | 12:39 PM | Clear |
 | JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 54.5 | +0.4 / -5.9 | 12:39 PM | Dome |
 | NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 12:39 PM | Dome |
 
@@ -42,8 +42,9 @@ No qualified pregame prop lines.
 | Emari Demercado | HOU | RB2 | — | 23 | 1.4 | 6.9 | 30.0 |
 | Nico Collins | HOU | REC | — | 4.9 | 5 | 42.3 | 47.3 |
 | Dalton Schultz | HOU | REC | — | — | 3.9 | 22.6 | 22.6 |
-| Tank Dell | HOU | REC (questionable) | — | 4.4 | 3.7 | 28.9 | 33.3 |
+| Woody Marks | HOU | REC | — | 31.7 | 3.3 | 13.9 | 45.6 |
 | Xavier Hutchinson | HOU | REC | — | 6.6 | 2.9 | 20.7 | 27.3 |
+| Kayshon Boutte | HOU | REC | — | — | 2.2 | 19.9 | 19.9 |
 | Marvin Harrison Jr. | HOU | REC | — | — | 3 | 23.8 | 23.8 |
 | Foster Moreau | HOU | REC | — | — | 1.7 | 10 | 10.0 |
 | Tanner McKee | PHI | QB | 146.7 | 9.2 | — | — | — |
