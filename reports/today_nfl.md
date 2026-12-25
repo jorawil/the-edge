@@ -1,10 +1,9 @@
 # NFL cheat sheet — 2026-12-24 ET
 
-Generated: 2026-12-24 07:14 PM ET
+Generated: 2026-12-24 10:23 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 0 (game feed)
+OUT exclusions: 9 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
-Same-day NFL exclusion snapshot not available.
 
 ## Fair game lines (today + next 6 days)
 
@@ -13,9 +12,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
 | HOU @ PHI | PHI +2.9 | 39.8 | +6.5 / 35.5 | +3.6 / +4.3 | 12:39 PM | ⚠️ WIND 30mph / RAIN (-4.5) |
-| GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 48.5 | -0.2 / -5.2 | 12:39 PM | ⚠️ WIND 28mph (-3.0) |
-| BUF @ DEN | DEN +0.4 | 44.1 | +3.0 / 52.5 | +2.6 / -8.4 | 12:39 PM | ⚠️ WIND 22mph (-3.0) |
-| LAR @ SEA | SEA -3.4 | 39.5 | -3.5 / 38.5 | -0.1 / +1.0 | 12:39 PM | ⚠️ WIND 23mph (-3.0) |
+| GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 48.5 | -0.2 / -5.2 | 12:39 PM | ⚠️ WIND 30mph (-3.0) |
+| BUF @ DEN | DEN +0.4 | 44.1 | +3.0 / 52.5 | +2.6 / -8.4 | 12:39 PM | ⚠️ WIND 24mph (-3.0) |
+| LAR @ SEA | SEA -3.4 | 41 | -3.5 / 38.5 | -0.1 / +2.5 | 12:39 PM | ⚠️ WIND 15mph (-1.5) |
 | CIN @ IND | IND +2.6 | 46.1 | +7.5 / 53.5 | +4.9 / -7.4 | 12:39 PM | Dome |
 | WSH @ MIN | MIN -3.7 | 42 | -7.0 / 42.5 | -3.3 / -0.5 | 12:39 PM | Dome |
 | TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 42.5 | +1.8 / +2.0 | 12:39 PM | Dome |
@@ -38,11 +37,11 @@ No qualified pregame prop lines.
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C.J. Stroud | HOU | QB | 253.3 | 16.3 | — | — | — |
-| Woody Marks | HOU | RB1 | — | 31.7 | 3.3 | 13.9 | 45.6 |
+| Woody Marks | HOU | RB1 (questionable) | — | 31.7 | 3.3 | 13.9 | 45.6 |
 | Emari Demercado | HOU | RB2 | — | 23 | 1.4 | 6.9 | 30.0 |
 | Nico Collins | HOU | REC | — | 4.9 | 5 | 42.3 | 47.3 |
 | Dalton Schultz | HOU | REC | — | — | 3.9 | 22.6 | 22.6 |
-| Woody Marks | HOU | REC | — | 31.7 | 3.3 | 13.9 | 45.6 |
+| Woody Marks | HOU | REC (questionable) | — | 31.7 | 3.3 | 13.9 | 45.6 |
 | Xavier Hutchinson | HOU | REC | — | 6.6 | 2.9 | 20.7 | 27.3 |
 | Kayshon Boutte | HOU | REC | — | — | 2.2 | 19.9 | 19.9 |
 | Marvin Harrison Jr. | HOU | REC | — | — | 3 | 23.8 | 23.8 |
