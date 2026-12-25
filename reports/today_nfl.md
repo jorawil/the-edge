@@ -1,8 +1,8 @@
-# NFL cheat sheet — 2026-12-24 ET
+# NFL cheat sheet — 2026-12-25 ET
 
-Generated: 2026-12-24 10:23 PM ET
+Generated: 2026-12-25 12:38 AM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 9 (game feed)
+OUT exclusions: 24 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
 
 ## Fair game lines (today + next 6 days)
@@ -11,8 +11,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| HOU @ PHI | PHI +2.9 | 39.8 | +6.5 / 35.5 | +3.6 / +4.3 | 12:39 PM | ⚠️ WIND 30mph / RAIN (-4.5) |
-| GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 48.5 | -0.2 / -5.2 | 12:39 PM | ⚠️ WIND 30mph (-3.0) |
+| GB @ CHI | CHI -3.3 | 43.3 | -3.0 / 47.5 | +0.3 / -4.2 | 12:39 PM | ⚠️ WIND 30mph (-3.0) |
 | BUF @ DEN | DEN +0.4 | 44.1 | +3.0 / 52.5 | +2.6 / -8.4 | 12:39 PM | ⚠️ WIND 24mph (-3.0) |
 | LAR @ SEA | SEA -3.4 | 41 | -3.5 / 38.5 | -0.1 / +2.5 | 12:39 PM | ⚠️ WIND 15mph (-1.5) |
 | CIN @ IND | IND +2.6 | 46.1 | +7.5 / 53.5 | +4.9 / -7.4 | 12:39 PM | Dome |
@@ -27,31 +26,98 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | SF @ KC | KC -0.4 | 45.2 | +3.0 / 47.5 | +3.4 / -2.3 | 12:39 PM | Clear |
 | JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 54.5 | +0.4 / -5.9 | 12:39 PM | Dome |
 | NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 12:39 PM | Dome |
+| BAL @ CIN | CIN -6.2 | 47.1 | N/A | N/A | 12:39 PM | Clear |
 
 ## Top Edges
 
-No qualified pregame prop lines.
+Edge = cushion ÷ threshold, not win probability.
 
-## HOU @ PHI
+| Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Blake Corum | LAR | RUSH+REC | Over | 88.5 (FD) -113 | 5.3× | +31.5 | — |
+| Jaxon Smith-Njigba | SEA | REC_YDS | Under | 96.5 (FD) -113 | 3.8× | -22.8 | — |
+| Emanuel Wilson | SEA | RUSH+REC | Under | 80.5 (FD) -113 | 3.1× | -18.7 | — |
+| Konata Mumpfield | LAR | REC_YDS | Under | 42.5 (FD) -113 | 2.8× | -16.7 | — |
+| Emanuel Wilson | SEA | RUSH_YDS | Under | 63.5 (FD) -113 | 2.4× | -14.3 | — |
+| Tory Horton | SEA | REC_YDS | Over | 4.5 (FD) -102 | 1.8× | +10.7 | — |
+| Tutu Atwell | LAR | REC_YDS | Over | 10.5 (FD) -113 | 1.7× | +10.3 | — |
+| CJ Daniels | LAR | REC_YDS | Over | 5.5 (FD) -120 | 1.5× | +9.0 | — |
+| Matthew Stafford | LAR | RUSH_YDS | Over | 0.5 (FD) +102 | 1.3× | +7.8 | — |
+
+⚠️ Quarantined Outliers (2): >40% market gap — verify role.
+
+| Player | Team | Prop | Proj | Mkt (Book) | Cushion |
+| --- | --- | --- | --- | --- | --- |
+| Xavier Smith | LAR | REC_YDS | 19.1622343521474 | 3.5 (FD) | +15.7 |
+| Blake Corum | LAR | RUSH_YDS | 110.12159415126062 | 73.5 (FD) | +36.6 |
+
+## GB @ CHI
 
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C.J. Stroud | HOU | QB | 253.3 | 16.3 | — | — | — |
-| Woody Marks | HOU | RB1 (questionable) | — | 31.7 | 3.3 | 13.9 | 45.6 |
-| Emari Demercado | HOU | RB2 | — | 23 | 1.4 | 6.9 | 30.0 |
-| Nico Collins | HOU | REC | — | 4.9 | 5 | 42.3 | 47.3 |
-| Dalton Schultz | HOU | REC | — | — | 3.9 | 22.6 | 22.6 |
-| Woody Marks | HOU | REC (questionable) | — | 31.7 | 3.3 | 13.9 | 45.6 |
-| Xavier Hutchinson | HOU | REC | — | 6.6 | 2.9 | 20.7 | 27.3 |
-| Kayshon Boutte | HOU | REC | — | — | 2.2 | 19.9 | 19.9 |
-| Marvin Harrison Jr. | HOU | REC | — | — | 3 | 23.8 | 23.8 |
-| Foster Moreau | HOU | REC | — | — | 1.7 | 10 | 10.0 |
-| Tanner McKee | PHI | QB | 146.7 | 9.2 | — | — | — |
-| Tank Bigsby | PHI | RB1 | — | 12.4 | 0.4 | 1.5 | 13.9 |
-| AJ Dillon | PHI | RB2 | — | 1.4 | 1.1 | 5.2 | 6.6 |
-| DeVonta Smith | PHI | REC | — | — | 5 | 31.7 | 31.7 |
-| Dallas Goedert | PHI | REC | — | — | 3.8 | 18.6 | 18.6 |
-| Makai Lemon | PHI | REC | — | — | 3.8 | 18.1 | 18.1 |
-| Elijah Moore | PHI | REC | — | 6 | 2.1 | 14.5 | 20.5 |
-| Britain Covey | PHI | REC | — | — | 1.9 | 7.7 | 7.7 |
-| Eli Stowers | PHI | REC | — | — | 1.7 | 8.8 | 8.8 |
+| Caleb Williams | CHI | QB | 246.9 | 20.8 | — | — | — |
+| D'Andre Swift | CHI | RB1 | — | 41.6 | 2 | 13.5 | 55.1 |
+| Kyle Monangai | CHI | RB2 | — | 56.6 | 1 | 7.9 | 64.5 |
+| Luther Burden III | CHI | REC | — | 6.5 | 4.7 | 48.1 | 54.6 |
+| Colston Loveland | CHI | REC | — | — | 4.1 | 33.8 | 33.8 |
+| Rome Odunze | CHI | REC | — | — | 3.9 | 46.8 | 46.8 |
+| Zavion Thomas | CHI | REC | — | — | 1.5 | 13.5 | 13.5 |
+| Kalif Raymond | CHI | REC | — | 6.4 | 3 | 25.1 | 31.5 |
+| Sam Roush | CHI | REC | — | — | 1.5 | 12.7 | 12.7 |
+| Jordan Love | GB | QB | 249.9 | 11.1 | — | — | — |
+| Josh Jacobs | GB | RB1 | — | 69.7 | 2 | 14.7 | 84.4 |
+| Chris Brooks | GB | RB2 | — | 12.7 | 2.1 | 16.3 | 29.0 |
+| Christian Watson | GB | REC | — | 7 | 4.8 | 68.4 | 75.4 |
+| Matthew Golden | GB | REC | — | 6.5 | 4.1 | 55.8 | 62.3 |
+| Chris Brooks | GB | REC | — | 12.7 | 2.1 | 16.3 | 29.0 |
+| Bo Melton | GB | REC | — | 6.9 | 1 | 11 | 17.9 |
+| Savion Williams | GB | REC | — | 11.2 | 2.1 | 19.3 | 30.5 |
+| Jonnu Smith | GB | REC | — | 8.5 | 1.7 | 13.5 | 22.0 |
+| Mark Redman | GB | REC | — | — | 0.9 | 8.8 | 8.8 |
+
+## BUF @ DEN
+
+| Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Josh Allen | BUF | QB | 228.7 | 39.3 | — | — | — |
+| James Cook III | BUF | RB1 | — | 78.9 | 1.1 | 8.7 | 87.6 |
+| Ty Johnson | BUF | RB2 | — | 2.2 | 1.4 | 11.6 | 13.9 |
+| Khalil Shakir | BUF | REC | — | 7.8 | 4.2 | 42.6 | 50.5 |
+| DJ Moore | BUF | REC | — | 5 | 3.6 | 41.4 | 46.4 |
+| Dalton Kincaid | BUF | REC | — | — | 3 | 32.3 | 32.3 |
+| Tyrell Shavers | BUF | REC | — | — | 1.3 | 16.3 | 16.3 |
+| Keon Coleman | BUF | REC | — | — | 2.4 | 22 | 22.0 |
+| Dawson Knox | BUF | REC | — | — | 1.9 | 14.7 | 14.7 |
+| Bo Nix | DEN | QB | 227.1 | 10.2 | — | — | — |
+| Jonah Coleman | DEN | RB1 | — | 49.5 | 2.1 | 12.1 | 61.6 |
+| RJ Harvey | DEN | RB2 | — | 16.7 | 5.2 | 30.3 | 47.0 |
+| RJ Harvey | DEN | REC | — | 16.7 | 5.2 | 30.3 | 47.0 |
+| Jaylen Waddle | DEN | REC | — | 7 | 3.5 | 27.2 | 34.2 |
+| Pat Bryant | DEN | REC | — | — | 3.4 | 28.9 | 28.9 |
+| Troy Franklin | DEN | REC | — | 4.5 | 2 | 15.6 | 20.2 |
+| Courtland Sutton | DEN | REC | 5.2 | — | 3.2 | 25.4 | 25.4 |
+| Evan Engram | DEN | REC | — | 4.6 | 2.4 | 18 | 22.6 |
+| Adam Trautman | DEN | REC | — | — | 1.6 | 11.2 | 11.2 |
+
+## LAR @ SEA
+
+| Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Matthew Stafford | LAR | QB | 258.8 | 8.3 | — | — | — |
+| Blake Corum | LAR | RB1 | — | 110.1 | 1 | 9.9 | 120.0 |
+| Kyren Williams | LAR | RB2 | — | 24.9 | 1.6 | 12 | 36.9 |
+| Colby Parkinson | LAR | REC | — | — | 3.3 | 31.1 | 31.1 |
+| Tyler Higbee | LAR | REC | — | — | 3 | 32.1 | 32.1 |
+| Konata Mumpfield | LAR | REC | — | — | 2.1 | 25.8 | 25.8 |
+| Xavier Smith | LAR | REC | — | 8.2 | 1.5 | 19.2 | 27.4 |
+| Tutu Atwell | LAR | REC | — | 6 | 1.4 | 20.8 | 26.8 |
+| CJ Daniels | LAR | REC | — | — | 1.2 | 14.5 | 14.5 |
+| Sam Darnold | SEA | QB | 211.7 | 11.1 | — | — | — |
+| Emanuel Wilson | SEA | RB1 | — | 49.2 | 1.8 | 12.6 | 61.8 |
+| Velus Jones Jr. | SEA | RB2 | — | 5.4 | 0.4 | 3 | 8.4 |
+| Jaxon Smith-Njigba | SEA | REC | 8.3 | 6.6 | 6.9 | 73.7 | 80.3 |
+| AJ Barner | SEA | REC | — | 7.2 | 2.7 | 19.8 | 27.0 |
+| Cooper Kupp | SEA | REC | — | 8.7 | 2.5 | 19.9 | 28.6 |
+| Tory Horton | SEA | REC | — | — | 1.8 | 15.2 | 15.2 |
+| Rashid Shaheed | SEA | REC | — | 8.2 | 1.9 | 15.1 | 23.3 |
+| Eric Saubert | SEA | REC | — | — | 1 | 7.2 | 7.2 |
