@@ -1,6 +1,6 @@
 # Prop accuracy · 14 days
 
-Dec 11, 2026 to Dec 24, 2026 ET · final results only
+Dec 12, 2026 to Dec 25, 2026 ET · final results only
 
 Bias = actual − projection (+ means projected too low). Direction = same side of an archived book line (N excludes ties). Samples can differ by model.
 
@@ -8,21 +8,21 @@ Bias = actual − projection (+ means projected too low). Direction = same side 
 
 | Prop | Model | N | MAE | Bias | Direction (N) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| PRA | v2 | 2122 | 5.92 | -0.14 | 48% (287) |
-| PRA | v3-pregame | 1701 | 5.88 | -0.04 | 49% (129) |
-| PRA | v4 | 2039 | 5.89 | -0.08 | 47% (287) |
-| PA | v2 | 2122 | 4.99 | -0.06 | 48% (288) |
-| PA | v3-pregame | 1701 | 4.98 | +0.03 | 48% (128) |
-| PA | v4 | 2039 | 4.99 | +0.02 | 47% (288) |
-| REB | v2 | 2122 | 1.84 | -0.08 | 53% (329) |
-| REB | v3-pregame | 1701 | 1.83 | -0.07 | 50% (148) |
-| REB | v4 | 2039 | 1.84 | -0.10 | 55% (329) |
-| AST | v2 | 2122 | 1.31 | +0.01 | 49% (287) |
-| AST | v3-pregame | 1701 | 1.31 | +0.03 | 57% (129) |
-| AST | v4 | 2039 | 1.31 | +0.03 | 54% (287) |
-| PTS | v2 | 2122 | 4.50 | -0.07 | 47% (345) |
-| PTS | v3-pregame | 1701 | 4.50 | -0.01 | 46% (156) |
-| PTS | v4 | 2039 | 4.51 | -0.01 | 49% (344) |
+| PRA | v2 | 2101 | 5.93 | -0.12 | 48% (287) |
+| PRA | v3-pregame | 2019 | 5.93 | -0.08 | 47% (287) |
+| PRA | v4 | 2018 | 5.91 | -0.07 | 47% (287) |
+| PA | v2 | 2101 | 4.99 | -0.03 | 48% (288) |
+| PA | v3-pregame | 2019 | 4.99 | +0.02 | 47% (288) |
+| PA | v4 | 2018 | 5.00 | +0.04 | 47% (288) |
+| REB | v2 | 2101 | 1.84 | -0.08 | 53% (329) |
+| REB | v3-pregame | 2019 | 1.84 | -0.10 | 53% (329) |
+| REB | v4 | 2018 | 1.84 | -0.10 | 55% (329) |
+| AST | v2 | 2101 | 1.32 | +0.01 | 49% (287) |
+| AST | v3-pregame | 2019 | 1.31 | +0.03 | 51% (287) |
+| AST | v4 | 2018 | 1.31 | +0.03 | 54% (287) |
+| PTS | v2 | 2101 | 4.50 | -0.05 | 47% (345) |
+| PTS | v3-pregame | 2019 | 4.51 | -0.01 | 46% (344) |
+| PTS | v4 | 2018 | 4.52 | +0.00 | 49% (344) |
 
 PA requires both graded legs from the same pre-tip revision.
 
@@ -32,11 +32,11 @@ v4 includes prior shadow runs. Only exact graded v3 parents of v4 forecasts. Δ 
 
 | Prop | N | v3 MAE | v4 MAE | Δ MAE | v3 Bias | v4 Bias |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| PRA | 1701 | 5.88 | 5.84 | -0.04 | -0.04 | -0.01 |
-| PA | 1701 | 4.98 | 4.97 | -0.01 | +0.03 | +0.06 |
-| REB | 1701 | 1.83 | 1.83 | -0.00 | -0.07 | -0.07 |
-| AST | 1701 | 1.31 | 1.31 | +0.00 | +0.03 | +0.04 |
-| PTS | 1701 | 4.50 | 4.50 | +0.00 | -0.01 | +0.02 |
+| PRA | 2018 | 5.93 | 5.91 | -0.02 | -0.08 | -0.07 |
+| PA | 2018 | 5.00 | 5.00 | +0.00 | +0.02 | +0.04 |
+| REB | 2018 | 1.84 | 1.84 | -0.00 | -0.10 | -0.10 |
+| AST | 2018 | 1.31 | 1.31 | +0.00 | +0.03 | +0.03 |
+| PTS | 2018 | 4.51 | 4.52 | +0.00 | -0.01 | +0.00 |
 
 ### NBA matched · v4 vs v5 shadow
 
@@ -54,10 +54,10 @@ Only exact graded v4 parents of v5 forecasts. Δ = v5 MAE − v4 MAE, before rou
 
 | Prop | N | MAE | Bias | Direction (N) |
 | --- | ---: | ---: | ---: | ---: |
-| RUSH+REC | 116 | 27.13 | -1.59 | 33% (3) |
-| RUSH_YDS | 204 | 18.24 | +0.89 | 83% (6) |
-| REC_YDS | 459 | 18.62 | -0.29 | 57% (14) |
-| PASS_YDS | 69 | 69.45 | +4.08 | 0% (2) |
+| RUSH+REC | 120 | 27.49 | -0.85 | 33% (3) |
+| RUSH_YDS | 211 | 18.45 | +1.63 | 83% (6) |
+| REC_YDS | 471 | 18.56 | -0.24 | 57% (14) |
+| PASS_YDS | 71 | 69.85 | +1.61 | 0% (2) |
 
 RUSH+REC requires both graded yards from the same forecast; no combined market line is inferred.
 
@@ -78,7 +78,7 @@ Latest pregame ESPN line vs. latest pregame fair line. Win % excludes pushes; ze
 
 | Market | All W-L-P · Win % | Abs Δ ≥2 W-L-P · Win % |
 | --- | ---: | ---: |
-| NBA ATS | 59-39-0 · 60% | 36-24-0 · 60% |
-| NBA O/U | 54-44-0 · 55% | 43-30-0 · 59% |
-| NFL ATS | 16-14-0 · 53% | 10-6-0 · 62% |
-| NFL O/U | 16-14-0 · 53% | 11-11-0 · 50% |
+| NBA ATS | 58-39-0 · 60% | 35-24-0 · 59% |
+| NBA O/U | 54-43-0 · 56% | 43-29-0 · 60% |
+| NFL ATS | 17-14-0 · 55% | 11-6-0 · 65% |
+| NFL O/U | 16-15-0 · 52% | 11-12-0 · 48% |
