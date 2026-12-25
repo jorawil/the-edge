@@ -1,0 +1,31 @@
+[
+ {
+  "sport": "nfl",
+  "events_in_window": 4,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 1,
+  "already_covered": 0,
+  "added": 1,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401873141",
+    "name": "Green Bay Packers at Chicago Bears",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873142",
+    "name": "Buffalo Bills at Denver Broncos",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873143",
+    "name": "Los Angeles Rams at Seattle Seahawks",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
