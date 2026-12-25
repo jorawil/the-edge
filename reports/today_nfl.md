@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-25 ET
 
-Generated: 2026-12-25 06:41 PM ET
+Generated: 2026-12-25 06:49 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 33 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -34,7 +34,7 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Blake Corum | LAR | RUSH+REC | Over | 87.5 (FD) -113 | 5.4× | +32.5 | — |
+| Blake Corum | LAR | RUSH+REC | Over | 88.5 (FD) -113 | 5.3× | +31.5 | — |
 | Jaxon Smith-Njigba | SEA | REC_YDS | Under | 97.5 (FD) -113 | 4.0× | -23.8 | — |
 | Konata Mumpfield | LAR | REC_YDS | Under | 42.5 (FD) -113 | 2.8× | -16.7 | — |
 | Joe Mixon | SEA | REC_YDS | Over | 4.5 (FD) -113 | 2.4× | +14.2 | — |
@@ -42,15 +42,14 @@ Edge = cushion ÷ threshold, not win probability.
 | Tutu Atwell | LAR | REC_YDS | Over | 10.5 (FD) -113 | 1.7× | +10.3 | — |
 | CJ Daniels | LAR | REC_YDS | Over | 5.5 (FD) -120 | 1.5× | +9.0 | — |
 | Matthew Stafford | LAR | RUSH_YDS | Over | 0.5 (FD) -106 | 1.3× | +7.8 | — |
-| Sam Darnold | SEA | PASS_YDS | Under | 227.5 (FD) -113 | 1.1× | -15.8 | — |
 
 ⚠️ Quarantined Outliers (4): >40% market gap — verify role.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion |
 | --- | --- | --- | --- | --- | --- |
 | Xavier Smith | LAR | REC_YDS | 19.161274259494657 | 3.5 (FD) | +15.7 |
-| Joe Mixon | SEA | RUSH+REC | 66.488141029 | 34.5 (FD) | +32.0 |
-| Joe Mixon | SEA | RUSH_YDS | 47.83708543580455 | 25.5 (FD) | +22.3 |
+| Joe Mixon | SEA | RUSH_YDS | 47.83708543580455 | 21.5 (FD) | +26.3 |
+| Joe Mixon | SEA | RUSH+REC | 66.488141029 | 30.5 (FD) | +36.0 |
 | Blake Corum | LAR | RUSH_YDS | 110.1205175701674 | 73.5 (FD) | +36.6 |
 
 ## GB @ CHI
