@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-25 ET
 
-Generated: 2026-12-25 12:38 AM ET
+Generated: 2026-12-25 01:43 AM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 24 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -12,16 +12,16 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
 | GB @ CHI | CHI -3.3 | 43.3 | -3.0 / 47.5 | +0.3 / -4.2 | 12:39 PM | ⚠️ WIND 30mph (-3.0) |
-| BUF @ DEN | DEN +0.4 | 44.1 | +3.0 / 52.5 | +2.6 / -8.4 | 12:39 PM | ⚠️ WIND 24mph (-3.0) |
+| BUF @ DEN | DEN +0.4 | 45.6 | +3.0 / 52.5 | +2.6 / -6.9 | 12:39 PM | ⚠️ WIND 16mph (-1.5) |
 | LAR @ SEA | SEA -3.4 | 41 | -3.5 / 38.5 | -0.1 / +2.5 | 12:39 PM | ⚠️ WIND 15mph (-1.5) |
 | CIN @ IND | IND +2.6 | 46.1 | +7.5 / 53.5 | +4.9 / -7.4 | 12:39 PM | Dome |
 | WSH @ MIN | MIN -3.7 | 42 | -7.0 / 42.5 | -3.3 / -0.5 | 12:39 PM | Dome |
 | TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 42.5 | +1.8 / +2.0 | 12:39 PM | Dome |
 | LAC @ MIA | MIA -0.7 | 43.3 | +4.5 / 42.5 | +5.2 / +0.8 | 12:39 PM | Clear |
 | ARI @ NO | NO -5.3 | 47.3 | -6.5 / 44.5 | -1.2 / +2.8 | 12:39 PM | Dome |
-| NE @ NYJ | NYJ -0.3 | 42.9 | -3.0 / 41.5 | -2.7 / +1.4 | 12:39 PM | ⚠️ RAIN (-1.5) |
+| NE @ NYJ | NYJ -0.3 | 41.4 | -3.0 / 41.5 | -2.7 / -0.1 | 12:39 PM | ⚠️ WIND 16mph / RAIN (-3.0) |
 | CAR @ PIT | PIT -1.9 | 44.3 | +3.0 / 42.5 | +4.9 / +1.8 | 12:39 PM | ⚠️ RAIN (-1.5) |
-| CLE @ BAL | BAL -0 | 39.3 | -3.0 / 41.5 | -3.0 / -2.2 | 12:39 PM | ⚠️ WIND 29mph / RAIN (-4.5) |
+| CLE @ BAL | BAL -0 | 40.8 | -3.0 / 41.5 | -3.0 / -0.7 | 12:39 PM | ⚠️ WIND 19mph / RAIN (-3.0) |
 | TEN @ LV | LV -2.2 | 48.5 | -3.0 / 51.5 | -0.8 / -3.0 | 12:39 PM | Dome |
 | SF @ KC | KC -0.4 | 45.2 | +3.0 / 47.5 | +3.4 / -2.3 | 12:39 PM | Clear |
 | JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 54.5 | +0.4 / -5.9 | 12:39 PM | Dome |
