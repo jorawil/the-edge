@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-25 ET
 
-Generated: 2026-12-25 06:10 PM ET
+Generated: 2026-12-25 06:41 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 24 · Role Flips: Collin Sexton (bench→starter), Zyon Pullin (bench→starter)
 
