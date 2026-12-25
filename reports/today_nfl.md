@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-25 ET
 
-Generated: 2026-12-25 12:38 PM ET
+Generated: 2026-12-25 02:17 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 25 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -11,22 +11,22 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 47.5 | -0.2 / -4.2 | 12:39 PM | ⚠️ WIND 33mph (-3.0) |
-| BUF @ DEN | DEN +0.4 | 47.1 | +3.0 / 53.5 | +2.6 / -6.4 | 12:39 PM | Clear |
-| LAR @ SEA | SEA -3.4 | 42.5 | -3.5 / 38.5 | -0.1 / +4.0 | 12:39 PM | Clear |
-| CIN @ IND | IND +2.6 | 46.1 | +7.5 / 53.5 | +4.9 / -7.4 | 12:39 PM | Dome |
-| WSH @ MIN | MIN -3.7 | 42 | -7.0 / 42.5 | -3.3 / -0.5 | 12:39 PM | Dome |
-| TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 42.5 | +1.8 / +2.0 | 12:39 PM | Dome |
-| LAC @ MIA | MIA -0.7 | 41.8 | +4.5 / 42.5 | +5.2 / -0.7 | 12:39 PM | ⚠️ RAIN (-1.5) |
-| ARI @ NO | NO -5.3 | 47.3 | -6.5 / 44.5 | -1.2 / +2.8 | 12:39 PM | Dome |
-| NE @ NYJ | NYJ -0.3 | 42.9 | -3.0 / 41.5 | -2.7 / +1.4 | 12:39 PM | ⚠️ RAIN (-1.5) |
-| CAR @ PIT | PIT -1.9 | 45.8 | +3.0 / 42.5 | +4.9 / +3.3 | 12:39 PM | Clear |
-| CLE @ BAL | BAL -0 | 43.8 | -3.0 / 41.5 | -3.0 / +2.3 | 12:39 PM | Clear |
-| TEN @ LV | LV -2.2 | 48.5 | -3.0 / 51.5 | -0.8 / -3.0 | 12:39 PM | Dome |
-| SF @ KC | KC -0.4 | 45.2 | +3.0 / 47.5 | +3.4 / -2.3 | 12:39 PM | Clear |
-| JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 54.5 | +0.4 / -5.9 | 12:39 PM | Dome |
-| NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 12:39 PM | Dome |
-| BAL @ CIN | CIN -6.2 | 44.1 | N/A | N/A | 12:39 PM | ⚠️ WIND 21mph (-3.0) |
+| GB @ CHI | CHI -3.3 | 43.3 | -3.5 / 47.5 | -0.2 / -4.2 | 12:53 PM | ⚠️ WIND 33mph (-3.0) |
+| BUF @ DEN | DEN +0.4 | 47.1 | +3.0 / 53.5 | +2.6 / -6.4 | 12:53 PM | Clear |
+| LAR @ SEA | SEA -3.4 | 41 | -3.5 / 37.5 | -0.1 / +3.5 | 12:53 PM | ⚠️ WIND 18mph (-1.5) |
+| CIN @ IND | IND +2.6 | 46.1 | +8.5 / 53.5 | +5.9 / -7.4 | 12:53 PM | Dome |
+| WSH @ MIN | MIN -3.7 | 42 | -7.0 / 42.5 | -3.3 / -0.5 | 12:53 PM | Dome |
+| TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 42.5 | +1.8 / +2.0 | 12:53 PM | Dome |
+| LAC @ MIA | MIA -0.7 | 41.8 | +4.5 / 42.5 | +5.2 / -0.7 | 12:53 PM | ⚠️ RAIN (-1.5) |
+| ARI @ NO | NO -5.3 | 47.3 | -6.5 / 44.5 | -1.2 / +2.8 | 12:53 PM | Dome |
+| NE @ NYJ | NYJ -0.3 | 42.9 | -3.0 / 41.5 | -2.7 / +1.4 | 12:53 PM | ⚠️ RAIN (-1.5) |
+| CAR @ PIT | PIT -1.9 | 45.8 | +3.0 / 42.5 | +4.9 / +3.3 | 12:53 PM | Clear |
+| CLE @ BAL | BAL -0 | 42.3 | -3.0 / 41.5 | -3.0 / +0.8 | 12:53 PM | ⚠️ WIND 18mph (-1.5) |
+| TEN @ LV | LV -2.2 | 48.5 | -3.0 / 51.5 | -0.8 / -3.0 | 12:53 PM | Dome |
+| SF @ KC | KC -0.4 | 45.2 | +3.0 / 47.5 | +3.4 / -2.3 | 12:53 PM | Clear |
+| JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 55.5 | +0.4 / -6.9 | 12:53 PM | Dome |
+| NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 12:53 PM | Dome |
+| BAL @ CIN | CIN -6.2 | 47.1 | -7.0 / 50.5 | -0.8 / -3.4 | 12:53 PM | Clear |
 
 ## Top Edges
 
@@ -47,11 +47,11 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion |
 | --- | --- | --- | --- | --- | --- |
-| Xavier Smith | LAR | REC_YDS | 19.1622343521474 | 3.5 (FD) | +15.7 |
-| Joe Mixon | SEA | RUSH+REC | 66.489250881 | 34.5 (FD) | +32.0 |
-| Joe Mixon | SEA | RUSH_YDS | 47.83814409255076 | 25.5 (FD) | +22.3 |
-| Blake Corum | LAR | RUSH_YDS | 110.12159415126062 | 70.5 (FD) | +39.6 |
-| Blake Corum | LAR | RUSH+REC | 120.008933882 | 85.5 (FD) | +34.5 |
+| Xavier Smith | LAR | REC_YDS | 19.161274259494657 | 3.5 (FD) | +15.7 |
+| Joe Mixon | SEA | RUSH+REC | 66.488141029 | 34.5 (FD) | +32.0 |
+| Joe Mixon | SEA | RUSH_YDS | 47.83708543580455 | 25.5 (FD) | +22.3 |
+| Blake Corum | LAR | RUSH_YDS | 110.1205175701674 | 70.5 (FD) | +39.6 |
+| Blake Corum | LAR | RUSH+REC | 120.007169013 | 85.5 (FD) | +34.5 |
 
 ## GB @ CHI
 
@@ -67,9 +67,9 @@ Edge = cushion ÷ threshold, not win probability.
 | Kalif Raymond | CHI | REC | — | 6.4 | 3 | 25.9 | 32.2 |
 | Sam Roush | CHI | REC | — | — | 1.5 | 13.1 | 13.1 |
 | Jordan Love | GB | QB | 249.9 | 11.1 | — | — | — |
-| Josh Jacobs | GB | RB1 | — | 69.7 | 2 | 15.1 | 84.8 |
+| Josh Jacobs | GB | RB1 | — | 69.7 | 2 | 15.1 | 84.7 |
 | Chris Brooks | GB | RB2 | — | 12.7 | 2.1 | 16.7 | 29.4 |
-| Christian Watson | GB | REC | — | 7 | 4.8 | 70.1 | 77.1 |
+| Christian Watson | GB | REC | — | 7 | 4.8 | 70.2 | 77.1 |
 | Matthew Golden | GB | REC | — | 6.5 | 4.1 | 57.2 | 63.7 |
 | Chris Brooks | GB | REC | — | 12.7 | 2.1 | 16.7 | 29.4 |
 | Bo Melton | GB | REC | — | 6.9 | 1 | 11.3 | 18.1 |
