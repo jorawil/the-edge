@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-26 ET
 
-Generated: 2026-12-26 06:17 AM ET
+Generated: 2026-12-26 12:09 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 14 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -11,19 +11,19 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| CIN @ IND | IND +2.6 | 46.1 | +8.5 / 53.5 | +5.9 / -7.4 | 12:53 PM | Dome |
-| WSH @ MIN | MIN -3.7 | 42 | -7.0 / 42.5 | -3.3 / -0.5 | 12:53 PM | Dome |
-| TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 42.5 | +1.8 / +2.0 | 12:53 PM | Dome |
-| LAC @ MIA | MIA -0.7 | 41.8 | +4.5 / 42.5 | +5.2 / -0.7 | 12:53 PM | ⚠️ RAIN (-1.5) |
-| ARI @ NO | NO -5.3 | 47.3 | -6.5 / 44.5 | -1.2 / +2.8 | 12:53 PM | Dome |
-| NE @ NYJ | NYJ -0.3 | 44.4 | -3.0 / 41.5 | -2.7 / +2.9 | 12:53 PM | Clear |
-| CAR @ PIT | PIT -1.9 | 44.3 | +3.0 / 42.5 | +4.9 / +1.8 | 12:53 PM | ⚠️ WIND 17mph (-1.5) |
-| CLE @ BAL | BAL -0 | 43.8 | -3.0 / 41.5 | -3.0 / +2.3 | 12:53 PM | Clear |
-| TEN @ LV | LV -2.2 | 48.5 | -3.0 / 51.5 | -0.8 / -3.0 | 12:53 PM | Dome |
-| SF @ KC | KC -0.4 | 45.2 | +3.0 / 47.5 | +3.4 / -2.3 | 12:53 PM | Clear |
-| JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 55.5 | +0.4 / -6.9 | 12:53 PM | Dome |
-| NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 12:53 PM | Dome |
-| BAL @ CIN | CIN -6.2 | 44.1 | -7.0 / 50.5 | -0.8 / -6.4 | 12:53 PM | ⚠️ WIND 22mph (-3.0) |
+| CIN @ IND | IND +2.6 | 46.1 | +9.5 / 54.5 | +6.9 / -8.4 | 11:50 AM | Dome |
+| WSH @ MIN | MIN -3.7 | 42 | -7.0 / 42.5 | -3.3 / -0.5 | 11:50 AM | Dome |
+| TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 42.5 | +1.8 / +2.0 | 11:50 AM | Dome |
+| LAC @ MIA | MIA -0.7 | 43.3 | +4.5 / 42.5 | +5.2 / +0.8 | 11:50 AM | Clear |
+| ARI @ NO | NO -5.3 | 47.3 | -6.5 / 44.5 | -1.2 / +2.8 | 11:50 AM | Dome |
+| NE @ NYJ | NYJ -0.3 | 44.4 | -3.0 / 41.5 | -2.7 / +2.9 | 11:50 AM | Clear |
+| CAR @ PIT | PIT -1.9 | 44.3 | +3.0 / 42.5 | +4.9 / +1.8 | 11:50 AM | ⚠️ WIND 16mph (-1.5) |
+| CLE @ BAL | BAL -0 | 43.8 | -3.0 / 41.5 | -3.0 / +2.3 | 11:50 AM | Clear |
+| TEN @ LV | LV -2.2 | 48.5 | -3.0 / 51.5 | -0.8 / -3.0 | 11:50 AM | Dome |
+| SF @ KC | KC -0.4 | 45.2 | +3.0 / 47.5 | +3.4 / -2.3 | 11:50 AM | Clear |
+| JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 55.5 | +0.4 / -6.9 | 11:50 AM | Dome |
+| NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 11:50 AM | Dome |
+| BAL @ CIN | CIN -6.2 | 44.1 | -7.0 / 50.5 | -0.8 / -6.4 | 11:50 AM | ⚠️ WIND 25mph (-3.0) |
 
 ## Top Edges
 
@@ -31,27 +31,27 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Anthony Richardson Sr. | IND | PASS_YDS | Under | 195.5 (fanatics fallback) -120 | 3.9× | -58.3 | — |
-| Ja'Marr Chase | CIN | REC_YDS | Under | 95.5 (FD) -113 | 3.3× | -19.8 | — |
-| Anthony Richardson Sr. | IND | RUSH_YDS | Under | 50.5 (fanatics fallback) -115 | 3.1× | -18.8 | — |
-| T.J. Hockenson | MIN | REC_YDS | Under | 46.5 (FD) -113 | 2.8× | -16.9 | — |
-| Tee Higgins | CIN | REC_YDS | Under | 74.5 (FD) -113 | 2.2× | -13.1 | — |
-| Andrei Iosivas | CIN | REC_YDS | Over | 10.5 (FD) -113 | 2.1× | +12.6 | — |
-| Jonathan Taylor | IND | REC_YDS | Under | 24.5 (FD) -113 | 1.8× | -10.8 | — |
-| Jonathan Taylor | IND | RUSH+REC | Over | 87.5 (FD) -113 | 1.8× | +10.7 | — |
-| Chig Okonkwo | WSH | REC_YDS | Under | 30.5 (betmgm fallback) -120 | 1.8× | -10.5 | — |
-| Jacory Croskey-Merritt | WSH | RUSH_YDS | Over | 49.5 (FD) -113 | 1.7× | +10.4 | — |
+| Justin Jefferson | MIN | REC_YDS | Under | 78.5 (FD) -113 | 5.2× | -31.1 | — |
+| Anthony Richardson Sr. | IND | PASS_YDS | Under | 195.5 (fanatics fallback) -115 | 3.9× | -58.3 | ⚠️ BLOWOUT |
+| Ja'Marr Chase | CIN | REC_YDS | Under | 95.5 (FD) -113 | 3.3× | -19.8 | ⚠️ BLOWOUT |
+| T.J. Hockenson | MIN | REC_YDS | Under | 48.5 (FD) -113 | 3.2× | -18.9 | — |
+| Anthony Richardson Sr. | IND | RUSH_YDS | Under | 50.5 (fanatics fallback) -115 | 3.1× | -18.8 | ⚠️ BLOWOUT |
+| Tee Higgins | CIN | REC_YDS | Under | 74.5 (FD) -113 | 2.2× | -13.1 | ⚠️ BLOWOUT |
+| Andrei Iosivas | CIN | REC_YDS | Over | 10.5 (FD) -113 | 2.1× | +12.6 | ⚠️ BLOWOUT |
+| Samaje Perine | CIN | RUSH+REC | Under | 38.5 (FD) -115 | 1.9× | -11.4 | ⚠️ BLOWOUT |
+| Jonathan Taylor | IND | REC_YDS | Under | 24.5 (FD) -113 | 1.8× | -10.8 | ⚠️ BLOWOUT |
+| Jonathan Taylor | IND | RUSH+REC | Over | 87.5 (FD) -113 | 1.8× | +10.7 | ⚠️ BLOWOUT |
 
-⚠️ Quarantined Outliers (7): >40% market gap — verify role.
+⚠️ Quarantined Outliers (6): >40% market gap — verify role.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion |
 | --- | --- | --- | --- | --- | --- |
-| Anthony Gould | IND | REC_YDS | 11.628311261951525 | 33.5 (FD) | -21.9 |
-| Laquon Treadwell | IND | REC_YDS | 11.07955705090554 | 29.5 (FD) | -18.4 |
-| Tyler Warren | IND | REC_YDS | 20.011995326715518 | 44.5 (FD) | -24.5 |
-| Jonathan Taylor | IND | RUSH_YDS | 84.47743445582753 | 57.5 (FD) | +27.0 |
-| Jordan Addison | MIN | REC_YDS | 27.743077730140556 | 49.5 (FD) | -21.8 |
-… 2 more quarantined.
+| Anthony Gould | IND | REC_YDS | 11.62804924840242 | 33.5 (FD) | -21.9 |
+| Laquon Treadwell | IND | REC_YDS | 11.079529149417827 | 29.5 (FD) | -18.4 |
+| Tyler Warren | IND | REC_YDS | 20.01238792208034 | 44.5 (FD) | -24.5 |
+| Jonathan Taylor | IND | RUSH_YDS | 84.46928996467234 | 57.5 (FD) | +27.0 |
+| Jordan Addison | MIN | REC_YDS | 27.743466583229903 | 49.5 (FD) | -21.8 |
+… 1 more quarantined.
 
 ## CIN @ IND
 
