@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-26 ET
 
-Generated: 2026-12-26 12:09 PM ET
+Generated: 2026-12-26 01:02 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 14 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -11,16 +11,16 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| CIN @ IND | IND +2.6 | 46.1 | +9.5 / 54.5 | +6.9 / -8.4 | 11:50 AM | Dome |
-| WSH @ MIN | MIN -3.7 | 42 | -7.0 / 42.5 | -3.3 / -0.5 | 11:50 AM | Dome |
-| TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 42.5 | +1.8 / +2.0 | 11:50 AM | Dome |
+| CIN @ IND | IND +2.6 | 46.1 | +9.5 / 53.5 | +6.9 / -7.4 | 11:50 AM | Dome |
+| WSH @ MIN | MIN -3.7 | 42 | -7.0 / 41.5 | -3.3 / +0.5 | 11:50 AM | Dome |
+| TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 41.5 | +1.8 / +3.0 | 11:50 AM | Dome |
 | LAC @ MIA | MIA -0.7 | 43.3 | +4.5 / 42.5 | +5.2 / +0.8 | 11:50 AM | Clear |
-| ARI @ NO | NO -5.3 | 47.3 | -6.5 / 44.5 | -1.2 / +2.8 | 11:50 AM | Dome |
-| NE @ NYJ | NYJ -0.3 | 44.4 | -3.0 / 41.5 | -2.7 / +2.9 | 11:50 AM | Clear |
+| ARI @ NO | NO -5.3 | 47.3 | -6.5 / 45.5 | -1.2 / +1.8 | 11:50 AM | Dome |
+| NE @ NYJ | NYJ -0.3 | 44.4 | -2.5 / 40.5 | -2.2 / +3.9 | 11:50 AM | Clear |
 | CAR @ PIT | PIT -1.9 | 44.3 | +3.0 / 42.5 | +4.9 / +1.8 | 11:50 AM | ⚠️ WIND 16mph (-1.5) |
 | CLE @ BAL | BAL -0 | 43.8 | -3.0 / 41.5 | -3.0 / +2.3 | 11:50 AM | Clear |
 | TEN @ LV | LV -2.2 | 48.5 | -3.0 / 51.5 | -0.8 / -3.0 | 11:50 AM | Dome |
-| SF @ KC | KC -0.4 | 45.2 | +3.0 / 47.5 | +3.4 / -2.3 | 11:50 AM | Clear |
+| SF @ KC | KC -0.4 | 45.2 | +2.5 / 46.5 | +2.9 / -1.3 | 11:50 AM | Clear |
 | JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 55.5 | +0.4 / -6.9 | 11:50 AM | Dome |
 | NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 11:50 AM | Dome |
 | BAL @ CIN | CIN -6.2 | 44.1 | -7.0 / 50.5 | -0.8 / -6.4 | 11:50 AM | ⚠️ WIND 25mph (-3.0) |
