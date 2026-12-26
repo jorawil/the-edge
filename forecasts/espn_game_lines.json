@@ -2586,7 +2586,7 @@
     },
     {
       "away_team": "CIN",
-      "captured_at_utc": "2026-12-25T19:17:41.865806+00:00",
+      "captured_at_utc": "2026-12-26T05:39:29.030154+00:00",
       "event_id": "401873145",
       "home_team": "IND",
       "market_home_spread": 8.5,
@@ -2594,10 +2594,10 @@
       "provider": "DraftKings",
       "scheduled_start_utc": "2026-12-26T21:30:00+00:00",
       "sport": "nfl",
-      "spread_captured_at_utc": "2026-12-25T19:17:41.865806+00:00",
+      "spread_captured_at_utc": "2026-12-26T05:39:29.030154+00:00",
       "spread_provider": "DraftKings",
       "spread_source": "scoreboard",
-      "total_captured_at_utc": "2026-12-25T19:17:41.865806+00:00",
+      "total_captured_at_utc": "2026-12-26T05:39:29.030154+00:00",
       "total_provider": "DraftKings",
       "total_source": "scoreboard"
     },
@@ -2620,7 +2620,7 @@
     },
     {
       "away_team": "WSH",
-      "captured_at_utc": "2026-12-25T19:17:41.865806+00:00",
+      "captured_at_utc": "2026-12-26T05:39:29.030154+00:00",
       "event_id": "401873147",
       "home_team": "MIN",
       "market_home_spread": -7.0,
@@ -2628,10 +2628,10 @@
       "provider": "DraftKings",
       "scheduled_start_utc": "2026-12-27T01:00:00+00:00",
       "sport": "nfl",
-      "spread_captured_at_utc": "2026-12-25T19:17:41.865806+00:00",
+      "spread_captured_at_utc": "2026-12-26T05:39:29.030154+00:00",
       "spread_provider": "DraftKings",
       "spread_source": "scoreboard",
-      "total_captured_at_utc": "2026-12-25T19:17:41.865806+00:00",
+      "total_captured_at_utc": "2026-12-26T05:39:29.030154+00:00",
       "total_provider": "DraftKings",
       "total_source": "scoreboard"
     },
