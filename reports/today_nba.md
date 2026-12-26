@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-26 ET
 
-Generated: 2026-12-26 03:06 PM ET
+Generated: 2026-12-26 05:38 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 60 · Role Flips: Ace Bailey (starter→bench), Christian Anderson (bench→starter), Collin Murray-Boyles (bench→starter), Dennis Schroder (bench→starter), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jordan Goodwin (bench→starter), Keaton Wagler (bench→starter), Kris Murray (starter→bench), Max Strus (bench→starter), Nic Claxton (bench→starter), Nikola Vucevic (bench→starter), Paul Reed (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
@@ -14,10 +14,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | CHA @ ATL | ATL -7.5 | 216.5 | -5.5 / 211.5 | +2.0 / +5.0 | 3:06 PM |
 | IND @ UTAH | UTAH +2.5 | 226.9 | +2.5 / 232.5 | 0.0 / -5.6 | 3:06 PM |
 | NO @ BKN | BKN -3.9 | 227.2 | -2.5 / 223.5 | +1.4 / +3.7 | 3:06 PM |
-| TOR @ ORL | ORL -4.3 | 220.4 | -3.5 / 215.5 | +0.8 / +4.9 | 3:06 PM |
+| TOR @ ORL | ORL -4.3 | 220.4 | -3.5 / 216.5 | +0.8 / +3.9 | 3:06 PM |
 | DET @ CHI | CHI +0.9 | 225.3 | +4.5 / 225.5 | +3.6 / -0.2 | 3:06 PM |
 | PHX @ DAL | DAL -4.9 | 225 | -2.5 / 220.5 | +2.4 / +4.5 | 3:06 PM |
-| MEM @ LAC | LAC +6.6 | 223.3 | +9.5 / 221.5 | +2.9 / +1.8 | 3:06 PM |
+| MEM @ LAC | LAC +6.6 | 223.3 | +9.5 / 222.5 | +2.9 / +0.8 | 3:06 PM |
 
 ## Top Edges
 
@@ -25,16 +25,16 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Brandon Miller | CHA | PRA | Under | 31.5 (FD) -111 | 3.2× | -6.4 | — |
-| Brandon Miller | CHA | PA | Under | 26.5 (FD) -114 | 2.9× | -5.7 | — |
 | Nic Claxton | CHI | AST | Under | 3.5 (fanatics fallback) -140 | 2.8× | -1.9 | ROLE FLIP |
-| Zuby Ejiofor | ATL | REB | Over | 3.5 (FD) -128 | 2.6× | +1.8 | ROLE FLIP |
-| Ace Bailey | UTAH | PRA | Under | 21.5 (FD) -122 | 2.3× | -4.6 | ROLE FLIP |
-| Jaren Jackson Jr. | UTAH | PRA | Under | 20.5 (DK) -121 | 2.0× | -4.0 | — |
 | Devin Booker | PHX | PA | Under | 35.5 (FD) -125 | 1.9× | -3.8 | — |
 | Dejounte Murray | PHX | PRA | Under | 22.5 (FD) -102 | 1.9× | -3.8 | — |
 | Egor Demin | BKN | PRA | Over | 15.5 (FD) -115 | 1.9× | +3.7 | — |
 | Devin Booker | PHX | PRA | Under | 38.5 (FD) -114 | 1.8× | -3.6 | — |
+| Dejounte Murray | PHX | PA | Under | 18.5 (FD) -106 | 1.8× | -3.6 | — |
+| Immanuel Quickley | TOR | AST | Over | 5.5 (FD) -146 | 1.7× | +1.2 | — |
+| Michael Porter Jr. | NO | PRA | Under | 27.5 (FD) -104 | 1.7× | -3.4 | — |
+| Isaac Okoro | CHI | PRA | Over | 10.5 (FD) -114 | 1.7× | +3.3 | — |
+| Michael Porter Jr. | NO | PA | Under | 21.5 (DK) -117 | 1.6× | -3.2 | — |
 
 ## POR @ WSH
 

@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-26 ET
 
-Generated: 2026-12-26 03:23 PM ET
+Generated: 2026-12-26 05:38 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 18 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -32,26 +32,22 @@ Edge = cushion ÷ threshold, not win probability.
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Justin Jefferson | MIN | REC_YDS | Under | 78.5 (FD) -113 | 5.2× | -31.1 | — |
-| Anthony Richardson Sr. | IND | PASS_YDS | Under | 190.5 (fanatics fallback) -120 | 3.6× | -53.3 | ⚠️ BLOWOUT |
 | T.J. Hockenson | MIN | REC_YDS | Under | 48.5 (FD) -113 | 3.2× | -18.9 | — |
-| Anthony Richardson Sr. | IND | RUSH_YDS | Under | 50.5 (fanatics fallback) -115 | 3.1× | -18.8 | ⚠️ BLOWOUT |
-| Jonathan Taylor | IND | RUSH+REC | Over | 85.5 (FD) -115 | 2.1× | +12.7 | ⚠️ BLOWOUT |
-| Ja'Marr Chase | CIN | REC_YDS | Under | 95.5 (FD) -113 | 2.0× | -12.0 | ⚠️ BLOWOUT |
-| Dohnte Meyers | CIN | REC_YDS | Over | 7.5 (FD) -113 | 2.0× | +11.8 | ⚠️ BLOWOUT |
-| Jonathan Taylor | IND | REC_YDS | Under | 24.5 (FD) -113 | 1.8× | -10.8 | ⚠️ BLOWOUT |
-| Samaje Perine | CIN | RUSH+REC | Under | 38.5 (FD) -115 | 1.8× | -10.5 | ⚠️ BLOWOUT |
 | Jacory Croskey-Merritt | WSH | RUSH_YDS | Over | 49.5 (FD) -113 | 1.7× | +10.4 | — |
+| Stefon Diggs | WSH | REC_YDS | Under | 41.5 (FD) -113 | 1.6× | -9.9 | — |
+| Chig Okonkwo | WSH | REC_YDS | Under | 29.5 (betmgm fallback) +100 | 1.6× | -9.5 | — |
+| Rachaad White | WSH | RUSH_YDS | Over | 4.5 (FD) -113 | 1.4× | +8.6 | — |
+| Austin Ekeler | WSH | RUSH_YDS | Over | 15.5 (FD) -113 | 1.4× | +8.5 | — |
+| Kirk Cousins | MIN | RUSH_YDS | Over | 0.5 (FD) +100 | 1.3× | +7.9 | — |
+| Jordan Mason | MIN | RUSH+REC | Under | 51.5 (FD) -115 | 1.3× | -7.8 | — |
+| Cody White | MIN | REC_YDS | Over | 5.5 (FD) +154 | 1.2× | +7.5 | — |
 
-⚠️ Quarantined Outliers (7): >40% market gap — verify role.
+⚠️ Quarantined Outliers (2): >40% market gap — verify role.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion |
 | --- | --- | --- | --- | --- | --- |
-| Andrei Iosivas | CIN | REC_YDS | 25.50404563057661 | 10.5 (FD) | +15.0 |
-| Anthony Gould | IND | REC_YDS | 11.62804924840242 | 33.5 (FD) | -21.9 |
-| Laquon Treadwell | IND | REC_YDS | 11.079529149417827 | 29.5 (FD) | -18.4 |
-| Tyler Warren | IND | REC_YDS | 20.01238792208034 | 46.5 (FD) | -26.5 |
-| Jonathan Taylor | IND | RUSH_YDS | 84.46928996467234 | 56.5 (FD) | +28.0 |
-… 2 more quarantined.
+| Jordan Addison | MIN | REC_YDS | 27.743466583229903 | 49.5 (FD) | -21.8 |
+| Antonio Williams | WSH | REC_YDS | 24.62896643089442 | 42.5 (FD) | -17.9 |
 
 ## CIN @ IND
 
