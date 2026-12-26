@@ -1,0 +1,26 @@
+[
+ {
+  "sport": "nfl",
+  "events_in_window": 5,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 3,
+  "already_covered": 0,
+  "added": 3,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401873145",
+    "name": "Cincinnati Bengals at Indianapolis Colts",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873147",
+    "name": "Washington Commanders at Minnesota Vikings",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
