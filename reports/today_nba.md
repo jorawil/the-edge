@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-26 ET
 
-Generated: 2026-12-26 01:14 PM ET
+Generated: 2026-12-26 01:51 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 60 · Role Flips: None
 
@@ -13,10 +13,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | POR @ WSH · ⚠️ CHECK NEWS | WSH +1.4 | 224.1 | +5.5 / 220.5 | +4.1 / +3.6 | 11:50 AM |
 | CHA @ ATL | ATL -4 | 221 | -5.5 / 211.5 | -1.5 / +9.5 | 11:50 AM |
 | IND @ UTAH | UTAH +2.8 | 227.2 | +2.5 / 232.5 | -0.3 / -5.3 | 11:50 AM |
-| NO @ BKN | BKN -3.9 | 227.2 | -2.5 / 225.5 | +1.4 / +1.7 | 11:50 AM |
-| TOR @ ORL | ORL -4 | 222.3 | -3.5 / 216.5 | +0.5 / +5.8 | 11:50 AM |
+| NO @ BKN | BKN -3.9 | 227.2 | -2.5 / 223.5 | +1.4 / +3.7 | 11:50 AM |
+| TOR @ ORL | ORL -4 | 222.3 | -3.5 / 215.5 | +0.5 / +6.8 | 11:50 AM |
 | DET @ CHI · ⚠️ CHECK NEWS | CHI -0.3 | 226.9 | +4.5 / 225.5 | +4.8 / +1.4 | 11:50 AM |
-| PHX @ DAL | DAL -4.2 | 225.9 | -2.5 / 221.5 | +1.7 / +4.4 | 11:50 AM |
+| PHX @ DAL | DAL -4.2 | 225.9 | -2.5 / 220.5 | +1.7 / +5.4 | 11:50 AM |
 | MEM @ LAC · ⚠️ CHECK NEWS | LAC +5.3 | 224.6 | +9.5 / 221.5 | +4.2 / +3.1 | 11:50 AM |
 
 ## Top Edges
