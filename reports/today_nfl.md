@@ -1,8 +1,8 @@
 # NFL cheat sheet — 2026-12-26 ET
 
-Generated: 2026-12-26 05:38 PM ET
+Generated: 2026-12-26 06:30 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 18 (game feed)
+OUT exclusions: 19 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
 
 ## Fair game lines (today + next 6 days)
@@ -23,7 +23,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | SF @ KC | KC -0.4 | 45.2 | +2.5 / 46.5 | +2.9 / -1.3 | 11:50 AM | Clear |
 | JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 55.5 | +0.4 / -6.9 | 11:50 AM | Dome |
 | NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 11:50 AM | Dome |
-| BAL @ CIN | CIN -6.2 | 45.6 | -7.0 / 50.5 | -0.8 / -4.9 | 11:50 AM | ⚠️ WIND 19mph (-1.5) |
+| BAL @ CIN | CIN -6.2 | 44.1 | -7.0 / 50.5 | -0.8 / -6.4 | 11:50 AM | ⚠️ WIND 19mph / RAIN (-3.0) |
 
 ## Top Edges
 
@@ -39,7 +39,7 @@ Edge = cushion ÷ threshold, not win probability.
 | Rachaad White | WSH | RUSH_YDS | Over | 4.5 (FD) -113 | 1.4× | +8.6 | — |
 | Austin Ekeler | WSH | RUSH_YDS | Over | 15.5 (FD) -113 | 1.4× | +8.5 | — |
 | Kirk Cousins | MIN | RUSH_YDS | Over | 0.5 (FD) +100 | 1.3× | +7.9 | — |
-| Jordan Mason | MIN | RUSH+REC | Under | 51.5 (FD) -115 | 1.3× | -7.8 | — |
+| Jordan Mason | MIN | RUSH+REC | Under | 51.5 (FD) -113 | 1.3× | -7.8 | — |
 | Cody White | MIN | REC_YDS | Over | 5.5 (FD) +154 | 1.2× | +7.5 | — |
 
 ⚠️ Quarantined Outliers (2): >40% market gap — verify role.

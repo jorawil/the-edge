@@ -2756,7 +2756,7 @@
     },
     {
       "away_team": "WSH",
-      "captured_at_utc": "2026-12-26T22:37:59.533320+00:00",
+      "captured_at_utc": "2026-12-26T23:30:03.231715+00:00",
       "event_id": "401873147",
       "home_team": "MIN",
       "market_home_spread": -7.0,
@@ -2764,10 +2764,10 @@
       "provider": "Draft Kings",
       "scheduled_start_utc": "2026-12-27T01:00:00+00:00",
       "sport": "nfl",
-      "spread_captured_at_utc": "2026-12-26T22:37:59.533320+00:00",
+      "spread_captured_at_utc": "2026-12-26T23:30:03.231715+00:00",
       "spread_provider": "Draft Kings",
       "spread_source": "scoreboard",
-      "total_captured_at_utc": "2026-12-26T22:37:59.533320+00:00",
+      "total_captured_at_utc": "2026-12-26T23:30:03.231715+00:00",
       "total_provider": "Draft Kings",
       "total_source": "scoreboard"
     },
