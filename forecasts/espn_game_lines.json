@@ -70,7 +70,7 @@
     },
     {
       "away_team": "DEN",
-      "captured_at_utc": "2026-12-25T23:41:28.172357+00:00",
+      "captured_at_utc": "2026-12-26T01:15:09.996968+00:00",
       "event_id": "401909101",
       "home_team": "GS",
       "market_home_spread": 4.5,
@@ -78,10 +78,10 @@
       "provider": "DraftKings",
       "scheduled_start_utc": "2026-12-26T03:30:00+00:00",
       "sport": "nba",
-      "spread_captured_at_utc": "2026-12-25T23:41:28.172357+00:00",
+      "spread_captured_at_utc": "2026-12-26T01:15:09.996968+00:00",
       "spread_provider": "DraftKings",
       "spread_source": "scoreboard",
-      "total_captured_at_utc": "2026-12-25T23:41:28.172357+00:00",
+      "total_captured_at_utc": "2026-12-26T01:15:09.996968+00:00",
       "total_provider": "DraftKings",
       "total_source": "scoreboard"
     },
