@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-26 ET
 
-Generated: 2026-12-26 05:38 PM ET
-Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 60 · Role Flips: Ace Bailey (starter→bench), Christian Anderson (bench→starter), Collin Murray-Boyles (bench→starter), Dennis Schroder (bench→starter), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jordan Goodwin (bench→starter), Keaton Wagler (bench→starter), Kris Murray (starter→bench), Max Strus (bench→starter), Nic Claxton (bench→starter), Nikola Vucevic (bench→starter), Paul Reed (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
+Generated: 2026-12-26 08:13 PM ET
+Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast; retained older v4 shown as STALE)
+OUT exclusions: 58 · Role Flips: Ace Bailey (starter→bench), Caleb Wilson (starter→bench), Christian Anderson (bench→starter), Collin Murray-Boyles (bench→starter), Dennis Schroder (bench→starter), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jordan Goodwin (bench→starter), Keaton Wagler (bench→starter), Kris Murray (starter→bench), Max Strus (bench→starter), Nic Claxton (bench→starter), Nikola Vucevic (bench→starter), Paul Reed (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
 ## Fair game lines
 
@@ -17,24 +17,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | TOR @ ORL | ORL -4.3 | 220.4 | -3.5 / 216.5 | +0.8 / +3.9 | 3:06 PM |
 | DET @ CHI | CHI +0.9 | 225.3 | +4.5 / 225.5 | +3.6 / -0.2 | 3:06 PM |
 | PHX @ DAL | DAL -4.9 | 225 | -2.5 / 220.5 | +2.4 / +4.5 | 3:06 PM |
-| MEM @ LAC | LAC +6.6 | 223.3 | +9.5 / 222.5 | +2.9 / +0.8 | 3:06 PM |
+| MEM @ LAC | LAC +6.6 | 223.3 | +9.5 / 221.5 | +2.9 / +1.8 | 8:13 PM |
 
 ## Top Edges
 
-Edge = cushion ÷ threshold, not win probability.
+No qualified pregame prop lines.
 
-| Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Nic Claxton | CHI | AST | Under | 3.5 (fanatics fallback) -140 | 2.8× | -1.9 | ROLE FLIP |
-| Devin Booker | PHX | PA | Under | 35.5 (FD) -125 | 1.9× | -3.8 | — |
-| Dejounte Murray | PHX | PRA | Under | 22.5 (FD) -102 | 1.9× | -3.8 | — |
-| Egor Demin | BKN | PRA | Over | 15.5 (FD) -115 | 1.9× | +3.7 | — |
-| Devin Booker | PHX | PRA | Under | 38.5 (FD) -114 | 1.8× | -3.6 | — |
-| Dejounte Murray | PHX | PA | Under | 18.5 (FD) -106 | 1.8× | -3.6 | — |
-| Immanuel Quickley | TOR | AST | Over | 5.5 (FD) -146 | 1.7× | +1.2 | — |
-| Michael Porter Jr. | NO | PRA | Under | 27.5 (FD) -104 | 1.7× | -3.4 | — |
-| Isaac Okoro | CHI | PRA | Over | 10.5 (FD) -114 | 1.7× | +3.3 | — |
-| Michael Porter Jr. | NO | PA | Under | 21.5 (DK) -117 | 1.6× | -3.2 | — |
+STALE edges use an older matched v4; withheld when roles or availability changed.
 
 ## POR @ WSH
 
@@ -98,27 +87,31 @@ Edge = cushion ÷ threshold, not win probability.
 
 ## DET @ CHI
 
+⚠️ v4 STALE: retained pregame projection(s) from 3:06 PM ET or later; newer lineup 7:52 PM ET. Latest OUT exclusions applied. Top Edges withheld (lineup changed).
+
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Josh Giddey | CHI | STARTER | 28.2 | 10.5/10.2 | 7.1/7.7 | 9.1/8 | 26.7/26 | 19.6/18.2 |
-| Ausar Thompson | DET | STARTER | 28.6 | 11.3/11.6 | 7.7/7.7 | 5.8/5.7 | 24.8/25.1 | 17.1/17.3 |
-| Norman Powell | CHI | STARTER | 28.2 | 20.4/19.7 | 2.5/2.6 | 2.2/2.1 | 25/24.4 | 22.6/21.8 |
-| Daniss Jenkins | DET | STARTER | 31 | 15.1/15.6 | 3/3 | 3.9/4 | 22/22.6 | 19.0/19.6 |
-| John Collins | DET | STARTER | 28.4 | 14.8/15.2 | 5.7/5.7 | 1.3/1.5 | 21.8/22.3 | 16.1/16.6 |
-| Matas Buzelis | CHI | STARTER | 26.2 | 15.1/14.5 | 4.5/4.8 | 1.8/1.7 | 21.4/21 | 16.9/16.3 |
-| Isaiah Joe | DET | 24+ min, ROLE FLIP | 26.7 | 15.9/14.1 | 2.6/2.3 | 3.4/3.2 | 21.9/19.6 | 19.4/17.3 |
+| Josh Giddey | CHI | STARTER, v4 STALE | 28.2 | 10.5/10.2 | 7.1/7.7 | 9.1/8 | 26.7/26 | 19.6/18.2 |
+| Ausar Thompson | DET | STARTER, v4 STALE | 28.6 | 11.3/11.6 | 7.7/7.7 | 5.8/5.7 | 24.8/25.1 | 17.1/17.3 |
+| Norman Powell | CHI | STARTER, v4 STALE | 28.2 | 20.4/19.7 | 2.5/2.6 | 2.2/2.1 | 25/24.4 | 22.6/21.8 |
+| Daniss Jenkins | DET | STARTER, v4 STALE | 31 | 15.1/15.6 | 3/3 | 3.9/4 | 22/22.6 | 19.0/19.6 |
+| John Collins | DET | STARTER, v4 STALE | 28.4 | 14.8/15.2 | 5.7/5.7 | 1.3/1.5 | 21.8/22.3 | 16.1/16.6 |
+| Matas Buzelis | CHI | STARTER, v4 STALE | 26.2 | 15.1/14.5 | 4.5/4.8 | 1.8/1.7 | 21.4/21 | 16.9/16.3 |
+| Isaiah Joe | DET | 24+ min, ROLE FLIP, v4 STALE | 26.7 | 15.9/14.1 | 2.6/2.3 | 3.4/3.2 | 21.9/19.6 | 19.4/17.3 |
 
 ## PHX @ DAL
 
+⚠️ v4 STALE: retained pregame projection(s) from 3:06 PM ET or later; newer lineup 7:52 PM ET. Latest OUT exclusions applied. Top Edges withheld (lineup changed).
+
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cooper Flagg | DAL | STARTER | 37.6 | 30.1/30.2 | 7.4/7.4 | 9.1/8.9 | 46.6/46.6 | 39.2/39.1 |
-| Devin Booker | PHX | STARTER | 35.2 | 26.8/26.8 | 3.3/3.2 | 5/4.9 | 35/34.9 | 31.8/31.7 |
-| Miles Bridges | PHX | STARTER | 32.4 | 16.7/16.6 | 6.7/6.3 | 2.8/2.7 | 26.1/25.6 | 19.4/19.4 |
-| Daniel Gafford | DAL | STARTER | 28.8 | 12.7/12.8 | 7.3/7.4 | 2.6/2.6 | 22.7/22.9 | 15.3/15.5 |
-| Morez Johnson Jr. | DAL | STARTER | 27.4 | 9.6/9.9 | 7.7/7.6 | 2.3/2.3 | 19.6/19.8 | 11.8/12.2 |
-| Dejounte Murray | PHX | STARTER | 26.4 | 11.6/11.4 | 4.2/3.8 | 3.8/3.6 | 19.5/18.7 | 15.3/14.9 |
-| Jordan Goodwin | PHX | STARTER, ROLE FLIP | 27.2 | 7.9/8.9 | 5.2/5.4 | 3/3.3 | 16.1/17.6 | 10.9/12.2 |
+| Cooper Flagg | DAL | STARTER, v4 STALE | 37.6 | 30.1/30.2 | 7.4/7.4 | 9.1/8.9 | 46.6/46.6 | 39.2/39.1 |
+| Devin Booker | PHX | STARTER, v4 STALE | 35.2 | 26.8/26.8 | 3.3/3.2 | 5/4.9 | 35/34.9 | 31.8/31.7 |
+| Miles Bridges | PHX | STARTER, v4 STALE | 32.4 | 16.7/16.6 | 6.7/6.3 | 2.8/2.7 | 26.1/25.6 | 19.4/19.4 |
+| Daniel Gafford | DAL | STARTER, v4 STALE | 28.8 | 12.7/12.8 | 7.3/7.4 | 2.6/2.6 | 22.7/22.9 | 15.3/15.5 |
+| Collin Gillespie | PHX | 24+ min | 29.4 | 12.7/— | 4.2/— | 4.2/— | 21/— | 16.9/— |
+| Morez Johnson Jr. | DAL | STARTER, v4 STALE | 27.4 | 9.6/9.9 | 7.7/7.6 | 2.3/2.3 | 19.6/19.8 | 11.8/12.2 |
+| Dejounte Murray | PHX | STARTER, v4 STALE | 26.4 | 11.6/11.4 | 4.2/3.8 | 3.8/3.6 | 19.5/18.7 | 15.3/14.9 |
 
 ## MEM @ LAC
 
