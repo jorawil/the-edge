@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-27 ET
 
-Generated: 2026-12-27 04:23 PM ET
+Generated: 2026-12-27 05:46 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 79 · Role Flips: Ace Bailey (starter→bench), Bilal Coulibaly (bench→starter), Christian Anderson (bench→starter), Derrick Jones Jr. (starter→bench), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jaxson Hayes (bench→starter), Kris Murray (starter→bench), Luke Kornet (bench→starter), Max Strus (bench→starter), Nate Ament (bench→starter), Nikola Vucevic (bench→starter), Obi Toppin (bench→starter), Paul Reed (bench→starter), Ronald Holland II (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Tidjane Salaun (bench→starter), Zuby Ejiofor (bench→starter)
 
@@ -14,13 +14,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | WSH @ CLE · B2B: WSH · BLOWOUT | CLE -7.7 | 224.6 | -10.5 / 227.5 | -2.8 / -2.9 | 4:22 PM |
 | CHA @ MIA · B2B: CHA · BLOWOUT | MIA -8.2 | 219 | -10.5 / 216.5 | -2.3 / +2.5 | 4:22 PM |
 | BKN @ NY · B2B: BKN · BLOWOUT · ⚠️ CHECK NEWS | NY -4.5 | 219.5 | -10.5 / 212.5 | -6.0 / +7.0 | 4:22 PM |
-| MIL @ ORL · B2B: ORL | ORL -10 | 222 | -8.5 / 221.5 | +1.5 / +0.5 | 4:22 PM |
-| UTAH @ SAC · B2B: UTAH | SAC -1.3 | 225 | +2.5 / 234.5 | +3.8 / -9.5 | 4:22 PM |
-| POR @ DET · B2B: DET/POR | DET -0.5 | 219.3 | -1.5 / 218.5 | -1.0 / +0.8 | 4:22 PM |
-| ATL @ SA · B2B: ATL | SA -4 | 218.5 | -3.5 / 218.5 | +0.5 / 0.0 | 4:22 PM |
-| IND @ DEN · B2B: IND · BLOWOUT · ⚠️ CHECK NEWS | DEN -5.2 | 222.1 | -11.5 / 231.5 | -6.3 / -9.4 | 4:22 PM |
+| MIL @ ORL · B2B: ORL | ORL -10 | 222 | -8.5 / 222.5 | +1.5 / -0.5 | 4:22 PM |
+| UTAH @ SAC · B2B: UTAH · ⚠️ CHECK NEWS | SAC -1.3 | 225 | +3.5 / 234.5 | +4.8 / -9.5 | 4:22 PM |
+| POR @ DET · B2B: DET/POR | DET -0.5 | 219.3 | -1.5 / 219.5 | -1.0 / -0.2 | 4:22 PM |
+| ATL @ SA · B2B: ATL | SA -4 | 218.5 | -3.5 / 217.5 | +0.5 / +1.0 | 4:22 PM |
+| IND @ DEN · B2B: IND · BLOWOUT · ⚠️ CHECK NEWS | DEN -5.2 | 222.1 | -12.5 / 231.5 | -7.3 / -9.4 | 4:22 PM |
 | MIN @ GS | GS -0.6 | 223.8 | +1.5 / 230.5 | +2.1 / -6.7 | 4:22 PM |
-| PHI @ LAC · B2B: LAC · ⚠️ CHECK NEWS | LAC +2.0 | 221.5 | +9.5 / 220.5 | +7.5 / +1.0 | 4:22 PM |
+| PHI @ LAC · B2B: LAC · ⚠️ CHECK NEWS | LAC +2.0 | 221.5 | +9.5 / 219.5 | +7.5 / +2.0 | 4:22 PM |
 | MEM @ LAL · B2B: MEM | LAL -1.6 | 225.6 | -2.5 / 222.5 | -0.9 / +3.1 | 4:22 PM |
 
 ## Top Edges

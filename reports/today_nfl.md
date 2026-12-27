@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-27 ET
 
-Generated: 2026-12-27 03:58 PM ET
+Generated: 2026-12-27 05:46 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 89 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -32,25 +32,21 @@ Edge = cushion ÷ threshold, not win probability.
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Parker Washington | JAX | REC_YDS | Under | 79.5 (FD) -113 | 5.1× | -30.5 | — |
-| Fernando Mendoza | LV | PASS_YDS | Under | 231.5 (FD) -113 | 3.6× | -54.4 | — |
-| Keenan Allen | SF | REC_YDS | Under | 44.5 (FD) -113 | 2.8× | -17.0 | — |
-| Travis Kelce | KC | REC_YDS | Under | 58.5 (FD) -113 | 2.7× | -16.4 | — |
-| Cam Ward | TEN | PASS_YDS | Under | 235.5 (FD) -113 | 2.4× | -36.6 | — |
-| Xavier Worthy | KC | REC_YDS | Over | 12.5 (FD) -106 | 2.4× | +14.6 | — |
-| Gunnar Helm | TEN | REC_YDS | Under | 36.5 (FD) -113 | 2.4× | -14.2 | — |
-| Jordan Watkins | SF | REC_YDS | Under | 32.5 (FD) -113 | 2.3× | -14.0 | — |
 | CeeDee Lamb | DAL | REC_YDS | Under | 85.5 (FD) -113 | 2.3× | -13.6 | — |
 | George Pickens | DAL | REC_YDS | Under | 72.5 (FD) -113 | 2.3× | -13.6 | — |
+| J.K. Dobbins | JAX | RUSH_YDS | Over | 31.5 (FD) -113 | 2.1× | +12.7 | — |
+| KaVontae Turpin | DAL | REC_YDS | Over | 5.5 (FD) -113 | 2.0× | +12.3 | — |
+| Chris Rodriguez Jr. | JAX | RUSH_YDS | Over | 9.5 (FD) -113 | 1.9× | +11.5 | — |
+| Jakobi Meyers | JAX | REC_YDS | Under | 45.5 (FD) -113 | 1.4× | -8.3 | — |
+| Bhayshul Tuten | JAX | RUSH+REC | Under | 88.5 (FD) -115 | 1.2× | -7.4 | — |
+| Dak Prescott | DAL | RUSH_YDS | Over | 12.5 (FD) -113 | 1.2× | +7.3 | — |
+| Trevor Lawrence | JAX | RUSH_YDS | Over | 11.5 (FD) -113 | 1.0× | +6.1 | — |
 
-⚠️ Quarantined Outliers (5): >40% market gap — verify role.
+⚠️ Quarantined Outliers (1): >40% market gap — verify role.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion |
 | --- | --- | --- | --- | --- | --- |
 | Tyler Goodson | DAL | RUSH_YDS | 39.29568458930211 | 20.5 (fanatics fallback) | +18.8 |
-| Xavier Restrepo | TEN | REC_YDS | 24.3888104037681 | 49.5 (FD) | -25.1 |
-| Brock Bowers | LV | REC_YDS | 40.91201281739481 | 81.5 (FD) | -40.6 |
-| Elic Ayomanor | TEN | REC_YDS | 27.27561683716698 | 53.5 (FD) | -26.2 |
-| George Kittle | SF | REC_YDS | 40.2538014278149 | 68.5 (FD) | -28.2 |
 
 Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 
@@ -191,7 +187,7 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | KC Concepcion | CLE | REC | — | 7.1 | 4.2 | 26.7 | 33.8 |
 | Dylan Sampson | CLE | REC | — | 41 | 3.3 | 15.6 | 56.6 |
 | Tylan Wallace | CLE | REC | — | — | 1.2 | 7.6 | 7.6 |
-| Denzel Boston | CLE | REC (questionable) | — | — | 3 | 22.8 | 22.8 |
+| Denzel Boston | CLE | REC | — | — | 3 | 22.8 | 22.8 |
 | Jerry Jeudy | CLE | REC | — | 8.9 | 2.6 | 16.7 | 25.6 |
 | Blake Whiteheart | CLE | REC | — | — | 0.7 | 3.6 | 3.6 |
 
@@ -201,7 +197,7 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fernando Mendoza | LV | QB | 177.1 | 25.3 | — | — | — |
 | Ashton Jeanty | LV | RB1 | — | 55.9 | 4.9 | 32.1 | 88.0 |
-| Mike Washington Jr. | LV | RB2 | — | 44.3 | 0.1 | 0.4 | 44.7 |
+| Dylan Laube | LV | RB2 | — | 3.9 | 0.8 | 4.3 | 8.2 |
 | Brock Bowers | LV | REC | — | 4.6 | 5.8 | 40.9 | 45.5 |
 | Ashton Jeanty | LV | REC | — | 55.9 | 4.9 | 32.1 | 88.0 |
 | Tre Tucker | LV | REC | — | 6 | 3.1 | 26 | 32.0 |
