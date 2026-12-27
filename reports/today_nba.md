@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-26 ET
 
-Generated: 2026-12-26 08:48 PM ET
+Generated: 2026-12-26 08:56 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast; retained older v4 shown as STALE)
 OUT exclusions: 58 · Role Flips: Ace Bailey (starter→bench), Caleb Wilson (starter→bench), Christian Anderson (bench→starter), Collin Murray-Boyles (bench→starter), Dennis Schroder (bench→starter), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jordan Goodwin (bench→starter), Keaton Wagler (bench→starter), Kris Murray (starter→bench), Max Strus (bench→starter), Nic Claxton (bench→starter), Nikola Vucevic (bench→starter), Paul Reed (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
