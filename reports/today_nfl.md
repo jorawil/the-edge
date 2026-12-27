@@ -1,8 +1,8 @@
 # NFL cheat sheet — 2026-12-27 ET
 
-Generated: 2026-12-27 03:37 AM ET
+Generated: 2026-12-27 12:20 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 65 (game feed)
+OUT exclusions: 83 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
 
 ## Fair game lines (today + next 6 days)
@@ -11,15 +11,15 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| TB @ ATL | ATL +1.2 | 44.5 | +3.0 / 40.5 | +1.8 / +4.0 | 11:50 AM | Dome |
+| TB @ ATL ⚠️ BACKUP QB | ATL +1.2 | 44.5 | +3.0 / 40.5 | +1.8 / +4.0 | 11:50 AM | Dome |
 | LAC @ MIA | MIA -0.7 | 43.3 | +4.5 / 42.5 | +5.2 / +0.8 | 11:50 AM | Clear |
-| ARI @ NO | NO -5.3 | 47.3 | -7.0 / 44.5 | -1.7 / +2.8 | 11:50 AM | Dome |
-| NE @ NYJ | NYJ -0.3 | 44.4 | -2.5 / 40.5 | -2.2 / +3.9 | 11:50 AM | Clear |
-| CAR @ PIT | PIT -1.9 | 45.8 | +2.5 / 42.5 | +4.4 / +3.3 | 11:50 AM | Clear |
-| CLE @ BAL | BAL -0 | 43.8 | -3.0 / 41.5 | -3.0 / +2.3 | 11:50 AM | Clear |
+| ARI @ NO | NO -5.3 | 47.3 | -7.5 / 44.5 | -2.2 / +2.8 | 11:50 AM | Dome |
+| NE @ NYJ | NYJ -0.3 | 44.4 | -2.5 / 41.5 | -2.2 / +2.9 | 11:50 AM | Clear |
+| CAR @ PIT ⚠️ BACKUP QB | PIT -1.9 | 45.8 | +3.0 / 42.5 | +4.9 / +3.3 | 11:50 AM | Clear |
+| CLE @ BAL | BAL -0 | 43.8 | -3.0 / 42.5 | -3.0 / +1.3 | 11:50 AM | Clear |
 | TEN @ LV | LV -2.2 | 48.5 | -3.0 / 51.5 | -0.8 / -3.0 | 11:50 AM | Dome |
-| SF @ KC | KC -0.4 | 45.2 | +3.0 / 46.5 | +3.4 / -1.3 | 11:50 AM | Clear |
-| JAX @ DAL | DAL +3.1 | 48.6 | +3.5 / 54.5 | +0.4 / -5.9 | 11:50 AM | Dome |
+| SF @ KC | KC -0.4 | 45.2 | +2.5 / 47.5 | +2.9 / -2.3 | 11:50 AM | Clear |
+| JAX @ DAL | DAL +3.1 | 48.6 | +3.0 / 55.5 | -0.1 / -6.9 | 11:50 AM | Dome |
 | NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 11:50 AM | Dome |
 | BAL @ CIN | CIN -6.2 | 44.1 | -7.0 / 50.5 | -0.8 / -6.4 | 11:50 AM | ⚠️ WIND 23mph (-3.0) |
 | WSH @ JAX | JAX -6.7 | 44.3 | N/A | N/A | 11:50 AM | Clear |
@@ -31,27 +31,27 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Malik Willis | MIA | PASS_YDS | Under | 192.5 (FD) -113 | 4.4× | -65.8 | — |
-| George Kittle | SF | REC_YDS | Under | 65.5 (FD) -113 | 4.2× | -25.2 | — |
-| Spencer Rattler | NO | PASS_YDS | Under | 242.5 (FD) -113 | 4.2× | -62.4 | — |
-| Parker Washington | JAX | REC_YDS | Under | 73.5 (FD) -113 | 4.1× | -24.5 | — |
-| Braelon Allen | NYJ | RUSH_YDS | Over | 58.5 (FD) -113 | 3.9× | +23.3 | — |
-| Shedeur Sanders | CLE | PASS_YDS | Under | 209.5 (FD) -113 | 3.5× | -52.9 | — |
-| Fernando Mendoza | LV | PASS_YDS | Under | 229.5 (FD) -113 | 3.5× | -52.4 | — |
-| Tommy DeVito | NE | PASS_YDS | Under | 188.5 (FD) -113 | 3.3× | -48.9 | QUESTIONABLE |
-| Braelon Allen | NYJ | RUSH+REC | Over | 71.5 (FD) -113 | 3.2× | +19.4 | — |
-| Garrett Wilson | NYJ | REC_YDS | Under | 52.5 (FD) -113 | 3.0× | -18.2 | — |
+| Parker Washington | JAX | REC_YDS | Under | 77.5 (FD) -113 | 4.8× | -28.5 | — |
+| Sean Tucker | TB | RUSH+REC | Under | 89.5 (FD) -113 | 4.3× | -26.0 | ⚠️ BACKUP QB |
+| Malik Willis | MIA | PASS_YDS | Under | 188.5 (FD) -113 | 4.1× | -61.8 | — |
+| Spencer Rattler | NO | PASS_YDS | Under | 239.5 (FD) -113 | 4.0× | -59.4 | — |
+| Shedeur Sanders | CLE | PASS_YDS | Under | 215.5 (FD) -113 | 3.9× | -58.9 | — |
+| Braelon Allen | NYJ | RUSH_YDS | Over | 59.5 (FD) -113 | 3.7× | +22.3 | — |
+| Sean Tucker | TB | RUSH_YDS | Under | 79.5 (FD) -113 | 3.7× | -22.1 | ⚠️ BACKUP QB |
+| Fernando Mendoza | LV | PASS_YDS | Under | 228.5 (FD) -113 | 3.4× | -51.4 | — |
+| Tommy DeVito | NE | PASS_YDS | Under | 189.5 (FD) -113 | 3.3× | -49.9 | — |
+| Braelon Allen | NYJ | RUSH+REC | Over | 72.5 (FD) -113 | 3.2× | +19.3 | — |
 
-⚠️ Quarantined Outliers (21): >40% market gap — verify role.
+⚠️ Quarantined Outliers (24): >40% market gap — verify role.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion |
 | --- | --- | --- | --- | --- | --- |
 | Raheim Sanders | CLE | RUSH_YDS | 67.00606969533143 | 10.5 (FD) | +56.5 |
 | Dylan Sampson | CLE | RUSH_YDS | 40.968324009123386 | 13.5 (FD) | +27.5 |
 | Chris Godwin Jr. | TB | REC_YDS | 25.89194212665773 | 10.5 (fanatics fallback) | +15.4 |
-| Jonathon Brooks | CAR | RUSH_YDS | 35.93708178869086 | 16.5 (FD) | +19.4 |
-| Tyler Allgeier | ARI | RUSH_YDS | 86.49541564608407 | 49.5 (FD) | +37.0 |
-… 16 more quarantined.
+| Tyler Allgeier | ARI | RUSH_YDS | 86.49541564608407 | 43.5 (FD) | +43.0 |
+| Tyler Goodson | DAL | RUSH_YDS | 39.290849079559685 | 20.5 (fanatics fallback) | +18.8 |
+… 19 more quarantined.
 
 Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 
@@ -87,28 +87,28 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | Omarion Hampton | LAC | RB1 | — | 60 | 2.5 | 12.7 | 72.7 |
 | Keaton Mitchell | LAC | RB2 | — | 4.6 | 0.8 | 4.9 | 9.6 |
 | Ladd McConkey | LAC | REC | — | — | 3.4 | 34.6 | 34.6 |
-| David Njoku | LAC | REC (questionable) | — | — | 3.3 | 22.8 | 22.8 |
+| David Njoku | LAC | REC | — | — | 3.3 | 22.8 | 22.8 |
 | Quentin Johnston | LAC | REC | — | 4.5 | 2.7 | 29.9 | 34.5 |
 | Derius Davis | LAC | REC | — | 4 | 1.2 | 8.5 | 12.6 |
 | KeAndre Lambert-Smith | LAC | REC | — | — | 1.3 | 12.1 | 12.1 |
 | Charlie Kolar | LAC | REC | — | — | 1.5 | 12.1 | 12.1 |
 | Malik Willis | MIA | QB | 126.7 | 26.9 | — | — | — |
-| Ollie Gordon II | MIA | RB1 | — | 50.4 | 3.2 | 13.5 | 63.8 |
-| Jaylen Wright | MIA | RB2 | — | 29.6 | 1 | 4.7 | 34.3 |
-| Caleb Douglas | MIA | REC | — | — | 3.4 | 28 | 28.0 |
-| Ollie Gordon II | MIA | REC | — | 50.4 | 3.2 | 13.5 | 63.8 |
-| Greg Dulcich | MIA | REC | — | — | 3 | 18.3 | 18.3 |
-| Jalen Tolbert | MIA | REC | — | — | 1.5 | 10.5 | 10.5 |
-| Chris Bell | MIA | REC | — | — | 2 | 12.8 | 12.8 |
-| Kevin Coleman Jr. | MIA | REC | — | 6.5 | 1.7 | 11.5 | 18.0 |
-| Will Kacmarek | MIA | REC | — | — | 0.9 | 5.2 | 5.2 |
+| Ollie Gordon II | MIA | RB1 | — | 50.4 | 3.2 | 13.9 | 64.3 |
+| Jaylen Wright | MIA | RB2 | — | 29.6 | 1 | 4.9 | 34.5 |
+| Caleb Douglas | MIA | REC | — | — | 3.4 | 28.9 | 28.9 |
+| Ollie Gordon II | MIA | REC | — | 50.4 | 3.2 | 13.9 | 64.3 |
+| Greg Dulcich | MIA | REC | — | — | 3 | 18.9 | 18.9 |
+| Jalen Tolbert | MIA | REC | — | — | 1.5 | 10.8 | 10.8 |
+| Chris Bell | MIA | REC | — | — | 2 | 13.2 | 13.2 |
+| Kevin Coleman Jr. | MIA | REC | — | 6.5 | 1.7 | 11.8 | 18.3 |
+| Will Kacmarek | MIA | REC | — | — | 0.9 | 5.3 | 5.3 |
 
 ## ARI @ NO
 
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tyler Allgeier | ARI | RB1 ⚠️ SCRIPT | — | 86.5 | 1.3 | 10.1 | 96.6 |
-| Jeremiyah Love | ARI | RB2 ⚠️ SCRIPT | — | 39.9 | 0.5 | 4.5 | 44.5 |
+| Jeremiyah Love | ARI | RB1 ⚠️ SCRIPT | — | 39.9 | 0.5 | 4.5 | 44.5 |
+| Tyler Allgeier | ARI | RB2 ⚠️ SCRIPT | — | 86.5 | 1.3 | 10.1 | 96.6 |
 | Trey McBride | ARI | REC | — | — | 7.3 | 67.3 | 67.3 |
 | Harrison Wallace III | ARI | REC | — | — | 4.5 | 55.1 | 55.1 |
 | Trey Benson | ARI | REC ⚠️ SCRIPT | — | 44 | 3.3 | 27.8 | 71.9 |
@@ -116,23 +116,23 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | Simi Fehoko | ARI | REC | — | — | 1.5 | 18.6 | 18.6 |
 | Elijah Higgins | ARI | REC | — | — | 2 | 19.5 | 19.5 |
 | Spencer Rattler | NO | QB | 180.1 | 15.6 | 0.7 | — | — |
-| Travis Etienne Jr. | NO | RB1 | — | 52.4 | 2.6 | 9.9 | 62.4 |
-| Audric Estime | NO | RB2 | — | 22.9 | 0.9 | 3.8 | 26.7 |
-| Chris Olave | NO | REC | — | — | 6.3 | 40.6 | 40.6 |
-| Jordyn Tyson | NO | REC | — | — | 3.9 | 18 | 18.0 |
-| Devaughn Vele | NO | REC | — | — | 3.8 | 19.4 | 19.4 |
-| Cedric Tillman | NO | REC | — | — | 2.6 | 14.5 | 14.5 |
-| Juwan Johnson | NO | REC | — | — | 3.8 | 19.6 | 19.6 |
-| Noah Fant | NO | REC | — | — | 1.9 | 8.4 | 8.4 |
+| Travis Etienne Jr. | NO | RB1 | — | 52.4 | 2.6 | 10.3 | 62.7 |
+| Audric Estime | NO | RB2 | — | 22.9 | 0.9 | 4 | 26.9 |
+| Chris Olave | NO | REC | — | — | 6.3 | 42.1 | 42.1 |
+| Jordyn Tyson | NO | REC | — | — | 3.9 | 18.7 | 18.7 |
+| Devaughn Vele | NO | REC | — | — | 3.8 | 20.1 | 20.1 |
+| Cedric Tillman | NO | REC | — | — | 2.6 | 15 | 15.0 |
+| Juwan Johnson | NO | REC | — | — | 3.8 | 20.3 | 20.3 |
+| Noah Fant | NO | REC | — | — | 1.9 | 8.7 | 8.7 |
 
 ## NE @ NYJ
 
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tommy DeVito | NE | QB (questionable) | 139.6 | 14.3 | — | — | — |
-| Rhamondre Stevenson | NE | RB1 (questionable) | — | 74.8 | 4.5 | 18.4 | 93.1 |
+| Tommy DeVito | NE | QB | 139.6 | 14.3 | — | — | — |
+| Rhamondre Stevenson | NE | RB1 | — | 74.8 | 4.5 | 18.4 | 93.1 |
 | Corey Kiner | NE | RB2 | — | 18.6 | 0.1 | 0.5 | 19.1 |
-| Rhamondre Stevenson | NE | REC (questionable) | — | 74.8 | 4.5 | 18.4 | 93.1 |
+| Rhamondre Stevenson | NE | REC | — | 74.8 | 4.5 | 18.4 | 93.1 |
 | Mack Hollins | NE | REC | — | 8.9 | 3.8 | 19.5 | 28.3 |
 | Hunter Henry | NE | REC | — | — | 3.6 | 18.2 | 18.2 |
 | Romeo Doubs | NE | REC | — | — | 3 | 17.8 | 17.8 |
@@ -140,28 +140,29 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | DeMario Douglas | NE | REC | — | 5.2 | 2.7 | 15.5 | 20.7 |
 | Eli Raridon | NE | REC | — | — | 2.1 | 13.9 | 13.9 |
 | Geno Smith | NYJ | QB | 212.6 | 7.5 | — | — | — |
-| Breece Hall | NYJ | RB1 | — | 45.1 | 3.3 | 18.1 | 63.1 |
-| Braelon Allen | NYJ | RB2 | — | 81.8 | 2.2 | 9.1 | 90.9 |
-| Garrett Wilson | NYJ | REC | — | 4.1 | 5.1 | 34.3 | 38.4 |
-| Omar Cooper Jr. | NYJ | REC | — | — | 3.7 | 26.3 | 26.3 |
-| Mason Taylor | NYJ | REC | — | — | 3.3 | 18.2 | 18.2 |
-| Isaiah Williams | NYJ | REC | — | 4.8 | 2.5 | 12.4 | 17.2 |
-| Adonai Mitchell | NYJ | REC | — | 4.6 | 2.8 | 21.3 | 25.8 |
-| Kenyon Sadiq | NYJ | REC | — | — | 2.3 | 13.2 | 13.2 |
+| Breece Hall | NYJ | RB1 | — | 45.1 | 3.3 | 20 | 65.1 |
+| Braelon Allen | NYJ | RB2 | — | 81.8 | 2.2 | 10.1 | 91.8 |
+| Garrett Wilson | NYJ | REC | — | 4.1 | 5.1 | 38 | 42.1 |
+| Omar Cooper Jr. | NYJ | REC | — | — | 3.7 | 29.1 | 29.1 |
+| Mason Taylor | NYJ | REC | — | — | 3.3 | 20.2 | 20.2 |
+| Isaiah Williams | NYJ | REC | — | 4.8 | 2.5 | 13.7 | 18.5 |
+| Adonai Mitchell | NYJ | REC | — | 4.6 | 2.8 | 23.6 | 28.1 |
+| Kenyon Sadiq | NYJ | REC | — | — | 2.3 | 14.6 | 14.6 |
 
 ## CAR @ PIT
 
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Bryce Young | CAR | QB | 245.2 | 6.6 | — | — | — |
-| Chuba Hubbard | CAR | RB1 | — | 136.2 | 2.8 | 17.1 | 153.3 |
-| Jonathon Brooks | CAR | RB2 | — | 35.9 | 0.8 | 7.4 | 43.3 |
-| Tetairoa McMillan | CAR | REC | — | — | 4.6 | 50.8 | 50.8 |
-| Jalen Coker | CAR | REC (questionable) | — | — | 3.9 | 37.8 | 37.8 |
-| Darren Waller | CAR | REC (doubtful) | — | — | 2.8 | 25 | 25.0 |
-| Brycen Tremayne | CAR | REC | — | — | 1.3 | 12.3 | 12.3 |
-| John Metchie III | CAR | REC | — | — | 2.6 | 19.9 | 19.9 |
-| Tommy Tremble | CAR | REC | — | — | 2.5 | 20.1 | 20.1 |
+| Chuba Hubbard | CAR | RB1 | — | 136.2 | 2.8 | 19 | 155.3 |
+| Jonathon Brooks | CAR | RB2 | — | 35.9 | 0.8 | 8.3 | 44.2 |
+| Tetairoa McMillan | CAR | REC | — | — | 4.6 | 56.6 | 56.6 |
+| Jalen Coker | CAR | REC | — | — | 3.9 | 42.1 | 42.1 |
+| Chuba Hubbard | CAR | REC | — | 136.2 | 2.8 | 19 | 155.3 |
+| Brycen Tremayne | CAR | REC | — | — | 1.3 | 13.6 | 13.6 |
+| John Metchie III | CAR | REC | — | — | 2.6 | 22.2 | 22.2 |
+| Tommy Tremble | CAR | REC | — | — | 2.5 | 22.3 | 22.3 |
+| Mitchell Evans | CAR | REC | — | — | 1.7 | 13.9 | 13.9 |
 | Jaylen Warren | PIT | RB1 | — | 40.6 | 2.6 | 23.7 | 64.3 |
 | Rico Dowdle | PIT | RB2 | — | 34.8 | 2.7 | 20.5 | 55.3 |
 | DK Metcalf | PIT | REC | — | — | 4.1 | 52 | 52.0 |
@@ -185,15 +186,15 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | Ja'Kobi Lane | BAL | REC | — | — | 3 | 34 | 34.0 |
 | Matt Hibner | BAL | REC | — | — | 1.4 | 14.4 | 14.4 |
 | Shedeur Sanders | CLE | QB | 156.6 | 33.8 | — | — | — |
-| Quinshon Judkins | CLE | RB1 | — | 44.1 | 1.9 | 8.4 | 52.5 |
-| Dylan Sampson | CLE | RB2 | — | 41 | 3.3 | 14.5 | 55.4 |
-| Harold Fannin Jr. | CLE | REC | — | 3.9 | 4.8 | 27.2 | 31.1 |
-| KC Concepcion | CLE | REC | — | 7.1 | 4.2 | 24.7 | 31.8 |
-| Dylan Sampson | CLE | REC | — | 41 | 3.3 | 14.5 | 55.4 |
-| Tylan Wallace | CLE | REC | — | — | 1.2 | 7 | 7.0 |
-| Denzel Boston | CLE | REC | — | — | 3 | 21.1 | 21.1 |
-| Jerry Jeudy | CLE | REC | — | 8.9 | 2.6 | 15.4 | 24.4 |
-| Blake Whiteheart | CLE | REC | — | — | 0.7 | 3.3 | 3.3 |
+| Quinshon Judkins | CLE | RB1 | — | 44.1 | 1.9 | 9 | 53.1 |
+| Dylan Sampson | CLE | RB2 | — | 41 | 3.3 | 15.6 | 56.6 |
+| Harold Fannin Jr. | CLE | REC | — | 3.9 | 4.8 | 29.4 | 33.3 |
+| KC Concepcion | CLE | REC | — | 7.1 | 4.2 | 26.7 | 33.8 |
+| Dylan Sampson | CLE | REC | — | 41 | 3.3 | 15.6 | 56.6 |
+| Tylan Wallace | CLE | REC | — | — | 1.2 | 7.6 | 7.6 |
+| Denzel Boston | CLE | REC | — | — | 3 | 22.8 | 22.8 |
+| Jerry Jeudy | CLE | REC | — | 8.9 | 2.6 | 16.7 | 25.6 |
+| Blake Whiteheart | CLE | REC | — | — | 0.7 | 3.6 | 3.6 |
 
 ## TEN @ LV
 
