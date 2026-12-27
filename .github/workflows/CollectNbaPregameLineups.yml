@@ -18,6 +18,11 @@ on:
       timezone: America/New_York
     - cron: '17 13 25 12 *'
       timezone: America/New_York
+    # New Year's Eve matinees: 11:47 AM / 1:47 PM ET, 73 minutes before 1 PM / 3 PM tips.
+    - cron: '47 11 31 12 *'
+      timezone: America/New_York
+    - cron: '47 13 31 12 *'
+      timezone: America/New_York
   workflow_dispatch:
     inputs:
       date:
