@@ -1,8 +1,8 @@
 # NFL cheat sheet — 2026-12-27 ET
 
-Generated: 2026-12-27 01:52 PM ET
+Generated: 2026-12-27 03:58 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 83 (game feed)
+OUT exclusions: 89 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
 
 ## Fair game lines (today + next 6 days)
@@ -17,8 +17,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | NE @ NYJ | NYJ -0.3 | 44.4 | -2.5 / 41.5 | -2.2 / +2.9 | 12:24 PM | Clear |
 | CAR @ PIT ⚠️ BACKUP QB | PIT -1.9 | 45.8 | +3.0 / 42.5 | +4.9 / +3.3 | 12:24 PM | Clear |
 | CLE @ BAL | BAL +0.0 | 43.8 | -3.0 / 42.5 | -3.0 / +1.3 | 12:24 PM | Clear |
-| TEN @ LV | LV -2.2 | 48.5 | -3.0 / 52.5 | -0.8 / -4.0 | 12:24 PM | Dome |
-| SF @ KC | KC -0.4 | 45.2 | +2.5 / 47.5 | +2.9 / -2.3 | 12:24 PM | Clear |
+| TEN @ LV | LV -2.2 | 48.5 | -2.5 / 52.5 | -0.3 / -4.0 | 12:24 PM | Dome |
+| SF @ KC | KC -0.4 | 45.2 | +1.5 / 47.5 | +1.9 / -2.3 | 12:24 PM | Clear |
 | JAX @ DAL | DAL +3.1 | 48.6 | +3.0 / 56.5 | -0.1 / -7.9 | 12:24 PM | Dome |
 | NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 12:24 PM | Dome |
 | BAL @ CIN | CIN -6.6 | 47.5 | -7.0 / 50.5 | -0.4 / -3.0 | 12:24 PM | Clear |
@@ -31,24 +31,24 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Parker Washington | JAX | REC_YDS | Under | 77.5 (FD) -113 | 4.8× | -28.5 | — |
-| Fernando Mendoza | LV | PASS_YDS | Under | 228.5 (FD) -113 | 3.4× | -51.4 | — |
+| Parker Washington | JAX | REC_YDS | Under | 79.5 (FD) -113 | 5.1× | -30.5 | — |
+| Fernando Mendoza | LV | PASS_YDS | Under | 231.5 (FD) -113 | 3.6× | -54.4 | — |
 | Keenan Allen | SF | REC_YDS | Under | 44.5 (FD) -113 | 2.8× | -17.0 | — |
 | Travis Kelce | KC | REC_YDS | Under | 58.5 (FD) -113 | 2.7× | -16.4 | — |
+| Cam Ward | TEN | PASS_YDS | Under | 235.5 (FD) -113 | 2.4× | -36.6 | — |
 | Xavier Worthy | KC | REC_YDS | Over | 12.5 (FD) -106 | 2.4× | +14.6 | — |
 | Gunnar Helm | TEN | REC_YDS | Under | 36.5 (FD) -113 | 2.4× | -14.2 | — |
 | Jordan Watkins | SF | REC_YDS | Under | 32.5 (FD) -113 | 2.3× | -14.0 | — |
 | CeeDee Lamb | DAL | REC_YDS | Under | 85.5 (FD) -113 | 2.3× | -13.6 | — |
 | George Pickens | DAL | REC_YDS | Under | 72.5 (FD) -113 | 2.3× | -13.6 | — |
-| Christian McCaffrey | SF | REC_YDS | Under | 42.5 (FD) -113 | 2.2× | -13.5 | — |
 
 ⚠️ Quarantined Outliers (5): >40% market gap — verify role.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion |
 | --- | --- | --- | --- | --- | --- |
 | Tyler Goodson | DAL | RUSH_YDS | 39.29568458930211 | 20.5 (fanatics fallback) | +18.8 |
-| Brock Bowers | LV | REC_YDS | 38.86264154969825 | 81.5 (FD) | -42.6 |
 | Xavier Restrepo | TEN | REC_YDS | 24.3888104037681 | 49.5 (FD) | -25.1 |
+| Brock Bowers | LV | REC_YDS | 40.91201281739481 | 81.5 (FD) | -40.6 |
 | Elic Ayomanor | TEN | REC_YDS | 27.27561683716698 | 53.5 (FD) | -26.2 |
 | George Kittle | SF | REC_YDS | 40.2538014278149 | 68.5 (FD) | -28.2 |
 
@@ -191,7 +191,7 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | KC Concepcion | CLE | REC | — | 7.1 | 4.2 | 26.7 | 33.8 |
 | Dylan Sampson | CLE | REC | — | 41 | 3.3 | 15.6 | 56.6 |
 | Tylan Wallace | CLE | REC | — | — | 1.2 | 7.6 | 7.6 |
-| Denzel Boston | CLE | REC | — | — | 3 | 22.8 | 22.8 |
+| Denzel Boston | CLE | REC (questionable) | — | — | 3 | 22.8 | 22.8 |
 | Jerry Jeudy | CLE | REC | — | 8.9 | 2.6 | 16.7 | 25.6 |
 | Blake Whiteheart | CLE | REC | — | — | 0.7 | 3.6 | 3.6 |
 
@@ -200,15 +200,15 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fernando Mendoza | LV | QB | 177.1 | 25.3 | — | — | — |
-| Ashton Jeanty | LV | RB1 | — | 55.9 | 4.9 | 30.5 | 86.4 |
+| Ashton Jeanty | LV | RB1 | — | 55.9 | 4.9 | 32.1 | 88.0 |
 | Mike Washington Jr. | LV | RB2 | — | 44.3 | 0.1 | 0.4 | 44.7 |
-| Brock Bowers | LV | REC | — | 4.6 | 5.8 | 38.9 | 43.4 |
-| Ashton Jeanty | LV | REC | — | 55.9 | 4.9 | 30.5 | 86.4 |
-| Tre Tucker | LV | REC | — | 6 | 3.1 | 24.7 | 30.7 |
-| Dareke Young | LV | REC | — | — | 0.8 | 6.1 | 6.1 |
-| Jalen Nailor | LV | REC | — | 4.6 | 1.8 | 12.6 | 17.3 |
-| Jack Bech | LV | REC | — | — | 2 | 13 | 13.0 |
-| Ian Thomas | LV | REC | — | — | 1.3 | 6.9 | 6.9 |
+| Brock Bowers | LV | REC | — | 4.6 | 5.8 | 40.9 | 45.5 |
+| Ashton Jeanty | LV | REC | — | 55.9 | 4.9 | 32.1 | 88.0 |
+| Tre Tucker | LV | REC | — | 6 | 3.1 | 26 | 32.0 |
+| Dareke Young | LV | REC | — | — | 0.8 | 6.5 | 6.5 |
+| Jalen Nailor | LV | REC | — | 4.6 | 1.8 | 13.3 | 17.9 |
+| Jack Bech | LV | REC | — | — | 2 | 13.7 | 13.7 |
+| Ian Thomas | LV | REC | — | — | 1.3 | 7.2 | 7.2 |
 | Cam Ward | TEN | QB | 198.9 | 20 | — | — | — |
 | Tony Pollard | TEN | RB1 | — | 90.2 | 3.3 | 17.9 | 108.0 |
 | Nicholas Singleton | TEN | RB2 | — | 2.5 | — | — | 2.5 |
