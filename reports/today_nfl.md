@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-27 ET
 
-Generated: 2026-12-27 05:46 PM ET
+Generated: 2026-12-27 06:16 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 89 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -38,9 +38,9 @@ Edge = cushion ÷ threshold, not win probability.
 | KaVontae Turpin | DAL | REC_YDS | Over | 5.5 (FD) -113 | 2.0× | +12.3 | — |
 | Chris Rodriguez Jr. | JAX | RUSH_YDS | Over | 9.5 (FD) -113 | 1.9× | +11.5 | — |
 | Jakobi Meyers | JAX | REC_YDS | Under | 45.5 (FD) -113 | 1.4× | -8.3 | — |
-| Bhayshul Tuten | JAX | RUSH+REC | Under | 88.5 (FD) -115 | 1.2× | -7.4 | — |
+| Bhayshul Tuten | JAX | RUSH+REC | Under | 88.5 (FD) -113 | 1.2× | -7.4 | — |
 | Dak Prescott | DAL | RUSH_YDS | Over | 12.5 (FD) -113 | 1.2× | +7.3 | — |
-| Trevor Lawrence | JAX | RUSH_YDS | Over | 11.5 (FD) -113 | 1.0× | +6.1 | — |
+| Javonte Williams | DAL | RUSH+REC | Under | 72.5 (FD) -113 | 1.1× | -6.6 | — |
 
 ⚠️ Quarantined Outliers (1): >40% market gap — verify role.
 
@@ -204,7 +204,7 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | Dareke Young | LV | REC | — | — | 0.8 | 6.5 | 6.5 |
 | Jalen Nailor | LV | REC | — | 4.6 | 1.8 | 13.3 | 17.9 |
 | Jack Bech | LV | REC | — | — | 2 | 13.7 | 13.7 |
-| Ian Thomas | LV | REC | — | — | 1.3 | 7.2 | 7.2 |
+| Ian Thomas | LV | REC (questionable) | — | — | 1.3 | 7.2 | 7.2 |
 | Cam Ward | TEN | QB | 198.9 | 20 | — | — | — |
 | Tony Pollard | TEN | RB1 | — | 90.2 | 3.3 | 17.9 | 108.0 |
 | Nicholas Singleton | TEN | RB2 | — | 2.5 | — | — | 2.5 |
