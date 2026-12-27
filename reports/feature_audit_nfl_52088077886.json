@@ -1,0 +1,383 @@
+{
+  "ok": true,
+  "sport": "nfl",
+  "regular_season_games": 1315,
+  "played_player_rows": 104963,
+  "dnp_player_rows_excluded": 0,
+  "categories": {
+    "defensive": {
+      "played_player_rows": 52980,
+      "fields": [
+        {
+          "field": "QBHits",
+          "rows_present": 52980,
+          "coverage_pct": 100.0,
+          "numeric_rows": 52980
+        },
+        {
+          "field": "defensiveTouchdowns",
+          "rows_present": 52980,
+          "coverage_pct": 100.0,
+          "numeric_rows": 52980
+        },
+        {
+          "field": "passesDefended",
+          "rows_present": 52980,
+          "coverage_pct": 100.0,
+          "numeric_rows": 52980
+        },
+        {
+          "field": "sacks",
+          "rows_present": 52980,
+          "coverage_pct": 100.0,
+          "numeric_rows": 52980
+        },
+        {
+          "field": "soloTackles",
+          "rows_present": 52980,
+          "coverage_pct": 100.0,
+          "numeric_rows": 52980
+        },
+        {
+          "field": "tacklesForLoss",
+          "rows_present": 52980,
+          "coverage_pct": 100.0,
+          "numeric_rows": 52980
+        },
+        {
+          "field": "totalTackles",
+          "rows_present": 52980,
+          "coverage_pct": 100.0,
+          "numeric_rows": 52980
+        }
+      ]
+    },
+    "fumbles": {
+      "played_player_rows": 4621,
+      "fields": [
+        {
+          "field": "fumbles",
+          "rows_present": 4621,
+          "coverage_pct": 100.0,
+          "numeric_rows": 4621
+        },
+        {
+          "field": "fumblesLost",
+          "rows_present": 4621,
+          "coverage_pct": 100.0,
+          "numeric_rows": 4621
+        },
+        {
+          "field": "fumblesRecovered",
+          "rows_present": 4621,
+          "coverage_pct": 100.0,
+          "numeric_rows": 4621
+        }
+      ]
+    },
+    "interceptions": {
+      "played_player_rows": 1855,
+      "fields": [
+        {
+          "field": "interceptionTouchdowns",
+          "rows_present": 1855,
+          "coverage_pct": 100.0,
+          "numeric_rows": 1855
+        },
+        {
+          "field": "interceptionYards",
+          "rows_present": 1855,
+          "coverage_pct": 100.0,
+          "numeric_rows": 1836
+        },
+        {
+          "field": "interceptions",
+          "rows_present": 1855,
+          "coverage_pct": 100.0,
+          "numeric_rows": 1855
+        }
+      ]
+    },
+    "kickReturns": {
+      "played_player_rows": 2994,
+      "fields": [
+        {
+          "field": "kickReturnTouchdowns",
+          "rows_present": 2994,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2994
+        },
+        {
+          "field": "kickReturnYards",
+          "rows_present": 2994,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2993
+        },
+        {
+          "field": "kickReturns",
+          "rows_present": 2994,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2994
+        },
+        {
+          "field": "longKickReturn",
+          "rows_present": 2994,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2993
+        },
+        {
+          "field": "yardsPerKickReturn",
+          "rows_present": 2994,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2993
+        }
+      ]
+    },
+    "kicking": {
+      "played_player_rows": 2610,
+      "fields": [
+        {
+          "field": "extraPointsMade/extraPointAttempts",
+          "rows_present": 2610,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2610
+        },
+        {
+          "field": "fieldGoalPct",
+          "rows_present": 2610,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2610
+        },
+        {
+          "field": "fieldGoalsMade/fieldGoalAttempts",
+          "rows_present": 2610,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2610
+        },
+        {
+          "field": "longFieldGoalMade",
+          "rows_present": 2610,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2610
+        },
+        {
+          "field": "totalKickingPoints",
+          "rows_present": 2610,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2610
+        }
+      ]
+    },
+    "passing": {
+      "played_player_rows": 3225,
+      "fields": [
+        {
+          "field": "adjQBR",
+          "rows_present": 3225,
+          "coverage_pct": 100.0,
+          "numeric_rows": 3188
+        },
+        {
+          "field": "completions/passingAttempts",
+          "rows_present": 3225,
+          "coverage_pct": 100.0,
+          "numeric_rows": 3225
+        },
+        {
+          "field": "interceptions",
+          "rows_present": 3225,
+          "coverage_pct": 100.0,
+          "numeric_rows": 3225
+        },
+        {
+          "field": "passingTouchdowns",
+          "rows_present": 3225,
+          "coverage_pct": 100.0,
+          "numeric_rows": 3225
+        },
+        {
+          "field": "passingYards",
+          "rows_present": 3225,
+          "coverage_pct": 100.0,
+          "numeric_rows": 3214
+        },
+        {
+          "field": "sacks-sackYardsLost",
+          "rows_present": 3225,
+          "coverage_pct": 100.0,
+          "numeric_rows": 3225
+        },
+        {
+          "field": "yardsPerPassAttempt",
+          "rows_present": 3225,
+          "coverage_pct": 100.0,
+          "numeric_rows": 3214
+        },
+        {
+          "field": "QBRating",
+          "rows_present": 3220,
+          "coverage_pct": 99.84,
+          "numeric_rows": 3220
+        }
+      ]
+    },
+    "puntReturns": {
+      "played_player_rows": 2231,
+      "fields": [
+        {
+          "field": "longPuntReturn",
+          "rows_present": 2231,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2204
+        },
+        {
+          "field": "puntReturnTouchdowns",
+          "rows_present": 2231,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2231
+        },
+        {
+          "field": "puntReturnYards",
+          "rows_present": 2231,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2192
+        },
+        {
+          "field": "puntReturns",
+          "rows_present": 2231,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2231
+        },
+        {
+          "field": "yardsPerPuntReturn",
+          "rows_present": 2231,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2192
+        }
+      ]
+    },
+    "punting": {
+      "played_player_rows": 2585,
+      "fields": [
+        {
+          "field": "grossAvgPuntYards",
+          "rows_present": 2585,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2585
+        },
+        {
+          "field": "longPunt",
+          "rows_present": 2585,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2585
+        },
+        {
+          "field": "puntYards",
+          "rows_present": 2585,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2585
+        },
+        {
+          "field": "punts",
+          "rows_present": 2585,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2585
+        },
+        {
+          "field": "puntsInside20",
+          "rows_present": 2585,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2585
+        },
+        {
+          "field": "touchbacks",
+          "rows_present": 2585,
+          "coverage_pct": 100.0,
+          "numeric_rows": 2585
+        }
+      ]
+    },
+    "receiving": {
+      "played_player_rows": 20965,
+      "fields": [
+        {
+          "field": "longReception",
+          "rows_present": 20965,
+          "coverage_pct": 100.0,
+          "numeric_rows": 20699
+        },
+        {
+          "field": "receivingTargets",
+          "rows_present": 20965,
+          "coverage_pct": 100.0,
+          "numeric_rows": 20965
+        },
+        {
+          "field": "receivingTouchdowns",
+          "rows_present": 20965,
+          "coverage_pct": 100.0,
+          "numeric_rows": 20965
+        },
+        {
+          "field": "receivingYards",
+          "rows_present": 20965,
+          "coverage_pct": 100.0,
+          "numeric_rows": 20645
+        },
+        {
+          "field": "receptions",
+          "rows_present": 20965,
+          "coverage_pct": 100.0,
+          "numeric_rows": 20965
+        },
+        {
+          "field": "yardsPerReception",
+          "rows_present": 20965,
+          "coverage_pct": 100.0,
+          "numeric_rows": 20652
+        }
+      ]
+    },
+    "rushing": {
+      "played_player_rows": 10897,
+      "fields": [
+        {
+          "field": "longRushing",
+          "rows_present": 10897,
+          "coverage_pct": 100.0,
+          "numeric_rows": 10355
+        },
+        {
+          "field": "rushingAttempts",
+          "rows_present": 10897,
+          "coverage_pct": 100.0,
+          "numeric_rows": 10897
+        },
+        {
+          "field": "rushingTouchdowns",
+          "rows_present": 10897,
+          "coverage_pct": 100.0,
+          "numeric_rows": 10897
+        },
+        {
+          "field": "rushingYards",
+          "rows_present": 10897,
+          "coverage_pct": 100.0,
+          "numeric_rows": 10159
+        },
+        {
+          "field": "yardsPerRushAttempt",
+          "rows_present": 10897,
+          "coverage_pct": 100.0,
+          "numeric_rows": 10158
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Field availability is not forecast skill or feature importance.",
+    "Presence does not establish accuracy, pregame availability, or predictive value.",
+    "Only records with season_type_id=2 are counted.",
+    "Player names and athlete IDs are not included."
+  ]
+}
