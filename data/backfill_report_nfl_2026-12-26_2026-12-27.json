@@ -1,0 +1,61 @@
+[
+ {
+  "sport": "nfl",
+  "events_in_window": 11,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 2,
+  "already_covered": 0,
+  "added": 2,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401873146",
+    "name": "Tampa Bay Buccaneers at Atlanta Falcons",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873150",
+    "name": "Los Angeles Chargers at Miami Dolphins",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873148",
+    "name": "Arizona Cardinals at New Orleans Saints",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873151",
+    "name": "New England Patriots at New York Jets",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873144",
+    "name": "Carolina Panthers at Pittsburgh Steelers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873149",
+    "name": "Cleveland Browns at Baltimore Ravens",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873152",
+    "name": "Tennessee Titans at Las Vegas Raiders",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873153",
+    "name": "San Francisco 49ers at Kansas City Chiefs",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401873154",
+    "name": "Jacksonville Jaguars at Dallas Cowboys",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]

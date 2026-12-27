@@ -1710214,7 +1710214,3086 @@
    ],
    "source": "ESPN https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873143",
    "retrieved_at": "2026-12-26T16:13:08.208245+00:00"
+  },
+  "401873145": {
+   "id": "401873145",
+   "date_utc": "2026-12-26T21:30Z",
+   "name": "Cincinnati Bengals at Indianapolis Colts",
+   "status": "Final",
+   "season_year": 2026,
+   "season_type_id": 2,
+   "season_type_name": null,
+   "scores": {
+    "IND": 23,
+    "CIN": 41
+   },
+   "home": "IND",
+   "week": 16,
+   "players": [
+    {
+     "team": "CIN",
+     "player": "Joe Burrow",
+     "athlete_id": "3915511",
+     "category": "passing",
+     "stats": {
+      "completions/passingAttempts": "17/23",
+      "passingYards": "117",
+      "yardsPerPassAttempt": "5.1",
+      "passingTouchdowns": "4",
+      "interceptions": "0",
+      "sacks-sackYardsLost": "1-14",
+      "adjQBR": "66.7",
+      "QBRating": "124.5"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Joe Flacco",
+     "athlete_id": "11252",
+     "category": "passing",
+     "stats": {
+      "completions/passingAttempts": "1/1",
+      "passingYards": "7",
+      "yardsPerPassAttempt": "7.0",
+      "passingTouchdowns": "0",
+      "interceptions": "0",
+      "sacks-sackYardsLost": "0-0",
+      "adjQBR": "89.3",
+      "QBRating": "95.8"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Samaje Perine",
+     "athlete_id": "3116389",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "20",
+      "rushingYards": "137",
+      "yardsPerRushAttempt": "6.9",
+      "rushingTouchdowns": "1",
+      "longRushing": "58"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Tahj Brooks",
+     "athlete_id": "4429299",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "4",
+      "rushingYards": "19",
+      "yardsPerRushAttempt": "4.8",
+      "rushingTouchdowns": "0",
+      "longRushing": "7"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Kendall Milton",
+     "athlete_id": "4429012",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "4",
+      "rushingYards": "17",
+      "yardsPerRushAttempt": "4.3",
+      "rushingTouchdowns": "0",
+      "longRushing": "6"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Joe Burrow",
+     "athlete_id": "3915511",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "1",
+      "rushingYards": "8",
+      "yardsPerRushAttempt": "8.0",
+      "rushingTouchdowns": "0",
+      "longRushing": "8"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Joe Flacco",
+     "athlete_id": "11252",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "2",
+      "rushingYards": "4",
+      "yardsPerRushAttempt": "2.0",
+      "rushingTouchdowns": "0",
+      "longRushing": "5"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Dohnte Meyers",
+     "athlete_id": "4384852",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "1",
+      "rushingYards": "3",
+      "yardsPerRushAttempt": "3.0",
+      "rushingTouchdowns": "0",
+      "longRushing": "3"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Cam Grandy",
+     "athlete_id": "4700712",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "1",
+      "rushingYards": "1",
+      "yardsPerRushAttempt": "1.0",
+      "rushingTouchdowns": "0",
+      "longRushing": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Ja'Marr Chase",
+     "athlete_id": "4362628",
+     "category": "receiving",
+     "stats": {
+      "receptions": "5",
+      "receivingYards": "30",
+      "yardsPerReception": "6.0",
+      "receivingTouchdowns": "1",
+      "longReception": "11",
+      "receivingTargets": "5"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Samaje Perine",
+     "athlete_id": "3116389",
+     "category": "receiving",
+     "stats": {
+      "receptions": "3",
+      "receivingYards": "29",
+      "yardsPerReception": "9.7",
+      "receivingTouchdowns": "1",
+      "longReception": "25",
+      "receivingTargets": "4"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Drew Sample",
+     "athlete_id": "3127310",
+     "category": "receiving",
+     "stats": {
+      "receptions": "2",
+      "receivingYards": "20",
+      "yardsPerReception": "10.0",
+      "receivingTouchdowns": "0",
+      "longReception": "12",
+      "receivingTargets": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Jack Endries",
+     "athlete_id": "5085189",
+     "category": "receiving",
+     "stats": {
+      "receptions": "2",
+      "receivingYards": "12",
+      "yardsPerReception": "6.0",
+      "receivingTouchdowns": "0",
+      "longReception": "9",
+      "receivingTargets": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Mike Gesicki",
+     "athlete_id": "3116164",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "11",
+      "yardsPerReception": "11.0",
+      "receivingTouchdowns": "1",
+      "longReception": "11",
+      "receivingTargets": "3"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Kendall Milton",
+     "athlete_id": "4429012",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "7",
+      "yardsPerReception": "7.0",
+      "receivingTouchdowns": "0",
+      "longReception": "7",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Tahj Brooks",
+     "athlete_id": "4429299",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "6",
+      "yardsPerReception": "6.0",
+      "receivingTouchdowns": "0",
+      "longReception": "6",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Mitchell Tinsley",
+     "athlete_id": "4690070",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "4",
+      "yardsPerReception": "4.0",
+      "receivingTouchdowns": "0",
+      "longReception": "4",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Tee Higgins",
+     "athlete_id": "4239993",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "3",
+      "yardsPerReception": "3.0",
+      "receivingTouchdowns": "1",
+      "longReception": "3",
+      "receivingTargets": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Dohnte Meyers",
+     "athlete_id": "4384852",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "2",
+      "yardsPerReception": "2.0",
+      "receivingTouchdowns": "0",
+      "longReception": "2",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Dax Hill",
+     "athlete_id": "4426422",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "0",
+      "fumblesLost": "0",
+      "fumblesRecovered": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Bryan Cook",
+     "athlete_id": "4247726",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "10",
+      "soloTackles": "9",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Barrett Carter",
+     "athlete_id": "4431519",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "7",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Josh Newton",
+     "athlete_id": "4365319",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "5",
+      "soloTackles": "5",
+      "sacks": "1",
+      "tacklesForLoss": "2",
+      "passesDefended": "1",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "PJ Jules",
+     "athlete_id": "4429946",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "5",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Dexter Lawrence II",
+     "athlete_id": "4035483",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "4",
+      "soloTackles": "4",
+      "sacks": "0",
+      "tacklesForLoss": "2",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Joe Giles-Harris",
+     "athlete_id": "3917797",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "4",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Demetrius Knight Jr.",
+     "athlete_id": "4427729",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "4",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Russ Yeast",
+     "athlete_id": "4240071",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Isaiah Foskey",
+     "athlete_id": "4426457",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Dax Hill",
+     "athlete_id": "4426422",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Myles Murphy",
+     "athlete_id": "4428985",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Jack Kiser",
+     "athlete_id": "4427716",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Jordan Battle",
+     "athlete_id": "4567098",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "4",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "DJ Turner II",
+     "athlete_id": "4572036",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "B.J. Hill",
+     "athlete_id": "3116748",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Boye Mafe",
+     "athlete_id": "4240754",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "DJ Ivey",
+     "athlete_id": "4362502",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Shemar Stewart",
+     "athlete_id": "4685562",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Oren Burks",
+     "athlete_id": "3051746",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Jonathan Allen",
+     "athlete_id": "3054840",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "T.J. Slaton Jr.",
+     "athlete_id": "4240612",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Kris Jenkins Jr.",
+     "athlete_id": "4432301",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "0",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Jordan Battle",
+     "athlete_id": "4567098",
+     "category": "interceptions",
+     "stats": {
+      "interceptions": "2",
+      "interceptionYards": "4",
+      "interceptionTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Bryan Cook",
+     "athlete_id": "4247726",
+     "category": "interceptions",
+     "stats": {
+      "interceptions": "1",
+      "interceptionYards": "18",
+      "interceptionTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "DJ Turner II",
+     "athlete_id": "4572036",
+     "category": "interceptions",
+     "stats": {
+      "interceptions": "1",
+      "interceptionYards": "15",
+      "interceptionTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Dohnte Meyers",
+     "athlete_id": "4384852",
+     "category": "kickReturns",
+     "stats": {
+      "kickReturns": "2",
+      "kickReturnYards": "76",
+      "yardsPerKickReturn": "38.0",
+      "longKickReturn": "49",
+      "kickReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Dohnte Meyers",
+     "athlete_id": "4384852",
+     "category": "puntReturns",
+     "stats": {
+      "puntReturns": "1",
+      "puntReturnYards": "17",
+      "yardsPerPuntReturn": "17.0",
+      "longPuntReturn": "17",
+      "puntReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Evan McPherson",
+     "athlete_id": "4360234",
+     "category": "kicking",
+     "stats": {
+      "fieldGoalsMade/fieldGoalAttempts": "2/2",
+      "fieldGoalPct": "100.0",
+      "longFieldGoalMade": "56",
+      "extraPointsMade/extraPointAttempts": "5/5",
+      "totalKickingPoints": "11"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "CIN",
+     "player": "Ryan Rehkow",
+     "athlete_id": "4608820",
+     "category": "punting",
+     "stats": {
+      "punts": "3",
+      "puntYards": "152",
+      "grossAvgPuntYards": "50.7",
+      "touchbacks": "0",
+      "puntsInside20": "1",
+      "longPunt": "62"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Anthony Richardson Sr.",
+     "athlete_id": "4429084",
+     "category": "passing",
+     "stats": {
+      "completions/passingAttempts": "18/33",
+      "passingYards": "203",
+      "yardsPerPassAttempt": "6.2",
+      "passingTouchdowns": "1",
+      "interceptions": "4",
+      "sacks-sackYardsLost": "1-5",
+      "adjQBR": "14.5",
+      "QBRating": "43.7"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Riley Leonard",
+     "athlete_id": "4683423",
+     "category": "passing",
+     "stats": {
+      "completions/passingAttempts": "1/2",
+      "passingYards": "12",
+      "yardsPerPassAttempt": "6.0",
+      "passingTouchdowns": "0",
+      "interceptions": "0",
+      "sacks-sackYardsLost": "0-0",
+      "adjQBR": "87.1",
+      "QBRating": "68.8"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Anthony Richardson Sr.",
+     "athlete_id": "4429084",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "10",
+      "rushingYards": "83",
+      "yardsPerRushAttempt": "8.3",
+      "rushingTouchdowns": "1",
+      "longRushing": "20"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Jonathan Taylor",
+     "athlete_id": "4242335",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "13",
+      "rushingYards": "62",
+      "yardsPerRushAttempt": "4.8",
+      "rushingTouchdowns": "1",
+      "longRushing": "13"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Seth McGowan",
+     "athlete_id": "4686468",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "5",
+      "rushingYards": "21",
+      "yardsPerRushAttempt": "4.2",
+      "rushingTouchdowns": "0",
+      "longRushing": "10"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Ashton Dulin",
+     "athlete_id": "4061956",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "1",
+      "rushingYards": "7",
+      "yardsPerRushAttempt": "7.0",
+      "rushingTouchdowns": "0",
+      "longRushing": "7"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Tyler Warren",
+     "athlete_id": "4431459",
+     "category": "receiving",
+     "stats": {
+      "receptions": "7",
+      "receivingYards": "83",
+      "yardsPerReception": "11.9",
+      "receivingTouchdowns": "1",
+      "longReception": "24",
+      "receivingTargets": "10"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Anthony Gould",
+     "athlete_id": "4429684",
+     "category": "receiving",
+     "stats": {
+      "receptions": "5",
+      "receivingYards": "53",
+      "yardsPerReception": "10.6",
+      "receivingTouchdowns": "0",
+      "longReception": "25",
+      "receivingTargets": "7"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Laquon Treadwell",
+     "athlete_id": "3051889",
+     "category": "receiving",
+     "stats": {
+      "receptions": "2",
+      "receivingYards": "33",
+      "yardsPerReception": "16.5",
+      "receivingTouchdowns": "0",
+      "longReception": "18",
+      "receivingTargets": "3"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Ashton Dulin",
+     "athlete_id": "4061956",
+     "category": "receiving",
+     "stats": {
+      "receptions": "2",
+      "receivingYards": "23",
+      "yardsPerReception": "11.5",
+      "receivingTouchdowns": "0",
+      "longReception": "16",
+      "receivingTargets": "5"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Deion Burks",
+     "athlete_id": "4683151",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "10",
+      "yardsPerReception": "10.0",
+      "receivingTouchdowns": "0",
+      "longReception": "10",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Seth McGowan",
+     "athlete_id": "4686468",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "10",
+      "yardsPerReception": "10.0",
+      "receivingTouchdowns": "0",
+      "longReception": "10",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Jonathan Taylor",
+     "athlete_id": "4242335",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "3",
+      "yardsPerReception": "3.0",
+      "receivingTouchdowns": "0",
+      "longReception": "3",
+      "receivingTargets": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Quez Watkins",
+     "athlete_id": "4050373",
+     "category": "receiving",
+     "stats": {
+      "receptions": "0",
+      "receivingYards": "0",
+      "yardsPerReception": "0.0",
+      "receivingTouchdowns": "0",
+      "longReception": "0",
+      "receivingTargets": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Drew Ogletree",
+     "athlete_id": "4722908",
+     "category": "receiving",
+     "stats": {
+      "receptions": "0",
+      "receivingYards": "0",
+      "yardsPerReception": "0.0",
+      "receivingTouchdowns": "0",
+      "longReception": "0",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Anthony Richardson Sr.",
+     "athlete_id": "4429084",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "1",
+      "fumblesLost": "1",
+      "fumblesRecovered": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Jonathan Taylor",
+     "athlete_id": "4242335",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "1",
+      "fumblesLost": "0",
+      "fumblesRecovered": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "West Weeks",
+     "athlete_id": "4587724",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "11",
+      "soloTackles": "4",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Bryce Boettcher",
+     "athlete_id": "5088571",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "10",
+      "soloTackles": "5",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "A.J. Haulcy",
+     "athlete_id": "4905664",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "9",
+      "soloTackles": "5",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Cam Taylor-Britt",
+     "athlete_id": "4361196",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "5",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Tim Smith",
+     "athlete_id": "4692033",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "5",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Jaylahn Tuimoloau",
+     "athlete_id": "4566154",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "4",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Anthony Gould",
+     "athlete_id": "4429684",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Adetomiwa Adebawore",
+     "athlete_id": "4427635",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "2",
+      "sacks": "1",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "2",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Jonathan Owens",
+     "athlete_id": "4331768",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Kevin Givens",
+     "athlete_id": "3929641",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Cam Bynum",
+     "athlete_id": "4035861",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Hunter Wohler",
+     "athlete_id": "4432789",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Charvarius Ward",
+     "athlete_id": "4037361",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Akeem Davis-Gaither",
+     "athlete_id": "3917142",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Kenneth Harris",
+     "athlete_id": "4685970",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Laiatu Latu",
+     "athlete_id": "4426473",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Tyler Warren",
+     "athlete_id": "4431459",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Johnathan Edwards",
+     "athlete_id": "4695991",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Drew Ogletree",
+     "athlete_id": "4722908",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Jalen Travis",
+     "athlete_id": "4892240",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Tahj Chambers",
+     "athlete_id": "4692638",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Ashton Dulin",
+     "athlete_id": "4061956",
+     "category": "kickReturns",
+     "stats": {
+      "kickReturns": "4",
+      "kickReturnYards": "103",
+      "yardsPerKickReturn": "25.8",
+      "longKickReturn": "33",
+      "kickReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Anthony Gould",
+     "athlete_id": "4429684",
+     "category": "kickReturns",
+     "stats": {
+      "kickReturns": "2",
+      "kickReturnYards": "43",
+      "yardsPerKickReturn": "21.5",
+      "longKickReturn": "25",
+      "kickReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Seth McGowan",
+     "athlete_id": "4686468",
+     "category": "kickReturns",
+     "stats": {
+      "kickReturns": "1",
+      "kickReturnYards": "27",
+      "yardsPerKickReturn": "27.0",
+      "longKickReturn": "27",
+      "kickReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Anthony Gould",
+     "athlete_id": "4429684",
+     "category": "puntReturns",
+     "stats": {
+      "puntReturns": "2",
+      "puntReturnYards": "28",
+      "yardsPerPuntReturn": "14.0",
+      "longPuntReturn": "16",
+      "puntReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Spencer Shrader",
+     "athlete_id": "4571557",
+     "category": "kicking",
+     "stats": {
+      "fieldGoalsMade/fieldGoalAttempts": "1/1",
+      "fieldGoalPct": "100.0",
+      "longFieldGoalMade": "31",
+      "extraPointsMade/extraPointAttempts": "2/3",
+      "totalKickingPoints": "5"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "IND",
+     "player": "Rigoberto Sanchez",
+     "athlete_id": "3914922",
+     "category": "punting",
+     "stats": {
+      "punts": "1",
+      "puntYards": "55",
+      "grossAvgPuntYards": "55.0",
+      "touchbacks": "0",
+      "puntsInside20": "0",
+      "longPunt": "55"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    }
+   ],
+   "team_stats": [
+    {
+     "team": "CIN",
+     "stats": {
+      "firstDowns": "22",
+      "firstDownsPassing": "10",
+      "firstDownsRushing": "10",
+      "firstDownsPenalty": "2",
+      "thirdDownEff": "5-10",
+      "fourthDownEff": "0-0",
+      "totalOffensivePlays": "58",
+      "totalYards": "299",
+      "yardsPerPlay": "5.2",
+      "totalDrives": "11",
+      "netPassingYards": "110",
+      "completionAttempts": "18/24",
+      "yardsPerPass": "4.4",
+      "interceptions": "0",
+      "sacksYardsLost": "1-14",
+      "rushingYards": "189",
+      "rushingAttempts": "33",
+      "yardsPerRushAttempt": "5.7",
+      "redZoneAttempts": "5-6",
+      "totalPenaltiesYards": "6-59",
+      "turnovers": "0",
+      "fumblesLost": "0",
+      "defensiveTouchdowns": "0",
+      "possessionTime": "32:40"
+     }
+    },
+    {
+     "team": "IND",
+     "stats": {
+      "firstDowns": "26",
+      "firstDownsPassing": "12",
+      "firstDownsRushing": "10",
+      "firstDownsPenalty": "4",
+      "thirdDownEff": "2-6",
+      "fourthDownEff": "1-2",
+      "totalOffensivePlays": "65",
+      "totalYards": "383",
+      "yardsPerPlay": "5.9",
+      "totalDrives": "11",
+      "netPassingYards": "210",
+      "completionAttempts": "19/35",
+      "yardsPerPass": "5.8",
+      "interceptions": "4",
+      "sacksYardsLost": "1-5",
+      "rushingYards": "173",
+      "rushingAttempts": "29",
+      "yardsPerRushAttempt": "6.0",
+      "redZoneAttempts": "3-5",
+      "totalPenaltiesYards": "7-79",
+      "turnovers": "5",
+      "fumblesLost": "1",
+      "defensiveTouchdowns": "0",
+      "possessionTime": "27:20"
+     }
+    }
+   ],
+   "source": "ESPN https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145",
+   "retrieved_at": "2026-12-27T16:53:43.196332+00:00"
+  },
+  "401873147": {
+   "id": "401873147",
+   "date_utc": "2026-12-27T01:00Z",
+   "name": "Washington Commanders at Minnesota Vikings",
+   "status": "Final",
+   "season_year": 2026,
+   "season_type_id": 2,
+   "season_type_name": null,
+   "scores": {
+    "MIN": 10,
+    "WSH": 17
+   },
+   "home": "MIN",
+   "week": 16,
+   "players": [
+    {
+     "team": "WSH",
+     "player": "Jayden Daniels",
+     "athlete_id": "4426348",
+     "category": "passing",
+     "stats": {
+      "completions/passingAttempts": "13/19",
+      "passingYards": "218",
+      "yardsPerPassAttempt": "11.5",
+      "passingTouchdowns": "1",
+      "interceptions": "0",
+      "sacks-sackYardsLost": "4-26",
+      "adjQBR": "64.1",
+      "QBRating": "124.5"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Jacory Croskey-Merritt",
+     "athlete_id": "4575131",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "23",
+      "rushingYards": "128",
+      "yardsPerRushAttempt": "5.6",
+      "rushingTouchdowns": "1",
+      "longRushing": "23"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Austin Ekeler",
+     "athlete_id": "3068267",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "6",
+      "rushingYards": "9",
+      "yardsPerRushAttempt": "1.5",
+      "rushingTouchdowns": "0",
+      "longRushing": "8"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Jayden Daniels",
+     "athlete_id": "4426348",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "4",
+      "rushingYards": "7",
+      "yardsPerRushAttempt": "1.8",
+      "rushingTouchdowns": "0",
+      "longRushing": "6"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Antonio Williams",
+     "athlete_id": "5081432",
+     "category": "receiving",
+     "stats": {
+      "receptions": "5",
+      "receivingYards": "103",
+      "yardsPerReception": "20.6",
+      "receivingTouchdowns": "1",
+      "longReception": "47",
+      "receivingTargets": "6"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Ben Sinnott",
+     "athlete_id": "4690923",
+     "category": "receiving",
+     "stats": {
+      "receptions": "2",
+      "receivingYards": "30",
+      "yardsPerReception": "15.0",
+      "receivingTouchdowns": "0",
+      "longReception": "19",
+      "receivingTargets": "3"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Chig Okonkwo",
+     "athlete_id": "4360635",
+     "category": "receiving",
+     "stats": {
+      "receptions": "2",
+      "receivingYards": "26",
+      "yardsPerReception": "13.0",
+      "receivingTouchdowns": "0",
+      "longReception": "13",
+      "receivingTargets": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Rachaad White",
+     "athlete_id": "4697815",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "22",
+      "yardsPerReception": "22.0",
+      "receivingTouchdowns": "0",
+      "longReception": "22",
+      "receivingTargets": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Austin Ekeler",
+     "athlete_id": "3068267",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "16",
+      "yardsPerReception": "16.0",
+      "receivingTouchdowns": "0",
+      "longReception": "16",
+      "receivingTargets": "3"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Jacory Croskey-Merritt",
+     "athlete_id": "4575131",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "14",
+      "yardsPerReception": "14.0",
+      "receivingTouchdowns": "0",
+      "longReception": "14",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Stefon Diggs",
+     "athlete_id": "2976212",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "7",
+      "yardsPerReception": "7.0",
+      "receivingTouchdowns": "0",
+      "longReception": "7",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Daniel Ekuale",
+     "athlete_id": "3052059",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "0",
+      "fumblesLost": "0",
+      "fumblesRecovered": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Nick Cross",
+     "athlete_id": "4426403",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "10",
+      "soloTackles": "8",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Sonny Styles",
+     "athlete_id": "5081807",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "9",
+      "soloTackles": "4",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Jeremy Reaves",
+     "athlete_id": "3125248",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "8",
+      "soloTackles": "6",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Amik Robertson",
+     "athlete_id": "4239694",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "7",
+      "soloTackles": "7",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Frankie Luvu",
+     "athlete_id": "3127273",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "7",
+      "soloTackles": "3",
+      "sacks": "1",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "2",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Rasul Douglas",
+     "athlete_id": "3943270",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "6",
+      "soloTackles": "4",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Shy Tuttle",
+     "athlete_id": "3886601",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "4",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Odafe Oweh",
+     "athlete_id": "4361422",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "2",
+      "sacks": "1",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "4",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Jordan Magee",
+     "athlete_id": "4568617",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "3",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Joshua Josephs",
+     "athlete_id": "5081392",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Tim Settle",
+     "athlete_id": "3929956",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "K'Lavon Chaisson",
+     "athlete_id": "4242205",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Deatrich Wise Jr.",
+     "athlete_id": "2980080",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Colson Yankoff",
+     "athlete_id": "4361088",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Daniel Ekuale",
+     "athlete_id": "3052059",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Dorance Armstrong",
+     "athlete_id": "3928979",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "2",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Mike Sainristil",
+     "athlete_id": "4428414",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Trey Amos",
+     "athlete_id": "4574689",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Jer'Zhan Newton",
+     "athlete_id": "4430560",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "0",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "K'Lavon Chaisson",
+     "athlete_id": "4242205",
+     "category": "interceptions",
+     "stats": {
+      "interceptions": "1",
+      "interceptionYards": "2",
+      "interceptionTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Rachaad White",
+     "athlete_id": "4697815",
+     "category": "kickReturns",
+     "stats": {
+      "kickReturns": "3",
+      "kickReturnYards": "85",
+      "yardsPerKickReturn": "28.3",
+      "longKickReturn": "39",
+      "kickReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Nick DeGennaro",
+     "athlete_id": "4692796",
+     "category": "puntReturns",
+     "stats": {
+      "puntReturns": "2",
+      "puntReturnYards": "13",
+      "yardsPerPuntReturn": "6.5",
+      "longPuntReturn": "7",
+      "puntReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Riley Patterson",
+     "athlete_id": "4243371",
+     "category": "kicking",
+     "stats": {
+      "fieldGoalsMade/fieldGoalAttempts": "1/2",
+      "fieldGoalPct": "50.0",
+      "longFieldGoalMade": "33",
+      "extraPointsMade/extraPointAttempts": "2/2",
+      "totalKickingPoints": "5"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "WSH",
+     "player": "Tress Way",
+     "athlete_id": "16166",
+     "category": "punting",
+     "stats": {
+      "punts": "5",
+      "puntYards": "267",
+      "grossAvgPuntYards": "53.4",
+      "touchbacks": "0",
+      "puntsInside20": "4",
+      "longPunt": "70"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Kirk Cousins",
+     "athlete_id": "14880",
+     "category": "passing",
+     "stats": {
+      "completions/passingAttempts": "27/36",
+      "passingYards": "231",
+      "yardsPerPassAttempt": "6.4",
+      "passingTouchdowns": "0",
+      "interceptions": "1",
+      "sacks-sackYardsLost": "2-20",
+      "adjQBR": "47.6",
+      "QBRating": "79.7"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Aaron Jones Sr.",
+     "athlete_id": "3042519",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "13",
+      "rushingYards": "71",
+      "yardsPerRushAttempt": "5.5",
+      "rushingTouchdowns": "0",
+      "longRushing": "16"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Jordan Mason",
+     "athlete_id": "4360569",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "10",
+      "rushingYards": "52",
+      "yardsPerRushAttempt": "5.2",
+      "rushingTouchdowns": "0",
+      "longRushing": "16"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Myles Price",
+     "athlete_id": "4430656",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "1",
+      "rushingYards": "2",
+      "yardsPerRushAttempt": "2.0",
+      "rushingTouchdowns": "0",
+      "longRushing": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Kirk Cousins",
+     "athlete_id": "14880",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "1",
+      "rushingYards": "1",
+      "yardsPerRushAttempt": "1.0",
+      "rushingTouchdowns": "1",
+      "longRushing": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Jordan Addison",
+     "athlete_id": "4429205",
+     "category": "rushing",
+     "stats": {
+      "rushingAttempts": "1",
+      "rushingYards": "-2",
+      "yardsPerRushAttempt": "-2.0",
+      "rushingTouchdowns": "0",
+      "longRushing": "-2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Justin Jefferson",
+     "athlete_id": "4262921",
+     "category": "receiving",
+     "stats": {
+      "receptions": "6",
+      "receivingYards": "59",
+      "yardsPerReception": "9.8",
+      "receivingTouchdowns": "0",
+      "longReception": "15",
+      "receivingTargets": "10"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "T.J. Hockenson",
+     "athlete_id": "4036133",
+     "category": "receiving",
+     "stats": {
+      "receptions": "6",
+      "receivingYards": "54",
+      "yardsPerReception": "9.0",
+      "receivingTouchdowns": "0",
+      "longReception": "23",
+      "receivingTargets": "9"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Aaron Jones Sr.",
+     "athlete_id": "3042519",
+     "category": "receiving",
+     "stats": {
+      "receptions": "3",
+      "receivingYards": "24",
+      "yardsPerReception": "8.0",
+      "receivingTouchdowns": "0",
+      "longReception": "11",
+      "receivingTargets": "3"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Jordan Addison",
+     "athlete_id": "4429205",
+     "category": "receiving",
+     "stats": {
+      "receptions": "5",
+      "receivingYards": "24",
+      "yardsPerReception": "4.8",
+      "receivingTouchdowns": "0",
+      "longReception": "12",
+      "receivingTargets": "7"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Myles Price",
+     "athlete_id": "4430656",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "23",
+      "yardsPerReception": "23.0",
+      "receivingTouchdowns": "0",
+      "longReception": "23",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Cody White",
+     "athlete_id": "4241983",
+     "category": "receiving",
+     "stats": {
+      "receptions": "2",
+      "receivingYards": "23",
+      "yardsPerReception": "11.5",
+      "receivingTouchdowns": "0",
+      "longReception": "15",
+      "receivingTargets": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Jordan Mason",
+     "athlete_id": "4360569",
+     "category": "receiving",
+     "stats": {
+      "receptions": "2",
+      "receivingYards": "13",
+      "yardsPerReception": "6.5",
+      "receivingTouchdowns": "0",
+      "longReception": "8",
+      "receivingTargets": "2"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "DeeJay Dallas",
+     "athlete_id": "4240631",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "9",
+      "yardsPerReception": "9.0",
+      "receivingTouchdowns": "0",
+      "longReception": "9",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Tai Felton",
+     "athlete_id": "4565185",
+     "category": "receiving",
+     "stats": {
+      "receptions": "1",
+      "receivingYards": "2",
+      "yardsPerReception": "2.0",
+      "receivingTouchdowns": "0",
+      "longReception": "2",
+      "receivingTargets": "1"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "T.J. Hockenson",
+     "athlete_id": "4036133",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "1",
+      "fumblesLost": "1",
+      "fumblesRecovered": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Tai Felton",
+     "athlete_id": "4565185",
+     "category": "fumbles",
+     "stats": {
+      "fumbles": "1",
+      "fumblesLost": "0",
+      "fumblesRecovered": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Blake Cashman",
+     "athlete_id": "3728281",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "13",
+      "soloTackles": "9",
+      "sacks": "0",
+      "tacklesForLoss": "2",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Eric Wilson",
+     "athlete_id": "3056916",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "6",
+      "soloTackles": "5",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Harrison Smith",
+     "athlete_id": "14945",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "6",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Isaiah Rodgers",
+     "athlete_id": "4044540",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "5",
+      "soloTackles": "4",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "1",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Ivan Pace Jr.",
+     "athlete_id": "4430280",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "5",
+      "soloTackles": "3",
+      "sacks": "1",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Byron Murphy Jr.",
+     "athlete_id": "4038999",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "5",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Joshua Metellus",
+     "athlete_id": "4046537",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "5",
+      "soloTackles": "3",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Jalen Redmond",
+     "athlete_id": "4360277",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "2",
+      "sacks": "1",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Jihad Ward",
+     "athlete_id": "3115914",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "2",
+      "sacks": "0",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Dallas Turner",
+     "athlete_id": "4565190",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "1",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Tyrion Ingram-Dawkins",
+     "athlete_id": "4629149",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "1",
+      "tacklesForLoss": "1",
+      "passesDefended": "0",
+      "QBHits": "1",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Elijah Williams",
+     "athlete_id": "4696782",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Jake Golday",
+     "athlete_id": "4877652",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Levi Drake Rodriguez",
+     "athlete_id": "5093973",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "2",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "DeeJay Dallas",
+     "athlete_id": "4240631",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Jordan Addison",
+     "athlete_id": "4429205",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Charles Demmings",
+     "athlete_id": "5091793",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "1",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Chaz Chambliss",
+     "athlete_id": "4431520",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Ben Yurosek",
+     "athlete_id": "4433959",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Zemaiah Vaughn",
+     "athlete_id": "4695609",
+     "category": "defensive",
+     "stats": {
+      "totalTackles": "1",
+      "soloTackles": "0",
+      "sacks": "0",
+      "tacklesForLoss": "0",
+      "passesDefended": "0",
+      "QBHits": "0",
+      "defensiveTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Myles Price",
+     "athlete_id": "4430656",
+     "category": "kickReturns",
+     "stats": {
+      "kickReturns": "3",
+      "kickReturnYards": "67",
+      "yardsPerKickReturn": "22.3",
+      "longKickReturn": "24",
+      "kickReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Myles Price",
+     "athlete_id": "4430656",
+     "category": "puntReturns",
+     "stats": {
+      "puntReturns": "2",
+      "puntReturnYards": "0",
+      "yardsPerPuntReturn": "0.0",
+      "longPuntReturn": "0",
+      "puntReturnTouchdowns": "0"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Will Reichard",
+     "athlete_id": "4567104",
+     "category": "kicking",
+     "stats": {
+      "fieldGoalsMade/fieldGoalAttempts": "1/1",
+      "fieldGoalPct": "100.0",
+      "longFieldGoalMade": "55",
+      "extraPointsMade/extraPointAttempts": "1/1",
+      "totalKickingPoints": "4"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    },
+    {
+     "team": "MIN",
+     "player": "Brett Thorson",
+     "athlete_id": "4799994",
+     "category": "punting",
+     "stats": {
+      "punts": "6",
+      "puntYards": "310",
+      "grossAvgPuntYards": "51.7",
+      "touchbacks": "0",
+      "puntsInside20": "2",
+      "longPunt": "63"
+     },
+     "dnp": false,
+     "starter": null,
+     "reason": null
+    }
+   ],
+   "team_stats": [
+    {
+     "team": "WSH",
+     "stats": {
+      "firstDowns": "19",
+      "firstDownsPassing": "9",
+      "firstDownsRushing": "8",
+      "firstDownsPenalty": "2",
+      "thirdDownEff": "4-12",
+      "fourthDownEff": "0-0",
+      "totalOffensivePlays": "56",
+      "totalYards": "336",
+      "yardsPerPlay": "6.0",
+      "totalDrives": "11",
+      "netPassingYards": "192",
+      "completionAttempts": "13/19",
+      "yardsPerPass": "8.3",
+      "interceptions": "0",
+      "sacksYardsLost": "4-26",
+      "rushingYards": "144",
+      "rushingAttempts": "33",
+      "yardsPerRushAttempt": "4.4",
+      "redZoneAttempts": "1-2",
+      "totalPenaltiesYards": "6-42",
+      "turnovers": "0",
+      "fumblesLost": "0",
+      "defensiveTouchdowns": "0",
+      "possessionTime": "27:56"
+     }
+    },
+    {
+     "team": "MIN",
+     "stats": {
+      "firstDowns": "21",
+      "firstDownsPassing": "12",
+      "firstDownsRushing": "8",
+      "firstDownsPenalty": "1",
+      "thirdDownEff": "3-11",
+      "fourthDownEff": "1-1",
+      "totalOffensivePlays": "64",
+      "totalYards": "335",
+      "yardsPerPlay": "5.2",
+      "totalDrives": "10",
+      "netPassingYards": "211",
+      "completionAttempts": "27/36",
+      "yardsPerPass": "5.6",
+      "interceptions": "1",
+      "sacksYardsLost": "2-20",
+      "rushingYards": "124",
+      "rushingAttempts": "26",
+      "yardsPerRushAttempt": "4.8",
+      "redZoneAttempts": "1-3",
+      "totalPenaltiesYards": "6-47",
+      "turnovers": "2",
+      "fumblesLost": "1",
+      "defensiveTouchdowns": "0",
+      "possessionTime": "32:04"
+     }
+    }
+   ],
+   "source": "ESPN https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873147",
+   "retrieved_at": "2026-12-27T16:53:43.254254+00:00"
   }
  },
- "updated": "2026-12-26T16:13:08.208281+00:00"
+ "updated": "2026-12-27T16:53:43.254308+00:00"
 }
