@@ -1,8 +1,8 @@
 # NFL cheat sheet — 2026-12-26 ET
 
-Generated: 2026-12-26 06:30 PM ET
+Generated: 2026-12-26 07:00 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 19 (game feed)
+OUT exclusions: 20 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
 
 ## Fair game lines (today + next 6 days)
@@ -33,9 +33,9 @@ Edge = cushion ÷ threshold, not win probability.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Justin Jefferson | MIN | REC_YDS | Under | 78.5 (FD) -113 | 5.2× | -31.1 | — |
 | T.J. Hockenson | MIN | REC_YDS | Under | 48.5 (FD) -113 | 3.2× | -18.9 | — |
+| Chig Okonkwo | WSH | REC_YDS | Under | 31.5 (betmgm fallback) -115 | 1.9× | -11.5 | — |
 | Jacory Croskey-Merritt | WSH | RUSH_YDS | Over | 49.5 (FD) -113 | 1.7× | +10.4 | — |
 | Stefon Diggs | WSH | REC_YDS | Under | 41.5 (FD) -113 | 1.6× | -9.9 | — |
-| Chig Okonkwo | WSH | REC_YDS | Under | 29.5 (betmgm fallback) +100 | 1.6× | -9.5 | — |
 | Rachaad White | WSH | RUSH_YDS | Over | 4.5 (FD) -113 | 1.4× | +8.6 | — |
 | Austin Ekeler | WSH | RUSH_YDS | Over | 15.5 (FD) -113 | 1.4× | +8.5 | — |
 | Kirk Cousins | MIN | RUSH_YDS | Over | 0.5 (FD) +100 | 1.3× | +7.9 | — |
