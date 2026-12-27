@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-27 ET
 
-Generated: 2026-12-27 06:16 PM ET
+Generated: 2026-12-27 06:59 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 89 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -31,16 +31,16 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Parker Washington | JAX | REC_YDS | Under | 79.5 (FD) -113 | 5.1× | -30.5 | — |
+| Parker Washington | JAX | REC_YDS | Under | 79.5 (FD) -113 | 4.4× | -26.2 | — |
 | CeeDee Lamb | DAL | REC_YDS | Under | 85.5 (FD) -113 | 2.3× | -13.6 | — |
 | George Pickens | DAL | REC_YDS | Under | 72.5 (FD) -113 | 2.3× | -13.6 | — |
 | J.K. Dobbins | JAX | RUSH_YDS | Over | 31.5 (FD) -113 | 2.1× | +12.7 | — |
 | KaVontae Turpin | DAL | REC_YDS | Over | 5.5 (FD) -113 | 2.0× | +12.3 | — |
 | Chris Rodriguez Jr. | JAX | RUSH_YDS | Over | 9.5 (FD) -113 | 1.9× | +11.5 | — |
-| Jakobi Meyers | JAX | REC_YDS | Under | 45.5 (FD) -113 | 1.4× | -8.3 | — |
-| Bhayshul Tuten | JAX | RUSH+REC | Under | 88.5 (FD) -113 | 1.2× | -7.4 | — |
 | Dak Prescott | DAL | RUSH_YDS | Over | 12.5 (FD) -113 | 1.2× | +7.3 | — |
-| Javonte Williams | DAL | RUSH+REC | Under | 72.5 (FD) -113 | 1.1× | -6.6 | — |
+| Josh Cameron | JAX | REC_YDS | Over | 16.5 (FD) -113 | 1.1× | +6.9 | — |
+| Bhayshul Tuten | JAX | RUSH+REC | Under | 88.5 (FD) -115 | 1.1× | -6.6 | — |
+| Trevor Lawrence | JAX | RUSH_YDS | Over | 11.5 (FD) -113 | 1.0× | +6.1 | — |
 
 ⚠️ Quarantined Outliers (1): >40% market gap — verify role.
 
@@ -204,7 +204,6 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | Dareke Young | LV | REC | — | — | 0.8 | 6.5 | 6.5 |
 | Jalen Nailor | LV | REC | — | 4.6 | 1.8 | 13.3 | 17.9 |
 | Jack Bech | LV | REC | — | — | 2 | 13.7 | 13.7 |
-| Ian Thomas | LV | REC (questionable) | — | — | 1.3 | 7.2 | 7.2 |
 | Cam Ward | TEN | QB | 198.9 | 20 | — | — | — |
 | Tony Pollard | TEN | RB1 | — | 90.2 | 3.3 | 17.9 | 108.0 |
 | Nicholas Singleton | TEN | RB2 | — | 2.5 | — | — | 2.5 |
@@ -246,7 +245,7 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Dak Prescott | DAL | QB | 265.7 | 19.8 | — | — | — |
 | Javonte Williams | DAL | RB1 | — | 55.4 | 2 | 10.5 | 65.9 |
-| Tyler Goodson | DAL | RB2 (questionable) | — | 39.3 | 1 | 6.7 | 46.0 |
+| Tyler Goodson | DAL | RB2 | — | 39.3 | 1 | 6.7 | 46.0 |
 | CeeDee Lamb | DAL | REC | — | 4.2 | 6.7 | 71.9 | 76.2 |
 | George Pickens | DAL | REC | — | 6.5 | 5.3 | 58.9 | 65.4 |
 | Ryan Flournoy | DAL | REC | — | 5.8 | 3.6 | 32.5 | 38.4 |
@@ -254,11 +253,11 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | Brevyn Spann-Ford | DAL | REC | — | — | 1.4 | 12.6 | 12.6 |
 | Luke Schoonmaker | DAL | REC | — | — | 1 | 8.4 | 8.4 |
 | Trevor Lawrence | JAX | QB | 250.2 | 17.6 | — | — | — |
-| Bhayshul Tuten | JAX | RB1 | — | 72 | 1.2 | 9.1 | 81.1 |
-| J.K. Dobbins | JAX | RB2 | — | 44.2 | 0.5 | 2.3 | 46.4 |
-| Parker Washington | JAX | REC | — | 7.5 | 4.6 | 49 | 56.4 |
-| Jakobi Meyers | JAX | REC | 6.7 | 5.4 | 4.4 | 37.2 | 42.5 |
-| Brenton Strange | JAX | REC | — | — | 3.3 | 27.2 | 27.2 |
-| Josh Cameron | JAX | REC | — | — | 2.4 | 21.5 | 21.5 |
-| Brian Thomas Jr. | JAX | REC | — | 5.6 | 2 | 18.8 | 24.4 |
-| Nate Boerkircher | JAX | REC | — | — | 1.1 | 9.9 | 9.9 |
+| Bhayshul Tuten | JAX | RB1 | — | 72 | 1.2 | 9.9 | 81.9 |
+| J.K. Dobbins | JAX | RB2 | — | 44.2 | 0.5 | 2.5 | 46.6 |
+| Parker Washington | JAX | REC | — | 7.5 | 4.6 | 53.3 | 60.7 |
+| Jakobi Meyers | JAX | REC | 6.7 | 5.4 | 4.4 | 40.4 | 45.8 |
+| Brenton Strange | JAX | REC | — | — | 3.3 | 29.5 | 29.5 |
+| Josh Cameron | JAX | REC | — | — | 2.4 | 23.4 | 23.4 |
+| Brian Thomas Jr. | JAX | REC | — | 5.6 | 2 | 20.5 | 26.0 |
+| Nate Boerkircher | JAX | REC | — | — | 1.1 | 10.8 | 10.8 |

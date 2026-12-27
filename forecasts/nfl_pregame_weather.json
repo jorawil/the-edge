@@ -271,7 +271,7 @@
   },
   "401873154": {
     "away_team": "JAX",
-    "captured_at_utc": "2026-12-27T23:16:53.489617+00:00",
+    "captured_at_utc": "2026-12-27T23:59:18.321500+00:00",
     "home_team": "DAL",
     "scheduled_start_utc": "2026-12-28T01:20:00Z",
     "source": "Open-Meteo",
@@ -280,7 +280,7 @@
   },
   "401873155": {
     "away_team": "NYG",
-    "captured_at_utc": "2026-12-27T23:16:53.489617+00:00",
+    "captured_at_utc": "2026-12-27T23:59:18.321500+00:00",
     "home_team": "DET",
     "scheduled_start_utc": "2026-12-29T01:15:00Z",
     "source": "Open-Meteo",
@@ -298,7 +298,7 @@
   },
   "401873158": {
     "away_team": "KC",
-    "captured_at_utc": "2026-12-27T23:16:53.489617+00:00",
+    "captured_at_utc": "2026-12-27T23:59:18.321500+00:00",
     "home_team": "LAC",
     "scheduled_start_utc": "2027-01-03T01:00:00Z",
     "source": "Open-Meteo",
