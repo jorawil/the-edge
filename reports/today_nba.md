@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-26 ET
 
-Generated: 2026-12-26 08:56 PM ET
+Generated: 2026-12-26 09:57 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast; retained older v4 shown as STALE)
 OUT exclusions: 58 · Role Flips: Ace Bailey (starter→bench), Caleb Wilson (starter→bench), Christian Anderson (bench→starter), Collin Murray-Boyles (bench→starter), Dennis Schroder (bench→starter), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jordan Goodwin (bench→starter), Keaton Wagler (bench→starter), Kris Murray (starter→bench), Max Strus (bench→starter), Nic Claxton (bench→starter), Nikola Vucevic (bench→starter), Paul Reed (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench), Zuby Ejiofor (bench→starter)
 
@@ -17,7 +17,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | TOR @ ORL | ORL -4.3 | 220.4 | -3.5 / 216.5 | +0.8 / +3.9 | 3:06 PM |
 | DET @ CHI | CHI +0.9 | 225.3 | +4.5 / 225.5 | +3.6 / -0.2 | 3:06 PM |
 | PHX @ DAL | DAL -4.9 | 225 | -2.5 / 220.5 | +2.4 / +4.5 | 3:06 PM |
-| MEM @ LAC | LAC +6.6 | 223.3 | +9.5 / 222.5 | +2.9 / +0.8 | 8:48 PM |
+| MEM @ LAC | LAC +6.6 | 223.3 | +9.5 / 222.5 | +2.9 / +0.8 | 9:57 PM |
 
 ## Top Edges
 
