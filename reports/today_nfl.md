@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-27 ET
 
-Generated: 2026-12-27 01:31 PM ET
+Generated: 2026-12-27 01:52 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 83 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -21,7 +21,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | SF @ KC | KC -0.4 | 45.2 | +2.5 / 47.5 | +2.9 / -2.3 | 12:24 PM | Clear |
 | JAX @ DAL | DAL +3.1 | 48.6 | +3.0 / 56.5 | -0.1 / -7.9 | 12:24 PM | Dome |
 | NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 12:24 PM | Dome |
-| BAL @ CIN | CIN -6.6 | 44.5 | -7.0 / 50.5 | -0.4 / -6.0 | 12:24 PM | ⚠️ WIND 23mph (-3.0) |
+| BAL @ CIN | CIN -6.6 | 47.5 | -7.0 / 50.5 | -0.4 / -3.0 | 12:24 PM | Clear |
 | WSH @ JAX | JAX -6.4 | 43.9 | -7.5 / 46.5 | -1.1 / -2.6 | 12:24 PM | Clear |
 | KC @ LAC | LAC +4.8 | 43.2 | +7.5 / 45.5 | +2.7 / -2.2 | 12:24 PM | Dome |
 
@@ -138,7 +138,7 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | Efton Chism III | NE | REC | — | — | 1.8 | 9.8 | 9.8 |
 | DeMario Douglas | NE | REC | — | 5.2 | 2.7 | 15.5 | 20.7 |
 | Eli Raridon | NE | REC | — | — | 2.1 | 13.9 | 13.9 |
-| Geno Smith | NYJ | QB | 212.6 | 7.5 | — | — | — |
+| Geno Smith | NYJ | QB (questionable) | 212.6 | 7.5 | — | — | — |
 | Breece Hall | NYJ | RB1 | — | 45.1 | 3.3 | 20 | 65.1 |
 | Braelon Allen | NYJ | RB2 | — | 81.8 | 2.2 | 10.1 | 91.8 |
 | Garrett Wilson | NYJ | REC | — | 4.1 | 5.1 | 38 | 42.1 |
