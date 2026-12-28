@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-27 ET
 
-Generated: 2026-12-27 06:19 PM ET
+Generated: 2026-12-27 08:30 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast; retained older v4 shown as STALE)
-OUT exclusions: 82 · Role Flips: Ace Bailey (starter→bench), Bilal Coulibaly (bench→starter), Christian Anderson (bench→starter), Derrick Jones Jr. (starter→bench), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jaxson Hayes (bench→starter), Keaton Wagler (bench→starter), Kris Murray (starter→bench), Luke Kornet (bench→starter), Max Strus (bench→starter), Nate Ament (bench→starter), Nikola Vucevic (bench→starter), Obi Toppin (bench→starter), Paul Reed (bench→starter), Ronald Holland II (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Tidjane Salaun (bench→starter), Zuby Ejiofor (bench→starter)
+OUT exclusions: 85 · Role Flips: Ace Bailey (starter→bench), Bilal Coulibaly (bench→starter), Christian Anderson (bench→starter), Collin Sexton (bench→starter), Derrick Jones Jr. (starter→bench), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jaxson Hayes (bench→starter), Keaton Wagler (bench→starter), Kris Murray (starter→bench), Luke Kornet (bench→starter), Max Strus (bench→starter), Nate Ament (bench→starter), Nikola Vucevic (bench→starter), Obi Toppin (bench→starter), Paul Reed (bench→starter), Ronald Holland II (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Tidjane Salaun (bench→starter), Zuby Ejiofor (bench→starter)
 
 ## Fair game lines
 
@@ -19,9 +19,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | POR @ DET · B2B: DET/POR | DET -0.1 | 218.8 | -1.5 / 219.5 | -1.4 / -0.7 | 6:19 PM |
 | ATL @ SA · B2B: ATL | SA -4 | 218.5 | -3.5 / 217.5 | +0.5 / +1.0 | 6:19 PM |
 | IND @ DEN · B2B: IND · BLOWOUT · ⚠️ CHECK NEWS | DEN -5.2 | 222.1 | -12.5 / 231.5 | -7.3 / -9.4 | 6:19 PM |
-| MIN @ GS | GS -0.6 | 223.8 | +1.5 / 230.5 | +2.1 / -6.7 | 6:19 PM |
-| PHI @ LAC · B2B: LAC · ⚠️ CHECK NEWS | LAC +2.5 | 217.2 | +9.5 / 219.5 | +7.0 / -2.3 | 6:19 PM |
-| MEM @ LAL · B2B: MEM | LAL -1.6 | 225.6 | -2.5 / 222.5 | -0.9 / +3.1 | 6:19 PM |
+| MIN @ GS | GS -0.6 | 223.8 | -1.5 / 229.5 | -0.9 / -5.7 | 6:19 PM |
+| PHI @ LAC · B2B: LAC · BLOWOUT · ⚠️ CHECK NEWS | LAC +3.7 | 216 | +10.5 / 220.5 | +6.8 / -4.5 | 8:30 PM |
+| MEM @ LAL · B2B: MEM | LAL +1.3 | 222.7 | +1.5 / 220.5 | +0.2 / +2.2 | 8:30 PM |
 
 ## Top Edges
 
@@ -29,16 +29,16 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Austin Reaves | LAL | PRA | Under | 39.5 (FD) -122 | 4.0× | -8.0 | — |
-| Quentin Grimes | LAL | PRA | Under | 25.5 (FD) -111 | 3.7× | -7.4 | — |
-| Austin Reaves | LAL | PA | Under | 34.5 (FD) -114 | 3.6× | -7.2 | — |
-| Nikola Jokic | DEN | REB | Under | 11.5 (FD) -136 | 3.6× | -2.5 | ⚠️ BLOWOUT |
-| Luke Kornet | SA | REB | Under | 6.5 (FD) -128 | 3.4× | -2.4 | ROLE FLIP |
-| Dylan Harper | SA | PRA | Under | 36.5 (FD) -122 | 3.4× | -6.8 | — |
-| Quentin Grimes | LAL | PA | Under | 21.5 (FD) -102 | 3.1× | -6.1 | — |
-| Paul Reed | DET | PRA | Under | 24.5 (FD) -115 | 3.0× | -6.1 | ROLE FLIP, B2B |
-| Dylan Harper | SA | PA | Under | 30.5 (FD) -118 | 2.9× | -5.9 | — |
-| Austin Reaves | LAL | AST | Under | 6.5 (FD) -128 | 2.8× | -2.0 | — |
+| Quentin Grimes | LAL | PRA | Under | 28.5 (FD) -113 | 5.2× | -10.4 | — |
+| Quentin Grimes | LAL | PA | Under | 24.5 (FD) -112 | 4.6× | -9.1 | — |
+| Austin Reaves | LAL | PA | Under | 34.5 (FD) -128 | 3.6× | -7.2 | DAY_TO_DAY |
+| Austin Reaves | LAL | PRA | Under | 38.5 (FD) -113 | 3.5× | -7.0 | DAY_TO_DAY |
+| Austin Reaves | LAL | AST | Under | 6.5 (FD) -142 | 2.8× | -2.0 | DAY_TO_DAY |
+| Quentin Grimes | LAL | AST | Under | 4.5 (FD) -178 | 2.6× | -1.8 | — |
+| Walker Kessler | LAL | PRA | Under | 26.5 (FD) -122 | 2.0× | -4.0 | — |
+| Cameron Boozer | MEM | REB | Over | 5.5 (FD) -132 | 1.7× | +1.2 | B2B |
+| Collin Sexton | LAL | PA | Under | 19.5 (FD) -120 | 1.6× | -3.3 | ROLE FLIP |
+| Walker Kessler | LAL | REB | Under | 11.5 (FD) -122 | 1.5× | -1.0 | — |
 
 STALE edges use an older matched v4; withheld when roles or availability changed.
 
@@ -162,38 +162,40 @@ STALE edges use an older matched v4; withheld when roles or availability changed
 
 ## MIN @ GS
 
+⚠️ v4 STALE: retained pregame projection(s) from 6:19 PM ET or later; newer lineup 8:13 PM ET. Latest OUT exclusions applied. Top Edges withheld (lineup changed).
+
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Stephen Curry | GS | STARTER, DAY_TO_DAY | 31.8 | 30.8/30.9 | 4.5/4.3 | 4.4/3.9 | 39.6/39.1 | 35.2/34.8 |
-| LaMelo Ball | MIN | STARTER | 34.4 | 23/23.6 | 5.6/5.2 | 7.1/7.7 | 35.6/36.6 | 30.0/31.3 |
-| Jaden McDaniels | MIN | STARTER | 36.4 | 18.2/18.5 | 7/6.7 | 4/4.4 | 29.3/29.6 | 22.2/22.9 |
-| Yaxel Lendeborg | GS | STARTER | 33.2 | 16.9/16.8 | 7.4/7 | 4.7/4.3 | 29/28.1 | 21.6/21.1 |
-| Brandin Podziemski | GS | STARTER | 35 | 18.3/18.4 | 5.1/4.9 | 4/3.7 | 27.3/27 | 22.3/22.1 |
-| Ayo Dosunmu | MIN | STARTER | 35.2 | 18.2/18.6 | 4.1/3.9 | 3.6/4 | 25.9/26.6 | 21.8/22.7 |
-| Rudy Gobert | MIN | STARTER | 33.4 | 11/11.6 | 10.3/9.9 | 2.9/3.3 | 24.3/24.8 | 14.0/15.0 |
+| Stephen Curry | GS | STARTER, v4 STALE | 31.8 | 30.8/30.9 | 4.5/4.3 | 4.4/3.9 | 39.6/39.1 | 35.2/34.8 |
+| LaMelo Ball | MIN | STARTER, v4 STALE | 34.4 | 23/23.6 | 5.6/5.2 | 7.1/7.7 | 35.6/36.6 | 30.0/31.3 |
+| Jaden McDaniels | MIN | STARTER, v4 STALE | 36.4 | 18.2/18.5 | 7/6.7 | 4/4.4 | 29.3/29.6 | 22.2/22.9 |
+| Yaxel Lendeborg | GS | STARTER, v4 STALE | 33.2 | 16.9/16.8 | 7.4/7 | 4.7/4.3 | 29/28.1 | 21.6/21.1 |
+| Brandin Podziemski | GS | STARTER, v4 STALE | 35 | 18.3/18.4 | 5.1/4.9 | 4/3.7 | 27.3/27 | 22.3/22.1 |
+| Ayo Dosunmu | MIN | STARTER, v4 STALE | 35.2 | 18.2/18.6 | 4.1/3.9 | 3.6/4 | 25.9/26.6 | 21.8/22.7 |
+| Rudy Gobert | MIN | STARTER, v4 STALE | 33.4 | 11/11.6 | 10.3/9.9 | 2.9/3.3 | 24.3/24.8 | 14.0/15.0 |
 
 ## PHI @ LAC
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tyrese Maxey | PHI | STARTER | 33.6 | 22.4/22.7 | 3.2/3.5 | 4.8/4.8 | 30.3/31.1 | 27.2/27.5 |
-| VJ Edgecombe | PHI | STARTER | 34.2 | 13.3/13.6 | 5.2/5.6 | 5.3/5.3 | 23.7/24.5 | 18.6/18.9 |
-| Jaylen Brown | PHI | STARTER | 26.2 | 16.4/16.7 | 4.5/4.8 | 2.8/2.9 | 23.6/24.3 | 19.2/19.5 |
-| Keaton Wagler | LAC | STARTER, ROLE FLIP, B2B | 27.6 | 12.8/14.1 | 3.9/4.7 | 2.4/2.7 | 19.1/21.5 | 15.1/16.8 |
-| Baba Miller | LAC | 24+ min, DAY_TO_DAY, B2B | 27.4 | 12.2/12 | 5.8/6.5 | 2.5/2.6 | 20.6/21.1 | 14.7/14.6 |
-| Brook Lopez | LAC | STARTER, B2B | 22 | 11.9/11.9 | 4.3/4.6 | 1.8/1.9 | 18/18.4 | 13.7/13.8 |
-| Max Strus | LAC | STARTER, ROLE FLIP, B2B | 28.7 | 8.7/9.4 | 4.8/5.5 | 2.7/2.9 | 16.3/17.8 | 11.4/12.3 |
+| Tyrese Maxey | PHI | STARTER, BLOWOUT | 33.6 | 22.4/22.7 | 3.2/3.5 | 4.8/4.8 | 30.3/31.1 | 27.2/27.5 |
+| VJ Edgecombe | PHI | STARTER, BLOWOUT | 34.2 | 13.3/13.6 | 5.2/5.6 | 5.3/5.3 | 23.7/24.5 | 18.6/18.9 |
+| Jaylen Brown | PHI | STARTER, BLOWOUT | 26.2 | 16.4/16.7 | 4.5/4.8 | 2.8/2.9 | 23.6/24.3 | 19.2/19.5 |
+| Keaton Wagler | LAC | STARTER, ROLE FLIP, B2B, BLOWOUT | 27.6 | 12.8/14.1 | 3.9/4.7 | 2.4/2.7 | 19.1/21.5 | 15.1/16.8 |
+| Brook Lopez | LAC | STARTER, B2B, BLOWOUT | 22 | 11.9/11.9 | 4.3/4.6 | 1.8/1.9 | 18/18.4 | 13.7/13.8 |
+| Max Strus | LAC | STARTER, ROLE FLIP, B2B, BLOWOUT | 28.7 | 8.7/9.4 | 4.8/5.5 | 2.7/2.9 | 16.3/17.8 | 11.4/12.3 |
+| Aaron Gordon | LAC | STARTER, B2B, BLOWOUT | 26 | 9.7/10 | 4.5/5 | 2.2/2.5 | 16.5/17.4 | 12.0/12.5 |
 
 ## MEM @ LAL
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Luka Doncic | LAL | STARTER, DAY_TO_DAY | 33.8 | 33.7/31.4 | 6/5.6 | 7.4/6.5 | 47.1/43.6 | 41.1/37.9 |
-| Austin Reaves | LAL | STARTER | 34.4 | 24.2/22.8 | 4.2/4.1 | 4.9/4.5 | 33.3/31.5 | 29.1/27.3 |
+| Austin Reaves | LAL | STARTER, DAY_TO_DAY | 34.4 | 24.2/22.8 | 4.2/4.1 | 4.9/4.5 | 33.3/31.5 | 29.1/27.3 |
 | Cedric Coward | MEM | STARTER, B2B | 28.8 | 19.5/19.4 | 6.8/6.8 | 3.6/3.9 | 30/30.1 | 23.1/23.3 |
 | Cam Spencer | MEM | STARTER, B2B | 32 | 18/17.9 | 3.9/3.9 | 7.5/7.8 | 29.3/29.6 | 25.5/25.7 |
 | Cameron Boozer | MEM | STARTER, B2B | 23.2 | 12.4/12.4 | 6.8/6.7 | 3.9/4.1 | 23.2/23.2 | 16.3/16.5 |
 | Walker Kessler | LAL | STARTER | 30.4 | 10.6/10 | 11/10.5 | 2.2/2 | 24/22.5 | 12.8/12.0 |
+| Collin Sexton | LAL | STARTER, ROLE FLIP | 23.5 | 10.3/13.4 | 1.9/2.5 | 2.3/2.8 | 14.4/18.8 | 12.6/16.2 |
 | Quentin Grimes | LAL | 24+ min | 28.4 | 13.6/12.7 | 2.9/2.8 | 3/2.7 | 19.4/18.1 | 16.6/15.4 |
 
 ## v2 vs v4 gaps
@@ -206,4 +208,4 @@ Paul Reed PTS: v2 7.4 vs v4 10 (Δ +2.6)
 Paul Reed REB: v2 4.8 vs v4 6.6 (Δ +1.8)
 Ronald Holland II PTS: v2 7.4 vs v4 10.5 (Δ +3.1)
 Obi Toppin PTS: v2 10.9 vs v4 14.6 (Δ +3.6)
-Luka Doncic PTS: v2 33.7 vs v4 31.4 (Δ -2.3)
+Collin Sexton PTS: v2 10.3 vs v4 13.4 (Δ +3.1)
