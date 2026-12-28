@@ -1,8 +1,8 @@
 # NFL cheat sheet — 2026-12-27 ET
 
-Generated: 2026-12-27 06:59 PM ET
+Generated: 2026-12-27 10:28 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 89 (game feed)
+OUT exclusions: 97 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
 
 ## Fair game lines (today + next 6 days)
@@ -21,32 +21,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | SF @ KC | KC -0.4 | 45.2 | +1.5 / 47.5 | +1.9 / -2.3 | 12:24 PM | Clear |
 | JAX @ DAL | DAL +3.1 | 48.6 | +3.0 / 56.5 | -0.1 / -7.9 | 12:24 PM | Dome |
 | NYG @ DET | DET -5.6 | 47 | -6.0 / 50.5 | -0.4 / -3.5 | 12:24 PM | Dome |
-| BAL @ CIN | CIN -6.6 | 47.5 | -7.0 / 50.5 | -0.4 / -3.0 | 12:24 PM | Clear |
+| BAL @ CIN | CIN -6.6 | 44.5 | -7.0 / 50.5 | -0.4 / -6.0 | 12:24 PM | ⚠️ WIND 20mph (-3.0) |
 | WSH @ JAX | JAX -6.4 | 43.9 | -7.5 / 46.5 | -1.1 / -2.6 | 12:24 PM | Clear |
 | KC @ LAC | LAC +4.8 | 43.2 | +7.5 / 45.5 | +2.7 / -2.2 | 12:24 PM | Dome |
 
 ## Top Edges
 
-Edge = cushion ÷ threshold, not win probability.
-
-| Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Parker Washington | JAX | REC_YDS | Under | 79.5 (FD) -113 | 4.4× | -26.2 | — |
-| CeeDee Lamb | DAL | REC_YDS | Under | 85.5 (FD) -113 | 2.3× | -13.6 | — |
-| George Pickens | DAL | REC_YDS | Under | 72.5 (FD) -113 | 2.3× | -13.6 | — |
-| J.K. Dobbins | JAX | RUSH_YDS | Over | 31.5 (FD) -113 | 2.1× | +12.7 | — |
-| KaVontae Turpin | DAL | REC_YDS | Over | 5.5 (FD) -113 | 2.0× | +12.3 | — |
-| Chris Rodriguez Jr. | JAX | RUSH_YDS | Over | 9.5 (FD) -113 | 1.9× | +11.5 | — |
-| Dak Prescott | DAL | RUSH_YDS | Over | 12.5 (FD) -113 | 1.2× | +7.3 | — |
-| Josh Cameron | JAX | REC_YDS | Over | 16.5 (FD) -113 | 1.1× | +6.9 | — |
-| Bhayshul Tuten | JAX | RUSH+REC | Under | 88.5 (FD) -115 | 1.1× | -6.6 | — |
-| Trevor Lawrence | JAX | RUSH_YDS | Over | 11.5 (FD) -113 | 1.0× | +6.1 | — |
-
-⚠️ Quarantined Outliers (1): >40% market gap — verify role.
-
-| Player | Team | Prop | Proj | Mkt (Book) | Cushion |
-| --- | --- | --- | --- | --- | --- |
-| Tyler Goodson | DAL | RUSH_YDS | 39.29568458930211 | 20.5 (fanatics fallback) | +18.8 |
+No qualified pregame prop lines.
 
 Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 
@@ -197,13 +178,14 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fernando Mendoza | LV | QB | 177.1 | 25.3 | — | — | — |
 | Ashton Jeanty | LV | RB1 | — | 55.9 | 4.9 | 32.1 | 88.0 |
-| Dylan Laube | LV | RB2 | — | 3.9 | 0.8 | 4.3 | 8.2 |
+| Mike Washington Jr. | LV | RB2 (questionable) | — | 44.3 | 0.1 | 0.4 | 44.7 |
 | Brock Bowers | LV | REC | — | 4.6 | 5.8 | 40.9 | 45.5 |
 | Ashton Jeanty | LV | REC | — | 55.9 | 4.9 | 32.1 | 88.0 |
 | Tre Tucker | LV | REC | — | 6 | 3.1 | 26 | 32.0 |
 | Dareke Young | LV | REC | — | — | 0.8 | 6.5 | 6.5 |
 | Jalen Nailor | LV | REC | — | 4.6 | 1.8 | 13.3 | 17.9 |
 | Jack Bech | LV | REC | — | — | 2 | 13.7 | 13.7 |
+| Ian Thomas | LV | REC (questionable) | — | — | 1.3 | 7.2 | 7.2 |
 | Cam Ward | TEN | QB | 198.9 | 20 | — | — | — |
 | Tony Pollard | TEN | RB1 | — | 90.2 | 3.3 | 17.9 | 108.0 |
 | Nicholas Singleton | TEN | RB2 | — | 2.5 | — | — | 2.5 |
@@ -251,7 +233,7 @@ Receiving/combined Top Edges withheld pending verified QB refresh: ARI, PIT.
 | Ryan Flournoy | DAL | REC | — | 5.8 | 3.6 | 32.5 | 38.4 |
 | KaVontae Turpin | DAL | REC | — | 7.4 | 1.6 | 17.8 | 25.2 |
 | Brevyn Spann-Ford | DAL | REC | — | — | 1.4 | 12.6 | 12.6 |
-| Luke Schoonmaker | DAL | REC | — | — | 1 | 8.4 | 8.4 |
+| James Mitchell | DAL | REC | — | — | 1.1 | 10.6 | 10.6 |
 | Trevor Lawrence | JAX | QB | 250.2 | 17.6 | — | — | — |
 | Bhayshul Tuten | JAX | RB1 | — | 72 | 1.2 | 9.9 | 81.9 |
 | J.K. Dobbins | JAX | RB2 | — | 44.2 | 0.5 | 2.5 | 46.6 |
