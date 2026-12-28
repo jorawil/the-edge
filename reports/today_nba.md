@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-27 ET
 
-Generated: 2026-12-27 08:30 PM ET
+Generated: 2026-12-27 09:23 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast; retained older v4 shown as STALE)
 OUT exclusions: 85 · Role Flips: Ace Bailey (starter→bench), Bilal Coulibaly (bench→starter), Christian Anderson (bench→starter), Collin Sexton (bench→starter), Derrick Jones Jr. (starter→bench), Isaiah Joe (starter→bench), Jalen Slawson (bench→starter), Jaxson Hayes (bench→starter), Keaton Wagler (bench→starter), Kris Murray (starter→bench), Luke Kornet (bench→starter), Max Strus (bench→starter), Nate Ament (bench→starter), Nikola Vucevic (bench→starter), Obi Toppin (bench→starter), Paul Reed (bench→starter), Ronald Holland II (bench→starter), Ryan Kalkbrenner (bench→starter), Svi Mykhailiuk (bench→starter), Tidjane Salaun (bench→starter), Zuby Ejiofor (bench→starter)
 
@@ -25,20 +25,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 ## Top Edges
 
-Edge = cushion ÷ threshold, not win probability.
-
-| Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Quentin Grimes | LAL | PRA | Under | 28.5 (FD) -113 | 5.2× | -10.4 | — |
-| Quentin Grimes | LAL | PA | Under | 24.5 (FD) -112 | 4.6× | -9.1 | — |
-| Austin Reaves | LAL | PA | Under | 34.5 (FD) -128 | 3.6× | -7.2 | DAY_TO_DAY |
-| Austin Reaves | LAL | PRA | Under | 38.5 (FD) -113 | 3.5× | -7.0 | DAY_TO_DAY |
-| Austin Reaves | LAL | AST | Under | 6.5 (FD) -142 | 2.8× | -2.0 | DAY_TO_DAY |
-| Quentin Grimes | LAL | AST | Under | 4.5 (FD) -178 | 2.6× | -1.8 | — |
-| Walker Kessler | LAL | PRA | Under | 26.5 (FD) -122 | 2.0× | -4.0 | — |
-| Cameron Boozer | MEM | REB | Over | 5.5 (FD) -132 | 1.7× | +1.2 | B2B |
-| Collin Sexton | LAL | PA | Under | 19.5 (FD) -120 | 1.6× | -3.3 | ROLE FLIP |
-| Walker Kessler | LAL | REB | Under | 11.5 (FD) -122 | 1.5× | -1.0 | — |
+No qualified pregame prop lines.
 
 STALE edges use an older matched v4; withheld when roles or availability changed.
 
