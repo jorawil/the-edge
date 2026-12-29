@@ -30,6 +30,7 @@ EASTERN = ZoneInfo("America/New_York")
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports"
 SPORT_PATHS = {"nba": "basketball/nba", "nfl": "football/nfl"}
 SELECTION_VERSION = "walk-forward-separate-window-selection-2026-11-23"
+NFL_PASS_MIN_ATTEMPTS = 15
 # (method, opportunity lookback, efficiency lookback, shrinkage strength)
 # Selected on validation; held-out event-cluster bootstrap compared with rolling mean.
 MARKET_SELECTIONS = {
@@ -305,6 +306,15 @@ def generate(
                     history_all = history_index["histories"].get(
                         (player["player_id"], market), []
                     )
+                    # Relief appearances should not set a starting QB's
+                    # attempt volume or individual passing efficiency. Filter
+                    # before both windows so older full games can still fill
+                    # the sample. Keep the league-wide rate prior unchanged.
+                    if sport == "nfl" and market == "PASS_YDS":
+                        history_all = [
+                            row for row in history_all
+                            if row["opportunity"] >= NFL_PASS_MIN_ATTEMPTS
+                        ]
                     efficiency_history = history_all[-efficiency_window:]
                     opportunity_history = history_all[-opportunity_window:]
                     if len(efficiency_history) < 3 or len(opportunity_history) < 3:
@@ -364,6 +374,8 @@ def generate(
                         continue
                     projection_at = projection_time.isoformat()
                     warnings = list(result.get("warnings") or [])
+                    if sport == "nfl" and market == "PASS_YDS":
+                        warnings.append("NFL passing history requires at least 15 pass attempts per game")
                     warnings.extend([
                         ("NFL availability and depth applied where verified; opponent and game script not adjusted"
                          if sport == "nfl" else

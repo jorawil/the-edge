@@ -11,7 +11,7 @@ import tempfile
 import unicodedata
 from collections import defaultdict
 from contextlib import closing
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -41,7 +41,7 @@ ARCHIVES = (
 NBA_MARKETS = ("PRA", "PA", "REB", "AST", "PTS")
 NBA_ARCHIVED_MARKETS = frozenset(NBA_MARKETS) - {"PA"}
 NFL_MARKETS = ("RUSH+REC", "RUSH_YDS", "REC_YDS", "PASS_YDS")
-NBA_MODELS = (("v2", V2), ("v3-pregame", V3), ("v4", V4))
+NBA_MODELS = (("v2", V2), ("v3-pregame", V3), ("v4", V4), ("v5", V5))
 # Daily v2 calculates the two legs consecutively, but doesn't store a run ID.
 # Require the same forecast-input timestamp and near-simultaneous projections.
 COMBINATION_MAX_SKEW = timedelta(seconds=1)
@@ -52,6 +52,15 @@ class Sample:
     projected: float
     actual: float
     line: float | None
+    over_price: float | None = None
+    under_price: float | None = None
+
+
+@dataclass(frozen=True)
+class PropQuote:
+    line: float
+    over_price: float | None
+    under_price: float | None
 
 
 def _time(value: str | None) -> datetime | None:
@@ -70,6 +79,12 @@ def _number(value) -> float | None:
         return result if math.isfinite(result) else None
     except (TypeError, ValueError, OverflowError):
         return None
+
+
+def _american_odds(value) -> float | None:
+    price = _number(value)
+    # American odds are +100 or greater, or -100 or less.
+    return price if price is not None and abs(price) >= 100 else None
 
 
 def _payload(payload: str) -> dict:
@@ -208,15 +223,18 @@ def _prop_lines(rows, as_of, identities):
         rank = {"fanduel": 2, "draftkings": 1}.get(book, 0)
         order = (rank, captured, book)
         if key not in latest or order > latest[key][0]:
-            latest[key] = (order, line)
+            latest[key] = (order, PropQuote(line, _american_odds(quote.get("over_price")),
+                                           _american_odds(quote.get("under_price"))))
     return {key: value[1] for key, value in latest.items()}
 
 
 def _with_prop_line(sample, row, market, prop_lines):
     key = (*(str(row[field]) for field in ("sport", "event_id", "player_id")),
            market, _time(row["event_start"]))
-    line = prop_lines.get(key)
-    return Sample(sample.projected, sample.actual, line) if line is not None else sample
+    quote = prop_lines.get(key)
+    if quote is None:
+        return sample
+    return Sample(sample.projected, sample.actual, quote.line, quote.over_price, quote.under_price)
 
 
 def _collect(root, first, end, as_of):
@@ -323,29 +341,74 @@ def _metrics(samples):
 CUSHION_MARKETS = {"PRA": 2.0, "PA": 2.0, "REB": 0.7, "AST": 0.7}
 
 
+@dataclass
+class CushionResults:
+    wins: int = 0
+    losses: int = 0
+    pushes: int = 0
+    priced_returns: list[float] = field(default_factory=list)
+
+    def add(self, result, price):
+        if result == "W":
+            self.wins += 1
+        elif result == "L":
+            self.losses += 1
+        else:
+            self.pushes += 1
+        if price is not None:
+            # Flat 1-unit stake at the archived American odds. Pushes return
+            # the stake (zero profit); unpriced picks cannot contribute ROI.
+            net = (price / 100 if price > 0 else 100 / abs(price)) if result == "W" else (
+                -1.0 if result == "L" else 0.0)
+            self.priced_returns.append(net)
+
+    def cells(self):
+        decisions = self.wins + self.losses
+        rate = f"{self.wins / decisions:.0%}" if decisions else "N/A"
+        priced_n = len(self.priced_returns)
+        net = math.fsum(self.priced_returns)
+        units = f"{net:+.2f}" if priced_n else "N/A"
+        roi = f"{net / priced_n:+.1%}" if priced_n else "N/A"
+        return (f"{self.wins}-{self.losses}-{self.pushes} | {rate} | {priced_n} | "
+                f"{units} | {roi}")
+
+
 def _cushion_table(groups):
-    counts = defaultdict(lambda: [0, 0, 0])
+    counts = defaultdict(CushionResults)
+    stat_counts = defaultdict(CushionResults)
     for market, threshold in CUSHION_MARKETS.items():
         for sample in groups[("nba", V4, market)]:
             if sample.line is None or sample.projected == sample.line:
                 continue
             gap = sample.projected - sample.line
             side = "Over" if gap > 0 else "Under"
+            price = sample.over_price if side == "Over" else sample.under_price
             actual_gap = sample.actual - sample.line
-            result = 2 if actual_gap == 0 else int((actual_gap > 0) != (gap > 0))
-            counts[("All", side)][result] += 1
+            result = "P" if actual_gap == 0 else ("W" if (actual_gap > 0) == (gap > 0) else "L")
+            buckets = ["All"]
             if round(abs(gap), 9) >= threshold:
-                counts[("Qualified", side)][result] += 1
+                buckets.append("Qualified")
+            for bucket in buckets:
+                counts[(bucket, side)].add(result, price)
+                stat_counts[(bucket, market, side)].add(result, price)
     lines = [
         "", "### Prop Direction by Cushion", "",
-        "NBA v4 · PRA/PA/REB/AST only. Qualified: ≥2.0 PRA/PA or ≥0.7 REB/AST.", "",
-        "| Bucket | Side | W-L-P | Win % |", "| --- | --- | ---: | ---: |",
+        "NBA v4 · PRA/PA/REB/AST only. Legacy Qualified: ≥2.0 PRA/PA or ≥0.7 REB/AST (unchanged for comparison).",
+        "These are historical projection directions, not a record of published Top Edges or placed bets.",
+        "Net Units and ROI use the selected archived PropLine quote's price for the projected side (flat 1 unit risked per priced pick). Odds N is the ROI stake denominator; pushes return the stake, and missing/invalid odds are excluded from ROI but not W-L-P. Win % excludes pushes. No assumed -110.", "",
+        "| Bucket | Side | W-L-P | Win % | Odds N | Net Units | ROI |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for bucket in ("All", "Qualified"):
         for side in ("Over", "Under"):
-            wins, losses, pushes = counts[(bucket, side)]
-            rate = f"{wins / (wins + losses):.0%}" if wins + losses else "N/A"
-            lines.append(f"| {bucket} | {side} | {wins}-{losses}-{pushes} | {rate} |")
+            lines.append(f"| {bucket} | {side} | {counts[(bucket, side)].cells()} |")
+    lines.extend(["", "#### Stat / side breakdown", "",
+                  "| Prop | Bucket | Side | W-L-P | Win % | Odds N | Net Units | ROI |",
+                  "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |"])
+    for market in ("REB", "AST", "PA", "PRA"):
+        for bucket in ("All", "Qualified"):
+            for side in ("Over", "Under"):
+                lines.append(f"| {market} | {bucket} | {side} | {stat_counts[(bucket, market, side)].cells()} |")
     return lines
 
 
@@ -373,7 +436,7 @@ def export_scorecard(root: Path, *, now=None, report_day=None) -> Path:
     lines = [
         "# Prop accuracy · 14 days", "",
         f"{first_day:%b %d, %Y} to {end_day:%b %d, %Y} ET · final results only", "",
-        "Bias = actual − projection (+ means projected too low). Direction = same side of an archived book line (N excludes ties). Samples can differ by model.", "",
+        "Bias = actual − projection (+ means projected too low). Direction = same side of an archived book line (N excludes ties). Samples can differ by model; v5 is the shadow model.", "",
         "## NBA", "",
         "| Prop | Model | N | MAE | Bias | Direction (N) |",
         "| --- | --- | ---: | ---: | ---: | ---: |",

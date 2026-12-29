@@ -9,8 +9,12 @@ else:
 
 THRESHOLDS = {
     "nba": {"PRA": "2.0", "PA": "2.0", "REB": "0.7", "AST": "0.7"},
-    "nfl": {"RUSH+REC": "6.0", "RUSH_YDS": "6.0", "REC_YDS": "6.0", "PASS_YDS": "15.0"},
+    "nfl": {"RUSH+REC": "6.0", "RUSH_YDS": "6.0", "REC_YDS": "6.0"},
 }
+NBA_OVER_THRESHOLDS = {"PRA": "3.0", "PA": "3.0", "REB": "1.2", "AST": "1.2"}
+STAR_OUT = "⚠️ STAR OUT — usage spike risk"
+RB1_OUT = "⚠️ RB1 OUT — workload spike risk"
+MARKET_GAP = ">40% market gap — verify role"
 BOOK_ORDER = {book: index for index, book in enumerate(BOOKS)}
 BOOK_LABEL = {"fanduel": "FD", "draftkings": "DK"}
 OUTLIER_RATIO = Decimal("0.40")
@@ -76,36 +80,56 @@ def screen_edges(league, players, quotes, as_of):
     edges, outliers = [], []
     for (_, _, market), ((_, _, book), player, quote, projection, line) in selected.items():
         gap = round(projection - line, 9)
-        threshold = Decimal(THRESHOLDS[league][market])
-        if abs(gap) < threshold or (market == "PASS_YDS" and gap > 0):
+        threshold = Decimal(NBA_OVER_THRESHOLDS[market] if league == "nba" and gap > 0
+                            else THRESHOLDS[league][market])
+        if abs(gap) < threshold:
             continue
         side = "Over" if gap > 0 else "Under"
         price = quote.get("over_price" if gap > 0 else "under_price")
         label = BOOK_LABEL.get(book, f"{book} fallback")
         market_cell = f"{line:g} ({label})"
+        reasons = []
+        if gap < 0 and league == "nba" and player.get("star_out"):
+            reasons.append(STAR_OUT)
+        if gap < 0 and league == "nfl" and player.get("role") == "RB" and player.get("rb1_out"):
+            reasons.append(RB1_OUT)
         if abs(gap) >= OUTLIER_FLOORS[league][market] and abs(gap) > line * OUTLIER_RATIO:
+            reasons.append(MARKET_GAP)
+        if reasons:
             outliers.append((abs(gap) / line, (
-                player["name"], player["team"], market, f"{projection:g}", market_cell,
-                f"{gap:+.1f}",
+                player["name"], player["team"], market, f"{projection:.1f}", market_cell,
+                f"{gap:+.1f}", "; ".join(reasons),
             )))
             continue
-        if price is not None:
-            odds = _decimal(price)
-            if odds is not None and odds == odds.to_integral_value():
-                market_cell += f" {int(odds):+d}"
+        odds = _decimal(price)
+        if odds is not None and abs(odds) < 100:
+            odds = None
+        if odds is not None:
+            market_cell += (f" {int(odds):+d}" if odds == odds.to_integral_value()
+                            else f" {odds:+f}".rstrip("0").rstrip("."))
         spread = _decimal(player.get("spread"))
         flags = [f for f in player.get("flags", ()) if f in {
             "B2B", "DAY_TO_DAY", "QUESTIONABLE", "DOUBTFUL", "ROLE FLIP", "⚠️ BACKUP QB", "v4 STALE",
         }]
         if spread is not None and abs(spread) >= Decimal("9.5"):
             flags.insert(0, "⚠️ BLOWOUT")
+        if league == "nba" and gap > 0:
+            flags.append("⚠️ OVER (45% bucket)")
+        if odds is not None and odds < -125:
+            flags.append("⚠️ HIGH VIG")
         strength = abs(gap) / threshold
-        edges.append((strength, (player["name"], player["team"], market, side,
+        # Compare like-sized cushions in quarter-strength bands. Within a
+        # band, prefer the better actual American price; an absent price
+        # gets no price preference. Don't exchange our chosen FD/DK line
+        # for another quote just to improve the price.
+        price_rank = -odds if odds is not None else Decimal("Infinity")
+        edges.append((strength, price_rank, (player["name"], player["team"], market, side,
                                 market_cell, f"{strength:.1f}×", f"{gap:+.1f}",
                                 ", ".join(flags) or "—")))
-    edges.sort(key=lambda item: (-item[0], item[1][0].casefold(), item[1][1], item[1][2]))
+    edges.sort(key=lambda item: (-int(item[0] * 4), item[1], -item[0],
+                                 item[2][0].casefold(), item[2][1], item[2][2]))
     outliers.sort(key=lambda item: (-item[0], item[1][0].casefold(), item[1][1], item[1][2]))
-    return [row for _, row in edges[:10]], [row for _, row in outliers]
+    return [row for _, _, row in edges[:10]], [row for _, row in outliers]
 
 
 def top_edges(league, players, quotes, as_of):

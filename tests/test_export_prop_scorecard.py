@@ -344,3 +344,100 @@ def test_propline_direction_combo_and_cushion(tmp_path, monkeypatch):
     assert "| All | Under | 1-0-1 | 100% |" in report
     assert "| Qualified | Under | 1-0-1 | 100% |" in report
     assert "| Qualified | Over | 1-0-0 | 100% |" in report
+
+
+def test_cushion_stat_splits_and_actual_propline_roi(tmp_path):
+    """Grade the exact selected quote and side; no synthetic or borrowed odds."""
+    from scripts.collect_propline_props import ARCHIVE
+
+    capture = (GAME - timedelta(hours=3)).isoformat()
+    cases = [
+        # A 0.9 REB cushion is still legacy Qualified (< new 1.2 guardrail).
+        ("over_win", "REB", 5.4, 6),
+        ("over_loss", "REB", 6, 4),
+        ("over_push", "REB", 7, 5),
+        ("missing_price", "REB", 7, 8),
+        ("under_win", "REB", 3, 2),
+        ("under_loss", "REB", 3, 6),
+        ("invalid_price", "AST", 2, 6),
+        ("small_gap", "AST", 4.6, 5),
+        ("combo", "PTS", 12, 16),
+        ("combo", "AST", 6, 4),
+    ]
+    snapshots = [_snapshot(f"{pid}_{market}", player=pid, market=market,
+                           version=V4, projected=projection, capture=capture)
+                 for pid, market, projection, _ in cases]
+    results = [_result(f"{pid}_{market}", actual) for pid, market, _, actual in cases]
+    # A documented older payload line is still eligible for accuracy/direction,
+    # but is not an archived PropLine quote and cannot contribute to ROI.
+    snapshots.append(_snapshot("payload_only", market="PRA", player="payload_only",
+                               projected=20, version=V4, book="fd", line=23))
+    results.append(_result("payload_only", 22))
+    _archive(tmp_path, "opportunity_rate_v4_shadow.sqlite.gz", snapshots, results)
+
+    def quote(player, market, line, over, under, **fields):
+        return dict({"league": "nba", "event_id": "game", "player_id": player,
+                     "market": market, "line": line, "start_at": GAME.isoformat(),
+                     "book": "fanduel", "captured_at": (GAME - timedelta(minutes=10)).isoformat(),
+                     "over_price": over, "under_price": under}, **fields)
+
+    rows = [
+        quote("over_win", "REB", 4.5, 150, -200),
+        quote("over_loss", "REB", 4.5, -125, 200),
+        quote("over_push", "REB", 5, 110, -130),
+        quote("missing_price", "REB", 5, None, -105),
+        # Do not take the price from an older quote, a different book, a
+        # different line, or the live market when the selected price is missing.
+        quote("missing_price", "REB", 5, 400, -105,
+              captured_at=(GAME - timedelta(minutes=20)).isoformat()),
+        quote("missing_price", "REB", 5, 300, -105, book="draftkings"),
+        quote("missing_price", "REB", 7.5, 200, -105, captured_at=GAME.isoformat()),
+        quote("under_win", "REB", 4.5, 200, -200),
+        quote("under_loss", "REB", 4.5, -125, 105),
+        quote("invalid_price", "AST", 4.5, -120, 99),
+        quote("small_gap", "AST", 4.5, -125, 100),
+        quote("combo", "PA", 20.5, 115, -125),
+        # Do not infer a combined line/price from component markets.
+        quote("combo", "PTS", 15.5, 150, -110),
+    ]
+    with gzip.open(tmp_path / ARCHIVE, "wt", encoding="utf-8") as archive:
+        json.dump(rows, archive)
+
+    report = export_scorecard(tmp_path, now=NOW).read_text()
+    assert "Legacy Qualified: ≥2.0 PRA/PA or ≥0.7 REB/AST" in report
+    assert "flat 1 unit risked per priced pick" in report
+    assert "| REB | Qualified | Over | 2-1-1 | 67% | 3 | +0.50 | +16.7% |" in report
+    assert "| REB | Qualified | Under | 1-1-0 | 50% | 2 | -0.50 | -25.0% |" in report
+    assert "| AST | All | Over | 1-0-0 | 100% | 1 | +0.80 | +80.0% |" in report
+    assert "| AST | Qualified | Over | 0-0-0 | N/A | 0 | N/A | N/A |" in report
+    assert "| AST | Qualified | Under | 0-1-0 | 0% | 0 | N/A | N/A |" in report
+    assert "| PA | Qualified | Under | 1-0-0 | 100% | 1 | +0.80 | +80.0% |" in report
+    assert "| PRA | Qualified | Under | 1-0-0 | 100% | 0 | N/A | N/A |" in report
+    assert "| Qualified | Over | 2-1-1 | 67% | 3 | +0.50 | +16.7% |" in report
+    assert "| All | Over | 3-1-1 | 75% | 4 | +1.30 | +32.5% |" in report
+    assert "| Qualified | Under | 3-2-0 | 60% | 3 | +0.30 | +10.0% |" in report
+
+
+def test_v5_direction_uses_same_archived_quote_as_v4(tmp_path, monkeypatch):
+    from scripts import export_prop_scorecard as scorecard
+
+    capture = (GAME - timedelta(hours=3)).isoformat()
+    v5 = "opportunity-rate-v5-shadow"
+    _archive(tmp_path, "opportunity_rate_v4_shadow.sqlite.gz", [
+        _snapshot("v4reb", version=V4, market="REB", projected=4, capture=capture),
+    ], [_result("v4reb", 6)])
+    child = _snapshot("v5reb", version=v5, market="REB", projected=5,
+                      capture=capture, projection=GAME - timedelta(minutes=90))
+    metadata = json.loads(child[-1])
+    metadata["v4_snapshot_id"] = "v4reb"
+    _archive(tmp_path, "opportunity_rate_v5_shadow.sqlite.gz", [
+        (*child[:-1], json.dumps(metadata)),
+    ], [_result("v5reb", 6)])
+    monkeypatch.setattr(scorecard, "load_props", lambda _: [{
+        "league": "nba", "event_id": "game", "player_id": "p", "market": "REB",
+        "line": 4.5, "over_price": -110, "under_price": -105, "book": "fanduel",
+        "start_at": GAME.isoformat(), "captured_at": (GAME - timedelta(minutes=10)).isoformat(),
+    }])
+    report = export_scorecard(tmp_path, now=NOW).read_text()
+    assert "| REB | v4 | 1 | 2.00 | +2.00 | 0% (1) |" in report
+    assert "| REB | v5 | 1 | 1.00 | +1.00 | 100% (1) |" in report

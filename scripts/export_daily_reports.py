@@ -10,6 +10,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
+from math import isfinite
 from pathlib import Path
 from statistics import mean
 from urllib.error import URLError
@@ -19,7 +20,7 @@ from zoneinfo import ZoneInfo
 if __package__:
     from .collect_espn_game_lines import load_market_lines
     from .collect_propline_props import load_props
-    from .prop_report_edges import screen_edges
+    from .prop_report_edges import MARKET_GAP, screen_edges
     from .game_line_grading import game_line_deltas, matched_market_line
     from .nba_context import context_from_rows, read_schedule_history, team_key
     from .nfl_stadium_weather import weather_observations_for_games
@@ -27,7 +28,7 @@ if __package__:
 else:
     from collect_espn_game_lines import load_market_lines
     from collect_propline_props import load_props
-    from prop_report_edges import screen_edges
+    from prop_report_edges import MARKET_GAP, screen_edges
     from game_line_grading import game_line_deltas, matched_market_line
     from nba_context import context_from_rows, read_schedule_history, team_key
     from nfl_stadium_weather import weather_observations_for_games
@@ -265,15 +266,22 @@ def _top_prop_table(lines, root, league, players, as_of):
     rows, outliers = screen_edges(league, players, load_props(root), as_of)
     lines.extend(["", "## Top Edges", ""])
     if rows:
-        lines.extend(["Edge = cushion ÷ threshold, not win probability.", ""])
+        lines.extend(["Edge = cushion ÷ side-specific threshold, not win probability. Similar strengths favor better archived prices.",
+                      ("NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7 REB/AST."
+                       if league == "nba" else "NFL cushion ≥6 yards; PASS_YDS excluded."), ""])
         _table(lines, ["Player", "Team", "Prop", "Side", "Mkt (Book)", "Edge", "Cushion", "Flags"], rows)
     else:
         lines.append("No qualified pregame prop lines.")
     if outliers:
-        lines.extend(["", f"⚠️ Quarantined Outliers ({len(outliers)}): >40% market gap — verify role.", ""])
-        _table(lines, ["Player", "Team", "Prop", "Proj", "Mkt (Book)", "Cushion"], outliers[:5])
-        if len(outliers) > 5:
-            lines.append(f"… {len(outliers) - 5} more quarantined.")
+        lines.extend(["", f"⚠️ Quarantined Outliers ({len(outliers)}): {MARKET_GAP} or availability guardrail.", ""])
+        # Keep every usage/workload-blocked candidate visible. Retain the
+        # compact five-example cap only for ordinary market-gap outliers.
+        blockers = [row for row in outliers if row[-1] != MARKET_GAP]
+        market_gaps = [row for row in outliers if row[-1] == MARKET_GAP]
+        _table(lines, ["Player", "Team", "Prop", "Proj", "Mkt (Book)", "Cushion", "Reason"],
+               blockers + market_gaps[:5])
+        if len(market_gaps) > 5:
+            lines.append(f"… {len(market_gaps) - 5} more quarantined.")
 
 
 def _game_label(row):
@@ -282,14 +290,15 @@ def _game_label(row):
     return f"{away} @ {home}"
 
 
-def _read_nba_minutes(root, day):
+def _read_nba_player_baselines(root, day):
+    """Recent five prior appearances for display minutes and STAR OUT baselines."""
     path = root / "data" / "nba" / "games.json"
     if not path.is_file():
-        return {}
+        return {}, {}
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return {}
+        return {}, {}
     games = payload.get("games", {})
     games = list(games.values()) if isinstance(games, dict) else games if isinstance(games, list) else []
     per_player = defaultdict(list)
@@ -309,12 +318,54 @@ def _read_nba_minutes(root, day):
                 minutes = minutes + seconds / 60 if minutes is not None and seconds is not None else None
             else:
                 minutes = _number(raw)
-            if minutes is not None and minutes > 0 and player.get("athlete_id") is not None:
-                per_player[str(player["athlete_id"])].append((when, minutes))
-    return {
-        player_id: mean(value for _, value in sorted(values)[-5:])
-        for player_id, values in per_player.items()
-    }
+            if minutes is not None and isfinite(minutes) and minutes > 0 and player.get("athlete_id") is not None:
+                components = [_number(stats.get(key)) for key in ("points", "rebounds", "assists")]
+                pra = sum(components) if all(v is not None and isfinite(v) and v >= 0 for v in components) else None
+                per_player[str(player["athlete_id"])].append((when, minutes, pra))
+    minutes_by_player, pra_by_player = {}, {}
+    for player_id, values in per_player.items():
+        recent = sorted(values, key=lambda row: row[0])[-5:]
+        minutes_by_player[player_id] = mean(minutes for _, minutes, _ in recent)
+        valid_pra = [pra for _, _, pra in recent if pra is not None]
+        if valid_pra:
+            pra_by_player[player_id] = mean(valid_pra)
+    return minutes_by_player, pra_by_player
+
+
+def _nba_star_out_teams(lineups, events, v2_map, morning_map, minutes_by_player, pra_by_player, as_of):
+    """Match only verified current-event OUTs to pregame or historical baselines."""
+    blocked = set()
+    for (event_id, pid), lineup in lineups.items():
+        if lineup.get("injury_status") != "OUT":
+            continue
+        event = events.get(event_id, {})
+        start = _parsed(event.get("scheduled_start_utc") or event.get("event_start"))
+        team = team_key(lineup.get("team_abbr"))
+        event_teams = {team_key(event.get(field)) for field in ("home_team", "away_team", "team", "opponent")}
+        if (not team or team not in event_teams or start is None or start <= as_of
+                or start != _parsed(lineup.get("tipoff_utc"))):
+            continue
+        minutes = [minutes_by_player.get(pid)]
+        pra = [pra_by_player.get(pid)]
+        for forecasts in (v2_map, morning_map):
+            for market in ("PTS", "PRA"):
+                row = forecasts.get((event_id, pid, market))
+                if (not row or team_key(row.get("team")) != team
+                        or _parsed(row.get("event_start")) != start):
+                    continue
+                projection_at = _parsed(row.get("projection_at"))
+                archived_at = _parsed(row.get("archived_at"))
+                if (projection_at is None or projection_at > as_of or projection_at >= start
+                        or (archived_at is not None and (archived_at > as_of or archived_at >= start))):
+                    continue
+                minutes.extend((_number(_payload(row).get("projected_minutes")),
+                                _number(row.get("projected_opportunity"))))
+                if market == "PRA":
+                    pra.append(_number(row.get("projected_value")))
+        if (any(value is not None and isfinite(value) and value >= 28 for value in minutes)
+                or any(value is not None and isfinite(value) and value >= 20 for value in pra)):
+            blocked.add((event_id, team))
+    return blocked
 
 
 def _nba_matched_v4(root, day, pregame_rows, lineups, history, as_of):
@@ -439,6 +490,38 @@ def _nba_context_label(row, context):
     return " · ".join([_game_label(row), *flags])
 
 
+def _nba_game_line_edges(lines, fair_rows, markets, context, as_of):
+    """Highlight comparable pre-tip lines only, not flagged CHECK NEWS games."""
+    rows = []
+    for fair in sorted(fair_rows, key=_event_sort):
+        event_id = str(fair.get("event_id"))
+        start = _parsed(fair.get("scheduled_start_utc"))
+        projected = _parsed(fair.get("forecast_timestamp"))
+        cutoff = _parsed(fair.get("input_cutoff_timestamp"))
+        if (context.get(event_id, {}).get("check_news") or start is None or start <= as_of
+                or projected is None or projected > as_of or projected >= start
+                or ("input_cutoff_timestamp" in fair and (cutoff is None or cutoff > projected))):
+            continue
+        market = matched_market_line(fair, markets.get(("nba", event_id)), as_of=as_of)
+        if not market:
+            continue
+        ats, total = game_line_deltas(fair, market)
+        if ats is not None and abs(ats) >= 2.0 - 1e-9:
+            team = fair.get("home_team") if ats > 0 else fair.get("away_team")
+            line = market["market_home_spread"] * (1 if ats > 0 else -1)
+            rows.append((_game_label(fair), "ATS", f"{team} {line:+.1f}" if line else f"{team} PK",
+                         f"{ats:+.1f}"))
+        if total is not None and abs(total) >= 2.0 - 1e-9:
+            side = "Over" if total > 0 else "Under"
+            rows.append((_game_label(fair), "O/U", f"{side} {market['market_total']:.1f}", f"{total:+.1f}"))
+    lines.extend(["", "## NBA Game Line Edges", "",
+                  "|Δ| ≥2.0; upcoming games only, excluding ⚠️ CHECK NEWS. Δ: + home/over, − away/under.", ""])
+    if rows:
+        _table(lines, ["Game", "Market", "Lean (Mkt)", "Δ"], rows)
+    else:
+        lines.append("No qualified pregame game lines.")
+
+
 def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
     today_end = day + timedelta(days=1)
     v2 = _forecast_rows(root, "forecast_archive.sqlite.gz", "nba", {MODEL_V2}, day, today_end)
@@ -454,7 +537,7 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
                                 read_schedule_history(root, generated_at), day, generated_at)
     lineup_history = _lineup_history(root, day, generated_at)
     lineups = _select_lineup_rows(lineup_history, day, as_of=generated_at)
-    minutes_by_player = _read_nba_minutes(root, day)
+    minutes_by_player, pra_by_player = _read_nba_player_baselines(root, day)
 
     v2_map, morning_map, pregame_map = {}, {}, {}
     for row in v2:
@@ -475,6 +558,9 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
     events = {}
     for row in [*lines_by_game, *v2, *v3_rows]:
         events.setdefault(row.get("event_id"), row)
+    star_out_teams = _nba_star_out_teams(
+        lineups, events, v2_map, morning_map, minutes_by_player, pra_by_player, generated_at,
+    )
     by_player = defaultdict(dict)
     for row in [*v2, *v3_rows]:
         key = (row.get("event_id"), str(row.get("player_id")))
@@ -557,6 +643,7 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
             prop_players.append({
                 "event_id": event_id, "player_id": player_id, "start_at": start,
                 "name": name, "team": team, "values": values, "flags": tags,
+                "star_out": (event_id, team_key(team)) in star_out_teams,
                 "spread": _prop_game_spread(game, market_lines, "nba", generated_at),
             })
         if not is_starter and (minute is None or minute < 24):
@@ -604,6 +691,7 @@ def _nba_report(root, day, generated_at, *, v4_refresh_failed=False):
         ])
     else:
         lines.append("No games scheduled.")
+    _nba_game_line_edges(lines, lines_by_game, market_lines, context, generated_at)
     _top_prop_table(lines, root, "nba", prop_players, generated_at)
     if stale_events:
         lines.extend(["", "STALE edges use an older matched v4; withheld when roles or availability changed."])
@@ -788,6 +876,13 @@ def _nfl_rb_tags(eligible):
     return {pid: f"RB{number}" for number, (_, pid) in enumerate(sorted(ranks), 1)}
 
 
+def _nfl_rb1_out(chart, ruled_out):
+    """Check the unfiltered verified depth chart, before promoting active RB2."""
+    first = [(pid, status) for pid, (role, rank, status) in chart.items()
+             if role == "RB" and rank == 0]
+    return len(first) == 1 and (first[0][0] in ruled_out or first[0][1] in NFL_UNAVAILABLE)
+
+
 def _rush_plus_rec(player, tag):
     if tag == "QB":
         return "—"
@@ -896,6 +991,7 @@ def _nfl_report(root, day, generated_at, *, weather_clock=None):
                         "name": player["name"], "team": team, "event_id": event,
                         "player_id": player_id, "start_at": game.get("scheduled_start_utc"),
                         "values": values,
+                        "role": role, "rb1_out": _nfl_rb1_out(chart, ruled_out),
                         "flags": [status.upper().replace(" ", "_")] + (["⚠️ BACKUP QB"] if backup_qb else []),
                         "spread": spread,
                     })
