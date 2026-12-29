@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-29 ET
 
-Generated: 2026-12-29 02:32 PM ET
+Generated: 2026-12-29 03:45 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 0 · Role Flips: None
 
@@ -18,7 +18,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | MIL @ OKC · BLOWOUT | OKC -10.1 | 226.1 | -12.5 / 226.5 | -2.4 / -0.4 | 2:14 PM |
 | BKN @ POR · ⚠️ CHECK NEWS | POR -3 | 223.9 | -9.5 / 223.5 | -6.5 / +0.4 | 2:14 PM |
 | PHI @ SAC · ⚠️ CHECK NEWS | SAC +1.8 | 224.9 | +9.5 / 228.5 | +7.7 / -3.6 | 2:14 PM |
-| HOU @ LAL | LAL +1.0 | 227.6 | +1.5 / 225.5 | +0.5 / +2.1 | 2:14 PM |
+| HOU @ LAL | LAL +1.0 | 227.6 | +1.5 / 224.5 | +0.5 / +3.1 | 2:14 PM |
 
 ## NBA Game Line Edges
 
@@ -33,7 +33,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | SA @ MEM | ATS | MEM +3.5 | +3.9 |
 | SA @ MEM | O/U | Over 218.5 | +3.8 |
 | MIL @ OKC | ATS | MIL +12.5 | -2.4 |
-| HOU @ LAL | O/U | Over 225.5 | +2.1 |
+| HOU @ LAL | O/U | Over 224.5 | +3.1 |
 
 ## Top Edges
 
