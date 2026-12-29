@@ -284,3 +284,65 @@ def test_nfl_generator_archives_reconciled_backup_qb_and_role_recency(tmp_path, 
                                   nfl_slate_date=day)
         assert all(r["player_id"] != "receiver2" for r in second["forecasts"])
         assert len(pending_forecasts(archive)) > len(saved)  # immutable prior revision retained
+
+
+def test_nfl_generator_filters_low_attempt_passing_games_before_both_windows(tmp_path, monkeypatch):
+    now = datetime.now(timezone.utc)
+    start = now + timedelta(days=1)
+
+    def passing(pid, attempts, yards):
+        return {
+            "athlete_id": pid, "team": "KC", "category": "passing", "dnp": False,
+            "stats": {"passingYards": yards, "completions/passingAttempts": f"{attempts // 2}/{attempts}"},
+        }
+
+    # 21 qualifying starts followed by four cameos. The 15-attempt threshold
+    # is inclusive and the most recent four appearances
+    # must not consume any slots in the 20-game rolling windows.
+    attempts = [30] * 20 + [15] + [14, 7, 3, 0]
+    games = {}
+    for idx, att in enumerate(attempts):
+        players = [passing("qb", att, 6 * att if att >= 15 else 0)]
+        # This QB has enough appearances overall but just two qualifying ones;
+        # no passing forecast may be fabricated by falling back to cameos.
+        players.append(passing("cameo_qb", 15 if idx < 2 else 1, 90 if idx < 2 else 0))
+        players.append({
+            "athlete_id": "cameo_qb", "team": "KC", "category": "rushing", "dnp": False,
+            "stats": {"rushingYards": 6, "rushingAttempts": 2},
+        })
+        games[str(idx)] = {
+            "date_utc": (now - timedelta(days=len(attempts) - idx)).isoformat(),
+            "season_type_id": 2,
+            "players": players,
+        }
+    data = tmp_path / "data" / "nfl" / "games.json"
+    data.parent.mkdir(parents=True)
+    data.write_text(json.dumps({"games": games, "updated": (now - timedelta(minutes=1)).isoformat()}))
+    event = {
+        "event_id": "future-nfl", "event_start": start.isoformat(),
+        "home_team_id": "100", "away_team_id": "200", "home_team": "KC", "away_team": "NE",
+    }
+    roles = {"qb": ("QB", 0, ""), "cameo_qb": ("QB", 1, "")}
+    monkeypatch.setattr(_MODULE, "upcoming_events", lambda *args, **kwargs: ([event], []))
+    monkeypatch.setattr(_MODULE, "nfl_depth_chart", lambda team: roles if team == "KC" else {})
+    monkeypatch.setattr(_MODULE, "team_roster", lambda sport, team_id: [
+        {"player_id": pid, "position": "QB", "player_name": pid, "roster_status": "Active"}
+        for pid in roles] if team_id == "100" else [])
+
+    archive = tmp_path / "forecasts.sqlite"
+    report = _MODULE.generate("nfl", data_root=tmp_path / "data", archive_path=archive, days=1)
+    rows = {(r["player_id"], r["market"]): r for r in report["forecasts"]}
+    qb = rows["qb", "PASS_YDS"]
+    full_attempts = 19 * 30 + 15
+    league_prior = (20 * 30 * 6 + 15 * 6 + 180) / (sum(attempts) + 30 + len(attempts) - 2)
+    expected_efficiency = (6 * full_attempts + 20 * league_prior) / (full_attempts + 20)
+    assert qb["n_history"] == qb["n_efficiency_history"] == qb["n_opportunity"] == 20
+    assert qb["projected_opportunity"] == pytest.approx(full_attempts / 20)
+    assert qb["projected_efficiency"] == pytest.approx(expected_efficiency)
+    assert qb["projected_value"] == pytest.approx(full_attempts / 20 * expected_efficiency)
+    assert ("cameo_qb", "PASS_YDS") not in rows
+    assert rows["cameo_qb", "RUSH_YDS"]["projected_opportunity"] == pytest.approx(2)
+    assert any("at least 15 pass attempts" in warning for warning in qb["warnings"])
+    saved = {(r["player_id"], r["market"]): r for r in pending_forecasts(archive)}
+    assert saved["qb", "PASS_YDS"]["projected_value"] == pytest.approx(qb["projected_value"])
+    assert ("cameo_qb", "PASS_YDS") not in saved

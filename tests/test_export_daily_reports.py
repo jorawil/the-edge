@@ -526,14 +526,14 @@ def test_lineup_only_publish_retains_exact_older_pair_but_withholds_stale_edges(
     monkeypatch.setattr(exporter, "_game_rows", lambda *args: games)
     monkeypatch.setattr(exporter, "load_props", lambda root: [
         {"league": "nba", "event_id": event, "player_id": pid, "market": "AST",
-         "line": 7.5 if event == "h" else 6.0, "book": "fanduel", "captured_at": new, "start_at": start}
+         "line": 7.5 if event == "h" else 5.5, "book": "fanduel", "captured_at": new, "start_at": start}
         for event, pid in [("g", "1"), ("g", "2"), ("h", "3")]
     ])
     now = datetime(2026, 12, 5, 20, tzinfo=timezone.utc)
     report = export_reports(tmp_path, now=now, league="nba")["nba"].read_text()
     edges = report.split("## Top Edges")[1].split("## AWY")[0]
     assert "Retained Starter" not in edges
-    assert "| Fresh Starter | HOM | AST | Over | 7.5 (FD) | 2.1× | +1.5 | v4 STALE |" in edges
+    assert "| Fresh Starter | HOM | AST | Over | 7.5 (FD) | 1.2× | +1.5 | v4 STALE, ⚠️ OVER (45% bucket) |" in edges
     assert "Newly Out" not in report
     assert "OUT exclusions: 1" in report
     assert "v4 STALE: retained pregame projection(s) from 12:06 PM ET" in report
@@ -626,3 +626,131 @@ def test_nfl_report_does_not_mix_old_receiver_rows_and_holds_edges_on_qb_change(
     assert "pending verified QB refresh" not in report
     assert "| Receiver | NE | REC_YDS | Over |" in report
     assert "QUESTIONABLE" in report
+
+
+def test_star_out_guardrail_uses_exact_event_team_and_baseline_in_render(tmp_path, monkeypatch):
+    day = "2026-12-05"
+    start = day + "T23:00:00Z"
+    now = datetime(2026, 12, 5, 20, tzinfo=timezone.utc)
+    stamp = day + "T17:00:00Z"
+    game = dict(sport="nba", event_id="g", home_team="HOM", away_team="AWY",
+                scheduled_start_utc=start, forecast_timestamp=stamp, fair_home_spread=-2, projected_total=220)
+    def row(pid, name, team, market, value, minutes=24):
+        return dict(event_id="g", player_id=pid, player_name=name, team=team, market=market,
+                    projected_value=value, projected_opportunity=minutes, model_version=exporter.MODEL_V2,
+                    event_start=start, projection_at=stamp, archived_at=stamp)
+    rows = [row("1", "Out Star", "HOM", "PRA", 20), row("2", "Active Teammate", "HOM", "AST", 3),
+            row("3", "Opponent", "AWY", "AST", 3)]
+    lineups = [dict(espn_event_id="g", espn_athlete_id="1", team_abbr="HOM",
+                    slate_date_et=day, tipoff_utc=start, captured_at_utc=stamp,
+                    injury_status="OUT", expected_role="out", source="ESPN", is_pregame=1)]
+    monkeypatch.setattr(exporter, "_game_rows", lambda *args, **kwargs: [game])
+    monkeypatch.setattr(exporter, "_forecast_rows", lambda root, archive, *args, **kwargs:
+                        rows if archive == "forecast_archive.sqlite.gz" else [])
+    monkeypatch.setattr(exporter, "_lineup_history", lambda *args: lineups)
+    monkeypatch.setattr(exporter, "_nba_matched_v4", lambda *args:
+                        ({("g", "2", "AST"): 3, ("g", "3", "AST"): 3}, {}, {}, False))
+    monkeypatch.setattr(exporter, "load_props", lambda *args: [
+        dict(league="nba", event_id="g", player_id=pid, market="AST", line=5,
+             book="fanduel", captured_at=stamp, start_at=start)
+        for pid in ("2", "3")
+    ])
+    def render():
+        report = export_reports(tmp_path, now=now, league="nba")["nba"].read_text()
+        return report.split("## Top Edges")[1].split("## AWY @ HOM")[0]
+    section = render()
+    assert "| Active Teammate | HOM | AST | Under |" not in section
+    assert "| Active Teammate | HOM | AST | 3.0 | 5 (FD) | -2.0 | ⚠️ STAR OUT — usage spike risk |" in section
+    assert "| Opponent | AWY | AST | Under |" in section
+
+    # Threshold is inclusive for PRA; an exactly 28 minute baseline also blocks.
+    rows[0]["projected_value"] = 19.9
+    assert "| Active Teammate | HOM | AST | Under |" in render()
+    rows[0]["projected_opportunity"] = 28
+    assert "| Active Teammate | HOM | AST | Under |" not in render()
+    # A newly active player or a prior/future game cannot block the current team.
+    lineups[0]["espn_event_id"] = "other"
+    assert "| Active Teammate | HOM | AST | Under |" in render()
+    lineups[0]["espn_event_id"] = "g"
+    lineups.append(dict(lineups[0], captured_at_utc=day + "T19:00:00Z", injury_status="ACTIVE"))
+    assert "| Active Teammate | HOM | AST | Under |" in render()
+
+
+def test_nfl_rb1_out_blocker_uses_unfiltered_depth_before_promotion(tmp_path, monkeypatch):
+    start = "2026-12-22T01:15:00Z"
+    stamp = "2026-12-21T17:00:00Z"
+    now = datetime(2026, 12, 21, 23, tzinfo=timezone.utc)
+    game = dict(sport="nfl", event_id="mnf", away_team="KC", home_team="NE",
+                scheduled_start_utc=start, fair_home_spread=3, projected_total=42)
+    chart = {"starter": ("RB", 0, ""), "backup": ("RB", 1, ""), "wr": ("WR", 0, "")}
+    rows = [dict(event_id="mnf", player_id=pid, player_name=name, team="NE", market=market,
+                 projected_value=value, event_start=start)
+            for pid, name, market, value in [
+                ("backup", "Backup RB", "RUSH_YDS", 35), ("wr", "Active WR", "REC_YDS", 35)
+            ]]
+    monkeypatch.setattr(exporter, "_game_rows", lambda *args, **kwargs: [game])
+    monkeypatch.setattr(exporter, "_forecast_rows", lambda *args, **kwargs: rows)
+    monkeypatch.setattr(exporter, "_nfl_depth_chart", lambda team: chart if team == "NE" else {})
+    monkeypatch.setattr(exporter, "load_props", lambda *args: [
+        dict(league="nfl", event_id="mnf", player_id=pid, market=market, line=44,
+             book="fanduel", captured_at=stamp, start_at=start)
+        for pid, market in [("backup", "RUSH_YDS"), ("wr", "REC_YDS")]
+    ])
+    def render():
+        return export_reports(tmp_path, now=now, league="nfl")["nfl"].read_text()
+    assert "| Backup RB | NE | RUSH_YDS | Under |" in render()
+    path = tmp_path / "forecasts" / "nfl_pregame_inactives.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({"slate_date_et": "2026-12-21", "events": {"mnf": {"NE": ["starter"]}}}))
+    report = render()
+    assert "| Backup RB | NE | RUSH_YDS | Under |" not in report
+    assert "| Backup RB | NE | RUSH_YDS | 35.0 | 44 (FD) | -9.0 | ⚠️ RB1 OUT — workload spike risk |" in report
+    assert "| Active WR | NE | REC_YDS | Under |" in report
+    assert "| Backup RB | NE | RB1 |" in report
+
+
+def test_nba_game_line_edges_exclude_check_news_missing_and_started():
+    from scripts.nba_context import context_from_rows
+    now = datetime(2026, 12, 5, 20, tzinfo=timezone.utc)
+    stamp = "2026-12-05T17:00:00Z"
+    def game(event, start="2026-12-05T23:00:00Z", **kw):
+        return dict(sport="nba", event_id=event, home_team="HOM", away_team="AWY",
+                    scheduled_start_utc=start, forecast_timestamp=stamp,
+                    fair_home_spread=-4, projected_total=222, **kw)
+    fair = [game("home"), game("away"), game("check_news"), game("missing"),
+            game("started", "2026-12-05T19:00:00Z"), game("future")]
+    fair[5]["forecast_timestamp"] = "2026-12-05T21:00:00Z"
+    markets = {("nba", row["event_id"]): dict(row, captured_at_utc=stamp,
+                market_home_spread=spread, market_total=total)
+               for row, spread, total in zip(fair, [-2, -6, 1, None, -2, -2],
+                                             [220, 225, 218, None, 220, 220])}
+    context = context_from_rows(fair, markets, [], now.date(), now)
+    lines = []
+    exporter._nba_game_line_edges(lines, fair, markets, context, now)
+    text = "\n".join(lines)
+    assert "| AWY @ HOM | ATS | HOM -2.0 | +2.0 |" in text
+    assert "| AWY @ HOM | ATS | AWY +6.0 | -2.0 |" in text
+    assert "| AWY @ HOM | O/U | Over 220.0 | +2.0 |" in text
+    assert "| AWY @ HOM | O/U | Under 225.0 | -3.0 |" in text
+    assert len([line for line in lines if line.startswith("| AWY @ HOM")]) == 4
+
+
+def test_star_out_falls_back_to_prior_appearance_pra_when_no_forecast(tmp_path):
+    day = datetime(2026, 12, 5, 20, tzinfo=timezone.utc)
+    path = tmp_path / "data" / "nba" / "games.json"
+    path.parent.mkdir(parents=True)
+    def box(hours, pra, dnp=False):
+        return {"date_utc": f"2026-12-{hours:02}T01:00:00Z", "players": [
+            {"athlete_id": "1", "stats": {"minutes": "25:00", "points": pra - 5,
+                                         "rebounds": 3, "assists": 2}, "dnp": dnp}]}
+    # The DNP and same-ET-day box cannot inflate the five-game average.
+    path.write_text(json.dumps({"games": {"prior": box(4, 21),
+        "dnp": box(5, 100, True), "future": box(6, 100)}}))
+    minutes, pra = exporter._read_nba_player_baselines(tmp_path, day.date())
+    assert minutes == {"1": 25.0} and pra == {"1": 21.0}
+    start = "2026-12-05T23:00:00Z"
+    events = {"g": dict(scheduled_start_utc=start, home_team="HOM", away_team="AWY")}
+    lineups = {("g", "1"): dict(injury_status="OUT", team_abbr="HOM", tipoff_utc=start)}
+    assert exporter._nba_star_out_teams(lineups, events, {}, {}, minutes, pra, day) == {("g", "HOM")}
+    lineups[("g", "1")]["tipoff_utc"] = "2026-12-05T23:30:00Z"
+    assert not exporter._nba_star_out_teams(lineups, events, {}, {}, minutes, pra, day)
