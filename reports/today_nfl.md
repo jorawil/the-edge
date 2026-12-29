@@ -1,8 +1,8 @@
 # NFL cheat sheet — 2026-12-28 ET
 
-Generated: 2026-12-28 06:49 PM ET
+Generated: 2026-12-28 07:40 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 8 (game feed)
+OUT exclusions: 10 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
 
 ## Fair game lines (today + next 6 days)
@@ -34,41 +34,44 @@ Edge = cushion ÷ threshold, not win probability.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| J.J. McCarthy | NYG | PASS_YDS | Under | 224.5 (FD) -113 | 2.6× | -39.1 | — |
 | Jahmyr Gibbs | DET | RUSH_YDS | Over | 103.5 (FD) -113 | 2.6× | +15.3 | — |
-| J.J. McCarthy | NYG | PASS_YDS | Under | 223.5 (FD) -113 | 2.5× | -38.1 | — |
-| Cam Skattebo | NYG | RUSH_YDS | Over | 49.5 (FD) -113 | 2.5× | +14.8 | — |
+| Cam Skattebo | NYG | RUSH+REC | Over | 57.5 (FD) -111 | 1.9× | +11.4 | — |
 | Jared Goff | DET | RUSH_YDS | Over | 2.5 (FD) -113 | 1.8× | +10.6 | — |
-| Jahmyr Gibbs | DET | REC_YDS | Under | 35.5 (FD) -113 | 1.6× | -9.9 | — |
-| J.J. McCarthy | NYG | RUSH_YDS | Over | 12.5 (FD) -113 | 1.6× | +9.8 | — |
+| J.J. McCarthy | NYG | RUSH_YDS | Over | 14.5 (FD) -113 | 1.3× | +7.8 | — |
+| Sione Vaki | DET | REC_YDS | Over | 3.5 (FD) -113 | 1.2× | +7.0 | — |
 
-⚠️ Quarantined Outliers (3): >40% market gap — verify role.
+⚠️ Quarantined Outliers (6): >40% market gap — verify role.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion |
 | --- | --- | --- | --- | --- | --- |
-| Isaiah Likely | NYG | REC_YDS | 26.822173554319615 | 52.5 (FD) | -25.7 |
-| Malachi Fields | NYG | REC_YDS | 20.50662821355738 | 39.5 (FD) | -19.0 |
-| Malik Nabers | NYG | REC_YDS | 40.53702347307087 | 69.5 (FD) | -29.0 |
+| Sione Vaki | DET | RUSH_YDS | 36.1627406933485 | 15.5 (FD) | +20.7 |
+| Sione Vaki | DET | RUSH+REC | 46.654949438 | 23.5 (FD) | +23.2 |
+| Isaiah Likely | NYG | REC_YDS | 27.658212404664294 | 52.5 (FD) | -24.8 |
+| Malik Nabers | NYG | REC_YDS | 41.80054995172059 | 75.5 (FD) | -33.7 |
+| Cam Skattebo | NYG | RUSH_YDS | 64.27885908471464 | 44.5 (FD) | +19.8 |
+… 1 more quarantined.
 
 ## NYG @ DET
 
 | Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Jared Goff | DET | QB | 275.7 | 13.1 | 0.5 | — | — |
-| Jahmyr Gibbs | DET | RB1 | — | 118.8 | 3.6 | 25.6 | 144.4 |
-| Sione Vaki | DET | RB2 | — | 36.2 | 1.2 | 9.3 | 45.5 |
-| Amon-Ra St. Brown | DET | REC (questionable) | — | 5.9 | 6.9 | 64.4 | 70.3 |
-| Jameson Williams | DET | REC | — | 5.2 | 4.5 | 55.9 | 61.0 |
-| Sam LaPorta | DET | REC | — | — | 4 | 36.6 | 36.6 |
-| Tay Martin | DET | REC | — | — | 0.9 | 8.9 | 8.9 |
-| Isaac TeSlaa | DET | REC | — | — | 1.5 | 17.3 | 17.3 |
-| Brock Wright | DET | REC | — | — | 1.4 | 10.2 | 10.2 |
+| Jahmyr Gibbs | DET | RB1 | — | 118.8 | 3.6 | 28.8 | 147.6 |
+| Sione Vaki | DET | RB2 | — | 36.2 | 1.2 | 10.5 | 46.7 |
+| Amon-Ra St. Brown | DET | REC | — | 5.9 | 6.9 | 72.3 | 78.3 |
+| Jameson Williams | DET | REC | — | 5.2 | 4.5 | 62.8 | 68.0 |
+| Sam LaPorta | DET | REC | — | — | 4 | 41.1 | 41.1 |
+| Tay Martin | DET | REC | — | — | 0.9 | 9.9 | 9.9 |
+| Cedrick Wilson Jr. | DET | REC | 1.9 | — | 1.7 | 16 | 16.0 |
+| Brock Wright | DET | REC | — | — | 1.4 | 11.5 | 11.5 |
 | J.J. McCarthy | NYG | QB | 185.4 | 22.3 | — | — | — |
-| Cam Skattebo | NYG | RB1 ⚠️ SCRIPT | — | 64.3 | 0.9 | 4.4 | 68.7 |
-| Tyrone Tracy Jr. | NYG | RB2 ⚠️ SCRIPT | — | 28.3 | 0.9 | 4.5 | 32.8 |
-| Malik Nabers | NYG | REC | — | — | 5.7 | 40.5 | 40.5 |
-| Isaiah Likely | NYG | REC | — | — | 4.5 | 26.8 | 26.8 |
-| Theo Johnson | NYG | REC | — | — | 2.6 | 16.4 | 16.4 |
-| Jalin Hyatt | NYG | REC | — | — | 1.1 | 5.2 | 5.2 |
-| Malachi Fields | NYG | REC | — | — | 2.4 | 20.5 | 20.5 |
-| Xavier Gipson | NYG | REC | — | 6.4 | 1.5 | 8.7 | 15.1 |
-| Chris Manhertz | NYG | REC | — | — | 0.7 | 4 | 4.0 |
+| Cam Skattebo | NYG | RB1 ⚠️ SCRIPT | — | 64.3 | 0.9 | 4.6 | 68.9 |
+| Tyrone Tracy Jr. | NYG | RB2 ⚠️ SCRIPT | — | 28.3 | 0.9 | 4.6 | 33.0 |
+| Malik Nabers | NYG | REC | — | — | 5.7 | 41.8 | 41.8 |
+| Isaiah Likely | NYG | REC | — | — | 4.5 | 27.7 | 27.7 |
+| Theo Johnson | NYG | REC | — | — | 2.6 | 16.9 | 16.9 |
+| Jalin Hyatt | NYG | REC | — | — | 1.1 | 5.3 | 5.3 |
+| Malachi Fields | NYG | REC | — | — | 2.4 | 21.1 | 21.1 |
+| Xavier Gipson | NYG | REC | — | 6.4 | 1.5 | 9 | 15.4 |
+| Chris Manhertz | NYG | REC | — | — | 0.7 | 4.1 | 4.1 |
