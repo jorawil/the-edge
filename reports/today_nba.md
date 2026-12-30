@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-29 ET
 
-Generated: 2026-12-29 09:18 PM ET
+Generated: 2026-12-29 09:59 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 9 · Role Flips: Dean Wade (bench→starter), Jayson Kent (starter→bench)
+OUT exclusions: 10 · Role Flips: Dean Wade (bench→starter), Jayson Kent (starter→bench)
 
 ## Fair game lines
 
@@ -16,9 +16,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | MIA @ DAL · ⚠️ CHECK NEWS | DAL -4.1 | 229.8 | +1.5 / 230.5 | +5.6 / -0.7 | 2:14 PM |
 | SA @ MEM | MEM -0.4 | 222.3 | +3.5 / 218.5 | +3.9 / +3.8 | 2:14 PM |
 | MIL @ OKC · BLOWOUT | OKC -10.1 | 226.1 | -12.5 / 226.5 | -2.4 / -0.4 | 2:14 PM |
-| BKN @ POR · ⚠️ CHECK NEWS | POR -3 | 223.9 | -9.5 / 223.5 | -6.5 / +0.4 | 9:18 PM |
-| PHI @ SAC · ⚠️ CHECK NEWS | SAC +0.3 | 222.9 | +8.5 / 227.5 | +8.2 / -4.6 | 9:18 PM |
-| HOU @ LAL | LAL +1.4 | 227.2 | +2.5 / 225.5 | +1.1 / +1.7 | 9:18 PM |
+| BKN @ POR · ⚠️ CHECK NEWS | POR -3 | 223.9 | -9.5 / 223.5 | -6.5 / +0.4 | 9:59 PM |
+| PHI @ SAC · BLOWOUT · ⚠️ CHECK NEWS | SAC +0.3 | 222.9 | +10.5 / 228.5 | +10.2 / -5.6 | 9:59 PM |
+| HOU @ LAL | LAL -0.2 | 225.6 | -1.5 / 226.5 | -1.3 / -0.9 | 9:59 PM |
 
 ## NBA Game Line Edges
 
@@ -33,23 +33,23 @@ NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Donovan Clingan | POR | REB | Under | 10.5 (FD) -140 | 2.3× | -1.6 | ⚠️ BLOWOUT, ⚠️ HIGH VIG |
-| Domantas Sabonis | SAC | REB | Over | 11.5 (FD) -125 | 1.9× | +2.3 | ⚠️ OVER (45% bucket) |
-| Damian Lillard | POR | PRA | Over | 24.5 (FD) -120 | 1.5× | +4.6 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Precious Achiuwa | SAC | PRA | Over | 20.5 (FD) -104 | 1.3× | +3.9 | ⚠️ OVER (45% bucket) |
-| Domantas Sabonis | SAC | PRA | Over | 29.5 (FD) -120 | 1.4× | +4.3 | ⚠️ OVER (45% bucket) |
+| Donovan Clingan | POR | REB | Under | 10.5 (FD) -142 | 2.3× | -1.6 | ⚠️ BLOWOUT, ⚠️ HIGH VIG |
+| Quentin Grimes | LAL | PRA | Over | 14.5 (betrivers fallback) +100 | 1.9× | +5.6 | ⚠️ OVER (45% bucket) |
+| Domantas Sabonis | SAC | REB | Over | 11.5 (FD) -125 | 1.9× | +2.3 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
+| Damian Lillard | POR | PRA | Over | 24.5 (FD) -113 | 1.5× | +4.6 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
+| Precious Achiuwa | SAC | PRA | Over | 20.5 (FD) -106 | 1.3× | +3.9 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
+| Damian Lillard | POR | PA | Over | 21.5 (FD) -122 | 1.4× | +4.3 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
+| Domantas Sabonis | SAC | PRA | Over | 29.5 (FD) -125 | 1.4× | +4.3 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
 | Scoot Henderson | POR | REB | Over | 1.5 (FD) -132 | 1.3× | +1.6 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
 | Deni Avdija | POR | REB | Over | 6.5 (FD) -140 | 1.4× | +1.6 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
-| Damian Lillard | POR | PA | Over | 22.5 (FD) -102 | 1.1× | +3.3 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Alperen Sengun | HOU | PRA | Over | 37.5 (FD) -104 | 1.0× | +3.1 | ⚠️ OVER (45% bucket) |
-| Donovan Clingan | POR | PRA | Under | 22.5 (FD) -122 | 1.1× | -2.3 | ⚠️ BLOWOUT |
+| Quentin Grimes | LAL | AST | Over | 1.5 (betrivers fallback) -150 | 1.3× | +1.6 | ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
 
 ⚠️ Quarantined Outliers (5): >40% market gap — verify role or availability guardrail.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
-| Tyrese Maxey | PHI | PRA | 33.6 | 36.5 (FD) | -2.9 | ⚠️ STAR OUT — usage spike risk |
-| Tyrese Maxey | PHI | PA | 30.1 | 32.5 (FD) | -2.4 | ⚠️ STAR OUT — usage spike risk |
+| Joel Embiid | PHI | PA | 24.6 | 27.5 (FD) | -2.9 | ⚠️ STAR OUT — usage spike risk |
+| Jabari Smith Jr. | HOU | PRA | 19.3 | 21.5 (DK) | -2.2 | ⚠️ STAR OUT — usage spike risk |
 | Joel Embiid | PHI | PRA | 33.4 | 35.5 (FD) | -2.1 | ⚠️ STAR OUT — usage spike risk |
 | Scoot Henderson | POR | PA | 15.4 | 9.5 (FD) | +5.9 | >40% market gap — verify role |
 | Scoot Henderson | POR | PRA | 18.5 | 11.5 (FD) | +7.0 | >40% market gap — verify role |
@@ -142,13 +142,13 @@ NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Darius Acuff Jr. | SAC | STARTER | 35.4 | 23.8/24.1 | 3.2/3.5 | 7/7.1 | 33.9/34.8 | 30.8/31.3 |
-| Domantas Sabonis | SAC | STARTER | 32 | 15.4/15.8 | 12.7/13.8 | 4.1/4.2 | 32.4/33.8 | 19.5/20.0 |
-| Tyrese Maxey | PHI | STARTER | 35.2 | 23.9/25 | 3.4/3.6 | 5.1/5.1 | 32.3/33.6 | 29.0/30.1 |
-| Joel Embiid | PHI | STARTER, DAY_TO_DAY | 30.6 | 19.4/20.2 | 8.5/8.8 | 4.3/4.4 | 32.2/33.4 | 23.6/24.6 |
-| LeBron James | PHI | STARTER, DAY_TO_DAY | 33.2 | 18.8/19.8 | 6.7/6.9 | 6.5/6.6 | 32.1/33.4 | 25.4/26.4 |
-| VJ Edgecombe | PHI | STARTER | 34.8 | 13.8/14.4 | 5.3/5.4 | 5.3/5.3 | 24.3/25.2 | 19.1/19.7 |
-| Precious Achiuwa | SAC | STARTER | 34 | 13.9/14.2 | 7.7/8.3 | 1.7/1.9 | 23.4/24.4 | 15.6/16.1 |
+| Darius Acuff Jr. | SAC | STARTER, BLOWOUT | 35.4 | 23.8/24.1 | 3.2/3.5 | 7/7.1 | 33.9/34.8 | 30.8/31.3 |
+| Domantas Sabonis | SAC | STARTER, BLOWOUT | 32 | 15.4/15.8 | 12.7/13.8 | 4.1/4.2 | 32.4/33.8 | 19.5/20.0 |
+| Tyrese Maxey | PHI | STARTER, BLOWOUT | 35.2 | 23.9/25 | 3.4/3.6 | 5.1/5.1 | 32.3/33.6 | 29.0/30.1 |
+| Joel Embiid | PHI | STARTER, DAY_TO_DAY, BLOWOUT | 30.6 | 19.4/20.2 | 8.5/8.8 | 4.3/4.4 | 32.2/33.4 | 23.6/24.6 |
+| LeBron James | PHI | STARTER, DAY_TO_DAY, BLOWOUT | 33.2 | 18.8/19.8 | 6.7/6.9 | 6.5/6.6 | 32.1/33.4 | 25.4/26.4 |
+| VJ Edgecombe | PHI | STARTER, BLOWOUT | 34.8 | 13.8/14.4 | 5.3/5.4 | 5.3/5.3 | 24.3/25.2 | 19.1/19.7 |
+| Precious Achiuwa | SAC | STARTER, BLOWOUT | 34 | 13.9/14.2 | 7.7/8.3 | 1.7/1.9 | 23.4/24.4 | 15.6/16.1 |
 
 ## HOU @ LAL
 
