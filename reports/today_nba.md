@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-29 ET
 
-Generated: 2026-12-29 09:59 PM ET
+Generated: 2026-12-29 10:49 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 10 · Role Flips: Dean Wade (bench→starter), Jayson Kent (starter→bench)
 
@@ -28,31 +28,7 @@ No qualified pregame game lines.
 
 ## Top Edges
 
-Edge = cushion ÷ side-specific threshold, not win probability. Similar strengths favor better archived prices.
-NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7 REB/AST.
-
-| Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Donovan Clingan | POR | REB | Under | 10.5 (FD) -142 | 2.3× | -1.6 | ⚠️ BLOWOUT, ⚠️ HIGH VIG |
-| Quentin Grimes | LAL | PRA | Over | 14.5 (betrivers fallback) +100 | 1.9× | +5.6 | ⚠️ OVER (45% bucket) |
-| Domantas Sabonis | SAC | REB | Over | 11.5 (FD) -125 | 1.9× | +2.3 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Damian Lillard | POR | PRA | Over | 24.5 (FD) -113 | 1.5× | +4.6 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Precious Achiuwa | SAC | PRA | Over | 20.5 (FD) -106 | 1.3× | +3.9 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Damian Lillard | POR | PA | Over | 21.5 (FD) -122 | 1.4× | +4.3 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Domantas Sabonis | SAC | PRA | Over | 29.5 (FD) -125 | 1.4× | +4.3 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Scoot Henderson | POR | REB | Over | 1.5 (FD) -132 | 1.3× | +1.6 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
-| Deni Avdija | POR | REB | Over | 6.5 (FD) -140 | 1.4× | +1.6 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
-| Quentin Grimes | LAL | AST | Over | 1.5 (betrivers fallback) -150 | 1.3× | +1.6 | ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
-
-⚠️ Quarantined Outliers (5): >40% market gap — verify role or availability guardrail.
-
-| Player | Team | Prop | Proj | Mkt (Book) | Cushion | Reason |
-| --- | --- | --- | --- | --- | --- | --- |
-| Joel Embiid | PHI | PA | 24.6 | 27.5 (FD) | -2.9 | ⚠️ STAR OUT — usage spike risk |
-| Jabari Smith Jr. | HOU | PRA | 19.3 | 21.5 (DK) | -2.2 | ⚠️ STAR OUT — usage spike risk |
-| Joel Embiid | PHI | PRA | 33.4 | 35.5 (FD) | -2.1 | ⚠️ STAR OUT — usage spike risk |
-| Scoot Henderson | POR | PA | 15.4 | 9.5 (FD) | +5.9 | >40% market gap — verify role |
-| Scoot Henderson | POR | PRA | 18.5 | 11.5 (FD) | +7.0 | >40% market gap — verify role |
+No qualified pregame prop lines.
 
 ## CHI @ ATL
 
