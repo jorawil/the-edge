@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-30 ET
 
-Generated: 2026-12-30 03:20 PM ET
+Generated: 2026-12-30 03:46 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 0 · Role Flips: None
 
@@ -11,11 +11,11 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
 | NO @ DET | DET -7.1 | 224.8 | -9.5 / 217.5 | -2.4 / +7.3 | 1:14 PM |
-| WSH @ TOR · ⚠️ CHECK NEWS | TOR -3 | 223.6 | -8.5 / 217.5 | -5.5 / +6.1 | 1:14 PM |
+| WSH @ TOR · ⚠️ CHECK NEWS | TOR -3 | 223.6 | -8.5 / 218.5 | -5.5 / +5.1 | 1:14 PM |
 | BOS @ CHI · B2B: CHI · BLOWOUT · ⚠️ CHECK NEWS | CHI +6.3 | 224.8 | +12.5 / 225.5 | +6.2 / -0.7 | 1:14 PM |
 | PHI @ PHX · B2B: PHI | PHX -3.3 | 223.4 | -4.5 / 221.5 | -1.2 / +1.9 | 1:14 PM |
-| NY @ UTAH · ⚠️ CHECK NEWS | UTAH +1.1 | 223.1 | +5.5 / 225.5 | +4.4 / -2.4 | 1:14 PM |
-| HOU @ GS · B2B: HOU · ⚠️ CHECK NEWS | GS +0.8 | 225.6 | +8.5 / 222.5 | +7.7 / +3.1 | 1:14 PM |
+| NY @ UTAH · ⚠️ CHECK NEWS | UTAH +1.1 | 223.1 | +5.5 / 224.5 | +4.4 / -1.4 | 1:14 PM |
+| HOU @ GS · B2B: HOU · ⚠️ CHECK NEWS | GS +0.8 | 225.6 | +7.5 / 222.5 | +6.7 / +3.1 | 1:14 PM |
 
 ## NBA Game Line Edges
 
