@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-29 ET
 
-Generated: 2026-12-29 04:11 PM ET
+Generated: 2026-12-29 09:03 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
-OUT exclusions: 0 · Role Flips: None
+OUT exclusions: 9 · Role Flips: None
 
 ## Fair game lines
 
@@ -18,7 +18,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | MIL @ OKC · BLOWOUT | OKC -10.1 | 226.1 | -12.5 / 226.5 | -2.4 / -0.4 | 2:14 PM |
 | BKN @ POR · ⚠️ CHECK NEWS | POR -3 | 223.9 | -9.5 / 223.5 | -6.5 / +0.4 | 2:14 PM |
 | PHI @ SAC · ⚠️ CHECK NEWS | SAC +1.8 | 224.9 | +8.5 / 227.5 | +6.7 / -2.6 | 2:14 PM |
-| HOU @ LAL | LAL +1.0 | 227.6 | +1.5 / 224.5 | +0.5 / +3.1 | 2:14 PM |
+| HOU @ LAL | LAL +1.0 | 227.6 | +2.5 / 225.5 | +1.5 / +2.1 | 2:14 PM |
 
 ## NBA Game Line Edges
 
@@ -26,14 +26,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Market | Lean (Mkt) | Δ |
 | --- | --- | --- | --- |
-| CHI @ ATL | ATS | CHI +5.5 | -2.9 |
-| CHI @ ATL | O/U | Under 233.5 | -4.4 |
-| ORL @ CHA | O/U | Over 204.5 | +13.5 |
-| LAC @ IND | O/U | Over 221.5 | +4.2 |
-| SA @ MEM | ATS | MEM +3.5 | +3.9 |
-| SA @ MEM | O/U | Over 218.5 | +3.8 |
-| MIL @ OKC | ATS | MIL +12.5 | -2.4 |
-| HOU @ LAL | O/U | Over 224.5 | +3.1 |
+| HOU @ LAL | O/U | Over 225.5 | +2.1 |
 
 ## Top Edges
 
@@ -115,36 +108,36 @@ No qualified pregame prop lines.
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Deni Avdija | POR | 24+ min | 37 | 24.3/— | 8.7/— | 6.6/— | 39.6/— | 30.9/— |
-| Julius Randle | BKN | 24+ min | 33.6 | 23.3/— | 6.8/— | 3.6/— | 33.7/— | 26.9/— |
-| Ja Morant | POR | 24+ min | 33.4 | 21.9/— | 3.6/— | 7.1/— | 32.5/— | 29.0/— |
-| Damian Lillard | POR | 24+ min | 32.4 | 21.9/— | 3.3/— | 4.4/— | 29.5/— | 26.3/— |
-| Mikel Brown Jr. | BKN | 24+ min | 31.8 | 17.7/— | 3/— | 4.4/— | 25/— | 22.1/— |
-| Trey Murphy III | BKN | 24+ min | 32.8 | 17.2/— | 4.5/— | 2.5/— | 24.2/— | 19.7/— |
+| Deni Avdija | POR | STARTER | 37 | 24.3/— | 8.7/— | 6.6/— | 39.6/— | 30.9/— |
+| Julius Randle | BKN | STARTER | 33.6 | 23.3/— | 6.8/— | 3.6/— | 33.7/— | 26.9/— |
+| Ja Morant | POR | STARTER | 33.4 | 21.9/— | 3.6/— | 7.1/— | 32.5/— | 29.0/— |
+| Damian Lillard | POR | STARTER | 32.4 | 21.9/— | 3.3/— | 4.4/— | 29.5/— | 26.3/— |
+| Mikel Brown Jr. | BKN | STARTER | 31.8 | 17.7/— | 3/— | 4.4/— | 25/— | 22.1/— |
+| Trey Murphy III | BKN | STARTER | 32.8 | 17.2/— | 4.5/— | 2.5/— | 24.2/— | 19.7/— |
 | Jrue Holiday | POR | 24+ min | 31.2 | 14.5/— | 3.9/— | 5.1/— | 23.5/— | 19.6/— |
 
 ## PHI @ SAC
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Darius Acuff Jr. | SAC | 24+ min | 35.4 | 23.8/— | 3.2/— | 7/— | 33.9/— | 30.8/— |
-| Domantas Sabonis | SAC | 24+ min | 32 | 15.4/— | 12.7/— | 4.1/— | 32.4/— | 19.5/— |
-| Tyrese Maxey | PHI | 24+ min | 35.2 | 23.9/— | 3.4/— | 5.1/— | 32.3/— | 29.0/— |
-| Joel Embiid | PHI | 24+ min | 30.6 | 19.4/— | 8.5/— | 4.3/— | 32.2/— | 23.6/— |
-| LeBron James | PHI | 24+ min | 33.2 | 18.8/— | 6.7/— | 6.5/— | 32.1/— | 25.4/— |
-| Jaylen Brown | PHI | 24+ min | 29 | 17.9/— | 5/— | 2.8/— | 25.8/— | 20.8/— |
-| VJ Edgecombe | PHI | 24+ min | 34.8 | 13.8/— | 5.3/— | 5.3/— | 24.3/— | 19.1/— |
+| Darius Acuff Jr. | SAC | STARTER | 35.4 | 23.8/— | 3.2/— | 7/— | 33.9/— | 30.8/— |
+| Domantas Sabonis | SAC | STARTER | 32 | 15.4/— | 12.7/— | 4.1/— | 32.4/— | 19.5/— |
+| Tyrese Maxey | PHI | STARTER | 35.2 | 23.9/— | 3.4/— | 5.1/— | 32.3/— | 29.0/— |
+| Joel Embiid | PHI | STARTER, DAY_TO_DAY | 30.6 | 19.4/— | 8.5/— | 4.3/— | 32.2/— | 23.6/— |
+| LeBron James | PHI | STARTER, DAY_TO_DAY | 33.2 | 18.8/— | 6.7/— | 6.5/— | 32.1/— | 25.4/— |
+| VJ Edgecombe | PHI | STARTER | 34.8 | 13.8/— | 5.3/— | 5.3/— | 24.3/— | 19.1/— |
+| Precious Achiuwa | SAC | STARTER | 34 | 13.9/— | 7.7/— | 1.7/— | 23.4/— | 15.6/— |
 
 ## HOU @ LAL
 
 | Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Luka Doncic | LAL | 24+ min | 33.8 | 33.7/— | 6/— | 7.4/— | 47.1/— | 41.1/— |
-| Alperen Sengun | HOU | 24+ min | 33.6 | 24.1/— | 9.5/— | 7.2/— | 40.8/— | 31.3/— |
-| Austin Reaves | LAL | 24+ min | 34 | 24.8/— | 4.1/— | 5.1/— | 33.9/— | 29.9/— |
-| Kevin Durant | HOU | 24+ min | 32 | 21.2/— | 3.9/— | 3.9/— | 29/— | 25.1/— |
-| Amen Thompson | HOU | 24+ min | 29.2 | 15.5/— | 6.6/— | 2.9/— | 25.1/— | 18.5/— |
-| Walker Kessler | LAL | 24+ min | 31.2 | 10.4/— | 11/— | 2.2/— | 23.8/— | 12.7/— |
+| Luka Doncic | LAL | STARTER, DAY_TO_DAY | 33.8 | 33.7/— | 6/— | 7.4/— | 47.1/— | 41.1/— |
+| Alperen Sengun | HOU | STARTER | 33.6 | 24.1/— | 9.5/— | 7.2/— | 40.8/— | 31.3/— |
+| Austin Reaves | LAL | STARTER | 34 | 24.8/— | 4.1/— | 5.1/— | 33.9/— | 29.9/— |
+| Kevin Durant | HOU | STARTER | 32 | 21.2/— | 3.9/— | 3.9/— | 29/— | 25.1/— |
+| Amen Thompson | HOU | STARTER | 29.2 | 15.5/— | 6.6/— | 2.9/— | 25.1/— | 18.5/— |
+| Walker Kessler | LAL | STARTER | 31.2 | 10.4/— | 11/— | 2.2/— | 23.8/— | 12.7/— |
 | Quentin Grimes | LAL | 24+ min | 29.4 | 14.7/— | 3.1/— | 3.2/— | 20.9/— | 17.9/— |
 
 ## v2 vs v4 gaps
