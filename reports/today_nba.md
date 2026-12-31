@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-31 ET
 
-Generated: 2026-12-31 03:55 PM ET
+Generated: 2026-12-31 04:19 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 51 · Role Flips: Cody Williams (bench→starter), Jordan Goodwin (bench→starter), Malik Monk (bench→starter), Marvin Bagley III (bench→starter), Pacome Dadiet (bench→starter), Precious Achiuwa (starter→bench), Trendon Watford (bench→starter)
 
@@ -15,10 +15,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | LAC @ CLE · BLOWOUT · ⚠️ CHECK NEWS | CLE -7.1 | 227.1 | -11.5 / 229.5 | -4.4 / -2.4 | 1:50 PM |
 | ORL @ IND | IND -2 | 220.2 | -2.5 / 217.5 | -0.5 / +2.7 | 1:50 PM |
 | DEN @ MIN · ⚠️ CHECK NEWS | MIN -3.1 | 222.6 | +2.5 / 229.5 | +5.6 / -6.9 | 3:07 PM |
-| BKN @ SAC | SAC +4.2 | 221.4 | +4.5 / 224.5 | +0.3 / -3.1 | 3:07 PM |
-| LAL @ NO · B2B: NO · BLOWOUT | NO +7.2 | 226 | +10.5 / 225.5 | +3.3 / +0.5 | 3:07 PM |
-| MIA @ OKC | OKC -5.3 | 228.5 | -2.5 / 226.5 | +2.8 / +2.0 | 3:07 PM |
-| NY @ PHX · B2B: NY/PHX | PHX -2.6 | 217.9 | -1.5 / 212.5 | +1.1 / +5.4 | 3:07 PM |
+| BKN @ SAC | SAC +2.4 | 223.1 | +5.5 / 224.5 | +3.1 / -1.4 | 4:17 PM |
+| LAL @ NO · B2B: NO · BLOWOUT · ⚠️ CHECK NEWS | NO +5.6 | 227.6 | +10.5 / 225.5 | +4.9 / +2.1 | 4:17 PM |
+| MIA @ OKC | OKC -5.3 | 228.5 | -2.5 / 226.5 | +2.8 / +2.0 | 4:17 PM |
+| NY @ PHX · B2B: NY/PHX | PHX -0.9 | 219.7 | -1.5 / 211.5 | -0.6 / +8.2 | 4:17 PM |
 
 ## NBA Game Line Edges
 
@@ -26,11 +26,10 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Market | Lean (Mkt) | Δ |
 | --- | --- | --- | --- |
-| BKN @ SAC | O/U | Under 224.5 | -3.1 |
-| LAL @ NO | ATS | NO +10.5 | +3.3 |
+| BKN @ SAC | ATS | SAC +5.5 | +3.1 |
 | MIA @ OKC | ATS | OKC -2.5 | +2.8 |
 | MIA @ OKC | O/U | Over 226.5 | +2.0 |
-| NY @ PHX | O/U | Over 212.5 | +5.4 |
+| NY @ PHX | O/U | Over 211.5 | +8.2 |
 
 ## Top Edges
 
@@ -40,46 +39,33 @@ NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Sandro Mamukelashvili | LAL | REB | Under | 4.5 (fanatics fallback) -110 | 1.5× | -1.1 | ⚠️ BLOWOUT |
-| Aday Mara | OKC | PRA | Over | 23.5 (FD) -120 | 1.5× | +4.5 | ⚠️ OVER (45% bucket) |
-| Quentin Grimes | LAL | PRA | Over | 16.5 (FD) -104 | 1.5× | +4.4 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Quentin Grimes | LAL | PA | Over | 13.5 (FD) -106 | 1.3× | +4.0 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Giannis Antetokounmpo | MIA | PRA | Under | 43.5 (FD) -120 | 1.5× | -2.9 | — |
-| Bennett Stirtz | OKC | REB | Over | 1.5 (betrivers fallback) -175 | 1.3× | +1.6 | ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
-| Marvin Bagley III | DEN | REB | Over | 4.5 (FD) +110 | 1.1× | +1.4 | ROLE FLIP, ⚠️ OVER (45% bucket) |
-| Bennett Stirtz | OKC | PRA | Over | 13.5 (FD) -102 | 1.2× | +3.5 | ⚠️ OVER (45% bucket) |
-| Bennett Stirtz | OKC | PA | Over | 10.5 (fanatics fallback) -105 | 1.1× | +3.4 | ⚠️ OVER (45% bucket) |
-| Karl-Anthony Towns | NY | PA | Over | 23.5 (DK) -106 | 1.2× | +3.5 | B2B, ⚠️ OVER (45% bucket) |
+| Aday Mara | OKC | PRA | Over | 23.5 (FD) -118 | 1.5× | +4.5 | ⚠️ OVER (45% bucket) |
+| Quentin Grimes | LAL | PRA | Over | 16.5 (FD) -108 | 1.5× | +4.4 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
+| Quentin Grimes | LAL | PA | Over | 13.5 (FD) -112 | 1.3× | +4.0 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
+| Giannis Antetokounmpo | MIA | PRA | Under | 43.5 (FD) -115 | 1.5× | -2.9 | — |
+| Bennett Stirtz | OKC | REB | Over | 1.5 (betrivers fallback) -190 | 1.3× | +1.6 | ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
+| Bennett Stirtz | OKC | PRA | Over | 13.5 (FD) +100 | 1.2× | +3.5 | ⚠️ OVER (45% bucket) |
+| Bennett Stirtz | OKC | PA | Over | 10.5 (fanatics fallback) -110 | 1.1× | +3.4 | ⚠️ OVER (45% bucket) |
+| Egor Demin | BKN | PRA | Over | 12.5 (FD) -118 | 1.1× | +3.4 | ⚠️ OVER (45% bucket) |
+| Giannis Antetokounmpo | MIA | PA | Under | 31.5 (FD) -120 | 1.2× | -2.4 | — |
 
-⚠️ Quarantined Outliers (26): >40% market gap — verify role or availability guardrail.
+⚠️ Quarantined Outliers (13): >40% market gap — verify role or availability guardrail.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
-| Christian Braun | DEN | REB | 3.5 | 4.5 (FD) | -1.0 | ⚠️ STAR OUT — usage spike risk |
+| Saddiq Bey | NO | PA | 13.1 | 16.5 (FD) | -3.4 | ⚠️ STAR OUT — usage spike risk |
+| Saddiq Bey | NO | PRA | 17.0 | 21.5 (FD) | -4.5 | ⚠️ STAR OUT — usage spike risk |
 | Precious Achiuwa | SAC | REB | 5.2 | 6.5 (FD) | -1.3 | ⚠️ STAR OUT — usage spike risk |
-| Nikola Jokic | DEN | REB | 8.4 | 10.5 (FD) | -2.1 | ⚠️ STAR OUT — usage spike risk |
-| Nikola Jokic | DEN | PA | 28.3 | 35.5 (FD) | -7.2 | ⚠️ STAR OUT — usage spike risk |
-| Donte DiVincenzo | MIN | PA | 10.9 | 13.5 (FD) | -2.6 | ⚠️ STAR OUT — usage spike risk |
-| Nikola Jokic | DEN | PRA | 36.7 | 45.5 (FD) | -8.8 | ⚠️ STAR OUT — usage spike risk |
 | Precious Achiuwa | SAC | PRA | 15.8 | 19.5 (FD) | -3.7 | ⚠️ STAR OUT — usage spike risk |
-| Donte DiVincenzo | MIN | PRA | 13.4 | 16.5 (FD) | -3.1 | ⚠️ STAR OUT — usage spike risk |
-| Jeremiah Fears | NO | PA | 20.0 | 24.5 (FD) | -4.5 | ⚠️ STAR OUT — usage spike risk |
-| Jeremiah Fears | NO | PRA | 24.2 | 29.5 (FD) | -5.3 | ⚠️ STAR OUT — usage spike risk |
-| Christian Braun | DEN | PRA | 15.2 | 18.5 (FD) | -3.3 | ⚠️ STAR OUT — usage spike risk |
-| Cameron Johnson | DEN | PRA | 15.4 | 18.5 (DK) | -3.1 | ⚠️ STAR OUT — usage spike risk |
 | Darius Acuff Jr. | SAC | AST | 6.2 | 7.5 (FD) | -1.3 | ⚠️ STAR OUT — usage spike risk |
-| Nikola Jokic | DEN | AST | 7.1 | 8.5 (FD) | -1.4 | ⚠️ STAR OUT — usage spike risk |
-| Jamal Murray | DEN | AST | 4.7 | 5.5 (FD) | -0.8 | ⚠️ STAR OUT — usage spike risk |
-| Cameron Johnson | DEN | PA | 12.4 | 14.5 (DK) | -2.1 | ⚠️ STAR OUT — usage spike risk |
-| Zach LaVine | SAC | PA | 18.0 | 20.5 (FD) | -2.5 | ⚠️ STAR OUT — usage spike risk |
+| Jeremiah Fears | NO | PRA | 24.2 | 27.5 (FD) | -3.3 | ⚠️ STAR OUT — usage spike risk |
 | Jalen Green | NO | PRA | 21.6 | 24.5 (FD) | -2.9 | ⚠️ STAR OUT — usage spike risk |
+| Jeremiah Fears | NO | PA | 20.0 | 22.5 (FD) | -2.5 | ⚠️ STAR OUT — usage spike risk |
 | Jalen Green | NO | PA | 18.4 | 20.5 (FD) | -2.1 | ⚠️ STAR OUT — usage spike risk |
 | Darius Acuff Jr. | SAC | PA | 28.4 | 31.5 (FD) | -3.1 | ⚠️ STAR OUT — usage spike risk |
-| Jamal Murray | DEN | PA | 29.3 | 32.5 (FD) | -3.2 | ⚠️ STAR OUT — usage spike risk |
-| Ayo Dosunmu | MIN | PA | 20.4 | 22.5 (FD) | -2.1 | ⚠️ STAR OUT — usage spike risk |
 | Zach LaVine | SAC | PRA | 21.3 | 23.5 (FD) | -2.2 | ⚠️ STAR OUT — usage spike risk |
-| Jamal Murray | DEN | PRA | 33.3 | 36.5 (FD) | -3.2 | ⚠️ STAR OUT — usage spike risk |
 | Darius Acuff Jr. | SAC | PRA | 31.5 | 34.5 (FD) | -3.0 | ⚠️ STAR OUT — usage spike risk |
-| Ayo Dosunmu | MIN | PRA | 24.5 | 26.5 (FD) | -2.0 | ⚠️ STAR OUT — usage spike risk |
+| Domantas Sabonis | SAC | PRA | 28.3 | 30.5 (FD) | -2.2 | ⚠️ STAR OUT — usage spike risk |
 
 ## MIL @ ATL
 
