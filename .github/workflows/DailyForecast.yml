@@ -185,7 +185,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     continue-on-error: true
-    timeout-minutes: 20
+    # Allow a retry from a newer historical-data tip without truncating publication.
+    timeout-minutes: 35
     steps:
       - name: Check out model code
         uses: actions/checkout@v4

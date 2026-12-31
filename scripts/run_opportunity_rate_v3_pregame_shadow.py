@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import argparse
 import sqlite3
+import sys
 from collections import defaultdict
 from contextlib import closing
 from datetime import timedelta
 from pathlib import Path
-from time import sleep
+from time import perf_counter, sleep
 
 from betting_model.forecast_archive import archive_forecast, connect
 from betting_model.opportunity_rate_v3 import (
@@ -249,7 +250,9 @@ def main():
     parser.add_argument("--capture-id")
     args = parser.parse_args()
     day = slate_date(_utc_now(), args.date)
+    started = perf_counter()
     revisions = generate(args.data_root, args.archive, args.lineups, day, capture_id=args.capture_id)
+    print(f"NBA v3 pregame forecast generation: {perf_counter() - started:.2f}s", file=sys.stderr, flush=True)
     print(f"### NBA v3 pregame shadow · {day} ET\n")
     if revisions:
         print("| Game | Forecasts | Role flips (spot starters / demotions) | OUT exclusions |")
@@ -259,7 +262,9 @@ def main():
     else:
         print("No new eligible pre-tip v3 forecasts; existing snapshots are unchanged.")
     if args.archive.exists():
+        started = perf_counter()
         graded = grade(args.archive, args.data_root)
+        print(f"NBA v3 pregame archive grading: {perf_counter() - started:.2f}s", file=sys.stderr, flush=True)
         print(f"\nNew grades across shadow versions: {graded['graded']} final, {graded['void_dnp']} DNP.")
 
 

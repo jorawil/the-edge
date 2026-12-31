@@ -249,3 +249,53 @@ def test_pending_forecasts_exposes_forward_compatible_payload_fields(tmp_path, m
     assert row["efficiency_window_games"] == 20
     assert row["n_efficiency_history"] == 20
     assert row["payload"]["home_team_name"] == "Indianapolis Colts"
+
+
+def test_result_lookup_indexes_migrate_without_changing_archived_rows(tmp_path, monkeypatch):
+    """An existing archive gets indexed, not rewritten, including corrections."""
+    import sqlite3
+
+    now = datetime(2026, 11, 22, 12, 0, tzinfo=timezone.utc)
+    clock = {"now": now}
+    monkeypatch.setattr(archive, "_now", lambda: clock["now"])
+    path = tmp_path / "legacy.sqlite"
+    saved = archive.archive_forecast(_snapshot(now), path)
+    assert saved["ok"]
+    pending = archive.archive_forecast({**_snapshot(now), "event_id": "game-2"}, path)
+    assert pending["ok"]
+    clock["now"] = now + timedelta(hours=3)
+    kwargs = dict(game_status="final", result_source="ESPN",
+                  retrieved_at=clock["now"].isoformat(), path=path)
+    first = archive.attach_forecast_result(saved["snapshot_id"], actual_stat=28, **kwargs)
+    assert first["ok"]
+    correction = archive.attach_forecast_result(
+        saved["snapshot_id"], actual_stat=29, supersedes_result_id=first["result_id"], **kwargs)
+    assert correction["ok"]
+    with sqlite3.connect(path) as conn:
+        # Simulate an archive produced before this additive migration.
+        conn.execute("DROP INDEX forecast_results_snapshot_id_idx")
+        conn.execute("DROP INDEX forecast_results_supersedes_idx")
+        snapshots = conn.execute("SELECT * FROM forecast_snapshots ORDER BY snapshot_id").fetchall()
+        results = conn.execute("SELECT * FROM forecast_results ORDER BY result_id").fetchall()
+    for _ in range(2):
+        with archive.connect(path) as conn:
+            indexes = {row["name"] for row in conn.execute("PRAGMA index_list(forecast_results)")}
+            assert {"forecast_results_snapshot_id_idx", "forecast_results_supersedes_idx"} <= indexes
+            assert [tuple(r) for r in conn.execute(
+                "SELECT * FROM forecast_snapshots ORDER BY snapshot_id")] == snapshots
+            assert [tuple(r) for r in conn.execute(
+                "SELECT * FROM forecast_results ORDER BY result_id")] == results
+            plan = conn.execute("""
+                EXPLAIN QUERY PLAN SELECT s.snapshot_id FROM forecast_snapshots s
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM forecast_results r WHERE r.snapshot_id=s.snapshot_id
+                    AND NOT EXISTS (
+                        SELECT 1 FROM forecast_results newer WHERE newer.supersedes_result_id=r.result_id
+                    )
+                )
+            """).fetchall()
+            detail = " ".join(row["detail"] for row in plan)
+            assert "forecast_results_snapshot_id_idx" in detail
+            assert "forecast_results_supersedes_idx" in detail
+    assert [row["snapshot_id"] for row in archive.pending_forecasts(path)] == [pending["snapshot_id"]]
+    assert archive.forecast_metrics(path)["groups"][0]["mean_signed_error"] == pytest.approx(4.5)

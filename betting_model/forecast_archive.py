@@ -109,6 +109,13 @@ def migrate(conn: sqlite3.Connection) -> int:
         supersedes_result_id TEXT,
         FOREIGN KEY (supersedes_result_id) REFERENCES forecast_results(result_id)
     );
+    -- Both active-result anti-joins used by grading need indexed lookups.
+    -- These additive, non-unique indexes preserve every snapshot and result,
+    -- including correction chains in databases created before this migration.
+    CREATE INDEX IF NOT EXISTS forecast_results_snapshot_id_idx
+    ON forecast_results(snapshot_id);
+    CREATE INDEX IF NOT EXISTS forecast_results_supersedes_idx
+    ON forecast_results(supersedes_result_id);
     CREATE TRIGGER IF NOT EXISTS forecast_snapshots_no_update
     BEFORE UPDATE ON forecast_snapshots BEGIN
         SELECT RAISE(ABORT, 'forecast snapshots are immutable');

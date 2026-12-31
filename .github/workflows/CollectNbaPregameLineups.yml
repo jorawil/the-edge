@@ -135,7 +135,7 @@ jobs:
     # The collector stays independent. Give the pre-tip publisher and
     # bounded push retries room; failures of the actual publish stay visible.
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
