@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-31 ET
 
-Generated: 2026-12-31 05:18 PM ET
+Generated: 2026-12-31 06:56 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 52 · Role Flips: Cody Williams (bench→starter), Jordan Goodwin (bench→starter), Malik Monk (bench→starter), Marvin Bagley III (bench→starter), Pacome Dadiet (bench→starter), Precious Achiuwa (starter→bench), Trendon Watford (bench→starter)
+OUT exclusions: 54 · Role Flips: Cody Williams (bench→starter), Jordan Goodwin (bench→starter), Malik Monk (bench→starter), Marvin Bagley III (bench→starter), Pacome Dadiet (bench→starter), Precious Achiuwa (starter→bench), Sandro Mamukelashvili (bench→starter), Trendon Watford (bench→starter)
 
 ## Fair game lines
 
@@ -16,9 +16,9 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | ORL @ IND | IND -2 | 220.2 | -2.5 / 217.5 | -0.5 / +2.7 | 1:50 PM |
 | DEN @ MIN · ⚠️ CHECK NEWS | MIN -3.1 | 222.6 | +2.5 / 229.5 | +5.6 / -6.9 | 3:07 PM |
 | BKN @ SAC | SAC +4.2 | 221.4 | +5.5 / 224.5 | +1.3 / -3.1 | 5:18 PM |
-| LAL @ NO · B2B: NO · BLOWOUT | NO +7.2 | 226 | +10.5 / 225.5 | +3.3 / +0.5 | 5:18 PM |
-| MIA @ OKC | OKC -5.3 | 228.5 | -2.5 / 226.5 | +2.8 / +2.0 | 5:18 PM |
-| NY @ PHX · B2B: NY/PHX | PHX -2.9 | 217.6 | -1.5 / 211.5 | +1.4 / +6.1 | 5:18 PM |
+| LAL @ NO · B2B: NO · BLOWOUT · ⚠️ CHECK NEWS | NO +6.0 | 224.9 | +10.5 / 226.5 | +4.5 / -1.6 | 6:55 PM |
+| MIA @ OKC | OKC -5.9 | 227.9 | -2.5 / 226.5 | +3.4 / +1.4 | 6:56 PM |
+| NY @ PHX · B2B: NY/PHX | PHX -2.9 | 217.6 | -1.5 / 212.5 | +1.4 / +5.1 | 6:56 PM |
 
 ## NBA Game Line Edges
 
@@ -26,11 +26,8 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Market | Lean (Mkt) | Δ |
 | --- | --- | --- | --- |
-| BKN @ SAC | O/U | Under 224.5 | -3.1 |
-| LAL @ NO | ATS | NO +10.5 | +3.3 |
-| MIA @ OKC | ATS | OKC -2.5 | +2.8 |
-| MIA @ OKC | O/U | Over 226.5 | +2.0 |
-| NY @ PHX | O/U | Over 211.5 | +6.1 |
+| MIA @ OKC | ATS | OKC -2.5 | +3.4 |
+| NY @ PHX | O/U | Over 212.5 | +5.1 |
 
 ## Top Edges
 
@@ -39,33 +36,29 @@ NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sandro Mamukelashvili | LAL | REB | Under | 4.5 (fanatics fallback) -110 | 1.5× | -1.1 | ⚠️ BLOWOUT |
-| Aday Mara | OKC | PRA | Over | 23.5 (FD) -113 | 1.5× | +4.5 | ⚠️ OVER (45% bucket) |
-| Bennett Stirtz | OKC | PRA | Over | 12.5 (FD) -118 | 1.5× | +4.5 | ⚠️ OVER (45% bucket) |
-| Quentin Grimes | LAL | PRA | Over | 16.5 (FD) -111 | 1.5× | +4.4 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Quentin Grimes | LAL | PA | Over | 13.5 (FD) -112 | 1.3× | +4.0 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Giannis Antetokounmpo | MIA | PRA | Under | 43.5 (FD) -120 | 1.5× | -2.9 | — |
+| Quentin Grimes | LAL | PRA | Over | 15.5 (FD) -128 | 1.8× | +5.4 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
+| Aday Mara | OKC | PRA | Over | 23.5 (FD) -111 | 1.5× | +4.5 | ⚠️ OVER (45% bucket) |
+| Bennett Stirtz | OKC | PRA | Over | 12.5 (FD) -122 | 1.5× | +4.5 | ⚠️ OVER (45% bucket) |
+| Quentin Grimes | LAL | PA | Over | 13.5 (FD) -102 | 1.3× | +4.0 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
+| Giannis Antetokounmpo | MIA | PRA | Under | 43.5 (FD) -113 | 1.5× | -2.9 | — |
+| Aday Mara | OKC | PA | Over | 14.5 (FD) -122 | 1.3× | +4.0 | ⚠️ OVER (45% bucket) |
 | Miles Bridges | PHX | PRA | Over | 25.5 (FD) -125 | 1.3× | +3.8 | B2B, ⚠️ OVER (45% bucket) |
-| Aday Mara | OKC | PA | Over | 14.5 (FD) -130 | 1.3× | +4.0 | ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
-| Bennett Stirtz | OKC | REB | Over | 1.5 (betrivers fallback) -190 | 1.3× | +1.6 | ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
 | Bennett Stirtz | OKC | PA | Over | 10.5 (fanatics fallback) -105 | 1.1× | +3.4 | ⚠️ OVER (45% bucket) |
+| Karl-Anthony Towns | NY | PA | Over | 23.5 (FD) -114 | 1.2× | +3.5 | B2B, ⚠️ OVER (45% bucket) |
+| Giannis Antetokounmpo | MIA | PA | Under | 31.5 (FD) -118 | 1.2× | -2.4 | — |
 
-⚠️ Quarantined Outliers (12): >40% market gap — verify role or availability guardrail.
+⚠️ Quarantined Outliers (8): >40% market gap — verify role or availability guardrail.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
+| Jose Alvarado | NY | AST | 2.8 | 3.5 (FD) | -0.7 | ⚠️ STAR OUT — usage spike risk |
 | Saddiq Bey | NO | PA | 13.1 | 16.5 (FD) | -3.4 | ⚠️ STAR OUT — usage spike risk |
 | Saddiq Bey | NO | PRA | 17.0 | 21.5 (FD) | -4.5 | ⚠️ STAR OUT — usage spike risk |
-| Precious Achiuwa | SAC | REB | 5.2 | 6.5 (FD) | -1.3 | ⚠️ STAR OUT — usage spike risk |
-| Precious Achiuwa | SAC | PRA | 15.8 | 19.5 (FD) | -3.7 | ⚠️ STAR OUT — usage spike risk |
-| Darius Acuff Jr. | SAC | AST | 6.2 | 7.5 (FD) | -1.3 | ⚠️ STAR OUT — usage spike risk |
-| Jeremiah Fears | NO | PA | 20.0 | 23.5 (FD) | -3.5 | ⚠️ STAR OUT — usage spike risk |
-| Zach LaVine | SAC | PA | 18.0 | 20.5 (FD) | -2.5 | ⚠️ STAR OUT — usage spike risk |
-| Jeremiah Fears | NO | PRA | 24.2 | 27.5 (FD) | -3.3 | ⚠️ STAR OUT — usage spike risk |
-| Jalen Green | NO | PA | 18.4 | 20.5 (FD) | -2.1 | ⚠️ STAR OUT — usage spike risk |
-| Darius Acuff Jr. | SAC | PA | 28.4 | 31.5 (FD) | -3.1 | ⚠️ STAR OUT — usage spike risk |
-| Zach LaVine | SAC | PRA | 21.3 | 23.5 (FD) | -2.2 | ⚠️ STAR OUT — usage spike risk |
-| Darius Acuff Jr. | SAC | PRA | 31.5 | 34.5 (FD) | -3.0 | ⚠️ STAR OUT — usage spike risk |
+| Jose Alvarado | NY | PRA | 12.3 | 15.5 (FD) | -3.2 | ⚠️ STAR OUT — usage spike risk |
+| Jose Alvarado | NY | PA | 10.5 | 12.5 (FD) | -2.0 | ⚠️ STAR OUT — usage spike risk |
+| Jeremiah Fears | NO | PA | 20.0 | 22.5 (FD) | -2.5 | ⚠️ STAR OUT — usage spike risk |
+| Jeremiah Fears | NO | PRA | 24.2 | 26.5 (FD) | -2.3 | ⚠️ STAR OUT — usage spike risk |
+| Luka Doncic | LAL | PRA | 46.4 | 48.5 (FD) | -2.1 | ⚠️ STAR OUT — usage spike risk |
 
 ## MIL @ ATL
 
@@ -133,11 +126,11 @@ NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Luka Doncic | LAL | STARTER, BLOWOUT | 33.4 | 33.1/33.2 | 5.4/5.9 | 7.5/7.3 | 45.9/46.4 | 40.6/40.5 |
 | Austin Reaves | LAL | STARTER, BLOWOUT | 33.8 | 24.8/25 | 4.1/4.5 | 5.2/5.3 | 34/34.8 | 30.0/30.2 |
-| Walker Kessler | LAL | STARTER, DAY_TO_DAY, BLOWOUT | 30.8 | 9.9/10.1 | 11/12.1 | 2.1/2.2 | 23.1/24.4 | 12.0/12.3 |
 | Jeremiah Fears | NO | STARTER, B2B, BLOWOUT | 33.2 | 14.9/14.8 | 4.3/4.2 | 5.1/5.2 | 24.2/24.2 | 20.0/20.0 |
 | Michael Porter Jr. | NO | STARTER, DAY_TO_DAY, B2B, BLOWOUT | 29.2 | 15.6/15.5 | 5.8/5.7 | 2/2.2 | 23.4/23.4 | 17.6/17.7 |
 | Jalen Green | NO | STARTER, B2B, BLOWOUT | 28.6 | 15.4/15.4 | 3.4/3.3 | 2.9/3 | 21.7/21.6 | 18.3/18.4 |
 | Quentin Grimes | LAL | 24+ min, BLOWOUT | 28 | 14.4/14.4 | 3.2/3.5 | 3.1/3 | 20.6/20.9 | 17.5/17.5 |
+| Saddiq Bey | NO | 24+ min, DAY_TO_DAY, B2B, BLOWOUT | 24.4 | 10.9/11 | 4.1/4 | 2/2.1 | 17/17 | 12.9/13.1 |
 
 ## MIA @ OKC
 
@@ -172,4 +165,6 @@ Marvin Bagley III REB: v2 4.1 vs v4 5.9 (Δ +1.7)
 Malik Monk PTS: v2 8.8 vs v4 11.8 (Δ +3.0)
 Precious Achiuwa PTS: v2 12.4 vs v4 9.6 (Δ -2.8)
 Precious Achiuwa REB: v2 7.1 vs v4 5.2 (Δ -1.9)
+Sandro Mamukelashvili PTS: v2 5.3 vs v4 8.3 (Δ +3.0)
+Sandro Mamukelashvili REB: v2 3.1 vs v4 5.1 (Δ +2.0)
 Pacome Dadiet PTS: v2 3.9 vs v4 7.7 (Δ +3.8)
