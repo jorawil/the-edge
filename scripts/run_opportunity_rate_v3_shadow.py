@@ -4,10 +4,12 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
+import sys
 from collections import Counter
 from contextlib import closing
 from datetime import datetime, time, timezone
 from pathlib import Path
+from time import perf_counter
 from zoneinfo import ZoneInfo
 
 from betting_model.forecast_archive import archive_forecast, connect
@@ -182,8 +184,12 @@ def main():
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--days", type=int, default=1)
     args = parser.parse_args()
+    started = perf_counter()
     generation = generate(args.data_root, args.archive, days=args.days)
+    print(f"NBA morning v3 forecast generation: {perf_counter() - started:.2f}s", file=sys.stderr, flush=True)
+    started = perf_counter()
     grading = grade(args.archive, args.data_root)
+    print(f"NBA morning v3 archive grading: {perf_counter() - started:.2f}s", file=sys.stderr, flush=True)
     print(json.dumps({
         "generation": generation,
         "grading": {key: grading[key] for key in (

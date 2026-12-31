@@ -74,6 +74,12 @@ for attempt in 1 2 3 4; do
       save_archive "$v4_path" "$v4"
       v4_ready=true
     else
+      if [ -n "$cached_inputs" ]; then
+        # A genuine daily-data or archive change must rebuild against the
+        # winning tip; never overwrite newly written grades or pair a stale
+        # v4 child with a different v3 parent.
+        stage "model inputs changed; rebuild from current historical-data"
+      fi
       cached_inputs=""
       stage "restore v3/v4 archives"
       restore_archive "$v3_path" "$v3"
@@ -81,15 +87,15 @@ for attempt in 1 2 3 4; do
       if ! restore_archive "$v4_path" "$v4"; then
         v4_readable=false
       fi
-      stage "generate v3"
-      if python -m scripts.run_opportunity_rate_v3_pregame_shadow \
+      stage "generate v3 (bounded)"
+      if timeout 720s python -m scripts.run_opportunity_rate_v3_pregame_shadow \
           --archive "$v3" --lineups "$lineups" --data-root "$history/data" \
           --capture-id "$capture_id" --date "$slate_date" > "$paired_summary"; then
         save_archive "$v3_path" "$v3"
         stage "v3 complete"
         if [ -s "$v3" ] && [ -s "$lineups" ]; then
-          stage "generate v4"
-          if [ "$v4_readable" = true ] && python -m scripts.run_opportunity_rate_v4_shadow \
+          stage "generate v4 (bounded)"
+          if [ "$v4_readable" = true ] && timeout 180s python -m scripts.run_opportunity_rate_v4_shadow \
               --archive "$v4" --lineups "$lineups" --data-root "$history/data" \
               --v3-archive "$v3" --date "$slate_date" --skip-grade >> "$paired_summary"; then
             save_archive "$v4_path" "$v4"

@@ -22,24 +22,33 @@ refresh_morning_v3() {
   if [ -s "$history/$v3" ]; then
     gzip -dc "$history/$v3" > "$db" || return
   fi
-  python -m scripts.run_opportunity_rate_v3_shadow \
+  # A slow model refresh must not prevent publishing newly captured markets.
+  timeout 720s python -m scripts.run_opportunity_rate_v3_shadow \
     --data-root "$history/data" --archive "$db" --days "$days" || return
   gzip -n -9 -c "$db" > "$scratch/v3.sqlite.gz" || return
   mkdir -p "$history/forecasts" || return
   mv "$scratch/v3.sqlite.gz" "$history/$v3"
 }
 
+stage() {
+  printf '[%s] Daily report attempt %s · %s (%ss elapsed)\n' \
+    "$(date -u +%FT%TZ)" "$attempt" "$*" "$SECONDS"
+}
+
 for attempt in 1 2 3 4; do
+  stage "fetch historical-data"
   if git -C "$history" fetch origin historical-data; then
     # Start with the newest lineups, inactive lists, v3/v4 and market archive.
     # Retry the build (not only the push) when another publisher wins the race.
     git -C "$history" reset --hard FETCH_HEAD
     paths=()
+    stage "generate and grade morning v3"
     if refresh_morning_v3; then
       paths+=("$v3")
     else
       echo "::warning::Morning v3 refresh failed; retained archive will be used for reports."
     fi
+    stage "merge fresh market snapshots"
     merge_report_markets "$history" "$scratch"
     merge_report_props "$history" "$scratch"
     if [ -s "$history/$PROPLINE_ARCHIVE" ]; then
@@ -54,6 +63,7 @@ for attempt in 1 2 3 4; do
       if [ "$league" = nfl ]; then
         report_args+=(--archive-nfl-weather)
       fi
+      stage "render $league report"
       if python -m scripts.export_daily_reports "${report_args[@]}"; then
         paths+=("reports/today_${league}.md")
         if [ "$league" = nfl ] && [ -s "$history/$NFL_WEATHER_ARCHIVE" ]; then
@@ -71,7 +81,9 @@ for attempt in 1 2 3 4; do
       exit 0
     fi
     git -C "$history" commit --only -m "Refresh NBA v3 shadow archive and mobile reports (${GITHUB_RUN_ID:-manual})" -- "${paths[@]}"
+    stage "push archive and reports"
     if git -C "$history" push origin HEAD:historical-data; then
+      stage "publish complete"
       exit 0
     fi
   fi

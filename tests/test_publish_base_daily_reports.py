@@ -12,7 +12,8 @@ import pytest
 
 @pytest.mark.skipif(os.name != "posix" or not shutil.which("bash") or not shutil.which("git"),
                     reason="publisher requires Bash and Git")
-def test_base_publisher_rebuilds_reports_and_keeps_new_pregame_inputs_after_push_race(tmp_path):
+@pytest.mark.parametrize("v3_times_out", [False, True])
+def test_base_publisher_rebuilds_reports_and_keeps_new_pregame_inputs_after_push_race(tmp_path, v3_times_out):
     project = Path(__file__).resolve().parents[1]
     remote, history, other = (tmp_path / name for name in ("remote.git", "history", "other"))
     v3 = Path("forecasts/opportunity_rate_v3_shadow.sqlite.gz")
@@ -68,6 +69,8 @@ def test_base_publisher_rebuilds_reports_and_keeps_new_pregame_inputs_after_push
         elif module.endswith("run_opportunity_rate_v3_shadow"):
             archive = option("--archive")
             archive.write_bytes(archive.read_bytes() + b"+daily")
+            if os.environ["FIXTURE_V3_TIMEOUT"] == "1":
+                raise SystemExit(124)  # bounded stage failed after partial scratch write
         elif module.endswith("export_daily_reports"):
             root, league = option("--root"), str(option("--league"))
             reader = gzip.decompress((root / v3).read_bytes()).decode()
@@ -97,14 +100,15 @@ def test_base_publisher_rebuilds_reports_and_keeps_new_pregame_inputs_after_push
     sleeper = bin_dir / "sleep"
     sleeper.write_text("#!/bin/sh\nexit 0\n")
     sleeper.chmod(0o755)
-    env = {**os.environ, "FIXTURE_ROOT": str(tmp_path), "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}"}
+    env = {**os.environ, "FIXTURE_ROOT": str(tmp_path), "FIXTURE_V3_TIMEOUT": str(int(v3_times_out)), "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}"}
     subprocess.run(["bash", "scripts/publish_base_daily_reports.sh", str(history), "1", "2026-12-10"],
                    cwd=project, env=env, check=True, capture_output=True, text=True, timeout=20)
     assert (tmp_path / "calls").read_text().splitlines() == ["capture"]
     assert json.loads((history / markets).read_text()) == {"previous_quote": 1, "fresh_quote": 2}
     for sport in ("nba", "nfl"):
         report = git(history, "show", f"HEAD:reports/today_{sport}.md")
-        assert "morning+v3-pregame+daily" in report
+        assert ("morning+v3-pregame+daily" if not v3_times_out else "morning+v3-pregame;") in report
         assert "'previous_quote': 1" in report and "'fresh_quote': 2" in report
     assert json.loads(git(history, "show", f"HEAD:{weather}")) == {"adjustment": -3}
+    assert gzip.decompress((history / v3).read_bytes()) == (b"morning+v3-pregame" if v3_times_out else b"morning+v3-pregame+daily")
     assert git(history, "status", "--porcelain") == ""
