@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-30 ET
 
-Generated: 2026-12-30 09:02 PM ET
+Generated: 2026-12-30 09:59 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 19 · Role Flips: Ace Bailey (starter→bench), Adem Bona (bench→starter), Brandon Williams (bench→starter), Jordan Goodwin (bench→starter), Kyle Filipowski (bench→starter), Marcus Smart (bench→starter), Svi Mykhailiuk (bench→starter), Tari Eason (bench→starter)
+OUT exclusions: 20 · Role Flips: Ace Bailey (starter→bench), Adem Bona (bench→starter), Bogdan Bogdanovic (bench→starter), Brandon Williams (bench→starter), Jordan Goodwin (bench→starter), Kyle Filipowski (bench→starter), Marcus Smart (bench→starter), Svi Mykhailiuk (bench→starter)
 
 ## Fair game lines
 
@@ -15,7 +15,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | BOS @ CHI · B2B: CHI · BLOWOUT · ⚠️ CHECK NEWS | CHI +6.3 | 224.8 | +12.5 / 225.5 | +6.2 / -0.7 | 1:14 PM |
 | PHI @ PHX · B2B: PHI | PHX -3.3 | 223.4 | -3.5 / 221.5 | -0.2 / +1.9 | 1:14 PM |
 | NY @ UTAH · ⚠️ CHECK NEWS | UTAH +1.1 | 223.1 | +5.5 / 224.5 | +4.4 / -1.4 | 1:14 PM |
-| HOU @ GS · B2B: HOU · ⚠️ CHECK NEWS | GS -0.3 | 219.6 | +4.5 / 219.5 | +4.8 / +0.1 | 9:02 PM |
+| HOU @ GS · B2B: HOU · ⚠️ CHECK NEWS | GS -1.5 | 218.4 | +4.5 / 220.5 | +6.0 / -2.1 | 9:59 PM |
 
 ## NBA Game Line Edges
 
@@ -30,27 +30,24 @@ NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| Alperen Sengun | HOU | PA | Over | 29.5 (FD) -128 | 1.8× | +5.4 | DAY_TO_DAY, B2B, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
 | Alperen Sengun | HOU | PRA | Over | 39.5 (FD) -113 | 1.7× | +5.1 | DAY_TO_DAY, B2B, ⚠️ OVER (45% bucket) |
-| Brandon Williams | GS | PRA | Over | 18.5 (FD) -113 | 1.5× | +4.6 | ROLE FLIP, ⚠️ OVER (45% bucket) |
-| Brandon Williams | GS | PA | Over | 15.5 (FD) -130 | 1.6× | +4.8 | ROLE FLIP, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
-| Alperen Sengun | HOU | PA | Over | 30.5 (FD) -112 | 1.5× | +4.4 | DAY_TO_DAY, B2B, ⚠️ OVER (45% bucket) |
-| Alperen Sengun | HOU | AST | Over | 6.5 (FD) -156 | 1.3× | +1.6 | DAY_TO_DAY, B2B, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
+| Brandon Williams | GS | PA | Over | 16.5 (FD) -122 | 1.3× | +3.8 | ROLE FLIP, ⚠️ OVER (45% bucket) |
+| Brandon Williams | GS | PRA | Over | 19.5 (FD) -108 | 1.2× | +3.6 | ROLE FLIP, ⚠️ OVER (45% bucket) |
 
-⚠️ Quarantined Outliers (11): >40% market gap — verify role or availability guardrail.
+⚠️ Quarantined Outliers (9): >40% market gap — verify role or availability guardrail.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
 | Charles Bassey | GS | REB | 5.4 | 8.5 (FD) | -3.1 | ⚠️ STAR OUT — usage spike risk |
+| Reed Sheppard | HOU | PRA | 13.2 | 20.5 (FD) | -7.3 | ⚠️ STAR OUT — usage spike risk |
+| Reed Sheppard | HOU | PA | 11.6 | 17.5 (FD) | -5.9 | ⚠️ STAR OUT — usage spike risk |
 | Reed Sheppard | HOU | REB | 1.7 | 2.5 (FD) | -0.8 | ⚠️ STAR OUT — usage spike risk |
 | Reed Sheppard | HOU | AST | 2.4 | 3.5 (FD) | -1.1 | ⚠️ STAR OUT — usage spike risk |
-| Reed Sheppard | HOU | PRA | 13.2 | 19.5 (FD) | -6.3 | ⚠️ STAR OUT — usage spike risk |
-| Reed Sheppard | HOU | PA | 11.6 | 16.5 (FD) | -4.9 | ⚠️ STAR OUT — usage spike risk |
 | Jabari Smith Jr. | HOU | PRA | 18.8 | 25.5 (DK) | -6.7 | ⚠️ STAR OUT — usage spike risk |
-| Will Richard | GS | PRA | 7.9 | 10.5 (FD) | -2.6 | ⚠️ STAR OUT — usage spike risk |
 | Jabari Smith Jr. | HOU | REB | 5.0 | 6.5 (DK) | -1.5 | ⚠️ STAR OUT — usage spike risk |
-| Marcus Smart | HOU | PRA | 15.3 | 18.5 (FD) | -3.2 | ⚠️ STAR OUT — usage spike risk |
 | Marcus Smart | HOU | PA | 12.4 | 14.5 (FD) | -2.1 | ⚠️ STAR OUT — usage spike risk |
-| Amen Thompson | HOU | PRA | 28.7 | 31.5 (FD) | -2.8 | ⚠️ STAR OUT — usage spike risk |
+| Marcus Smart | HOU | PRA | 15.3 | 17.5 (FD) | -2.2 | ⚠️ STAR OUT — usage spike risk |
 
 ## NO @ DET
 
@@ -121,10 +118,11 @@ NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7
 | Amen Thompson | HOU | STARTER, B2B | 32.4 | 17.5/17.9 | 7.2/7 | 3.5/3.9 | 28.3/28.7 | 21.0/21.7 |
 | Brandin Podziemski | GS | STARTER | 34.2 | 17.5/17.5 | 4.6/4.1 | 3.9/3.9 | 26/25.5 | 21.4/21.4 |
 | Brandon Williams | GS | STARTER, ROLE FLIP | 23.9 | 13/17.2 | 2.3/2.8 | 2.5/3.2 | 17.7/23.1 | 15.5/20.3 |
-| Tari Eason | HOU | STARTER, DAY_TO_DAY, ROLE FLIP, B2B | 28.5 | 11.8/13.8 | 5.9/6.4 | 1.9/2.4 | 19.7/22.6 | 13.7/16.2 |
 | Gui Santos | GS | STARTER | 27.6 | 12.3/12.1 | 4.6/4.1 | 3.3/3.3 | 20.2/19.5 | 15.6/15.4 |
+| Jabari Smith Jr. | HOU | STARTER, B2B | 25.4 | 11.9/12.3 | 5.2/5 | 1.3/1.5 | 18.5/18.8 | 13.2/13.8 |
 
 ## v2 vs v4 gaps
 
 Brandon Williams PTS: v2 13 vs v4 17.2 (Δ +4.2)
 Marcus Smart PTS: v2 6.3 vs v4 8.5 (Δ +2.2)
+Bogdan Bogdanovic PTS: v2 2.8 vs v4 6.6 (Δ +3.8)
