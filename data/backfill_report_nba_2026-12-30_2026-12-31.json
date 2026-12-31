@@ -6,35 +6,30 @@
    2
   ],
   "skipped_season_type": [],
-  "final": 6,
-  "already_covered": 0,
-  "added": 6,
+  "final": 7,
+  "already_covered": 6,
+  "added": 1,
   "repaired": 0,
   "missing": [
    {
-    "id": "401910226",
-    "name": "San Antonio Spurs at Charlotte Hornets",
-    "reason": "not final (Scheduled)"
-   },
-   {
     "id": "401910227",
     "name": "Milwaukee Bucks at Atlanta Hawks",
-    "reason": "not final (Scheduled)"
+    "reason": "not final (Halftime)"
    },
    {
     "id": "401910228",
     "name": "LA Clippers at Cleveland Cavaliers",
-    "reason": "not final (Scheduled)"
+    "reason": "not final (Halftime)"
    },
    {
     "id": "401910229",
     "name": "Orlando Magic at Indiana Pacers",
-    "reason": "not final (Scheduled)"
+    "reason": "not final (Halftime)"
    },
    {
     "id": "401910230",
     "name": "Denver Nuggets at Minnesota Timberwolves",
-    "reason": "not final (Scheduled)"
+    "reason": "not final (In Progress)"
    },
    {
     "id": "401910231",
