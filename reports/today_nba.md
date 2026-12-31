@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-31 ET
 
-Generated: 2026-12-31 03:37 PM ET
+Generated: 2026-12-31 03:55 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 51 · Role Flips: Cody Williams (bench→starter), Jordan Goodwin (bench→starter), Malik Monk (bench→starter), Marvin Bagley III (bench→starter), Pacome Dadiet (bench→starter), Precious Achiuwa (starter→bench), Trendon Watford (bench→starter)
 
@@ -14,7 +14,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | MIL @ ATL · BLOWOUT | ATL -8.2 | 224.4 | -10.5 / 229.5 | -2.3 / -5.1 | 1:50 PM |
 | LAC @ CLE · BLOWOUT · ⚠️ CHECK NEWS | CLE -7.1 | 227.1 | -11.5 / 229.5 | -4.4 / -2.4 | 1:50 PM |
 | ORL @ IND | IND -2 | 220.2 | -2.5 / 217.5 | -0.5 / +2.7 | 1:50 PM |
-| DEN @ MIN · ⚠️ CHECK NEWS | MIN -3.1 | 222.6 | +1.5 / 229.5 | +4.6 / -6.9 | 3:07 PM |
+| DEN @ MIN · ⚠️ CHECK NEWS | MIN -3.1 | 222.6 | +2.5 / 229.5 | +5.6 / -6.9 | 3:07 PM |
 | BKN @ SAC | SAC +4.2 | 221.4 | +4.5 / 224.5 | +0.3 / -3.1 | 3:07 PM |
 | LAL @ NO · B2B: NO · BLOWOUT | NO +7.2 | 226 | +10.5 / 225.5 | +3.3 / +0.5 | 3:07 PM |
 | MIA @ OKC | OKC -5.3 | 228.5 | -2.5 / 226.5 | +2.8 / +2.0 | 3:07 PM |
