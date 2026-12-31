@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2026-12-31 ET
 
-Generated: 2026-12-31 04:19 PM ET
+Generated: 2026-12-31 04:32 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
@@ -12,7 +12,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| BAL @ CIN | CIN -6.6 | 47.4 | -10.5 / 51.5 | -3.9 / -4.1 | 4:17 PM | Clear |
+| BAL @ CIN | CIN -6.6 | 47.4 | -10.5 / 51.5 | -3.9 / -4.1 | 4:30 PM | Clear |
 | WSH @ JAX | JAX -6.5 | 44.1 | -6.5 / 43.5 | 0.0 / +0.6 | 4:17 PM | Clear |
 | KC @ LAC | LAC +4.7 | 42.9 | +7.5 / 44.5 | +2.8 / -1.6 | 4:17 PM | Dome |
 | NO @ ATL | ATL +0.6 | 45.7 | +2.5 / 45.5 | +1.9 / +0.2 | 4:17 PM | Dome |
@@ -37,25 +37,25 @@ NFL cushion ≥6 yards; PASS_YDS excluded.
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Zay Flowers | BAL | REC_YDS | Under | 76.5 (FD) -113 | 2.4× | -14.1 | ⚠️ BLOWOUT |
-| Ja'Kobi Lane | BAL | REC_YDS | Under | 50.5 (FD) -113 | 2.3× | -13.9 | ⚠️ BLOWOUT |
+| Chase Brown | CIN | RUSH+REC | Over | 67.5 (FD) -115 | 2.5× | +14.7 | ⚠️ BLOWOUT |
+| Ja'Kobi Lane | BAL | REC_YDS | Under | 49.5 (FD) -113 | 2.1× | -12.9 | ⚠️ BLOWOUT |
 | Andrei Iosivas | CIN | REC_YDS | Over | 10.5 (FD) -113 | 2.1× | +12.8 | ⚠️ BLOWOUT |
 | Ja'Marr Chase | CIN | REC_YDS | Under | 85.5 (FD) -113 | 2.1× | -12.5 | ⚠️ BLOWOUT |
-| Josh Cuevas | BAL | REC_YDS | Over | 8.5 (FD) -113 | 1.8× | +11.0 | ⚠️ BLOWOUT |
-| Chase Brown | CIN | RUSH+REC | Over | 71.5 (FD) -113 | 1.8× | +10.7 | ⚠️ BLOWOUT |
-| Samaje Perine | CIN | REC_YDS | Over | 7.5 (FD) -113 | 1.6× | +9.4 | ⚠️ BLOWOUT |
+| Josh Cuevas | BAL | REC_YDS | Over | 7.5 (FD) -113 | 2.0× | +12.0 | ⚠️ BLOWOUT |
 | Dohnte Meyers | CIN | REC_YDS | Over | 7.5 (FD) -113 | 1.5× | +9.1 | ⚠️ BLOWOUT |
 | Tee Higgins | CIN | REC_YDS | Under | 68.5 (FD) -113 | 1.4× | -8.1 | ⚠️ BLOWOUT |
 | Derrick Henry | BAL | RUSH_YDS | Over | 43.5 (FD) -113 | 1.3× | +7.6 | ⚠️ BLOWOUT |
+| Joe Burrow | CIN | RUSH_YDS | Over | 8.5 (FD) -106 | 1.0× | +6.2 | ⚠️ BLOWOUT |
 
 ⚠️ Quarantined Outliers (5): >40% market gap — verify role or availability guardrail.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
 | Justice Hill | BAL | RUSH_YDS | 76.1 | 38.5 (FD) | +37.6 | >40% market gap — verify role |
-| Samaje Perine | CIN | RUSH_YDS | 52.8 | 28.5 (FD) | +24.3 | >40% market gap — verify role |
-| Samaje Perine | CIN | RUSH+REC | 69.7 | 39.5 (FD) | +30.2 | >40% market gap — verify role |
-| Justice Hill | BAL | RUSH+REC | 96.8 | 61.5 (FD) | +35.3 | >40% market gap — verify role |
-| Chase Brown | CIN | RUSH_YDS | 63.8 | 45.5 (FD) | +18.3 | >40% market gap — verify role |
+| Samaje Perine | CIN | RUSH_YDS | 52.8 | 29.5 (FD) | +23.3 | >40% market gap — verify role |
+| Samaje Perine | CIN | RUSH+REC | 69.7 | 43.5 (FD) | +26.2 | >40% market gap — verify role |
+| Justice Hill | BAL | RUSH+REC | 96.8 | 60.5 (FD) | +36.3 | >40% market gap — verify role |
+| Chase Brown | CIN | RUSH_YDS | 63.8 | 43.5 (FD) | +20.3 | >40% market gap — verify role |
 
 ## BAL @ CIN
 
