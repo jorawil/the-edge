@@ -23,6 +23,7 @@ on:
       - "betting_model/projection_engine.py"
       - "betting_model/nfl_projection_context.py"
       - "scripts/merge_forecast_archives.py"
+      - "scripts/publish_daily_forecast_archive.sh"
       - "betting_model/game_features.py"
       - "betting_model/game_outcomes.py"
       - "betting_model/game_outcomes_archive.py"
@@ -129,48 +130,7 @@ jobs:
       - name: Save data, forecast archive, and reports
         env:
           RUN_ID: ${{ github.run_id }}
-        run: |
-          cd historical-data
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          test -s forecasts/forecast_archive.sqlite.gz || { echo "::error::Compressed player-prop archive missing."; exit 1; }
-          git add -f forecasts/forecast_archive.sqlite.gz
-          if git diff --cached --quiet; then
-            echo "No historical data, forecast archive, or report changes."
-          else
-            git commit -m "Refresh daily pregame forecasts (${RUN_ID})"
-            for attempt in 1 2 3 4; do
-              if git push origin HEAD:historical-data; then
-                exit 0
-              fi
-              git fetch origin historical-data
-              if ! git rebase FETCH_HEAD; then
-                # The NFL pregame writer now also appends to this archive.
-                # Merge the immutable SQLite rows only for this one binary
-                # conflict; all other conflicts still fail safely.
-                archive=forecasts/forecast_archive.sqlite.gz
-                conflict="$(git diff --name-only --diff-filter=U)"
-                scratch="$(mktemp -d)"
-                if [ "$conflict" = "$archive" ] &&
-                    git show ":2:$archive" > "$scratch/upstream.gz" &&
-                    git show ":3:$archive" > "$scratch/incoming.gz" &&
-                    python "$GITHUB_WORKSPACE/scripts/merge_forecast_archives.py" \
-                      "$scratch/upstream.gz" "$scratch/incoming.gz" "$archive" &&
-                    git add -f -- "$archive" && GIT_EDITOR=true git rebase --continue; then
-                  rm -rf "$scratch"
-                else
-                  rm -rf "$scratch"
-                  git rebase --abort
-                  echo "::error::Could not reconcile the daily forecast archive with historical-data."
-                  exit 1
-                fi
-              fi
-              sleep "$((attempt * 2))"
-            done
-            echo "::error::Could not publish the daily forecast archives after four attempts."
-            exit 1
-          fi
+        run: bash scripts/publish_daily_forecast_archive.sh historical-data
       - name: Upload daily forecast reports
         if: always()
         uses: actions/upload-artifact@v4
