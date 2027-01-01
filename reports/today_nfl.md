@@ -1,10 +1,9 @@
 # NFL cheat sheet — 2026-12-31 ET
 
-Generated: 2026-12-31 04:32 PM ET
+Generated: 2026-12-31 07:27 PM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 0 (game feed)
+OUT exclusions: 10 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
-Same-day NFL exclusion snapshot not available.
 
 ## Fair game lines (today + next 6 days)
 
@@ -18,7 +17,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | NO @ ATL | ATL +0.6 | 45.7 | +2.5 / 45.5 | +1.9 / +0.2 | 4:17 PM | Dome |
 | IND @ CLE | CLE -4.5 | 43.3 | -6.5 / 41.5 | -2.0 / +1.8 | 4:17 PM | Clear |
 | NYG @ DAL | DAL -2.1 | 49 | -3.0 / 53.5 | -0.9 / -4.5 | 4:17 PM | Dome |
-| PIT @ TEN | TEN +1.5 | 38.2 | +2.5 / 38.5 | +1.0 / -0.3 | 4:17 PM | ⚠️ WIND 22mph / RAIN (-4.5) |
+| PIT @ TEN | TEN +1.5 | 39.7 | +2.5 / 38.5 | +1.0 / +1.2 | 4:17 PM | ⚠️ WIND 22mph (-3.0) |
 | BUF @ MIA | MIA +6.8 | 45.7 | +16.5 / 43.5 | +9.7 / +2.2 | 4:17 PM | Clear |
 | MIN @ NYJ | NYJ -1.1 | 39.8 | +3.5 / 38.5 | +4.6 / +1.3 | 4:17 PM | ⚠️ WIND 20mph (-1.5) |
 | LAR @ TB | TB -0.5 | 43.6 | +3.5 / 40.5 | +4.0 / +3.1 | 4:17 PM | Clear |
@@ -36,8 +35,8 @@ NFL cushion ≥6 yards; PASS_YDS excluded.
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| Chase Brown | CIN | RUSH+REC | Over | 68.5 (FD) -111 | 2.3× | +13.7 | ⚠️ BLOWOUT |
 | Zay Flowers | BAL | REC_YDS | Under | 76.5 (FD) -113 | 2.4× | -14.1 | ⚠️ BLOWOUT |
-| Chase Brown | CIN | RUSH+REC | Over | 67.5 (FD) -115 | 2.5× | +14.7 | ⚠️ BLOWOUT |
 | Ja'Kobi Lane | BAL | REC_YDS | Under | 49.5 (FD) -113 | 2.1× | -12.9 | ⚠️ BLOWOUT |
 | Andrei Iosivas | CIN | REC_YDS | Over | 10.5 (FD) -113 | 2.1× | +12.8 | ⚠️ BLOWOUT |
 | Ja'Marr Chase | CIN | REC_YDS | Under | 85.5 (FD) -113 | 2.1× | -12.5 | ⚠️ BLOWOUT |
@@ -54,7 +53,7 @@ NFL cushion ≥6 yards; PASS_YDS excluded.
 | Justice Hill | BAL | RUSH_YDS | 76.1 | 38.5 (FD) | +37.6 | >40% market gap — verify role |
 | Samaje Perine | CIN | RUSH_YDS | 52.8 | 29.5 (FD) | +23.3 | >40% market gap — verify role |
 | Samaje Perine | CIN | RUSH+REC | 69.7 | 43.5 (FD) | +26.2 | >40% market gap — verify role |
-| Justice Hill | BAL | RUSH+REC | 96.8 | 60.5 (FD) | +36.3 | >40% market gap — verify role |
+| Justice Hill | BAL | RUSH+REC | 96.8 | 61.5 (FD) | +35.3 | >40% market gap — verify role |
 | Chase Brown | CIN | RUSH_YDS | 63.8 | 43.5 (FD) | +20.3 | >40% market gap — verify role |
 
 ## BAL @ CIN
