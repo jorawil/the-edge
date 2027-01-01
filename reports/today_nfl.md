@@ -1,8 +1,8 @@
-# NFL cheat sheet — 2026-12-31 ET
+# NFL cheat sheet — 2027-01-01 ET
 
-Generated: 2026-12-31 11:02 PM ET
+Generated: 2027-01-01 01:23 AM ET
 Projection source: active opportunity-rate-v2 snapshots
-OUT exclusions: 10 (game feed)
+OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
 
 ## Fair game lines (today + next 6 days)
@@ -11,7 +11,6 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET | Weather |
 | --- | --- | --- | --- | --- | --- | --- |
-| BAL @ CIN | CIN -6.6 | 47.4 | -10.5 / 51.5 | -3.9 / -4.1 | 4:30 PM | Clear |
 | WSH @ JAX | JAX -6.5 | 44.1 | -6.5 / 43.5 | 0.0 / +0.6 | 4:17 PM | Clear |
 | KC @ LAC | LAC +4.7 | 42.9 | +7.5 / 44.5 | +2.8 / -1.6 | 4:17 PM | Dome |
 | NO @ ATL | ATL +0.6 | 45.7 | +2.5 / 45.5 | +1.9 / +0.2 | 4:17 PM | Dome |
@@ -31,27 +30,3 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 ## Top Edges
 
 No qualified pregame prop lines.
-
-## BAL @ CIN
-
-| Player | Team | Tag | PASS_YDS | RUSH_YDS | REC | REC_YDS | RUSH+REC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Jacoby Brissett | BAL | QB | 238.9 | 10.6 | — | — | — |
-| Derrick Henry | BAL | RB1 ⚠️ SCRIPT | — | 51.1 | 1.5 | 9.5 | 60.6 |
-| Justice Hill | BAL | RB2 ⚠️ SCRIPT | — | 76.1 | 3.3 | 20.7 | 96.8 |
-| Zay Flowers | BAL | REC | — | 7.1 | 5.3 | 62.4 | 69.5 |
-| Justice Hill | BAL | REC ⚠️ SCRIPT | — | 76.1 | 3.3 | 20.7 | 96.8 |
-| Ja'Kobi Lane | BAL | REC | — | — | 3.2 | 36.6 | 36.6 |
-| Devin Duvernay | BAL | REC | — | 5.9 | 1.3 | 11.3 | 17.2 |
-| Mark Andrews | BAL | REC | — | 7.6 | 3.2 | 22.6 | 30.2 |
-| Matt Hibner | BAL | REC | — | — | 1.6 | 15 | 15.0 |
-| Joe Burrow | CIN | QB | 274 | 14.7 | — | — | — |
-| Chase Brown | CIN | RB1 | — | 63.8 | 3.4 | 18.5 | 82.2 |
-| Samaje Perine | CIN | RB2 | — | 52.8 | 2.3 | 16.9 | 69.7 |
-| Ja'Marr Chase | CIN | REC | — | 5.5 | 7.1 | 73 | 78.5 |
-| Tee Higgins | CIN | REC | — | — | 4.9 | 60.4 | 60.4 |
-| Chase Brown | CIN | REC | — | 63.8 | 3.4 | 18.5 | 82.2 |
-| Colbie Young | CIN | REC | — | — | 1 | 7.9 | 7.9 |
-| Andrei Iosivas | CIN | REC | — | 4.5 | 2.2 | 23.3 | 27.8 |
-| Mike Gesicki | CIN | REC | — | — | 2.3 | 24.7 | 24.7 |
-| Drew Sample | CIN | REC | — | — | 1.5 | 11.1 | 11.1 |
