@@ -1,8 +1,8 @@
 # NBA cheat sheet — 2026-12-31 ET
 
-Generated: 2026-12-31 08:51 PM ET
+Generated: 2026-12-31 08:56 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 54 · Role Flips: Cody Williams (bench→starter), Jordan Goodwin (bench→starter), Malik Monk (bench→starter), Marvin Bagley III (bench→starter), Pacome Dadiet (bench→starter), Precious Achiuwa (starter→bench), Sandro Mamukelashvili (bench→starter), Trendon Watford (bench→starter)
+OUT exclusions: 55 · Role Flips: Cody Williams (bench→starter), Jordan Goodwin (bench→starter), Malik Monk (bench→starter), Marvin Bagley III (bench→starter), Pacome Dadiet (bench→starter), Precious Achiuwa (starter→bench), Sandro Mamukelashvili (bench→starter), Trendon Watford (bench→starter)
 
 ## Fair game lines
 
@@ -18,13 +18,15 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | BKN @ SAC | SAC +4.2 | 221.4 | +5.5 / 224.5 | +1.3 / -3.1 | 5:18 PM |
 | LAL @ NO · B2B: NO · BLOWOUT · ⚠️ CHECK NEWS | NO +6.0 | 224.9 | +10.5 / 226.5 | +4.5 / -1.6 | 6:55 PM |
 | MIA @ OKC | OKC -5.9 | 227.9 | -2.5 / 226.5 | +3.4 / +1.4 | 6:56 PM |
-| NY @ PHX · B2B: NY/PHX · ⚠️ CHECK NEWS | PHX -2.9 | 217.6 | +1.5 / 215.5 | +4.4 / +2.1 | 6:56 PM |
+| NY @ PHX · B2B: NY/PHX | PHX -1.4 | 216.1 | +1.5 / 215.5 | +2.9 / +0.6 | 8:56 PM |
 
 ## NBA Game Line Edges
 
 |Δ| ≥2.0; upcoming games only, excluding ⚠️ CHECK NEWS. Δ: + home/over, − away/under.
 
-No qualified pregame game lines.
+| Game | Market | Lean (Mkt) | Δ |
+| --- | --- | --- | --- |
+| NY @ PHX | ATS | PHX +1.5 | +2.9 |
 
 ## Top Edges
 
@@ -33,17 +35,15 @@ NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Miles Bridges | PHX | PRA | Over | 25.5 (FD) -125 | 1.3× | +3.8 | B2B, ⚠️ OVER (45% bucket) |
-| Karl-Anthony Towns | NY | PA | Over | 23.5 (FD) -114 | 1.2× | +3.5 | B2B, ⚠️ OVER (45% bucket) |
-| Karl-Anthony Towns | NY | PRA | Over | 36.5 (FD) -120 | 1.2× | +3.6 | B2B, ⚠️ OVER (45% bucket) |
+| Karl-Anthony Towns | NY | PRA | Over | 36.5 (FD) -122 | 1.2× | +3.6 | B2B, ⚠️ OVER (45% bucket) |
+| Karl-Anthony Towns | NY | PA | Over | 23.5 (FD) -122 | 1.2× | +3.5 | B2B, ⚠️ OVER (45% bucket) |
 
-⚠️ Quarantined Outliers (3): >40% market gap — verify role or availability guardrail.
+⚠️ Quarantined Outliers (2): >40% market gap — verify role or availability guardrail.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
 | Jose Alvarado | NY | AST | 2.8 | 3.5 (FD) | -0.7 | ⚠️ STAR OUT — usage spike risk |
 | Jose Alvarado | NY | PRA | 12.3 | 15.5 (FD) | -3.2 | ⚠️ STAR OUT — usage spike risk |
-| Jose Alvarado | NY | PA | 10.5 | 12.5 (FD) | -2.0 | ⚠️ STAR OUT — usage spike risk |
 
 ## MIL @ ATL
 
@@ -135,11 +135,11 @@ NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Karl-Anthony Towns | NY | STARTER, B2B | 36.2 | 22.5/22.4 | 13.8/13.1 | 4.7/4.6 | 41.1/40.1 | 27.2/27.0 |
 | Devin Booker | PHX | STARTER, B2B | 36 | 28.4/28.5 | 3.2/3.3 | 4.6/4.6 | 36.1/36.4 | 33.0/33.1 |
-| Jalen Brunson | NY | STARTER, DAY_TO_DAY, B2B | 37.6 | 25.7/25.7 | 3.2/3.1 | 6.5/6.3 | 35.3/35.2 | 32.2/32.0 |
+| Jalen Brunson | NY | STARTER, B2B | 37.6 | 25.7/25.7 | 3.2/3.1 | 6.5/6.3 | 35.3/35.2 | 32.2/32.0 |
 | Miles Bridges | PHX | STARTER, B2B | 35.6 | 18.9/19.1 | 7.1/7.2 | 3.1/3.1 | 29.1/29.3 | 22.0/22.1 |
 | Mikal Bridges | NY | STARTER, B2B | 36.6 | 16.4/16.6 | 3.9/3.7 | 3.5/3.5 | 23.8/23.8 | 19.9/20.1 |
 | Josh Hart | NY | STARTER, B2B | 35.8 | 9.6/10.1 | 7.4/7.1 | 5.8/5.7 | 22.9/22.9 | 15.4/15.8 |
-| Collin Gillespie | PHX | 24+ min, B2B | 26 | 12.6/12.5 | 3.5/3.6 | 3.8/3.8 | 19.9/19.9 | 16.4/16.4 |
+| Collin Gillespie | PHX | STARTER, B2B | 26 | 12.6/12.7 | 3.5/3.6 | 3.8/3.8 | 19.9/20.1 | 16.4/16.5 |
 
 ## v2 vs v4 gaps
 
