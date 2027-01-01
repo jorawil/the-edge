@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2027-01-01 ET
 
-Generated: 2027-01-01 01:06 PM ET
+Generated: 2027-01-01 03:50 PM ET
 Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
 OUT exclusions: 0 · Role Flips: None
 
@@ -11,11 +11,11 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
 | SA @ WSH · B2B: SA · BLOWOUT · ⚠️ CHECK NEWS | WSH +7.3 | 220.2 | +11.5 / 216.5 | +4.2 / +3.7 | 1:04 PM |
-| ORL @ DET · B2B: ORL · ⚠️ CHECK NEWS | DET -2.1 | 219.4 | -6.5 / 211.5 | -4.3 / +7.9 | 1:04 PM |
-| LAC @ TOR · B2B: LAC · ⚠️ CHECK NEWS | TOR -5.5 | 224.1 | -9.5 / 219.5 | -4.0 / +4.6 | 1:04 PM |
-| PHI @ MIL · B2B: MIL · BLOWOUT · ⚠️ CHECK NEWS | MIL +3.8 | 226 | +13.5 / 229.5 | +9.7 / -3.5 | 1:04 PM |
+| ORL @ DET · B2B: ORL · ⚠️ CHECK NEWS | DET -2.1 | 219.4 | -6.5 / 213.5 | -4.3 / +5.9 | 1:04 PM |
+| LAC @ TOR · B2B: LAC · ⚠️ CHECK NEWS | TOR -5.5 | 224.1 | -9.5 / 217.5 | -4.0 / +6.6 | 1:04 PM |
+| PHI @ MIL · B2B: MIL · BLOWOUT · ⚠️ CHECK NEWS | MIL +3.8 | 226 | +12.5 / 229.5 | +8.7 / -3.5 | 1:04 PM |
 | DAL @ HOU · BLOWOUT · ⚠️ CHECK NEWS | HOU -2.2 | 226.4 | -13.5 / 219.5 | -11.3 / +6.9 | 1:04 PM |
-| BOS @ UTAH | UTAH +7.1 | 223.9 | +8.5 / 225.5 | +1.4 / -1.6 | 1:04 PM |
+| BOS @ UTAH | UTAH +7.1 | 223.9 | +8.5 / 224.5 | +1.4 / -0.6 | 1:04 PM |
 
 ## NBA Game Line Edges
 
