@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-31 ET
 
-Generated: 2026-12-31 06:56 PM ET
+Generated: 2026-12-31 08:51 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 54 · Role Flips: Cody Williams (bench→starter), Jordan Goodwin (bench→starter), Malik Monk (bench→starter), Marvin Bagley III (bench→starter), Pacome Dadiet (bench→starter), Precious Achiuwa (starter→bench), Sandro Mamukelashvili (bench→starter), Trendon Watford (bench→starter)
 
@@ -18,16 +18,13 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | BKN @ SAC | SAC +4.2 | 221.4 | +5.5 / 224.5 | +1.3 / -3.1 | 5:18 PM |
 | LAL @ NO · B2B: NO · BLOWOUT · ⚠️ CHECK NEWS | NO +6.0 | 224.9 | +10.5 / 226.5 | +4.5 / -1.6 | 6:55 PM |
 | MIA @ OKC | OKC -5.9 | 227.9 | -2.5 / 226.5 | +3.4 / +1.4 | 6:56 PM |
-| NY @ PHX · B2B: NY/PHX | PHX -2.9 | 217.6 | -1.5 / 212.5 | +1.4 / +5.1 | 6:56 PM |
+| NY @ PHX · B2B: NY/PHX · ⚠️ CHECK NEWS | PHX -2.9 | 217.6 | +1.5 / 215.5 | +4.4 / +2.1 | 6:56 PM |
 
 ## NBA Game Line Edges
 
 |Δ| ≥2.0; upcoming games only, excluding ⚠️ CHECK NEWS. Δ: + home/over, − away/under.
 
-| Game | Market | Lean (Mkt) | Δ |
-| --- | --- | --- | --- |
-| MIA @ OKC | ATS | OKC -2.5 | +3.4 |
-| NY @ PHX | O/U | Over 212.5 | +5.1 |
+No qualified pregame game lines.
 
 ## Top Edges
 
@@ -36,29 +33,17 @@ NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7
 
 | Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Quentin Grimes | LAL | PRA | Over | 15.5 (FD) -128 | 1.8× | +5.4 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
-| Aday Mara | OKC | PRA | Over | 23.5 (FD) -111 | 1.5× | +4.5 | ⚠️ OVER (45% bucket) |
-| Bennett Stirtz | OKC | PRA | Over | 12.5 (FD) -122 | 1.5× | +4.5 | ⚠️ OVER (45% bucket) |
-| Quentin Grimes | LAL | PA | Over | 13.5 (FD) -102 | 1.3× | +4.0 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Giannis Antetokounmpo | MIA | PRA | Under | 43.5 (FD) -113 | 1.5× | -2.9 | — |
-| Aday Mara | OKC | PA | Over | 14.5 (FD) -122 | 1.3× | +4.0 | ⚠️ OVER (45% bucket) |
 | Miles Bridges | PHX | PRA | Over | 25.5 (FD) -125 | 1.3× | +3.8 | B2B, ⚠️ OVER (45% bucket) |
-| Bennett Stirtz | OKC | PA | Over | 10.5 (fanatics fallback) -105 | 1.1× | +3.4 | ⚠️ OVER (45% bucket) |
 | Karl-Anthony Towns | NY | PA | Over | 23.5 (FD) -114 | 1.2× | +3.5 | B2B, ⚠️ OVER (45% bucket) |
-| Giannis Antetokounmpo | MIA | PA | Under | 31.5 (FD) -118 | 1.2× | -2.4 | — |
+| Karl-Anthony Towns | NY | PRA | Over | 36.5 (FD) -120 | 1.2× | +3.6 | B2B, ⚠️ OVER (45% bucket) |
 
-⚠️ Quarantined Outliers (8): >40% market gap — verify role or availability guardrail.
+⚠️ Quarantined Outliers (3): >40% market gap — verify role or availability guardrail.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
 | Jose Alvarado | NY | AST | 2.8 | 3.5 (FD) | -0.7 | ⚠️ STAR OUT — usage spike risk |
-| Saddiq Bey | NO | PA | 13.1 | 16.5 (FD) | -3.4 | ⚠️ STAR OUT — usage spike risk |
-| Saddiq Bey | NO | PRA | 17.0 | 21.5 (FD) | -4.5 | ⚠️ STAR OUT — usage spike risk |
 | Jose Alvarado | NY | PRA | 12.3 | 15.5 (FD) | -3.2 | ⚠️ STAR OUT — usage spike risk |
 | Jose Alvarado | NY | PA | 10.5 | 12.5 (FD) | -2.0 | ⚠️ STAR OUT — usage spike risk |
-| Jeremiah Fears | NO | PA | 20.0 | 22.5 (FD) | -2.5 | ⚠️ STAR OUT — usage spike risk |
-| Jeremiah Fears | NO | PRA | 24.2 | 26.5 (FD) | -2.3 | ⚠️ STAR OUT — usage spike risk |
-| Luka Doncic | LAL | PRA | 46.4 | 48.5 (FD) | -2.1 | ⚠️ STAR OUT — usage spike risk |
 
 ## MIL @ ATL
 
