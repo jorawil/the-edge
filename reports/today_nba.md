@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-31 ET
 
-Generated: 2026-12-31 09:44 PM ET
+Generated: 2026-12-31 10:50 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 55 · Role Flips: Cody Williams (bench→starter), Jordan Goodwin (bench→starter), Malik Monk (bench→starter), Marvin Bagley III (bench→starter), Pacome Dadiet (bench→starter), Precious Achiuwa (starter→bench), Sandro Mamukelashvili (bench→starter), Trendon Watford (bench→starter)
 
