@@ -1,8 +1,8 @@
-# NBA cheat sheet — 2026-12-31 ET
+# NBA cheat sheet — 2027-01-01 ET
 
-Generated: 2026-12-31 10:50 PM ET
-Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
-OUT exclusions: 55 · Role Flips: Cody Williams (bench→starter), Jordan Goodwin (bench→starter), Malik Monk (bench→starter), Marvin Bagley III (bench→starter), Pacome Dadiet (bench→starter), Precious Achiuwa (starter→bench), Sandro Mamukelashvili (bench→starter), Trendon Watford (bench→starter)
+Generated: 2027-01-01 04:16 AM ET
+Player projections: opportunity-rate-v4 (no matching v4 pregame snapshots yet; v2 only)
+OUT exclusions: 0 · Role Flips: None
 
 ## Fair game lines
 
@@ -10,131 +10,26 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Fair spread | Total | Mkt | Δ | Forecast ET |
 | --- | --- | --- | --- | --- | --- |
-| SA @ CHA · ⚠️ CHECK NEWS | CHA +3.1 | 216.2 | +8.5 / 206.5 | +5.4 / +9.7 | 1:14 PM |
-| MIL @ ATL · BLOWOUT | ATL -8.2 | 224.4 | -10.5 / 229.5 | -2.3 / -5.1 | 1:50 PM |
-| LAC @ CLE · BLOWOUT · ⚠️ CHECK NEWS | CLE -7.1 | 227.1 | -11.5 / 229.5 | -4.4 / -2.4 | 1:50 PM |
-| ORL @ IND | IND -2 | 220.2 | -2.5 / 217.5 | -0.5 / +2.7 | 1:50 PM |
-| DEN @ MIN · ⚠️ CHECK NEWS | MIN -3.1 | 222.6 | +2.5 / 229.5 | +5.6 / -6.9 | 3:07 PM |
-| BKN @ SAC | SAC +4.2 | 221.4 | +5.5 / 224.5 | +1.3 / -3.1 | 5:18 PM |
-| LAL @ NO · B2B: NO · BLOWOUT · ⚠️ CHECK NEWS | NO +6.0 | 224.9 | +10.5 / 226.5 | +4.5 / -1.6 | 6:55 PM |
-| MIA @ OKC | OKC -5.9 | 227.9 | -2.5 / 226.5 | +3.4 / +1.4 | 6:56 PM |
-| NY @ PHX · B2B: NY/PHX | PHX -1.4 | 216.1 | +1.5 / 215.5 | +2.9 / +0.6 | 8:56 PM |
+| SA @ WSH · B2B: SA · BLOWOUT · ⚠️ CHECK NEWS | WSH +7.3 | 220.2 | +12.5 / 217.5 | +5.2 / +2.7 | 4:30 PM |
+| ORL @ DET · ⚠️ CHECK NEWS | DET -2.1 | 219.1 | -7.5 / 210.5 | -5.4 / +8.6 | 4:30 PM |
+| LAC @ TOR | TOR -4.9 | 223.7 | -8.5 / 217.5 | -3.6 / +6.2 | 4:30 PM |
+| PHI @ MIL · BLOWOUT · ⚠️ CHECK NEWS | MIL +3.1 | 225.8 | +11.5 / 226.5 | +8.4 / -0.7 | 4:30 PM |
+| DAL @ HOU · BLOWOUT · ⚠️ CHECK NEWS | HOU -2.2 | 226.4 | -14.5 / 220.5 | -12.3 / +5.9 | 4:30 PM |
+| BOS @ UTAH | UTAH +7.1 | 223.9 | +8.5 / 225.5 | +1.4 / -1.6 | 4:30 PM |
 
 ## NBA Game Line Edges
 
 |Δ| ≥2.0; upcoming games only, excluding ⚠️ CHECK NEWS. Δ: + home/over, − away/under.
 
-No qualified pregame game lines.
+| Game | Market | Lean (Mkt) | Δ |
+| --- | --- | --- | --- |
+| LAC @ TOR | ATS | LAC +8.5 | -3.6 |
+| LAC @ TOR | O/U | Over 217.5 | +6.2 |
 
 ## Top Edges
 
 No qualified pregame prop lines.
 
-## MIL @ ATL
-
-| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Kel'el Ware | MIL | STARTER, BLOWOUT | 31.4 | 16/— | 10.3/— | 2.1/— | 28.4/— | 18.0/— |
-| Brayden Burries | MIL | STARTER, BLOWOUT | 32.6 | 17.8/— | 6.6/— | 3.6/— | 28/— | 21.4/— |
-| Tyler Herro | MIL | STARTER, BLOWOUT | 30.6 | 19/— | 3.8/— | 4.6/— | 27.3/— | 23.6/— |
-| Onyeka Okongwu | ATL | STARTER, BLOWOUT | 29.8 | 15.6/— | 7.5/— | 2.4/— | 25.5/— | 18.0/— |
-| Nickeil Alexander-Walker | ATL | STARTER, BLOWOUT | 31.4 | 18.9/— | 3.4/— | 3.2/— | 25.5/— | 22.1/— |
-| Dyson Daniels | ATL | STARTER, BLOWOUT | 32.4 | 9.5/— | 9.1/— | 5.6/— | 24.3/— | 15.1/— |
-| CJ McCollum | ATL | 24+ min, BLOWOUT | 25 | 13.8/— | 2.9/— | 3.7/— | 20.3/— | 17.5/— |
-
-## LAC @ CLE
-
-| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Donovan Mitchell | CLE | STARTER, BLOWOUT | 35.8 | 27.3/— | 3.9/— | 5.2/— | 36.2/— | 32.4/— |
-| James Harden | CLE | STARTER, BLOWOUT | 35.4 | 22.5/— | 4.5/— | 7.3/— | 34.1/— | 29.7/— |
-| Evan Mobley | CLE | STARTER, BLOWOUT | 34.4 | 17.4/— | 8.3/— | 3.7/— | 29.3/— | 21.0/— |
-| Brandon Ingram | LAC | STARTER, BLOWOUT | 30.8 | 17.9/— | 4.8/— | 4.1/— | 26.7/— | 22.0/— |
-| Jarrett Allen | CLE | STARTER, BLOWOUT | 28.6 | 12.5/— | 8/— | 2.1/— | 22.7/— | 14.6/— |
-| Keaton Wagler | LAC | 24+ min, DAY_TO_DAY, BLOWOUT | 25.8 | 13.6/— | 4.3/— | 2.4/— | 20.3/— | 16.0/— |
-| Brook Lopez | LAC | STARTER, BLOWOUT | 24.4 | 12.8/— | 5/— | 1.6/— | 19.4/— | 14.4/— |
-
-## ORL @ IND
-
-| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pascal Siakam | IND | STARTER | 32.8 | 22.7/— | 4.7/— | 3.1/— | 30.4/— | 25.8/— |
-| Jalen Suggs | ORL | STARTER | 31.2 | 15.1/— | 6/— | 5.3/— | 26.5/— | 20.5/— |
-| Desmond Bane | ORL | STARTER | 32 | 18.9/— | 3/— | 3.3/— | 25.2/— | 22.2/— |
-| Ivica Zubac | IND | STARTER | 27.2 | 12.4/— | 10.7/— | 1.8/— | 25.1/— | 14.3/— |
-| Anthony Black | ORL | 24+ min | 33 | 12.2/— | 5/— | 5.1/— | 22.3/— | 17.3/— |
-| Aaron Nesmith | IND | STARTER | 31.8 | 14.5/— | 4.2/— | 2.9/— | 21.5/— | 17.4/— |
-| Kelly Oubre Jr. | IND | STARTER | 29.4 | 15.8/— | 4.3/— | 0.9/— | 21/— | 16.7/— |
-
-## DEN @ MIN
-
-| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Nikola Jokic | DEN | STARTER | 32.2 | 21.3/21.2 | 8.6/8.4 | 8.1/7.1 | 38/36.7 | 29.3/28.3 |
-| Jamal Murray | DEN | STARTER | 33.4 | 24.7/24.7 | 4/3.9 | 5.2/4.7 | 33.8/33.3 | 29.9/29.3 |
-| LaMelo Ball | MIN | STARTER | 32 | 20.8/20.9 | 4.9/5.1 | 6.6/7.1 | 32.2/33.2 | 27.4/28.1 |
-| Rudy Gobert | MIN | STARTER | 36.2 | 12.9/13.4 | 11.7/12.5 | 3.1/3.5 | 27.9/29.4 | 16.0/16.9 |
-| Jaden McDaniels | MIN | STARTER | 34.2 | 17.6/17.8 | 6.3/6.6 | 3.7/4 | 27.7/28.4 | 21.3/21.8 |
-| Ayo Dosunmu | MIN | STARTER | 32.4 | 16.3/16.4 | 3.8/4.1 | 3.7/4 | 23.8/24.5 | 20.0/20.4 |
-| Marvin Bagley III | DEN | STARTER, ROLE FLIP | 22.7 | 7.4/10.7 | 4.1/5.9 | 0.6/1 | 12.1/17.5 | 7.9/11.7 |
-
-## BKN @ SAC
-
-| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Julius Randle | BKN | STARTER | 33 | 22.5/23.6 | 6.6/7.2 | 3.7/3.9 | 32.8/34.7 | 26.2/27.5 |
-| Darius Acuff Jr. | SAC | STARTER | 34 | 22.5/22.2 | 3.2/3 | 6.7/6.2 | 32.3/31.5 | 29.2/28.4 |
-| Domantas Sabonis | SAC | STARTER | 28.6 | 14.1/13.9 | 11.8/11 | 3.6/3.3 | 29.7/28.3 | 17.7/17.2 |
-| Mikel Brown Jr. | BKN | STARTER | 31 | 17.4/18.4 | 2.9/3.1 | 4.2/4.3 | 24.4/25.8 | 21.6/22.7 |
-| Trey Murphy III | BKN | STARTER | 31.6 | 16.8/17.6 | 4.6/4.8 | 2.4/2.4 | 23.7/24.8 | 19.1/20.0 |
-| Day'Ron Sharpe | BKN | STARTER | 27.4 | 8.9/9.4 | 8.4/8.9 | 3.9/4 | 21.2/22.4 | 12.8/13.4 |
-| Zach LaVine | SAC | STARTER | 28.2 | 16.2/15.9 | 3.6/3.4 | 2.1/2.1 | 21.8/21.3 | 18.3/18.0 |
-
-## LAL @ NO
-
-| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Luka Doncic | LAL | STARTER, BLOWOUT | 33.4 | 33.1/33.2 | 5.4/5.9 | 7.5/7.3 | 45.9/46.4 | 40.6/40.5 |
-| Austin Reaves | LAL | STARTER, BLOWOUT | 33.8 | 24.8/25 | 4.1/4.5 | 5.2/5.3 | 34/34.8 | 30.0/30.2 |
-| Jeremiah Fears | NO | STARTER, B2B, BLOWOUT | 33.2 | 14.9/14.8 | 4.3/4.2 | 5.1/5.2 | 24.2/24.2 | 20.0/20.0 |
-| Michael Porter Jr. | NO | STARTER, DAY_TO_DAY, B2B, BLOWOUT | 29.2 | 15.6/15.5 | 5.8/5.7 | 2/2.2 | 23.4/23.4 | 17.6/17.7 |
-| Jalen Green | NO | STARTER, B2B, BLOWOUT | 28.6 | 15.4/15.4 | 3.4/3.3 | 2.9/3 | 21.7/21.6 | 18.3/18.4 |
-| Quentin Grimes | LAL | 24+ min, BLOWOUT | 28 | 14.4/14.4 | 3.2/3.5 | 3.1/3 | 20.6/20.9 | 17.5/17.5 |
-| Saddiq Bey | NO | 24+ min, DAY_TO_DAY, B2B, BLOWOUT | 24.4 | 10.9/11 | 4.1/4 | 2/2.1 | 17/17 | 12.9/13.1 |
-
-## MIA @ OKC
-
-| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shai Gilgeous-Alexander | OKC | STARTER | 36.4 | 32.4/33.2 | 4.1/4.3 | 5.7/6 | 42.2/43.5 | 38.1/39.2 |
-| Giannis Antetokounmpo | MIA | STARTER | 30.2 | 24.9/24.4 | 11.2/11.4 | 4.8/4.8 | 41/40.6 | 29.7/29.1 |
-| Bam Adebayo | MIA | STARTER | 31.6 | 18.7/18.6 | 8.2/8.4 | 3.4/3.5 | 30.3/30.4 | 22.1/22.1 |
-| Aday Mara | OKC | 24+ min | 29 | 15/15.5 | 9.3/9.5 | 2.8/3 | 27.2/28 | 17.8/18.5 |
-| Isaiah Hartenstein | OKC | STARTER | 32 | 10.7/11.4 | 12.2/12.4 | 4/4.1 | 27.1/27.9 | 14.7/15.5 |
-| Jared McCain | OKC | STARTER | 32.4 | 19.2/20.2 | 2.8/3 | 1.9/2.2 | 23.8/25.3 | 21.0/22.4 |
-| Davion Mitchell | MIA | STARTER | 31.8 | 12.5/12.4 | 2.7/2.9 | 7.7/7.7 | 22.8/22.9 | 20.2/20.0 |
-
-## NY @ PHX
-
-| Player | Team | Tag | Min | PTS (v2/v4) | REB (v2/v4) | AST (v2/v4) | PRA (v2/v4) | PA (v2/v4) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Karl-Anthony Towns | NY | STARTER, B2B | 36.2 | 22.5/22.4 | 13.8/13.1 | 4.7/4.6 | 41.1/40.1 | 27.2/27.0 |
-| Devin Booker | PHX | STARTER, B2B | 36 | 28.4/28.5 | 3.2/3.3 | 4.6/4.6 | 36.1/36.4 | 33.0/33.1 |
-| Jalen Brunson | NY | STARTER, B2B | 37.6 | 25.7/25.7 | 3.2/3.1 | 6.5/6.3 | 35.3/35.2 | 32.2/32.0 |
-| Miles Bridges | PHX | STARTER, B2B | 35.6 | 18.9/19.1 | 7.1/7.2 | 3.1/3.1 | 29.1/29.3 | 22.0/22.1 |
-| Mikal Bridges | NY | STARTER, B2B | 36.6 | 16.4/16.6 | 3.9/3.7 | 3.5/3.5 | 23.8/23.8 | 19.9/20.1 |
-| Josh Hart | NY | STARTER, B2B | 35.8 | 9.6/10.1 | 7.4/7.1 | 5.8/5.7 | 22.9/22.9 | 15.4/15.8 |
-| Collin Gillespie | PHX | STARTER, B2B | 26 | 12.6/12.7 | 3.5/3.6 | 3.8/3.8 | 19.9/20.1 | 16.4/16.5 |
-
 ## v2 vs v4 gaps
 
-Cody Williams PTS: v2 3.6 vs v4 5.9 (Δ +2.3)
-Cody Williams REB: v2 1.4 vs v4 3 (Δ +1.6)
-Marvin Bagley III PTS: v2 7.4 vs v4 10.7 (Δ +3.4)
-Marvin Bagley III REB: v2 4.1 vs v4 5.9 (Δ +1.7)
-Malik Monk PTS: v2 8.8 vs v4 11.8 (Δ +3.0)
-Precious Achiuwa PTS: v2 12.4 vs v4 9.6 (Δ -2.8)
-Precious Achiuwa REB: v2 7.1 vs v4 5.2 (Δ -1.9)
-Sandro Mamukelashvili PTS: v2 5.3 vs v4 8.3 (Δ +3.0)
-Sandro Mamukelashvili REB: v2 3.1 vs v4 5.1 (Δ +2.0)
-Pacome Dadiet PTS: v2 3.9 vs v4 7.7 (Δ +3.8)
+No PTS, REB, or AST gaps above threshold.
