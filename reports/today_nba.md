@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2026-12-31 ET
 
-Generated: 2026-12-31 08:56 PM ET
+Generated: 2026-12-31 09:44 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 55 · Role Flips: Cody Williams (bench→starter), Jordan Goodwin (bench→starter), Malik Monk (bench→starter), Marvin Bagley III (bench→starter), Pacome Dadiet (bench→starter), Precious Achiuwa (starter→bench), Sandro Mamukelashvili (bench→starter), Trendon Watford (bench→starter)
 
@@ -24,26 +24,11 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 |Δ| ≥2.0; upcoming games only, excluding ⚠️ CHECK NEWS. Δ: + home/over, − away/under.
 
-| Game | Market | Lean (Mkt) | Δ |
-| --- | --- | --- | --- |
-| NY @ PHX | ATS | PHX +1.5 | +2.9 |
+No qualified pregame game lines.
 
 ## Top Edges
 
-Edge = cushion ÷ side-specific threshold, not win probability. Similar strengths favor better archived prices.
-NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7 REB/AST.
-
-| Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Karl-Anthony Towns | NY | PRA | Over | 36.5 (FD) -122 | 1.2× | +3.6 | B2B, ⚠️ OVER (45% bucket) |
-| Karl-Anthony Towns | NY | PA | Over | 23.5 (FD) -122 | 1.2× | +3.5 | B2B, ⚠️ OVER (45% bucket) |
-
-⚠️ Quarantined Outliers (2): >40% market gap — verify role or availability guardrail.
-
-| Player | Team | Prop | Proj | Mkt (Book) | Cushion | Reason |
-| --- | --- | --- | --- | --- | --- | --- |
-| Jose Alvarado | NY | AST | 2.8 | 3.5 (FD) | -0.7 | ⚠️ STAR OUT — usage spike risk |
-| Jose Alvarado | NY | PRA | 12.3 | 15.5 (FD) | -3.2 | ⚠️ STAR OUT — usage spike risk |
+No qualified pregame prop lines.
 
 ## MIL @ ATL
 
