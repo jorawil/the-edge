@@ -1,6 +1,6 @@
 # NFL cheat sheet — 2027-01-01 ET
 
-Generated: 2027-01-01 05:26 PM ET
+Generated: 2027-01-01 08:09 PM ET
 Projection source: active opportunity-rate-v2 snapshots
 OUT exclusions: 0 (game feed)
 Roles: ESPN depth charts, not confirmed starters. Weather: Open-Meteo pregame (game window); adjustments apply to Total only.
