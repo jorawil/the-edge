@@ -3725,7 +3725,7 @@
     },
     {
       "away_team": "KC",
-      "captured_at_utc": "2027-01-01T20:50:21.463828+00:00",
+      "captured_at_utc": "2027-01-02T05:52:32.912970+00:00",
       "event_id": "401873158",
       "home_team": "LAC",
       "market_home_spread": 7.0,
@@ -3733,10 +3733,10 @@
       "provider": "DraftKings",
       "scheduled_start_utc": "2027-01-03T01:00:00+00:00",
       "sport": "nfl",
-      "spread_captured_at_utc": "2027-01-01T20:50:21.463828+00:00",
+      "spread_captured_at_utc": "2027-01-02T05:52:32.912970+00:00",
       "spread_provider": "DraftKings",
       "spread_source": "scoreboard",
-      "total_captured_at_utc": "2027-01-01T20:50:21.463828+00:00",
+      "total_captured_at_utc": "2027-01-02T05:52:32.912970+00:00",
       "total_provider": "DraftKings",
       "total_source": "scoreboard"
     },
@@ -3759,7 +3759,7 @@
     },
     {
       "away_team": "WSH",
-      "captured_at_utc": "2027-01-01T20:50:21.463828+00:00",
+      "captured_at_utc": "2027-01-02T05:52:32.912970+00:00",
       "event_id": "401873160",
       "home_team": "JAX",
       "market_home_spread": -6.5,
@@ -3767,10 +3767,10 @@
       "provider": "DraftKings",
       "scheduled_start_utc": "2027-01-02T21:30:00+00:00",
       "sport": "nfl",
-      "spread_captured_at_utc": "2027-01-01T20:50:21.463828+00:00",
+      "spread_captured_at_utc": "2027-01-02T05:52:32.912970+00:00",
       "spread_provider": "DraftKings",
       "spread_source": "scoreboard",
-      "total_captured_at_utc": "2027-01-01T20:50:21.463828+00:00",
+      "total_captured_at_utc": "2027-01-02T05:52:32.912970+00:00",
       "total_provider": "DraftKings",
       "total_source": "scoreboard"
     },
