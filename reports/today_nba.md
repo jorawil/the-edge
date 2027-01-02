@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2027-01-01 ET
 
-Generated: 2027-01-01 05:53 PM ET
+Generated: 2027-01-01 09:00 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 33 · Role Flips: Baylor Scheierman (bench→starter), Jalen Pickett (bench→starter), Kyle Filipowski (bench→starter), Ousmane Dieng (bench→starter), Svi Mykhailiuk (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench)
 
@@ -15,7 +15,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | LAC @ TOR · B2B: LAC | TOR -7.1 | 222.5 | -9.5 / 218.5 | -2.4 / +4.0 | 5:53 PM |
 | PHI @ MIL · B2B: MIL · BLOWOUT · ⚠️ CHECK NEWS | MIL +4.3 | 225.4 | +11.5 / 229.5 | +7.2 / -4.1 | 5:53 PM |
 | DAL @ HOU · BLOWOUT · ⚠️ CHECK NEWS | HOU -2.2 | 226.4 | -13.5 / 219.5 | -11.3 / +6.9 | 5:53 PM |
-| BOS @ UTAH | UTAH +6.8 | 216.3 | +8.5 / 223.5 | +1.7 / -7.2 | 5:53 PM |
+| BOS @ UTAH | UTAH +6.8 | 216.3 | +8.5 / 223.5 | +1.7 / -7.2 | 9:00 PM |
 
 ## NBA Game Line Edges
 
@@ -23,69 +23,34 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Market | Lean (Mkt) | Δ |
 | --- | --- | --- | --- |
-| LAC @ TOR | ATS | LAC +9.5 | -2.4 |
-| LAC @ TOR | O/U | Over 218.5 | +4.0 |
 | BOS @ UTAH | O/U | Under 223.5 | -7.2 |
 
 ## Top Edges
 
-Edge = cushion ÷ side-specific threshold, not win probability. Similar strengths favor better archived prices.
-NBA cushion: Over ≥3.0 PRA/PA or ≥1.2 REB/AST; Under ≥2.0 PRA/PA or ≥0.7 REB/AST.
+No qualified pregame prop lines.
 
-| Player | Team | Prop | Side | Mkt (Book) | Edge | Cushion | Flags |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Jalen Suggs | ORL | REB | Over | 4.5 (FD) -104 | 1.4× | +1.7 | B2B, ⚠️ OVER (45% bucket) |
-| Ryan Rollins | MIL | PRA | Over | 21.5 (FD) -125 | 1.3× | +3.9 | ⚠️ BLOWOUT, DAY_TO_DAY, B2B, ⚠️ OVER (45% bucket) |
-| Ryan Rollins | MIL | REB | Over | 3.5 (FD) -140 | 1.3× | +1.5 | ⚠️ BLOWOUT, DAY_TO_DAY, B2B, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
-| Alperen Sengun | HOU | PA | Over | 29.5 (FD) -102 | 1.0× | +3.1 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| Alperen Sengun | HOU | PRA | Over | 38.5 (FD) -104 | 1.1× | +3.3 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| LeBron James | PHI | PRA | Over | 29.5 (FD) -120 | 1.2× | +3.5 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket) |
-| VJ Edgecombe | PHI | AST | Over | 3.5 (FD) -125 | 1.0× | +1.2 | ⚠️ BLOWOUT, DAY_TO_DAY, ⚠️ OVER (45% bucket) |
-| LeBron James | PHI | PA | Over | 22.5 (FD) -130 | 1.2× | +3.6 | ⚠️ BLOWOUT, ⚠️ OVER (45% bucket), ⚠️ HIGH VIG |
-| Kevin Durant | HOU | REB | Under | 4.5 (FD) -140 | 1.2× | -0.9 | ⚠️ BLOWOUT, ⚠️ HIGH VIG |
-| VJ Edgecombe | PHI | REB | Under | 5.5 (FD) -146 | 1.1× | -0.8 | ⚠️ BLOWOUT, DAY_TO_DAY, ⚠️ HIGH VIG |
-
-⚠️ Quarantined Outliers (38): >40% market gap — verify role or availability guardrail.
+⚠️ Quarantined Outliers (19): >40% market gap — verify role or availability guardrail.
 
 | Player | Team | Prop | Proj | Mkt (Book) | Cushion | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
-| Mo Bamba | UTAH | REB | 2.5 | 7.5 (fanatics fallback) | -5.0 | ⚠️ STAR OUT — usage spike risk; >40% market gap — verify role |
-| Naji Marshall | DAL | AST | 1.8 | 3.5 (FD) | -1.7 | ⚠️ STAR OUT — usage spike risk |
-| Josh Okogie | UTAH | PA | 4.0 | 7.5 (fanatics fallback) | -3.5 | ⚠️ STAR OUT — usage spike risk |
+| Mo Bamba | UTAH | REB | 2.5 | 7.5 (DK) | -5.0 | ⚠️ STAR OUT — usage spike risk; >40% market gap — verify role |
+| Luka Garza | BOS | REB | 1.8 | 3.5 (FD) | -1.7 | ⚠️ STAR OUT — usage spike risk |
 | Brice Sensabaugh | UTAH | AST | 1.3 | 2.5 (FD) | -1.2 | ⚠️ STAR OUT — usage spike risk |
 | Sam Hauser | BOS | REB | 1.9 | 3.5 (FD) | -1.6 | ⚠️ STAR OUT — usage spike risk |
-| Naji Marshall | DAL | PA | 10.7 | 19.5 (FD) | -8.8 | ⚠️ STAR OUT — usage spike risk; >40% market gap — verify role |
-| Naji Marshall | DAL | PRA | 12.7 | 22.5 (FD) | -9.8 | ⚠️ STAR OUT — usage spike risk; >40% market gap — verify role |
-| Naji Marshall | DAL | REB | 2.0 | 3.5 (FD) | -1.5 | ⚠️ STAR OUT — usage spike risk |
 | Josh Okogie | UTAH | PRA | 6.0 | 10.5 (FD) | -4.5 | ⚠️ STAR OUT — usage spike risk; >40% market gap — verify role |
 | Josh Okogie | UTAH | REB | 2.1 | 3.5 (FD) | -1.4 | ⚠️ STAR OUT — usage spike risk |
-| Sergio de Larrea | DAL | PA | 6.4 | 10.5 (FD) | -4.1 | ⚠️ STAR OUT — usage spike risk |
-| Sergio de Larrea | DAL | PRA | 8.7 | 13.5 (FD) | -4.8 | ⚠️ STAR OUT — usage spike risk |
-| Sergio de Larrea | DAL | AST | 1.6 | 2.5 (FD) | -0.9 | ⚠️ STAR OUT — usage spike risk |
-| Sergio de Larrea | DAL | REB | 2.3 | 3.5 (FD) | -1.2 | ⚠️ STAR OUT — usage spike risk |
-| Santi Aldama | DAL | PRA | 17.3 | 23.5 (FD) | -6.2 | ⚠️ STAR OUT — usage spike risk |
-| Santi Aldama | DAL | PA | 13.0 | 17.5 (FD) | -4.5 | ⚠️ STAR OUT — usage spike risk |
-| Daniss Jenkins | DET | REB | 2.7 | 3.5 (FD) | -0.8 | ⚠️ STAR OUT — usage spike risk |
+| Josh Okogie | UTAH | PA | 4.0 | 6.5 (DK) | -2.5 | ⚠️ STAR OUT — usage spike risk |
 | Payton Pritchard | BOS | REB | 2.7 | 3.5 (FD) | -0.8 | ⚠️ STAR OUT — usage spike risk |
-| Santi Aldama | DAL | REB | 4.3 | 5.5 (FD) | -1.2 | ⚠️ STAR OUT — usage spike risk |
-| Max Christie | DAL | PA | 9.9 | 12.5 (DK) | -2.6 | ⚠️ STAR OUT — usage spike risk |
-| Max Christie | DAL | PRA | 12.4 | 15.5 (FD) | -3.1 | ⚠️ STAR OUT — usage spike risk |
 | Brice Sensabaugh | UTAH | PRA | 14.9 | 18.5 (FD) | -3.6 | ⚠️ STAR OUT — usage spike risk |
 | Brice Sensabaugh | UTAH | PA | 11.8 | 14.5 (FD) | -2.7 | ⚠️ STAR OUT — usage spike risk |
-| Zaccharie Risacher | DAL | PRA | 15.9 | 19.5 (FD) | -3.6 | ⚠️ STAR OUT — usage spike risk |
-| Zaccharie Risacher | DAL | REB | 3.7 | 4.5 (FD) | -0.8 | ⚠️ STAR OUT — usage spike risk |
-| Jalen Duren | DET | REB | 6.3 | 7.5 (FD) | -1.2 | ⚠️ STAR OUT — usage spike risk |
-| Zaccharie Risacher | DAL | PA | 12.2 | 14.5 (DK) | -2.3 | ⚠️ STAR OUT — usage spike risk |
+| Cam Thomas | UTAH | PRA | 14.6 | 17.5 (FD) | -2.9 | ⚠️ STAR OUT — usage spike risk |
 | Neemias Queta | BOS | REB | 7.2 | 8.5 (FD) | -1.3 | ⚠️ STAR OUT — usage spike risk |
 | Payton Pritchard | BOS | AST | 4.7 | 5.5 (FD) | -0.8 | ⚠️ STAR OUT — usage spike risk |
 | Payton Pritchard | BOS | PRA | 24.5 | 28.5 (FD) | -4.0 | ⚠️ STAR OUT — usage spike risk |
-| Tyler Herro | MIL | PA | 22.6 | 25.5 (FD) | -2.9 | ⚠️ STAR OUT — usage spike risk |
-| Ausar Thompson | DET | REB | 6.7 | 7.5 (FD) | -0.8 | ⚠️ STAR OUT — usage spike risk |
+| Neemias Queta | BOS | PRA | 21.4 | 24.5 (FD) | -3.1 | ⚠️ STAR OUT — usage spike risk |
+| Derrick White | BOS | PA | 20.9 | 23.5 (FD) | -2.6 | ⚠️ STAR OUT — usage spike risk |
 | Payton Pritchard | BOS | PA | 21.9 | 24.5 (FD) | -2.6 | ⚠️ STAR OUT — usage spike risk |
-| Morez Johnson Jr. | DAL | PRA | 20.3 | 22.5 (FD) | -2.2 | ⚠️ STAR OUT — usage spike risk |
-| Tyler Herro | MIL | PRA | 26.8 | 29.5 (FD) | -2.7 | ⚠️ STAR OUT — usage spike risk |
 | Derrick White | BOS | PRA | 25.0 | 27.5 (FD) | -2.5 | ⚠️ STAR OUT — usage spike risk |
-| Neemias Queta | BOS | PRA | 21.4 | 23.5 (FD) | -2.1 | ⚠️ STAR OUT — usage spike risk |
 | Paul George | BOS | PRA | 30.2 | 32.5 (FD) | -2.3 | ⚠️ STAR OUT — usage spike risk |
 
 ## SA @ WSH
