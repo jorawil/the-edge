@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2027-01-01 ET
 
-Generated: 2027-01-01 09:42 PM ET
+Generated: 2027-01-01 10:31 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 33 · Role Flips: Baylor Scheierman (bench→starter), Jalen Pickett (bench→starter), Kyle Filipowski (bench→starter), Ousmane Dieng (bench→starter), Svi Mykhailiuk (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench)
 
