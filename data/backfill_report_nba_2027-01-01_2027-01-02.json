@@ -1,0 +1,66 @@
+[
+ {
+  "sport": "nba",
+  "events_in_window": 16,
+  "selected_season_types": [
+   2
+  ],
+  "skipped_season_type": [],
+  "final": 6,
+  "already_covered": 0,
+  "added": 6,
+  "repaired": 0,
+  "missing": [
+   {
+    "id": "401910241",
+    "name": "Cleveland Cavaliers at Charlotte Hornets",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910242",
+    "name": "New York Knicks at Denver Nuggets",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910243",
+    "name": "Minnesota Timberwolves at Indiana Pacers",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910244",
+    "name": "Miami Heat at New Orleans Pelicans",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910245",
+    "name": "Dallas Mavericks at Atlanta Hawks",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910246",
+    "name": "Los Angeles Lakers at Chicago Bulls",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910247",
+    "name": "Utah Jazz at Oklahoma City Thunder",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910248",
+    "name": "Brooklyn Nets at Golden State Warriors",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910249",
+    "name": "Sacramento Kings at Phoenix Suns",
+    "reason": "not final (Scheduled)"
+   },
+   {
+    "id": "401910250",
+    "name": "Boston Celtics at Portland Trail Blazers",
+    "reason": "not final (Scheduled)"
+   }
+  ]
+ }
+]
