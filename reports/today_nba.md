@@ -1,6 +1,6 @@
 # NBA cheat sheet — 2027-01-01 ET
 
-Generated: 2027-01-01 09:00 PM ET
+Generated: 2027-01-01 09:07 PM ET
 Player projections: opportunity-rate-v4 (v2 comparison; — means no matching v4 forecast)
 OUT exclusions: 33 · Role Flips: Baylor Scheierman (bench→starter), Jalen Pickett (bench→starter), Kyle Filipowski (bench→starter), Ousmane Dieng (bench→starter), Svi Mykhailiuk (bench→starter), Walter Clayton Jr. (bench→starter), Zaccharie Risacher (starter→bench)
 
@@ -15,7 +15,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 | LAC @ TOR · B2B: LAC | TOR -7.1 | 222.5 | -9.5 / 218.5 | -2.4 / +4.0 | 5:53 PM |
 | PHI @ MIL · B2B: MIL · BLOWOUT · ⚠️ CHECK NEWS | MIL +4.3 | 225.4 | +11.5 / 229.5 | +7.2 / -4.1 | 5:53 PM |
 | DAL @ HOU · BLOWOUT · ⚠️ CHECK NEWS | HOU -2.2 | 226.4 | -13.5 / 219.5 | -11.3 / +6.9 | 5:53 PM |
-| BOS @ UTAH | UTAH +6.8 | 216.3 | +8.5 / 223.5 | +1.7 / -7.2 | 9:00 PM |
+| BOS @ UTAH | UTAH +6.8 | 216.3 | +8.5 / 224.5 | +1.7 / -8.2 | 9:00 PM |
 
 ## NBA Game Line Edges
 
@@ -23,7 +23,7 @@ Mkt: ESPN pregame home spread / total. Δ: + home/over, − away/under.
 
 | Game | Market | Lean (Mkt) | Δ |
 | --- | --- | --- | --- |
-| BOS @ UTAH | O/U | Under 223.5 | -7.2 |
+| BOS @ UTAH | O/U | Under 224.5 | -8.2 |
 
 ## Top Edges
 
